@@ -1,0 +1,112 @@
+/*********************************************************************
+ *
+ * ALE language -- an interpreted programming language
+ * Copyright (C) 2024 Lluís Alemany Puig
+ *
+ * This file is part of the implementation of ALE. The full code is
+ * available at:
+ *
+ *      https://github.com/LAL-project/linear-arrangement-library.git
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Contact:
+ *
+ *     Lluís Alemany Puig
+ *     lluis.alemany.puig@gmail.com
+ *     https://github.com/lluisalemanypuig/alelang
+ *
+ ********************************************************************/
+
+#pragma once
+
+// C++ includes
+#include <cxxabi.h>
+#include <cstdint>
+#include <memory>
+#include <string>
+#include <any>
+
+namespace ale {
+namespace detail {
+
+/**
+ * @brief Demangles the type name of a std::any value.
+ *
+ * Copied from ChatGPT.
+ * @param name Input name from type().name()
+ * @returns A more human-readable string for the name of a std::any.
+ */
+[[nodiscard]] inline std::string demangle_name_type(const char* name) noexcept {
+	int status = -4;
+	std::unique_ptr<char, void(*)(void*)> res {
+		abi::__cxa_demangle(name, nullptr, nullptr, &status),
+		std::free
+	};
+	return (status == 0) ? res.get() : name;
+}
+
+/// Returns a 'standardized' name for 'a'.
+[[nodiscard]] inline std::string get_name(const std::any& a) noexcept {
+	return demangle_name_type(a.type().name());
+}
+
+/**
+ * @brief Checks whether an input string corresponds to a given type.
+ * @tparam T Given type.
+ * @param name Name of the type.
+ * @returns True or false depending on whether the input string corresponds to
+ * type @e T.
+ */
+template <typename T>
+[[nodiscard]] inline bool is_type(const std::string& name) noexcept {
+	if constexpr (std::is_same_v<T, bool>) {
+		return name == "bool";
+	}
+	else if constexpr (std::is_same_v<T, int64_t>) {
+		return name == "long";
+	}
+	else if constexpr (std::is_same_v<T, uint64_t>) {
+		return name == "unsigned long";
+	}
+	else if constexpr (std::is_same_v<T, double>) {
+		return name == "double";
+	}
+	else if constexpr (std::is_same_v<T, std::string>) {
+		return name == "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >";
+	}
+}
+
+/**
+ * @brief Checks whether the input std::any holds a specific given type.
+ * @tparam T Given type.
+ * @param a Input std::any.
+ * @returns True or false depending on whether the input std::any holds the a value
+ * of the given type @e T.
+ */
+template <typename T>
+[[nodiscard]] inline bool is_type(const std::any& a) noexcept {
+	const std::string name = demangle_name_type(a.type().name());
+	return is_type<T>(name);
+}
+
+#define UNHANDLED_ANY(os,a)		\
+os								\
+	<< ERROR_LOCATION			\
+	<< "Unhandled type '"		\
+	<< ale::detail::get_name(a)	\
+	<< "'.\n"
+
+} // -- namespace detail
+} // -- namespace ale

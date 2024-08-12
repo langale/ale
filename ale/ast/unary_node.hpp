@@ -1,0 +1,93 @@
+/*********************************************************************
+ *
+ * ALE language -- an interpreted programming language
+ * Copyright (C) 2024 Lluís Alemany Puig
+ *
+ * This file is part of the implementation of ALE. The full code is
+ * available at:
+ *
+ *      https://github.com/LAL-project/linear-arrangement-library.git
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Contact:
+ *
+ *     Lluís Alemany Puig
+ *     lluis.alemany.puig@gmail.com
+ *     https://github.com/lluisalemanypuig/alelang
+ *
+ ********************************************************************/
+
+#pragma once
+
+// C++ includes
+#include <memory>
+
+// ale includes
+#include <ale/ast/node.hpp>
+
+namespace ale {
+namespace AST {
+namespace nodes {
+
+/**
+ * @brief Unary node
+ *
+ * Node with only one child.
+ */
+class unary_node : public node {
+public:
+	/// Default constructor.
+	unary_node() noexcept :
+		node(),
+		m_child(nullptr)
+	{ }
+
+	/// Default destructor.
+	virtual ~unary_node() noexcept { }
+
+	/* MODIFIERS */
+
+	void clear() noexcept {
+		m_child->clear();
+	}
+
+	/**
+	 * @brief Sets the child of this node.
+	 * @param c Child node.
+	 * @post This node takes ownership of node @e c.
+	 */
+	void set_child(std::unique_ptr<node> c) noexcept {
+		m_child = std::move(c);
+	}
+
+	/* GETTERS */
+
+	[[nodiscard]] bool is_n_ary_node() const noexcept { return false; }
+	[[nodiscard]] bool is_binary_node() const noexcept { return false; }
+	[[nodiscard]] bool is_unary_node() const noexcept { return true; }
+	[[nodiscard]] bool is_terminal_node() const noexcept { return false; }
+
+	/* OTHERS */
+
+	void print_tree(stream& os, const std::string& tab = "") const noexcept;
+
+protected:
+	/// The only child of this node.
+	std::unique_ptr<node> m_child;
+};
+
+} // -- namespace nodes
+} // -- namespace AST
+} // -- namespace ale

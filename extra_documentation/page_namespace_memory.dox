@@ -1,0 +1,11 @@
+
+namespace ale {
+
+/**
+ * @brief The namespace where all the code concerning the management of memory is defined.
+ */
+namespace memory {
+
+} // -- namespace memory
+
+} // -- namespace ale

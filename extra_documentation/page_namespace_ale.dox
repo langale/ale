@@ -1,0 +1,14 @@
+
+/* In this file are declared all namespaces of ALE-lang. Moreover, we
+ * include the information that should appear in the main page of the
+ * documentation.
+ * 
+ * This is done for documentation purposes only.
+ */
+
+/**
+ * @brief Main namespace of the ALE-lang interpreter.
+ */
+namespace ale {
+
+} // -- namespace ale

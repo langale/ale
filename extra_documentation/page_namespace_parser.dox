@@ -1,0 +1,11 @@
+
+namespace ale {
+
+/**
+ * @brief The namespace where all the lever code is defined.
+ */
+namespace parser {
+
+} // -- namespace parser
+
+} // -- namespace ale

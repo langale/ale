@@ -1,0 +1,11 @@
+ale-debug/
+ale-release/
+ale-profile/
+
+interpreter-debug/
+interpreter-release/
+interpreter-profile/
+
+docshtml/
+
+*.pro.user

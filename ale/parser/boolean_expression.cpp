@@ -1,0 +1,394 @@
+/*********************************************************************
+ *
+ * ALE language -- an interpreted programming language
+ * Copyright (C) 2024 Lluís Alemany Puig
+ *
+ * This file is part of the implementation of ALE. The full code is
+ * available at:
+ *
+ *      https://github.com/LAL-project/linear-arrangement-library.git
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Contact:
+ *
+ *     Lluís Alemany Puig
+ *     lluis.alemany.puig@gmail.com
+ *     https://github.com/lluisalemanypuig/alelang
+ *
+ ********************************************************************/
+
+// C++ includes
+#if defined DEBUG
+#include <cassert>
+#endif
+#include <iostream>
+
+// ale includes
+#include <ale/detail/macros.hpp>
+
+#include <ale/logger.hpp>
+
+#include <ale/lexer/token_type.hpp>
+#include <ale/lexer/token_vector.hpp>
+#include <ale/parser/result.hpp>
+#include <ale/parser/arithmetic_expression.hpp>
+
+#include <ale/ast/n_ary_nodes/logical_or_node.hpp>
+#include <ale/ast/n_ary_nodes/logical_and_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison_equal_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison_greater_equal_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison_greater_than_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison_less_equal_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison_less_than_node.hpp>
+
+#include <ale/ast/binary_nodes/comparison_not_equal_node.hpp>
+
+namespace ale {
+namespace parser {
+
+[[nodiscard]] result boolean_expression_1
+(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+noexcept;
+
+/* -------------------------------------------------------------------------- */
+
+typedef AST::nodes::node node;
+
+typedef AST::nodes::n_ary_node n_ary;
+typedef AST::nodes::logical_or_node logical_or;
+typedef AST::nodes::logical_and_node logical_and;
+typedef AST::nodes::comparison_equal_node comparison_equal;
+typedef AST::nodes::comparison_greater_equal_node greater_equal;
+typedef AST::nodes::comparison_greater_than_node greater_than;
+typedef AST::nodes::comparison_less_equal_node less_equal;
+typedef AST::nodes::comparison_less_than_node less_than;
+
+typedef AST::nodes::binary_node binary;
+typedef AST::nodes::comparison_not_equal_node comparison_not_equal;
+
+/* -------------------------------------------------------------------------- */
+
+result boolean_expression_4
+(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+noexcept
+{
+	if (i == tokens.get_num_tokens()) { return result::null(i); }
+	const std::size_t start_i = i;
+
+	result res_left = parse_arithmetic_expression(tokens, i, mem);
+	if (not res_left.match) {
+		return result::null(start_i);
+	}
+	else if (res_left.node == nullptr) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::null(start_i, true);
+	}
+	i = res_left.next;
+
+	const auto is_op = [](const lexer::token_type t) {
+		return
+			t == lexer::token_type::op_equal or
+			t == lexer::token_type::op_greater_equal or
+			t == lexer::token_type::op_greater_than or
+			t == lexer::token_type::op_less_equal or
+			t == lexer::token_type::op_less_than;
+	};
+
+	std::unique_ptr<n_ary> parent;
+	while (i < tokens.get_num_tokens() and is_op(tokens.get_token_type(i))) {
+		const std::size_t op_i = i;
+
+		++i;
+		result res_right = parse_arithmetic_expression(tokens, i, mem);
+		if (not res_right.match) {
+			error()
+				<< ERROR_LOCATION << '\n'
+				<< "    Expected more arithmetic expression at " << i
+				<< "-th operator '"
+				<< token_type_to_string(tokens.get_token_type(i))
+				<< "'.\n";
+			return result::null(start_i, true);
+		}
+		else if (res_right.node == nullptr) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Something went wrong.\n";
+			return result::null(start_i, true);
+		}
+		i = res_right.next;
+
+		std::unique_ptr<n_ary> op;
+		if (tokens.get_token_type(op_i) == lexer::token_type::op_equal) {
+			op = std::make_unique<comparison_equal>();
+		}
+		else if (tokens.get_token_type(op_i) == lexer::token_type::op_greater_equal) {
+			op = std::make_unique<greater_equal>();
+		}
+		else if (tokens.get_token_type(op_i) == lexer::token_type::op_greater_than) {
+			op = std::make_unique<greater_than>();
+		}
+		else if (tokens.get_token_type(op_i) == lexer::token_type::op_less_equal) {
+			op = std::make_unique<less_equal>();
+		}
+		else if (tokens.get_token_type(op_i) == lexer::token_type::op_less_than) {
+			op = std::make_unique<less_than>();
+		}
+
+#if defined DEBUG
+		assert(op != nullptr);
+#endif
+
+		if (parent == nullptr) {
+			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
+			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			parent = std::move(op);
+		}
+		else {
+			op->push_node(std::move(parent), false);
+			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			parent = std::move(op);
+		}
+	}
+
+	return {
+		.node = (parent == nullptr ? std::move(res_left.node) : std::move(parent)),
+		.next = i,
+		.match = true,
+		.is_parenthesized = (parent == nullptr ? res_left.is_parenthesized : false)
+	};
+}
+
+result boolean_expression_3
+(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+noexcept
+{
+	if (i == tokens.get_num_tokens()) { return result::null(i); }
+	const std::size_t start_i = i;
+
+	result res_left = boolean_expression_4(tokens, i, mem);
+	if (not res_left.match) {
+		return result::null(start_i);
+	}
+	else if (res_left.node == nullptr) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::null(start_i, true);
+	}
+	i = res_left.next;
+
+	const auto is_op = [](const lexer::token_type t) {
+		return
+			t == lexer::token_type::op_not_equal;
+	};
+
+	std::unique_ptr<binary> parent;
+	if (i < tokens.get_num_tokens() and is_op(tokens.get_token_type(i))) {
+		const std::size_t op_i = i;
+
+		++i;
+		result res_right = boolean_expression_4(tokens, i, mem);
+		if (not res_right.match) {
+			error()
+				<< ERROR_LOCATION << '\n'
+				<< "    Expected more Boolean expression at " << i
+				<< "-th operator '"
+				<< token_type_to_string(tokens.get_token_type(i))
+				<< "'.\n";
+			return result::null(start_i, true);
+		}
+		else if (res_right.node == nullptr) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Something went wrong.\n";
+			return result::null(start_i, true);
+		}
+		i = res_right.next;
+
+		std::unique_ptr<binary> op;
+		if (tokens.get_token_type(op_i) == lexer::token_type::op_not_equal) {
+			op = std::make_unique<comparison_not_equal>();
+		}
+
+#if defined DEBUG
+		assert(op != nullptr);
+#endif
+
+		op->set_left_child(std::move(res_left.node));
+		op->set_right_child(std::move(res_right.node));
+		parent = std::move(op);
+	}
+
+	return {
+		.node = (parent == nullptr ? std::move(res_left.node) : std::move(parent)),
+		.next = i,
+		.match = true,
+		.is_parenthesized = (parent == nullptr ? res_left.is_parenthesized : false)
+	};
+}
+
+result boolean_expression_2
+(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+noexcept
+{
+	if (i == tokens.get_num_tokens()) { return result::null(i); }
+	const std::size_t start_i = i;
+
+	result res_left = boolean_expression_3(tokens, i, mem);
+	if (not res_left.match) {
+		return result::null(start_i);
+	}
+	else if (res_left.node == nullptr) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::null(start_i, true);
+	}
+	i = res_left.next;
+
+	const auto is_op = [](const lexer::token_type t) {
+		return t == lexer::token_type::op_log_and;
+	};
+
+	std::unique_ptr<n_ary> parent;
+	while (i < tokens.get_num_tokens() and is_op(tokens.get_token_type(i))) {
+		const std::size_t op_i = i;
+
+		++i;
+		result res_right = boolean_expression_3(tokens, i, mem);
+		if (not res_right.match) {
+			error()
+				<< ERROR_LOCATION << '\n'
+				<< "    Expected more Boolean expression at " << i
+				<< "-th operator '"
+				<< token_type_to_string(tokens.get_token_type(i))
+				<< "'.\n";
+			return result::null(start_i, true);
+		}
+		else if (res_right.node == nullptr) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Something went wrong.\n";
+			return result::null(start_i, true);
+		}
+		i = res_right.next;
+
+		std::unique_ptr<n_ary> op;
+		if (tokens.get_token_type(op_i) == lexer::token_type::op_log_and) {
+			op = std::make_unique<logical_and>();
+		}
+
+#if defined DEBUG
+		assert(op != nullptr);
+#endif
+
+		if (parent == nullptr) {
+			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
+			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			parent = std::move(op);
+		}
+		else {
+			op->push_node(std::move(parent), false);
+			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			parent = std::move(op);
+		}
+	}
+
+	return {
+		.node = (parent == nullptr ? std::move(res_left.node) : std::move(parent)),
+		.next = i,
+		.match = true,
+		.is_parenthesized = (parent == nullptr ? res_left.is_parenthesized : false)
+	};
+}
+
+result boolean_expression_1
+(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+noexcept
+{
+	if (i == tokens.get_num_tokens()) { return result::null(i); }
+	const std::size_t start_i = i;
+
+	result res_left = boolean_expression_2(tokens, i, mem);
+	if (not res_left.match) {
+		return result::null(start_i);
+	}
+	else if (res_left.node == nullptr) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::null(start_i, true);
+	}
+	i = res_left.next;
+
+	const auto is_op = [](const lexer::token_type t) {
+		return t == lexer::token_type::op_log_or;
+	};
+
+	std::unique_ptr<n_ary> parent;
+	while (i < tokens.get_num_tokens() and is_op(tokens.get_token_type(i))) {
+		const std::size_t op_i = i;
+
+		++i;
+		result res_right = boolean_expression_2(tokens, i, mem);
+		if (not res_right.match) {
+			error()
+				<< ERROR_LOCATION << '\n'
+				<< "    Expected more Boolean expression at " << i
+				<< "-th operator '"
+				<< token_type_to_string(tokens.get_token_type(i))
+				<< "'.\n";
+			return result::null(start_i, true);
+		}
+		else if (res_right.node == nullptr) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Something went wrong.\n";
+			return result::null(start_i, true);
+		}
+		i = res_right.next;
+
+		std::unique_ptr<n_ary> op;
+		if (tokens.get_token_type(op_i) == lexer::token_type::op_log_or) {
+			op = std::make_unique<logical_or>();
+		}
+
+#if defined DEBUG
+		assert(op != nullptr);
+#endif
+
+		if (parent == nullptr) {
+			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
+			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			parent = std::move(op);
+		}
+		else {
+			op->push_node(std::move(parent), false);
+			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			parent = std::move(op);
+		}
+	}
+
+	return {
+		.node = (parent == nullptr ? std::move(res_left.node) : std::move(parent)),
+		.next = i,
+		.match = true,
+		.is_parenthesized = (parent == nullptr ? res_left.is_parenthesized : false)
+	};
+}
+
+result parse_boolean_expression
+(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+noexcept
+{
+	return boolean_expression_1(tokens, i, mem);
+}
+
+} // -- namespace parser
+} // -- namespace ale
