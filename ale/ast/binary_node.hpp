@@ -6,7 +6,7 @@
  * This file is part of the implementation of ALE. The full code is
  * available at:
  *
- *      https://github.com/LAL-project/linear-arrangement-library.git
+ *     https://github.com/lluisalemanypuig/alelang
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published
@@ -25,7 +25,7 @@
  *
  *     Lluís Alemany Puig
  *     lluis.alemany.puig@gmail.com
- *     https://github.com/lluisalemanypuig/alelang
+ *     https://github.com/lluisalemanypuig
  *
  ********************************************************************/
 
