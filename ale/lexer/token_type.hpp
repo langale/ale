@@ -108,6 +108,10 @@ enum class token_type {
 	keyword_let,
 	/// @verbatim const @endverbatim
 	keyword_const,
+	/// @verbatim if @endverbatim
+	keyword_if,
+	/// @verbatim else @endverbatim
+	keyword_else,
 
 	/// @verbatim ; @endverbatim
 	delimiter_semicolon
@@ -143,6 +147,8 @@ inline std::string_view token_type_to_string(const token_type& t) noexcept {
 	case token_type::curly_bracket_right: return "curly bracket }";
 	case token_type::keyword_let: return "declaration (let)";
 	case token_type::keyword_const: return "declaration (const)";
+	case token_type::keyword_if: return "conditional (if)";
+	case token_type::keyword_else: return "conditional (else)";
 	case token_type::delimiter_semicolon: return "delimiter ;";
 	}
 	return "Error: unhandled token type";

@@ -105,6 +105,9 @@ bool tokenize(token_vector& tokens) noexcept {
 	static const std::regex _let(R"(let)");
 	static const std::regex _const(R"(const)");
 
+	static const std::regex _if(R"(if)");
+	static const std::regex _else(R"(else)");
+
 	static const std::regex _ln(R"([_a-zA-Z0-9])");
 
 	static const std::regex identifier(R"([_a-zA-Z]+[_a-zA-Z0-9]*)");
@@ -330,6 +333,19 @@ bool tokenize(token_vector& tokens) noexcept {
 			output() << "Matched operator assignation.\n";
 			tokens.add_token({}, token_type::op_assignation);
 			i += 1;
+		}
+
+		// if, else
+
+		else if (match_simple(stream.begin() + ii, 'i', 2, _if, _ln)) {
+			output() << "Matched 'if' conditional.\n";
+			tokens.add_token({}, token_type::keyword_if);
+			i += 2;
+		}
+		else if (match_simple(stream.begin() + ii, 'e', 4, _else, _ln)) {
+			output() << "Matched 'else' conditional.\n";
+			tokens.add_token({}, token_type::keyword_else);
+			i += 4;
 		}
 
 		// identifier, number
