@@ -75,30 +75,6 @@ void n_ary_node::push_node(std::unique_ptr<node> v, bool prevent_uproot) noexcep
 
 /* OTHERS */
 
-void n_ary_node::print_code(stream& os, const std::string& tab)
-const noexcept
-{
-	auto output_node = [&](const std::unique_ptr<node>& v) {
-		if (not v->is_terminal_node()) {
-			os << '(';
-			v->print_code(os);
-			os << ')';
-		}
-		else {
-			v->print_code(os);
-		}
-	};
-
-	output() << tab;
-	for (const std::unique_ptr<node>& v: m_children | std::views::take(1)) {
-		output_node(v);
-	}
-	for (const std::unique_ptr<node>& v: m_children | std::views::drop(1)) {
-		output() << ' ' << get_operation_string() << ' ';
-		output_node(v);
-	}
-}
-
 void n_ary_node::print_tree(stream& os, const std::string& tab)
 const noexcept
 {

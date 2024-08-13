@@ -50,10 +50,16 @@ public:
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
+	/* OTHERS */
+
+	void print_code(stream& os, const std::string& tab = "") const noexcept;
+
 protected:
 
 	/**
 	 * @brief Computes two std::any and returns another std::any as the result.
+	 *
+	 * This computation is an arithmetic operation.
 	 * @param left Left hand-side of the operation.
 	 * @param right Right hand-side of the operation.
 	 * @returns Another std::any if the operation was successful.

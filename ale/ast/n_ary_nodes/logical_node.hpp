@@ -50,6 +50,10 @@ public:
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
+	/* OTHERS */
+
+	void print_code(stream& os, const std::string& tab = "") const noexcept;
+
 protected:
 
 	/**

@@ -50,13 +50,17 @@ public:
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
+	/* OTHERS */
+
+	void print_code(stream& os, const std::string& tab = "") const noexcept;
+
 protected:
 
 	/**
 	 * @brief Compares two std::any and returns a bool if they could be compared.
 	 * @param left Left hand-side of the comparison.
 	 * @param right Right hand-side of the comparison.
-	 * @returns True or false
+	 * @returns True or false if the comparison succeeded.
 	 */
 	[[nodiscard]]
 	virtual std::optional<bool> compare
