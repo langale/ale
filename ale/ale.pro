@@ -80,6 +80,7 @@ SOURCES += \
 	ast/zero_ary_nodes/true_node.cpp \
 	ast/zero_ary_nodes/variable_node.cpp \
 	lexer/lexer.cpp \
+	lexer/read_file.cpp \
 	memory/memory.cpp \
 	memory/scope.cpp \
 	memory/subscope.cpp \

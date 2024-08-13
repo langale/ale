@@ -32,9 +32,6 @@
 #include <ale/lexer/lexer.hpp>
 
 // C++ includes
-#include <filesystem>
-#include <iostream>
-#include <fstream>
 #include <regex>
 
 // ale includes
@@ -43,50 +40,6 @@
 
 namespace ale {
 namespace lexer {
-
-std::optional<token_vector> read_file(const std::string& filename) noexcept {
-	if (not std::filesystem::exists(filename)) { return {}; }
-
-	std::ifstream fin(filename);
-	if (not fin.is_open()) { return {}; }
-
-	std::string s;
-	std::vector<std::size_t> line_numbers;
-	typedef std::vector<std::size_t>::difference_type diff_t;
-
-	{
-	std::streamoff file_size = fin.tellg();
-	fin.seekg( 0, std::ios::end );
-	file_size = fin.tellg() - file_size;
-	s.reserve(static_cast<std::size_t>(file_size));
-	line_numbers.resize(static_cast<std::size_t>(file_size));
-	}
-
-	fin.seekg(0);
-	std::string line;
-
-	std::size_t lineno = 0;
-	while (std::getline(fin, line)) {
-		++lineno;
-
-		const diff_t begin = static_cast<diff_t>(s.size());
-		const diff_t end = static_cast<diff_t>(s.size() + line.size());
-		std::fill(
-			line_numbers.begin() + begin,
-			line_numbers.begin() + end,
-			lineno
-		);
-
-		s += line;
-
-		if (fin.peek() != -1) { s += " "; }
-	}
-
-	token_vector res;
-	res.set_all_chars(std::move(s));
-	res.set_all_line_numbers(std::move(line_numbers));
-	return res;
-}
 
 inline void skip_blank_spaces(const std::string& s, std::size_t& i) noexcept {
 	while (i < s.length() and (s[i] == ' ' or s[i] == '\t' or s[i] == '\\')) {
