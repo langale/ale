@@ -29,6 +29,9 @@
  *
  ********************************************************************/
 
+// C++ includes
+#include <optional>
+
 // ale includes
 #include <ale/logger.hpp>
 
@@ -58,7 +61,7 @@ noexcept
 	const std::size_t start_i = i;
 
 	// ignore semicolons
-	if (tokens.get_token_type(i) == lexer::token_type::semicolon) {
+	if (tokens.get_token_type(i) == lexer::token_type::delimiter_semicolon) {
 		return result::null(i + 1);
 	}
 
@@ -72,7 +75,7 @@ noexcept
 		}
 		i = res.next;
 
-		if (tokens.get_token_type(i) != lexer::token_type::semicolon) {
+		if (tokens.get_token_type(i) != lexer::token_type::delimiter_semicolon) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Assignation/Declaration is not terminated with a ';'.\n";
 			return result::null(i + 1, true);
@@ -97,7 +100,7 @@ noexcept
 		}
 		i = res.next;
 
-		if (tokens.get_token_type(i) != lexer::token_type::semicolon) {
+		if (tokens.get_token_type(i) != lexer::token_type::delimiter_semicolon) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Boolean expression not terminated with a ';'.\n";
 			return result::null(i + 1, true);
@@ -172,7 +175,7 @@ noexcept
 	return result::null(start_i);
 }
 
-program parse_program(lexer::token_vector& tokens) noexcept {
+std::optional<program> parse_program(lexer::token_vector& tokens) noexcept {
 	program p;
 	auto mem = p.get_memory();
 
@@ -194,7 +197,7 @@ program parse_program(lexer::token_vector& tokens) noexcept {
 	}
 	while (not stop and i < tokens.get_num_tokens());
 
-	return p;
+	return stop ? std::optional<program>{} : std::optional{std::move(p)};
 }
 
 } // -- namespace parser

@@ -31,6 +31,9 @@
 
 #pragma once
 
+// C++ includes
+#include <optional>
+
 // ale includes
 #include <ale/program.hpp>
 #include <ale/lexer/token_type.hpp>
@@ -54,7 +57,8 @@ PROGRAM : (assignation ';')* |
  * @param tokens The tokens of the program.
  * @returns An executable program.
  */
-[[nodiscard]] program parse_program(lexer::token_vector& tokens) noexcept;
+[[nodiscard]]
+std::optional<program> parse_program(lexer::token_vector& tokens) noexcept;
 
 } // -- namespace parser
 } // -- namespace ale
