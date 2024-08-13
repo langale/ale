@@ -29,12 +29,13 @@
  *
  ********************************************************************/
 
-#include <ale/ast/n_ary_nodes/logical_or_node.hpp>
+#include <ale/ast/n_ary_nodes/logical_node.hpp>
 
 // C++ includes
 #if defined DEBUG
 #include <cassert>
 #endif
+#include <optional>
 #include <ranges>
 
 // ale includes
@@ -47,30 +48,20 @@ namespace ale {
 namespace AST {
 namespace nodes {
 
-std::optional<bool> compute_or(const bool& a, const std::any& b) noexcept {
-	if (not detail::is_type<bool>(b)) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Right-hand side of 'or' expression is not a Boolean value.\n";
-		return {};
-	}
-
-	return a or std::any_cast<bool>(b);
-}
-
-/* GETTERS */
-
-std::optional<std::any> logical_or_node::evaluate() const noexcept {
+std::optional<std::any> logical_node::evaluate() const noexcept {
 #if defined DEBUG
 	assert(m_children.size() >= 2);
 #endif
 
 	const auto node_eval =
-	[&](const std::unique_ptr<node>& v) -> std::optional<std::any>
+		[&](const std::unique_ptr<node>& v) -> std::optional<std::any>
 	{
 		const std::optional<std::any> res = v->evaluate();
 		if (not res.has_value()) {
 			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of node failed in logical 'or' node.";
+			error() << "    Evaluation of node failed in logical node "
+					<< get_operation_string()
+					<< ".\n";
 			return {};
 		}
 		return res;
@@ -82,7 +73,7 @@ std::optional<std::any> logical_or_node::evaluate() const noexcept {
 	const std::any& rr = *rc;
 	if (not detail::is_type<bool>(rr)) {
 		error() << ERROR_LOCATION << '\n';
-		error() << "    Left-hand side of 'or' expression is not a Boolean value.\n";
+		error() << "    Left-hand side of logical expression is not a Boolean value.\n";
 		return {};
 	}
 
@@ -93,7 +84,7 @@ std::optional<std::any> logical_or_node::evaluate() const noexcept {
 		const std::optional<std::any> rv = node_eval(v);
 		if (not rv.has_value()) { return {}; }
 
-		const std::optional<bool> res_comp = compute_or(r, *rv);
+		const std::optional<bool> res_comp = compute(r, *rv);
 		if (not res_comp.has_value()) { return {}; }
 		r = *res_comp;
 	}

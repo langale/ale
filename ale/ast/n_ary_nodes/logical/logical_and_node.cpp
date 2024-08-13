@@ -29,13 +29,7 @@
  *
  ********************************************************************/
 
-#include <ale/ast/n_ary_nodes/logical_and_node.hpp>
-
-// C++ includes
-#if defined DEBUG
-#include <cassert>
-#endif
-#include <ranges>
+#include <ale/ast/n_ary_nodes/logical/logical_and_node.hpp>
 
 // ale includes
 #include <ale/detail/macros.hpp>
@@ -47,7 +41,12 @@ namespace ale {
 namespace AST {
 namespace nodes {
 
-std::optional<bool> compute_and(const bool& a, const std::any& b) noexcept {
+/* PROTECTED */
+
+std::optional<bool> logical_and_node::compute
+(const bool a, const std::any& b)
+const noexcept
+{
 	if (not detail::is_type<bool>(b)) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Right-hand side of 'and' expression is not a Boolean value.\n";
@@ -55,49 +54,6 @@ std::optional<bool> compute_and(const bool& a, const std::any& b) noexcept {
 	}
 
 	return a and std::any_cast<bool>(b);
-}
-
-/* GETTERS */
-
-std::optional<std::any> logical_and_node::evaluate() const noexcept {
-#if defined DEBUG
-	assert(m_children.size() >= 2);
-#endif
-
-	const auto node_eval =
-	[&](const std::unique_ptr<node>& v) -> std::optional<std::any>
-	{
-		const std::optional<std::any> res = v->evaluate();
-		if (not res.has_value()) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of node failed in logical 'and' node.";
-			return {};
-		}
-		return res;
-	};
-
-	const std::optional<std::any> rc = node_eval(m_children[0]);
-	if (not rc.has_value()) { return {}; }
-
-	const std::any& rr = *rc;
-	if (not detail::is_type<bool>(rr)) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Left-hand side of 'and' expression is not a Boolean value.\n";
-		return {};
-	}
-
-	bool r = std::any_cast<bool>(rr);
-	for (const std::unique_ptr<node>& v : m_children | std::views::drop(1)) {
-		if (not r) { break; }
-
-		const std::optional<std::any> rv = node_eval(v);
-		if (not rv.has_value()) { return {}; }
-
-		const std::optional<bool> res_comp = compute_and(r, *rv);
-		if (not res_comp.has_value()) { return {}; }
-		r = *res_comp;
-	}
-	return r;
 }
 
 } // -- namespace nodes

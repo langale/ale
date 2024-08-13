@@ -60,6 +60,7 @@ std::optional<std::any> arithmetic_node::evaluate() const noexcept {
 		if (not res.has_value()) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Evaluation of node failed in arithmetic node"
+					<< get_operation_string()
 					<< ".\n";
 			return {};
 		}
@@ -77,6 +78,7 @@ std::optional<std::any> arithmetic_node::evaluate() const noexcept {
 		if (not r.has_value()) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Operation in arithmetic node "
+					<< get_operation_string()
 					<< "failed.\n";
 			return {};
 		}

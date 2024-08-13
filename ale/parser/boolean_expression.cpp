@@ -33,7 +33,6 @@
 #if defined DEBUG
 #include <cassert>
 #endif
-#include <iostream>
 
 // ale includes
 #include <ale/detail/macros.hpp>
@@ -45,8 +44,8 @@
 #include <ale/parser/result.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 
-#include <ale/ast/n_ary_nodes/logical_or_node.hpp>
-#include <ale/ast/n_ary_nodes/logical_and_node.hpp>
+#include <ale/ast/n_ary_nodes/logical/logical_or_node.hpp>
+#include <ale/ast/n_ary_nodes/logical/logical_and_node.hpp>
 #include <ale/ast/n_ary_nodes/comparison/comparison_equal_node.hpp>
 #include <ale/ast/n_ary_nodes/comparison/comparison_not_equal_node.hpp>
 #include <ale/ast/n_ary_nodes/comparison/comparison_greater_equal_node.hpp>
