@@ -150,6 +150,14 @@ noexcept
 
 	// retrieve the name of the variable being declared
 	++i;
+	if (tokens.get_token_type(i) != lexer::token_type::identifier) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Expected identifier. Found: "
+				<< lexer::token_type_to_string(tokens.get_token_type(i))
+				<< ".\n";
+		return result::null(start_i, true);
+	}
+
 	{
 	std::unique_ptr<variable> var =
 		AST::nodes::make_variable_node(std::move(tokens.get_token(i)));
