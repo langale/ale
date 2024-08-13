@@ -72,6 +72,9 @@ enum class node_type {
 	/// Greater than (>) comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
 	Comparison_GreaterThan,
 
+	/// If statement. Subtype of @ref ale::AST::nodes::ternary_ary_node.
+	IfStatement,
+
 	/// Assignation node. Subtype of @ref ale::AST::nodes::binary_node.
 	Assignation,
 	/// Declaration node. Subtype of @ref ale::AST::nodes::binary_node.
@@ -115,6 +118,8 @@ enum class node_type {
 	case node_type::Comparison_LessThan: return "comparison less than (<)";
 	case node_type::Comparison_GreaterEqual: return "comparison greater equal (>=)";
 	case node_type::Comparison_GreaterThan: return "comparison greater than (>)";
+
+	case node_type::IfStatement: return "if statement";
 
 	case node_type::Assignation: return "variable assignation (=)";
 	case node_type::Declaration: return "variable declaration (=)";

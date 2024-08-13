@@ -91,6 +91,8 @@ public:
 
 	/// Is this node an n-ary node?
 	[[nodiscard]] virtual bool is_n_ary_node() const noexcept = 0;
+	/// Is this node a ternary node?
+	[[nodiscard]] virtual bool is_ternary_node() const noexcept = 0;
 	/// Is this node a binary node?
 	[[nodiscard]] virtual bool is_binary_node() const noexcept = 0;
 	/// Is this node a unary node?

@@ -38,18 +38,41 @@
 #include <ale/program.hpp>
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
+#include <ale/parser/result.hpp>
 
 namespace ale {
 namespace parser {
 
 /**
- * @brief Parses a list of tokens and builds.
+ * @brief Parses a program written in Ale.
  *
- * The grammar (in ANTLR format) of ALE is as follows:
+ * See method @ref parse_program(ale::lexer::token_vector& tokens) for details
+ * on the grammar.
+ *
+ * This method starts at token @e i and links all nodes created to the program's
+ * memory pointed by @e mem.
+ * @param tokens List of tokens.
+ * @param i Where to start parsing tokens.
+ * @param mem Pointer to the program's memory the result will be associated to.
+ * @returns Whether parsing starting at @e i resulted in a match for a program in
+ * Ale.
+ */
+[[nodiscard]]
+result parse_program
+(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory>& mem)
+noexcept;
+
+/**
+ * @brief Parses a program written in Ale.
+ *
+ * The grammar (in ANTLR format) of Ale is as follows:
 @verbatim
-PROGRAM : (assignation ';')* |
-		  (bool1 ';')* |
-		  '{' PROGRAM '}'
+PROGRAM :
+	(
+		assignation ';' |
+		bool1 ';' |
+		'{' PROGRAM '}'
+	)*
 @endverbatim
  * where 'bool1' is a @ref ale::parser::boolean_expression.
  *

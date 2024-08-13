@@ -63,7 +63,12 @@ public:
 
 	/* GETTERS */
 
+	/// Returns the number of children in this node.
+	[[nodiscard]] std::size_t get_num_children() const noexcept
+	{ return m_children.size(); }
+
 	[[nodiscard]] bool is_n_ary_node() const noexcept { return true; }
+	[[nodiscard]] bool is_ternary_node() const noexcept { return false; }
 	[[nodiscard]] bool is_binary_node() const noexcept { return false; }
 	[[nodiscard]] bool is_unary_node() const noexcept { return false; }
 	[[nodiscard]] bool is_terminal_node() const noexcept { return false; }

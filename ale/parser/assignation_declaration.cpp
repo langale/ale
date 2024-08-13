@@ -66,7 +66,6 @@ result parse_assignation
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::null(i); }
-
 	const std::size_t start_i = i;
 
 	// first, ensure we found an identifier.
@@ -98,10 +97,15 @@ noexcept
 
 	++i;
 	result value_to_assign = parse_boolean_expression(tokens, i, mem);
+	if (value_to_assign.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::null(start_i, value_to_assign.match, true);
+	}
 	if (not value_to_assign.match) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    A Boolean expression could not be matched after operator '='.\n";
-		return result::null(start_i, true);
+		return result::null(start_i, true, true);
 	}
 
 #if defined DEBUG
@@ -115,6 +119,7 @@ noexcept
 		.node = std::move(assign),
 		.next = i,
 		.match = true,
+		.error = false,
 		.is_parenthesized = false
 	};
 }
@@ -124,24 +129,17 @@ result parse_declaration
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::null(i); }
-
 	const std::size_t start_i = i;
 
-	bool is_declaration = false;
-	bool is_constant = false;
-	if (tokens.get_token_type(i) == lexer::token_type::keyword_const) {
-		is_declaration = true;
-		is_constant = true;
-	}
-	else if (tokens.get_token_type(i) == lexer::token_type::keyword_let) {
-		is_declaration = true;
-		is_constant = false;
-	}
+	const bool is_declaration =
+		tokens.get_token_type(i) == lexer::token_type::keyword_const or
+		tokens.get_token_type(i) == lexer::token_type::keyword_let;
+
+	const bool is_constant =
+		tokens.get_token_type(i) == lexer::token_type::keyword_const;
 
 	// this is not a declaration of a variable
-	if (not is_declaration) {
-		return result::null(start_i);
-	}
+	if (not is_declaration) { return result::null(start_i); }
 
 	// construct the node now
 	std::unique_ptr<declaration> decl = std::make_unique<declaration>();
@@ -155,7 +153,7 @@ noexcept
 		error() << "    Expected identifier. Found: "
 				<< lexer::token_type_to_string(tokens.get_token_type(i))
 				<< ".\n";
-		return result::null(start_i, true);
+		return result::null(start_i, true, true);
 	}
 
 	{
@@ -170,15 +168,20 @@ noexcept
 	if (tokens.get_token_type(i) != lexer::token_type::op_assignation) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Declaration does not contain a '=' operator.\n";
-		return result::null(start_i, true);
+		return result::null(start_i, true, true);
 	}
 
 	++i;
 	result value_to_assign = parse_boolean_expression(tokens, i, mem);
+	if (value_to_assign.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::null(start_i, value_to_assign.match, true);
+	}
 	if (not value_to_assign.match) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    A Boolean expression could not be matched after operator '='.\n";
-		return result::null(start_i, true);
+		return result::null(start_i, true, true);
 	}
 
 #if defined DEBUG
@@ -192,6 +195,7 @@ noexcept
 		.node = std::move(decl),
 		.next = i,
 		.match = true,
+		.error = false,
 		.is_parenthesized = false
 	};
 }
@@ -200,26 +204,35 @@ result assignation_declaration
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept
 {
+	if (i == tokens.get_num_tokens()){ return result::null(i); }
+	const std::size_t start_i = i;
+
 	{
 	auto res = parse_declaration(tokens, i, mem);
+	if (res.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::null(start_i, res.match, true);
+	}
 	if (res.match) {
-		if (res.node == nullptr) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Declaration was matched but something went wrong.\n";
-			return result::null(i, true);
-		}
+#if defined DEBUG
+		assert(res.node != nullptr);
+#endif
 		return res;
 	}
 	}
 
 	{
 	auto res = parse_assignation(tokens, i, mem);
+	if (res.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::null(start_i, res.match, true);
+	}
 	if (res.match) {
-		if (res.node == nullptr) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Assignation was matched but something went wrong.\n";
-			return result::null(i, true);
-		}
+#if defined DEBUG
+		assert(res.node != nullptr);
+#endif
 		return res;
 	}
 	}

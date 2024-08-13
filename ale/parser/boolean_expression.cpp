@@ -84,14 +84,14 @@ noexcept
 	const std::size_t start_i = i;
 
 	result res_left = parse_arithmetic_expression(tokens, i, mem);
-	if (not res_left.match) {
-		return result::null(start_i);
-	}
-	else if (res_left.node == nullptr) {
+	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
-		return result::null(start_i, true);
+		return result::null(start_i, res_left.match, true);
 	}
+
+	if (not res_left.match) { return result::null(start_i); }
+
 	i = res_left.next;
 
 	const auto is_op = [](const lexer::token_type t) {
@@ -109,6 +109,12 @@ noexcept
 
 		++i;
 		result res_right = parse_arithmetic_expression(tokens, i, mem);
+		if (res_right.error) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Something went wrong.\n";
+			return result::null(start_i, res_right.match, true);
+		}
+
 		if (not res_right.match) {
 			error()
 				<< ERROR_LOCATION << '\n'
@@ -116,13 +122,9 @@ noexcept
 				<< "-th operator '"
 				<< token_type_to_string(tokens.get_token_type(i))
 				<< "'.\n";
-			return result::null(start_i, true);
+			return result::null(start_i, true, true);
 		}
-		else if (res_right.node == nullptr) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::null(start_i, true);
-		}
+
 		i = res_right.next;
 
 		std::unique_ptr<n_ary> op;
@@ -162,6 +164,7 @@ noexcept
 		.node = (parent == nullptr ? std::move(res_left.node) : std::move(parent)),
 		.next = i,
 		.match = true,
+		.error = false,
 		.is_parenthesized = (parent == nullptr ? res_left.is_parenthesized : false)
 	};
 }
@@ -174,14 +177,14 @@ noexcept
 	const std::size_t start_i = i;
 
 	result res_left = boolean_expression_4(tokens, i, mem);
-	if (not res_left.match) {
-		return result::null(start_i);
-	}
-	else if (res_left.node == nullptr) {
+	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
-		return result::null(start_i, true);
+		return result::null(start_i, res_left.match, true);
 	}
+
+	if (not res_left.match) { return result::null(start_i); }
+
 	i = res_left.next;
 
 	const auto is_op = [](const lexer::token_type t) {
@@ -195,6 +198,12 @@ noexcept
 
 		++i;
 		result res_right = boolean_expression_4(tokens, i, mem);
+		if (res_right.error) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Something went wrong.\n";
+			return result::null(start_i, res_right.match, true);
+		}
+
 		if (not res_right.match) {
 			error()
 				<< ERROR_LOCATION << '\n'
@@ -202,13 +211,9 @@ noexcept
 				<< "-th operator '"
 				<< token_type_to_string(tokens.get_token_type(i))
 				<< "'.\n";
-			return result::null(start_i, true);
+			return result::null(start_i, true, true);
 		}
-		else if (res_right.node == nullptr) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::null(start_i, true);
-		}
+
 		i = res_right.next;
 
 		std::unique_ptr<n_ary> op;
@@ -236,6 +241,7 @@ noexcept
 		.node = (parent == nullptr ? std::move(res_left.node) : std::move(parent)),
 		.next = i,
 		.match = true,
+		.error = false,
 		.is_parenthesized = (parent == nullptr ? res_left.is_parenthesized : false)
 	};
 }
@@ -248,14 +254,14 @@ noexcept
 	const std::size_t start_i = i;
 
 	result res_left = boolean_expression_3(tokens, i, mem);
-	if (not res_left.match) {
-		return result::null(start_i);
-	}
-	else if (res_left.node == nullptr) {
+	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
-		return result::null(start_i, true);
+		return result::null(start_i, res_left.match, true);
 	}
+
+	if (not res_left.match) { return result::null(start_i); }
+
 	i = res_left.next;
 
 	const auto is_op = [](const lexer::token_type t) {
@@ -268,6 +274,12 @@ noexcept
 
 		++i;
 		result res_right = boolean_expression_3(tokens, i, mem);
+		if (res_right.error) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Something went wrong.\n";
+			return result::null(start_i, res_right.match, true);
+		}
+
 		if (not res_right.match) {
 			error()
 				<< ERROR_LOCATION << '\n'
@@ -275,13 +287,9 @@ noexcept
 				<< "-th operator '"
 				<< token_type_to_string(tokens.get_token_type(i))
 				<< "'.\n";
-			return result::null(start_i, true);
+			return result::null(start_i, true, true);
 		}
-		else if (res_right.node == nullptr) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::null(start_i, true);
-		}
+
 		i = res_right.next;
 
 		std::unique_ptr<n_ary> op;
@@ -309,6 +317,7 @@ noexcept
 		.node = (parent == nullptr ? std::move(res_left.node) : std::move(parent)),
 		.next = i,
 		.match = true,
+		.error = false,
 		.is_parenthesized = (parent == nullptr ? res_left.is_parenthesized : false)
 	};
 }
@@ -321,14 +330,14 @@ noexcept
 	const std::size_t start_i = i;
 
 	result res_left = boolean_expression_2(tokens, i, mem);
-	if (not res_left.match) {
-		return result::null(start_i);
-	}
-	else if (res_left.node == nullptr) {
+	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
-		return result::null(start_i, true);
+		return result::null(start_i, res_left.match, true);
 	}
+
+	if (not res_left.match) { return result::null(start_i); }
+
 	i = res_left.next;
 
 	const auto is_op = [](const lexer::token_type t) {
@@ -341,6 +350,12 @@ noexcept
 
 		++i;
 		result res_right = boolean_expression_2(tokens, i, mem);
+		if (res_right.error) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Something went wrong.\n";
+			return result::null(start_i, res_right.match, true);
+		}
+
 		if (not res_right.match) {
 			error()
 				<< ERROR_LOCATION << '\n'
@@ -348,13 +363,9 @@ noexcept
 				<< "-th operator '"
 				<< token_type_to_string(tokens.get_token_type(i))
 				<< "'.\n";
-			return result::null(start_i, true);
+			return result::null(start_i, true, true);
 		}
-		else if (res_right.node == nullptr) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::null(start_i, true);
-		}
+
 		i = res_right.next;
 
 		std::unique_ptr<n_ary> op;
@@ -382,6 +393,7 @@ noexcept
 		.node = (parent == nullptr ? std::move(res_left.node) : std::move(parent)),
 		.next = i,
 		.match = true,
+		.error = false,
 		.is_parenthesized = (parent == nullptr ? res_left.is_parenthesized : false)
 	};
 }

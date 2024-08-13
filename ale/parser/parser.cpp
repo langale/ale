@@ -45,6 +45,7 @@
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/assignation_declaration.hpp>
+#include <ale/parser/if_else_statement.hpp>
 
 #include <ale/ast/n_ary_nodes/subscope_modifier_node.hpp>
 
@@ -54,11 +55,44 @@ namespace parser {
 typedef AST::nodes::n_ary_node n_ary;
 typedef AST::nodes::subscope_modifier_node subscope_modifier;
 
-result parse_instruction
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+result parse_elements
+(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory>& mem)
 noexcept
 {
+	if (i == tokens.get_num_tokens()) { return result::null(i); }
 	const std::size_t start_i = i;
+
+	if (tokens.get_token_type(i) == lexer::token_type::curly_bracket_left) {
+		++i;
+
+		result prog = parse_program(tokens, i, mem);
+		if (prog.error) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Something went wrong.\n";
+			return result::null(start_i, prog.match, true);
+		}
+		if (not prog.match) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    We required another program in Ale within the block.\n";
+			return result::null(start_i, true, true);
+		}
+
+		i = prog.next;
+		if (tokens.get_token_type(i) != lexer::token_type::curly_bracket_right) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Unmatched left curly bracket '{'.\n";
+			return result::null(start_i, true, true);
+		}
+
+		++i;
+		return {
+			.node = std::move(prog.node),
+			.next = i,
+			.match = true,
+			.error = false,
+			.is_parenthesized = false
+		};
+	}
 
 	// ignore semicolons
 	if (tokens.get_token_type(i) == lexer::token_type::delimiter_semicolon) {
@@ -67,24 +101,25 @@ noexcept
 
 	{
 	result res = assignation_declaration(tokens, i, mem);
+	if (res.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::null(start_i, res.match, true);
+	}
 	if (res.match) {
-		if (res.node == nullptr) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Assignation/Declaration was matched, but no valid node was returned.\n";
-			return result::null(start_i, true);
-		}
-		i = res.next;
 
+		i = res.next;
 		if (tokens.get_token_type(i) != lexer::token_type::delimiter_semicolon) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Assignation/Declaration is not terminated with a ';'.\n";
-			return result::null(i + 1, true);
+			return result::null(i + 1, true, true);
 		}
 
 		return {
 			.node = std::move(res.node),
 			.next = i + 1,
 			.match = true,
+			.error = false,
 			.is_parenthesized = false
 		};
 	}
@@ -92,24 +127,25 @@ noexcept
 
 	{
 	result res = parse_boolean_expression(tokens, i, mem);
+	if (res.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::null(start_i, res.match, true);
+	}
 	if (res.match) {
-		if (res.node == nullptr) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Boolean expression was matched, but no valid node was returned.\n";
-			return result::null(start_i, true);
-		}
-		i = res.next;
 
+		i = res.next;
 		if (tokens.get_token_type(i) != lexer::token_type::delimiter_semicolon) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Boolean expression not terminated with a ';'.\n";
-			return result::null(i + 1, true);
+			return result::null(i + 1, true, true);
 		}
 
 		return {
 			.node = std::move(res.node),
 			.next = i + 1,
 			.match = true,
+			.error = false,
 			.is_parenthesized = false
 		};
 	}
@@ -123,81 +159,70 @@ result parse_program
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::null(i); }
-
 	const std::size_t start_i = i;
 
-	if (tokens.get_token_type(i) == lexer::token_type::curly_bracket_left) {
-		++i;
+	std::unique_ptr<subscope_modifier> n = std::make_unique<subscope_modifier>();
 
-		std::unique_ptr<subscope_modifier> n = std::make_unique<subscope_modifier>();
-		while (i < tokens.get_num_tokens() and tokens.get_token_type(i) != lexer::token_type::curly_bracket_right) {
+	bool matched = false;
+	do {
+		result res = parse_elements(tokens, i, mem);
 
-			result res = parse_program(tokens, i, mem);
-			if (not res.match) {
-				return result::null(start_i);
-			}
-			else if (res.node == nullptr) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Something went wrong.\n";
-				return result::null(start_i, true);
-			}
+		if (res.error) {
+			return result::null(start_i, matched, true);
+		}
+		if (not res.match) {
+			break;
+		}
 
+		if (res.node != nullptr) {
 			n->push_node(std::move(res.node), true);
-			i = res.next;
 		}
+		i = res.next;
+	}
+	while (i < tokens.get_num_tokens());
 
-		if (tokens.get_token_type(i) != lexer::token_type::curly_bracket_right) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Unmatched left curly bracket '{'.\n";
-			return result::null(start_i, true);
-		}
-
-		n->link_memory(mem);
-		++i;
+	if (n->get_num_children() == 0) {
 		return {
-			.node = std::move(n),
+			.node = nullptr,
 			.next = i,
 			.match = true,
+			.error = false,
 			.is_parenthesized = false
 		};
 	}
 
-	result res = parse_instruction(tokens, i, mem);
-	if (res.match) {
-		if (res.node == nullptr) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "   Something went wrong when parsing an instruction.\n";
-			return result::null(start_i, true);
-		}
-		return res;
-	}
-
-	return result::null(start_i);
+	n->link_memory(mem);
+	return {
+		.node = std::move(n),
+		.next = i,
+		.match = true,
+		.error = false,
+		.is_parenthesized = false
+	};
 }
 
 std::optional<program> parse_program(lexer::token_vector& tokens) noexcept {
 	program p;
-	auto mem = p.get_memory();
+	std::shared_ptr<memory::memory> mem = p.get_memory();
 
-	std::size_t i = 0;
-	bool stop = false;
-	do {
-		result res = parse_program(tokens, i, mem);
-		if (res.match) {
-			if (res.node == nullptr) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "   Something went wrong when parsing the program.\n";
-				stop = true;
-			}
-			else {
-				p.push_node(std::move(res.node));
-			}
-		}
-		i = res.next;
+	result res = parse_program(tokens, 0, mem);
+	if (res.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    The program could not be parsed.\n";
+		return {};
 	}
-	while (not stop and i < tokens.get_num_tokens());
 
-	return stop ? std::optional<program>{} : std::optional{std::move(p)};
+	if (res.match and res.node != nullptr) {
+		AST::nodes::subscope_modifier_node *n =
+			dynamic_cast<AST::nodes::subscope_modifier_node *>(res.node.get());
+
+		std::vector<std::unique_ptr<AST::nodes::node>>&& children = n->retrieve_children();
+		for (std::unique_ptr<AST::nodes::node>& v : children) {
+			p.push_node(std::move(v));
+		}
+	}
+
+	return {std::move(p)};
 }
 
 } // -- namespace parser

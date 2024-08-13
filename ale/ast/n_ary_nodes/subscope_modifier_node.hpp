@@ -65,6 +65,10 @@ public:
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
+	[[nodiscard]]
+	std::vector<std::unique_ptr<node>>&& retrieve_children() noexcept
+	{ return std::move(m_children); }
+
 	/* OTHERS */
 
 	std::string_view get_operation_string() const noexcept { return ""; }

@@ -48,23 +48,28 @@ struct result {
 	std::size_t next;
 	/// Was the grammar rule actually matched?
 	bool match;
+	/// Was there an error when trying yo match?
+	bool error;
 	/// Is the result contained within a parenthesized expression?
 	bool is_parenthesized;
 
-	/**
-	 * @brief Is this result an error?
-	 *
-	 * A result is an error if the node that it contains is nullptr but the
-	 * arithmetic expression was matched nonetheless.
-	 * @returns Whether or not this result is an error.
-	 */
-	[[nodiscard]] bool is_error() const noexcept {
-		return node and match;
-	}
-
-	/// Simply a null, unmatched or error result
-	[[nodiscard]] static result null(std::size_t i = 0, bool m = false) noexcept {
-		return {.node = nullptr, .next = i, .match = m, .is_parenthesized = false};
+	/// make a result that does not contain an error
+	[[nodiscard]]
+	static result null(
+		std::size_t i = 0,
+		bool m = false,
+		bool e = false,
+		bool p = false
+	)
+	noexcept
+	{
+		return {
+			.node = nullptr,
+			.next = i,
+			.match = m,
+			.error = e,
+			.is_parenthesized = p
+		};
 	}
 };
 
