@@ -344,7 +344,7 @@ bool tokenize(token_vector& tokens) noexcept {
 
 		else if (match_simple(stream.begin() + ii, ';', 1, semicolon)) {
 			output() << "Matched terminator ;.\n";
-			tokens.add_token({}, token_type::semicolon);
+			tokens.add_token({}, token_type::delimiter_semicolon);
 			i += 1;
 		}
 

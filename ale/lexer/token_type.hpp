@@ -110,7 +110,7 @@ enum class token_type {
 	keyword_const,
 
 	/// @verbatim ; @endverbatim
-	semicolon
+	delimiter_semicolon
 };
 
 inline std::string_view token_type_to_string(const token_type& t) noexcept {
@@ -119,33 +119,33 @@ inline std::string_view token_type_to_string(const token_type& t) noexcept {
 	case token_type::identifier: return "identifier";
 	case token_type::True: return "True";
 	case token_type::False: return "False";
-	case token_type::op_plus: return "+";
-	case token_type::op_minus: return "-";
-	case token_type::op_asterisk: return "*";
-	case token_type::op_slash: return "/";
-	case token_type::op_circumflex: return "^";
-	case token_type::op_percentage: return "%";
-	case token_type::op_log_not: return "not (!)";
-	case token_type::op_log_and: return "and (&&)";
-	case token_type::op_log_or: return "or (||)";
-	case token_type::op_bitwise_and: return "and (&)";
-	case token_type::op_bitwise_or: return "or (|)";
-	case token_type::op_equal: return "==";
-	case token_type::op_not_equal: return "!=";
-	case token_type::op_less_equal: return "<or (|)>=";
-	case token_type::op_less_than: return "<";
-	case token_type::op_greater_equal: return ">=";
-	case token_type::op_greater_than: return ">";
-	case token_type::op_assignation: return "=";
-	case token_type::parenthesis_left: return "(";
-	case token_type::parenthesis_right: return ")";
-	case token_type::curly_bracket_left: return "{";
-	case token_type::curly_bracket_right: return "}";
-	case token_type::keyword_let: return "let";
-	case token_type::keyword_const: return "const";
-	case token_type::semicolon: return ";";
+	case token_type::op_plus: return "op plus (+)";
+	case token_type::op_minus: return "op minus (-)";
+	case token_type::op_asterisk: return "op asterisk (*)";
+	case token_type::op_slash: return "op slash (/)";
+	case token_type::op_circumflex: return "op circumflex (^)";
+	case token_type::op_percentage: return "op percentage (%)";
+	case token_type::op_log_not: return "op not (!)";
+	case token_type::op_log_and: return "op and (&&)";
+	case token_type::op_log_or: return "op or (||)";
+	case token_type::op_bitwise_and: return "op and (&)";
+	case token_type::op_bitwise_or: return "op or (|)";
+	case token_type::op_equal: return "op  equal (==)";
+	case token_type::op_not_equal: return "op not equal (!=)";
+	case token_type::op_less_equal: return "op less equal (<=)";
+	case token_type::op_less_than: return "op less than (<)";
+	case token_type::op_greater_equal: return "op greater equal (>=)";
+	case token_type::op_greater_than: return "op greater than (>)";
+	case token_type::op_assignation: return "op assignation (=)";
+	case token_type::parenthesis_left: return "parenthesis (";
+	case token_type::parenthesis_right: return "parenthesis )";
+	case token_type::curly_bracket_left: return "curly bracket {";
+	case token_type::curly_bracket_right: return "curly bracket }";
+	case token_type::keyword_let: return "declaration (let)";
+	case token_type::keyword_const: return "declaration (const)";
+	case token_type::delimiter_semicolon: return "delimiter ;";
 	}
-	return "error: unhandled token type";
+	return "Error: unhandled token type";
 }
 
 } // -- namespace lexer
