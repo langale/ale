@@ -29,12 +29,9 @@
  *
  ********************************************************************/
 
-#include <ale/ast/binary_nodes/comparison_not_equal_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison/comparison_not_equal_node.hpp>
 
 // C++ includes
-#if defined DEBUG
-#include <cassert>
-#endif
 #include <optional>
 
 // ale includes
@@ -46,8 +43,6 @@
 namespace ale {
 namespace AST {
 namespace nodes {
-
-/* OTHERS */
 
 template <typename T, typename U>
 [[nodiscard]] inline std::optional<bool> any_compare_not_equal
@@ -98,9 +93,11 @@ noexcept
 	return {};
 }
 
-[[nodiscard]] inline std::optional<bool> any_compare_not_equal_left
+/* PROTECTED */
+
+std::optional<bool> comparison_not_equal_node::compare
 (const std::any& left, const std::any& right)
-noexcept
+const noexcept
 {
 	if (auto r = any_compare_not_equal_right_numeric<bool>(left, right); r.has_value()) {
 		return r;
@@ -122,39 +119,6 @@ noexcept
 		return r;
 	}
 	return {};
-}
-
-std::optional<std::any> comparison_not_equal_node::evaluate() const noexcept {
-#if defined DEBUG
-	assert(m_left);
-	assert(m_right);
-#endif
-
-	std::optional<std::any> left = m_left->evaluate();
-	if (not left.has_value()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Evaluation of left node failed in not equal comparison node.";
-		return {};
-	}
-
-	std::optional<std::any> right = m_right->evaluate();
-	if (not right.has_value()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Evaluation of right node failed in not equal comparison node.";
-		return {};
-	}
-
-	const std::optional<bool> r = any_compare_not_equal_left(*left, *right);
-	if (not r.has_value()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    No pair was matched for not-equality comparison.\n";
-		error() << "    In node: ";
-		print_code(error());
-		error() << '\n';
-		return {};
-	}
-
-	return *r;
 }
 
 } // -- namespace nodes

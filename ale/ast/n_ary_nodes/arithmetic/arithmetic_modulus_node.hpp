@@ -32,53 +32,55 @@
 #pragma once
 
 // ale includes
-#include <ale/ast/n_ary_node.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic_node.hpp>
 
 namespace ale {
 namespace AST {
 namespace nodes {
 
 /**
- * @brief Arithmetic exponentiation node.
+ * @brief Arithmetic modulus node.
  *
- * This is the usual addition operation '^'.
+ * This is the usual addition operation '%'.
  *
- * This is a specialized class for binary nodes \f$a^b = exp(a,b)\f$ the
- * application of which can be simplified from a (nested) binary tree of arbitrary
- * depth to an n-ary tree of height 2. That is, the expression
+ * This is a specialized class for binary nodes \f$\mod\f$ the application of which
+ * can be simplified from a (nested) binary tree of arbitrary depth to an n-ary
+ * tree of height 2. That is, the expression
  *
- * \f$((( {n_1}^{n_2})^{n_3})^{\dots})^{n_k} = {n_1}^{{n_2}^{\dots}}\f$
+ * \f$(((n_1 \mod n_2) \mod n_3) \mod \dots) \mod n_k = n_1 \mod n_2 \mod n_3 \mod \dots \mod n_k\f$
  *
  * can be reduced to
  *
- * \f$exp(n_1, n_2, n_3, \dots, n_k)\f$
+ * \f$\mod(n_1, n_2, n_3, \dots, n_k)\f$
  *
  * where each \f$n_i\f$ is a node.
  */
-class arithmetic_exponentiation_node : public n_ary_node {
+class arithmetic_modulus_node : public arithmetic_node {
 public:
 	/// Default constructor.
-	arithmetic_exponentiation_node() noexcept : n_ary_node() { }
+	arithmetic_modulus_node() noexcept : arithmetic_node() { }
 	/// Default destructor.
-	virtual ~arithmetic_exponentiation_node() noexcept { }
-
-	/* MODIFIERS */
+	virtual ~arithmetic_modulus_node() noexcept { }
 
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept
 	{ return node_type::Arithmetic_Exponentiation; }
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
-
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
-	{ return "^"; }
+	{ return "%"; }
 
 	/* OTHERS */
 
 	void print_tree_id(stream& os) const noexcept {
-		os << "Exponentiation (^)";
+		os << "Modulus (%)";
 	}
+
+protected:
+	[[nodiscard]]
+	std::optional<std::any> compute
+	(const std::any& left, const std::any& right)
+	const noexcept;
 };
 
 } // -- namespace nodes

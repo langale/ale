@@ -29,13 +29,7 @@
  *
  ********************************************************************/
 
-#include <ale/ast/n_ary_nodes/arithmetic_modulus_node.hpp>
-
-// C++ includes
-#if defined DEBUG
-#include <cassert>
-#endif
-#include <ranges>
+#include <ale/ast/n_ary_nodes/arithmetic/arithmetic_modulus_node.hpp>
 
 // ale includes
 #include <ale/detail/macros.hpp>
@@ -47,8 +41,9 @@ namespace ale {
 namespace AST {
 namespace nodes {
 
-std::optional<std::any> compute_modulus(const std::any& a, const std::any& b)
-noexcept
+std::optional<std::any> arithmetic_modulus_node::compute
+(const std::any& a, const std::any& b)
+const noexcept
 {
 	if (detail::is_type<uint64_t>(a)) {
 		const uint64_t ai = std::any_cast<uint64_t>(a);
@@ -85,42 +80,6 @@ noexcept
 	UNHANDLED_ANY(error(), a);
 
 	return {};
-}
-
-/* GETTERS */
-
-std::optional<std::any> arithmetic_modulus_node::evaluate() const noexcept {
-#if defined DEBUG
-	assert(m_children.size() >= 2);
-#endif
-
-	const auto node_eval =
-	[&](const std::unique_ptr<node>& v) -> std::optional<std::any>
-	{
-		const std::optional<std::any> res = v->evaluate();
-		if (not res.has_value()) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of node failed in arithmetic modulus node.";
-			return {};
-		}
-		return res;
-	};
-
-	std::optional<std::any> r = node_eval(m_children[0]);
-	if (not r.has_value()) { return {}; }
-
-	for (const std::unique_ptr<node>& v : m_children | std::views::drop(1)) {
-		const std::optional<std::any> rv = node_eval(v);
-		if (not rv.has_value()) { return {}; }
-
-		r = compute_modulus(*r, *rv);
-		if (not r.has_value()) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Operation in arithmetic modulus node failed.";
-			return {};
-		}
-	}
-	return r;
 }
 
 } // -- namespace nodes

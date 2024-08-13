@@ -32,51 +32,55 @@
 #pragma once
 
 // ale includes
-#include <ale/ast/n_ary_node.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic_node.hpp>
 
 namespace ale {
 namespace AST {
 namespace nodes {
 
 /**
- * @brief Arithmetic multiplication node.
+ * @brief Arithmetic addition node.
  *
- * This is the usual multiplication operation '*'.
+ * This is the usual addition operation '+'.
  *
- * This is a specialized class for binary nodes \f$*\f$ the application of which
+ * This is a specialized class for binary nodes \f$+\f$ the application of which
  * can be simplified from a (nested) binary tree of arbitrary depth to an n-ary
  * tree of height 2. That is, the expression
  *
- * \f$(((n_1 * n_2) * n_3) * \dots) * n_k = n_1 * n_2 * n_3 * \dots * n_k\f$
+ * \f$(((n_1 + n_2) + n_3) + \dots) + n_k = n_1 + n_2 + n_3 + \dots + n_k\f$
  *
  * can be reduced to
  *
- * \f$*(n_1, n_2, n_3, \dots, n_k)\f$
+ * \f$+(n_1, n_2, n_3, \dots, n_k)\f$
  *
  * where each \f$n_i\f$ is a node.
  */
-class arithmetic_multiplication_node : public n_ary_node {
+class arithmetic_addition_node : public arithmetic_node {
 public:
 	/// Default constructor.
-	arithmetic_multiplication_node() noexcept : n_ary_node() { }
+	arithmetic_addition_node() noexcept : arithmetic_node() { }
 	/// Default destructor.
-	virtual ~arithmetic_multiplication_node() noexcept { }
+	virtual ~arithmetic_addition_node() noexcept { }
 
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::Arithmetic_Multiplication; }
-
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
+	{ return node_type::Arithmetic_Addition; }
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
-	{ return "*"; }
+	{ return "+"; }
 
 	/* OTHERS */
 
 	void print_tree_id(stream& os) const noexcept {
-		os << "Multiplication (*)";
+		os << "Addtition (+)";
 	}
+
+protected:
+	[[nodiscard]]
+	std::optional<std::any> compute
+	(const std::any& left, const std::any& right)
+	const noexcept;
 };
 
 } // -- namespace nodes

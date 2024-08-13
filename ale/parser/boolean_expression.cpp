@@ -47,13 +47,12 @@
 
 #include <ale/ast/n_ary_nodes/logical_or_node.hpp>
 #include <ale/ast/n_ary_nodes/logical_and_node.hpp>
-#include <ale/ast/n_ary_nodes/comparison_equal_node.hpp>
-#include <ale/ast/n_ary_nodes/comparison_greater_equal_node.hpp>
-#include <ale/ast/n_ary_nodes/comparison_greater_than_node.hpp>
-#include <ale/ast/n_ary_nodes/comparison_less_equal_node.hpp>
-#include <ale/ast/n_ary_nodes/comparison_less_than_node.hpp>
-
-#include <ale/ast/binary_nodes/comparison_not_equal_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison/comparison_equal_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison/comparison_not_equal_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison/comparison_greater_equal_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison/comparison_greater_than_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison/comparison_less_equal_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison/comparison_less_than_node.hpp>
 
 namespace ale {
 namespace parser {
@@ -70,13 +69,11 @@ typedef AST::nodes::n_ary_node n_ary;
 typedef AST::nodes::logical_or_node logical_or;
 typedef AST::nodes::logical_and_node logical_and;
 typedef AST::nodes::comparison_equal_node comparison_equal;
+typedef AST::nodes::comparison_not_equal_node comparison_not_equal;
 typedef AST::nodes::comparison_greater_equal_node greater_equal;
 typedef AST::nodes::comparison_greater_than_node greater_than;
 typedef AST::nodes::comparison_less_equal_node less_equal;
 typedef AST::nodes::comparison_less_than_node less_than;
-
-typedef AST::nodes::binary_node binary;
-typedef AST::nodes::comparison_not_equal_node comparison_not_equal;
 
 /* -------------------------------------------------------------------------- */
 
@@ -193,7 +190,7 @@ noexcept
 			t == lexer::token_type::op_not_equal;
 	};
 
-	std::unique_ptr<binary> parent;
+	std::unique_ptr<n_ary> parent;
 	if (i < tokens.get_num_tokens() and is_op(tokens.get_token_type(i))) {
 		const std::size_t op_i = i;
 
@@ -215,7 +212,7 @@ noexcept
 		}
 		i = res_right.next;
 
-		std::unique_ptr<binary> op;
+		std::unique_ptr<n_ary> op;
 		if (tokens.get_token_type(op_i) == lexer::token_type::op_not_equal) {
 			op = std::make_unique<comparison_not_equal>();
 		}
@@ -224,9 +221,16 @@ noexcept
 		assert(op != nullptr);
 #endif
 
-		op->set_left_child(std::move(res_left.node));
-		op->set_right_child(std::move(res_right.node));
-		parent = std::move(op);
+		if (parent == nullptr) {
+			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
+			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			parent = std::move(op);
+		}
+		else {
+			op->push_node(std::move(parent), false);
+			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			parent = std::move(op);
+		}
 	}
 
 	return {

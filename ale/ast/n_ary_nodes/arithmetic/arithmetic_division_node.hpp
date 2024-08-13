@@ -32,7 +32,7 @@
 #pragma once
 
 // ale includes
-#include <ale/ast/n_ary_node.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic_node.hpp>
 
 namespace ale {
 namespace AST {
@@ -57,10 +57,10 @@ namespace nodes {
  *
  * Notice that \f$a/b/c/(d/e/f) \neq a/b/c/d/e/f\f$.
  */
-class arithmetic_division_node : public n_ary_node {
+class arithmetic_division_node : public arithmetic_node {
 public:
 	/// Default constructor.
-	arithmetic_division_node() noexcept : n_ary_node() { }
+	arithmetic_division_node() noexcept : arithmetic_node() { }
 	/// Default destructor.
 	virtual ~arithmetic_division_node() noexcept { }
 
@@ -68,8 +68,6 @@ public:
 
 	[[nodiscard]] node_type get_node_type() const noexcept
 	{ return node_type::Arithmetic_Division; }
-
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
 	{ return "/"; }
@@ -79,6 +77,12 @@ public:
 	void print_tree_id(stream& os) const noexcept {
 		os << "Division (/)";
 	}
+
+protected:
+	[[nodiscard]]
+	std::optional<std::any> compute
+	(const std::any& left, const std::any& right)
+	const noexcept;
 };
 
 } // -- namespace nodes

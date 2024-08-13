@@ -53,20 +53,22 @@ INCLUDEPATH += ..
 SOURCES += \
 	ast/binary_node.cpp \
 	ast/binary_nodes/assignation_node.cpp \
-	ast/binary_nodes/comparison_not_equal_node.cpp \
 	ast/binary_nodes/declaration_node.cpp \
 	ast/n_ary_node.cpp \
-	ast/n_ary_nodes/arithmetic_addition_node.cpp \
-	ast/n_ary_nodes/arithmetic_division_node.cpp \
-	ast/n_ary_nodes/arithmetic_exponentiation_node.cpp \
-	ast/n_ary_nodes/arithmetic_modulus_node.cpp \
-	ast/n_ary_nodes/arithmetic_multiplication_node.cpp \
-	ast/n_ary_nodes/arithmetic_subtraction_node.cpp \
-	ast/n_ary_nodes/comparison_equal_node.cpp \
-	ast/n_ary_nodes/comparison_greater_equal_node.cpp \
-	ast/n_ary_nodes/comparison_greater_than_node.cpp \
-	ast/n_ary_nodes/comparison_less_equal_node.cpp \
-	ast/n_ary_nodes/comparison_less_than_node.cpp \
+	ast/n_ary_nodes/arithmetic/arithmetic_addition_node.cpp \
+	ast/n_ary_nodes/arithmetic/arithmetic_division_node.cpp \
+	ast/n_ary_nodes/arithmetic/arithmetic_exponentiation_node.cpp \
+	ast/n_ary_nodes/arithmetic/arithmetic_modulus_node.cpp \
+	ast/n_ary_nodes/arithmetic/arithmetic_multiplication_node.cpp \
+	ast/n_ary_nodes/arithmetic/arithmetic_subtraction_node.cpp \
+	ast/n_ary_nodes/arithmetic_node.cpp \
+	ast/n_ary_nodes/comparison/comparison_equal_node.cpp \
+	ast/n_ary_nodes/comparison/comparison_greater_equal_node.cpp \
+	ast/n_ary_nodes/comparison/comparison_greater_than_node.cpp \
+	ast/n_ary_nodes/comparison/comparison_less_equal_node.cpp \
+	ast/n_ary_nodes/comparison/comparison_less_than_node.cpp \
+	ast/n_ary_nodes/comparison/comparison_not_equal_node.cpp \
+	ast/n_ary_nodes/comparison_node.cpp \
 	ast/n_ary_nodes/logical_and_node.cpp \
 	ast/n_ary_nodes/logical_or_node.cpp \
 	ast/n_ary_nodes/subscope_modifier_node.cpp \
@@ -93,20 +95,22 @@ SOURCES += \
 HEADERS += \
 	ast/binary_node.hpp \
 	ast/binary_nodes/assignation_node.hpp \
-	ast/binary_nodes/comparison_not_equal_node.hpp \
 	ast/binary_nodes/declaration_node.hpp \
 	ast/n_ary_node.hpp \
-	ast/n_ary_nodes/arithmetic_addition_node.hpp \
-	ast/n_ary_nodes/arithmetic_division_node.hpp \
-	ast/n_ary_nodes/arithmetic_exponentiation_node.hpp \
-	ast/n_ary_nodes/arithmetic_modulus_node.hpp \
-	ast/n_ary_nodes/arithmetic_multiplication_node.hpp \
-	ast/n_ary_nodes/arithmetic_subtraction_node.hpp \
-	ast/n_ary_nodes/comparison_equal_node.hpp \
-	ast/n_ary_nodes/comparison_greater_equal_node.hpp \
-	ast/n_ary_nodes/comparison_greater_than_node.hpp \
-	ast/n_ary_nodes/comparison_less_equal_node.hpp \
-	ast/n_ary_nodes/comparison_less_than_node.hpp \
+	ast/n_ary_nodes/arithmetic/arithmetic_addition_node.hpp \
+	ast/n_ary_nodes/arithmetic/arithmetic_division_node.hpp \
+	ast/n_ary_nodes/arithmetic/arithmetic_exponentiation_node.hpp \
+	ast/n_ary_nodes/arithmetic/arithmetic_modulus_node.hpp \
+	ast/n_ary_nodes/arithmetic/arithmetic_multiplication_node.hpp \
+	ast/n_ary_nodes/arithmetic/arithmetic_subtraction_node.hpp \
+	ast/n_ary_nodes/arithmetic_node.hpp \
+	ast/n_ary_nodes/comparison/comparison_greater_than_node.hpp \
+	ast/n_ary_nodes/comparison/comparison_less_equal_node.hpp \
+	ast/n_ary_nodes/comparison/comparison_less_than_node.hpp \
+	ast/n_ary_nodes/comparison/comparison_equal_node.hpp \
+	ast/n_ary_nodes/comparison/comparison_greater_equal_node.hpp \
+	ast/n_ary_nodes/comparison/comparison_not_equal_node.hpp \
+	ast/n_ary_nodes/comparison_node.hpp \
 	ast/n_ary_nodes/logical_and_node.hpp \
 	ast/n_ary_nodes/logical_or_node.hpp \
 	ast/n_ary_nodes/subscope_modifier_node.hpp \

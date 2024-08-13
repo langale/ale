@@ -32,56 +32,55 @@
 #pragma once
 
 // ale includes
-#include <ale/ast/n_ary_node.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic_node.hpp>
 
 namespace ale {
 namespace AST {
 namespace nodes {
 
 /**
- * @brief less than comparison node.
+ * @brief Arithmetic exponentiation node.
  *
- * This is the usual equal comparison '<'. Every comparison returns a Boolean
- * value (true/false).
+ * This is the usual addition operation '^'.
  *
- * This node implements the comparison of multiple elements at once. The equality
+ * This is a specialized class for binary nodes \f$a^b = exp(a,b)\f$ the
+ * application of which can be simplified from a (nested) binary tree of arbitrary
+ * depth to an n-ary tree of height 2. That is, the expression
  *
- * \f$n_1 < n_2 < n_3 < \dots < n_k\f$,
+ * \f$((( {n_1}^{n_2})^{n_3})^{\dots})^{n_k} = {n_1}^{{n_2}^{\dots}}\f$
  *
- * where each \f$n_i\f$ is a node, is a comparison that is evaluated in consecutive
- * elements \f$n_i < n_{i+1}\f$ for all \f$1 \le i \le k-1\f$.
+ * can be reduced to
  *
- * Notice, however, that
+ * \f$exp(n_1, n_2, n_3, \dots, n_k)\f$
  *
- * \f$n_1 < n_2 < n_3 < \dots < n_k \neq (n_1 < n_2) < n_3 < \dots < n_k\f$,
- *
- * where \f$(n_1 < n_2)\f$ in the RHS is evaluated as a true/false value which
- * will make the comparison in the RHS be evaluated as
- *
- * \f$ Boolean < n_3 < \dots < n_k\f$.
+ * where each \f$n_i\f$ is a node.
  */
-class comparison_less_than_node : public n_ary_node {
+class arithmetic_exponentiation_node : public arithmetic_node {
 public:
 	/// Default constructor.
-	comparison_less_than_node() noexcept : n_ary_node() { }
+	arithmetic_exponentiation_node() noexcept : arithmetic_node() { }
 	/// Default destructor.
-	virtual ~comparison_less_than_node() noexcept { }
+	virtual ~arithmetic_exponentiation_node() noexcept { }
 
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::Comparison_LessThan; }
-
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
+	{ return node_type::Arithmetic_Exponentiation; }
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
-	{ return "<"; }
+	{ return "^"; }
 
 	/* OTHERS */
 
 	void print_tree_id(stream& os) const noexcept {
-		os << "Less than comparison (<)";
+		os << "Exponentiation (^)";
 	}
+
+protected:
+	[[nodiscard]]
+	std::optional<std::any> compute
+	(const std::any& left, const std::any& right)
+	const noexcept;
 };
 
 } // -- namespace nodes

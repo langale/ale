@@ -38,47 +38,30 @@ namespace ale {
 namespace AST {
 namespace nodes {
 
-/**
- * @brief Arithmetic modulus node.
- *
- * This is the usual addition operation '%'.
- *
- * This is a specialized class for binary nodes \f$\mod\f$ the application of which
- * can be simplified from a (nested) binary tree of arbitrary depth to an n-ary
- * tree of height 2. That is, the expression
- *
- * \f$(((n_1 \mod n_2) \mod n_3) \mod \dots) \mod n_k = n_1 \mod n_2 \mod n_3 \mod \dots \mod n_k\f$
- *
- * can be reduced to
- *
- * \f$\mod(n_1, n_2, n_3, \dots, n_k)\f$
- *
- * where each \f$n_i\f$ is a node.
- */
-class arithmetic_modulus_node : public n_ary_node {
+/// A comparison node.
+class comparison_node : public n_ary_node {
 public:
 	/// Default constructor.
-	arithmetic_modulus_node() noexcept : n_ary_node() { }
+	comparison_node() noexcept : n_ary_node() { }
 	/// Default destructor.
-	virtual ~arithmetic_modulus_node() noexcept { }
-
-	/* MODIFIERS */
+	virtual ~comparison_node() noexcept { }
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::Arithmetic_Exponentiation; }
-
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept
-	{ return "%"; }
+protected:
 
-	/* OTHERS */
-
-	void print_tree_id(stream& os) const noexcept {
-		os << "Modulus (%)";
-	}
+	/**
+	 * @brief Compares two std::any and returns a bool if they could be compared.
+	 * @param left Left hand-side of the comparison.
+	 * @param right Right hand-side of the comparison.
+	 * @returns True or false
+	 */
+	[[nodiscard]]
+	virtual std::optional<bool> compare
+	(const std::any& left, const std::any& right)
+	const noexcept = 0;
 };
 
 } // -- namespace nodes

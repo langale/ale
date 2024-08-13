@@ -32,7 +32,7 @@
 #pragma once
 
 // ale includes
-#include <ale/ast/n_ary_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison_node.hpp>
 
 namespace ale {
 namespace AST {
@@ -60,10 +60,10 @@ namespace nodes {
  *
  * \f$ Boolean > n_3 > \dots > n_k\f$.
  */
-class comparison_greater_than_node : public n_ary_node {
+class comparison_greater_than_node : public comparison_node {
 public:
 	/// Default constructor.
-	comparison_greater_than_node() noexcept : n_ary_node() { }
+	comparison_greater_than_node() noexcept : comparison_node() { }
 	/// Default destructor.
 	virtual ~comparison_greater_than_node() noexcept { }
 
@@ -71,8 +71,6 @@ public:
 
 	[[nodiscard]] node_type get_node_type() const noexcept
 	{ return node_type::Comparison_GreaterThan; }
-
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
 	{ return ">"; }
@@ -82,6 +80,12 @@ public:
 	void print_tree_id(stream& os) const noexcept {
 		os << "Greater than comparison (>)";
 	}
+
+protected:
+	[[nodiscard]]
+	std::optional<bool> compare
+	(const std::any& left, const std::any& right)
+	const noexcept;
 };
 
 } // -- namespace nodes

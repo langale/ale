@@ -29,13 +29,10 @@
  *
  ********************************************************************/
 
-#include <ale/ast/n_ary_nodes/arithmetic_multiplication_node.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/arithmetic_exponentiation_node.hpp>
 
-// C** includes
-#if defined DEBUG
-#include <cassert>
-#endif
-#include <ranges>
+// C++ includes
+#include <cmath>
 
 // ale includes
 #include <ale/detail/macros.hpp>
@@ -47,25 +44,26 @@ namespace ale {
 namespace AST {
 namespace nodes {
 
-std::optional<std::any> compute_multiplication(const std::any& a, const std::any& b)
-noexcept
+std::optional<std::any> arithmetic_exponentiation_node::compute
+(const std::any& a, const std::any& b)
+const noexcept
 {
 	if (detail::is_type<uint64_t>(a)) {
 		const uint64_t ai = std::any_cast<uint64_t>(a);
 
 		if (detail::is_type<uint64_t>(b)) {
 			const uint64_t bi = std::any_cast<uint64_t>(b);
-			return ai * bi;
+			return std::pow(ai, bi);
 		}
 
 		if (detail::is_type<int64_t>(b)) {
 			const int64_t bi = std::any_cast<int64_t>(b);
-			return detail::to_int64(ai) * bi;
+			return std::pow(detail::to_int64(ai), bi);
 		}
 
 		if (detail::is_type<double>(b)) {
 			const double bd = std::any_cast<double>(b);
-			return detail::to_double(ai) * bd;
+			return std::pow(detail::to_double(ai), bd);
 		}
 
 		UNHANDLED_ANY(error(), b);
@@ -76,16 +74,17 @@ noexcept
 
 		if (detail::is_type<uint64_t>(b)) {
 			const uint64_t bi = std::any_cast<uint64_t>(b);
-			return ai * detail::to_int64(bi);
+			return std::pow(ai, detail::to_int64(bi));
 		}
 
 		if (detail::is_type<int64_t>(b)) {
 			const int64_t bi = std::any_cast<int64_t>(b);
-			return ai * bi;
+			return std::pow(ai, bi);
 		}
 
 		if (detail::is_type<double>(b)) {
-			return detail::to_double(ai) * std::any_cast<double>(b);
+			const double bd = std::any_cast<double>(b);
+			return std::pow(detail::to_double(ai), bd);
 		}
 
 		UNHANDLED_ANY(error(), b);
@@ -96,17 +95,17 @@ noexcept
 
 		if (detail::is_type<uint64_t>(b)) {
 			const uint64_t bi = std::any_cast<uint64_t>(b);
-			return ai * detail::to_double(bi);
+			return std::pow(ai, detail::to_double(bi));
 		}
 
 		if (detail::is_type<int64_t>(b)) {
 			const int64_t bi = std::any_cast<int64_t>(b);
-			return ai * detail::to_double(bi);
+			return std::pow(ai, detail::to_double(bi));
 		}
 
 		if (detail::is_type<double>(b)) {
 			const double bd = std::any_cast<double>(b);
-			return ai * bd;
+			return std::pow(ai, bd);
 		}
 
 		UNHANDLED_ANY(error(), b);
@@ -115,42 +114,6 @@ noexcept
 	UNHANDLED_ANY(error(), a);
 
 	return {};
-}
-
-/* GETTERS */
-
-std::optional<std::any> arithmetic_multiplication_node::evaluate() const noexcept {
-#if defined DEBUG
-	assert(m_children.size() >= 2);
-#endif
-
-	const auto node_eval =
-	[&](const std::unique_ptr<node>& v) -> std::optional<std::any>
-	{
-		const std::optional<std::any> res = v->evaluate();
-		if (not res.has_value()) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of node failed in arithmetic multiplication node.";
-			return {};
-		}
-		return res;
-	};
-
-	std::optional<std::any> r = node_eval(m_children[0]);
-	if (not r.has_value()) { return {}; }
-
-	for (const std::unique_ptr<node>& v : m_children | std::views::drop(1)) {
-		const std::optional<std::any> rv = node_eval(v);
-		if (not rv.has_value()) { return {}; }
-
-		r = compute_multiplication(*r, *rv);
-		if (not r.has_value()) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Operation in arithmetic multiplication node failed.";
-			return {};
-		}
-	}
-	return r;
 }
 
 } // -- namespace nodes

@@ -61,6 +61,8 @@ enum class node_type {
 
 	/// Equal comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
 	Comparison_Equal,
+	/// Not-equal comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
+	Comparison_NotEqual,
 	/// Less than or equal to (<=) comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
 	Comparison_LessEqual,
 	/// Less than (<) comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
@@ -70,8 +72,6 @@ enum class node_type {
 	/// Greater than (>) comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
 	Comparison_GreaterThan,
 
-	/// Not-equal comparison. Subtype of @ref ale::AST::nodes::binary_node.
-	Comparison_NotEqual,
 	/// Assignation node. Subtype of @ref ale::AST::nodes::binary_node.
 	Assignation,
 	/// Declaration node. Subtype of @ref ale::AST::nodes::binary_node.

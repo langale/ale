@@ -32,56 +32,51 @@
 #pragma once
 
 // ale includes
-#include <ale/ast/n_ary_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison_node.hpp>
 
 namespace ale {
 namespace AST {
 namespace nodes {
 
 /**
- * @brief Greater than or equal to comparison node.
+ * @brief Not-equal comparison node.
  *
- * This is the usual equal comparison '>='. Every comparison returns a Boolean
+ * This is the usual equal comparison '!='. Every comparison returns a Boolean
  * value (true/false).
  *
- * This node implements the comparison of multiple elements at once. The expression
+ * This node implements the comparison of only two elements at once. The expression
  *
- * \f$n_1 \ge n_2 \ge n_3 \ge \dots \ge n_k\f$,
+ * \f$n_1 \neq n_2\f$,
  *
- * where each \f$n_i\f$ is a node, is a comparison that is evaluated in consecutive
- * elements \f$n_i \ge n_{i+1}\f$ for all \f$1 \le i \le k-1\f$.
- *
- * Notice, however, that
- *
- * \f$n_1 \ge n_2 \ge n_3 \ge \dots \ge n_k \neq (n_1 \ge n_2) \ge n_3 \ge \dots \ge n_k\f$,
- *
- * where \f$(n_1 \ge n_2)\f$ in the RHS is evaluated as a true/false value which
- * will make the comparison in the RHS be evaluated as
- *
- * \f$ Boolean \ge n_3 \ge \dots \ge n_k\f$.
+ * where each \f$n_i\f$ is a node, is a comparison that is evaluated as per the
+ * usual definition of "not equal".
  */
-class comparison_greater_equal_node : public n_ary_node {
+class comparison_not_equal_node : public comparison_node {
 public:
 	/// Default constructor.
-	comparison_greater_equal_node() noexcept : n_ary_node() { }
+	comparison_not_equal_node() noexcept : comparison_node() { }
 	/// Default destructor.
-	virtual ~comparison_greater_equal_node() noexcept { }
+	virtual ~comparison_not_equal_node() noexcept { }
 
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::Comparison_GreaterEqual; }
-
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
+	{ return node_type::Comparison_NotEqual; }
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
-	{ return ">="; }
+	{ return "!="; }
 
 	/* OTHERS */
 
 	void print_tree_id(stream& os) const noexcept {
-		os << "Greater equal comparison (>=)";
+		os << "Not-equal comparison (!=)";
 	}
+
+protected:
+	[[nodiscard]]
+	std::optional<bool> compare
+	(const std::any& left, const std::any& right)
+	const noexcept;
 };
 
 } // -- namespace nodes

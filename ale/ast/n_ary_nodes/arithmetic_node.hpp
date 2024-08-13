@@ -32,47 +32,36 @@
 #pragma once
 
 // ale includes
-#include <ale/ast/binary_node.hpp>
+#include <ale/ast/n_ary_node.hpp>
 
 namespace ale {
 namespace AST {
 namespace nodes {
 
-/**
- * @brief Not-equal comparison node.
- *
- * This is the usual equal comparison '!='. Every comparison returns a Boolean
- * value (true/false).
- *
- * This node implements the comparison of only two elements at once. The expression
- *
- * \f$n_1 \neq n_2\f$,
- *
- * where each \f$n_i\f$ is a node, is a comparison that is evaluated as per the
- * usual definition of "not equal".
- */
-class comparison_not_equal_node : public binary_node {
+/// An arithmetic node.
+class arithmetic_node : public n_ary_node {
 public:
 	/// Default constructor.
-	comparison_not_equal_node() noexcept : binary_node() { }
+	arithmetic_node() noexcept : n_ary_node() { }
 	/// Default destructor.
-	virtual ~comparison_not_equal_node() noexcept { }
+	virtual ~arithmetic_node() noexcept { }
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::Comparison_Equal; }
-
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept
-	{ return "!="; }
+protected:
 
-	/* OTHERS */
-
-	void print_tree_id(stream& os) const noexcept {
-		os << "Not-equal comparison (!=)";
-	}
+	/**
+	 * @brief Computes two std::any and returns another std::any as the result.
+	 * @param left Left hand-side of the operation.
+	 * @param right Right hand-side of the operation.
+	 * @returns Another std::any if the operation was successful.
+	 */
+	[[nodiscard]]
+	virtual std::optional<std::any> compute
+	(const std::any& left, const std::any& right)
+	const noexcept = 0;
 };
 
 } // -- namespace nodes

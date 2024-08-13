@@ -46,12 +46,12 @@
 #include <ale/parser/result.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
-#include <ale/ast/n_ary_nodes/arithmetic_addition_node.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic_subtraction_node.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic_multiplication_node.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic_division_node.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic_exponentiation_node.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic_modulus_node.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/arithmetic_addition_node.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/arithmetic_subtraction_node.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/arithmetic_multiplication_node.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/arithmetic_division_node.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/arithmetic_exponentiation_node.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/arithmetic_modulus_node.hpp>
 
 #include <ale/ast/unary_nodes/negative_node.hpp>
 #include <ale/ast/unary_nodes/positive_node.hpp>

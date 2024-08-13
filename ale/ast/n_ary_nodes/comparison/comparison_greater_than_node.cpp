@@ -29,14 +29,10 @@
  *
  ********************************************************************/
 
-#include <ale/ast/n_ary_nodes/comparison_greater_than_node.hpp>
+#include <ale/ast/n_ary_nodes/comparison/comparison_greater_than_node.hpp>
 
 // C++ includes
-#if defined DEBUG
-#include <cassert>
-#endif
 #include <optional>
-#include <ranges>
 
 // ale includes
 #include <ale/detail/macros.hpp>
@@ -47,8 +43,6 @@
 namespace ale {
 namespace AST {
 namespace nodes {
-
-/* OTHERS */
 
 template <typename T, typename U>
 [[nodiscard]] inline std::optional<bool> any_compare_greater_than
@@ -99,9 +93,11 @@ noexcept
 	return {};
 }
 
-[[nodiscard]] inline std::optional<bool> any_compare_greater_than_left
+/* PROTECTED */
+
+std::optional<bool> comparison_greater_than_node::compare
 (const std::any& left, const std::any& right)
-noexcept
+const noexcept
 {
 	if (auto r = any_compare_greater_than_right_numeric<bool>(left, right); r.has_value()) {
 		return r;
@@ -123,45 +119,6 @@ noexcept
 		return r;
 	}
 	return {};
-}
-
-std::optional<std::any> comparison_greater_than_node::evaluate() const noexcept {
-#if defined DEBUG
-	assert(m_children.size() >= 2);
-#endif
-
-	bool all = true;
-	std::optional<std::any> previous = m_children[0]->evaluate();
-	if (not previous.has_value()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Evaluation of node failed in greater than comparison node.";
-		return {};
-	}
-
-	for (const std::unique_ptr<node>& v : m_children | std::views::drop(1)) {
-		std::optional<std::any> next = v->evaluate();
-		if (not next.has_value()) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of node failed in greater than comparison node.";
-			return {};
-		}
-
-		const std::optional<bool> r = any_compare_greater_than_left(*previous, *next);
-		if (not r.has_value()) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    No pair was matched for > comparison.\n";
-			error() << "    In node: ";
-			print_code(error());
-			error() << '\n';
-			return {};
-		}
-
-		all = all and *r;
-		if (not all) { break; }
-		previous = std::move(next);
-	}
-
-	return all;
 }
 
 } // -- namespace nodes
