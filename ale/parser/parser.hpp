@@ -71,6 +71,7 @@ PROGRAM :
 	(
 		assignation ';' |
 		bool1 ';' |
+		IF_STATEMENT |
 		'{' PROGRAM '}'
 	)*
 @endverbatim

@@ -151,6 +151,26 @@ noexcept
 	}
 	}
 
+	{
+	result res = if_else_statement(tokens, i, mem);
+	if (res.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::null(start_i, res.match, true);
+	}
+	if (res.match) {
+
+		i = res.next;
+		return {
+			.node = std::move(res.node),
+			.next = i,
+			.match = true,
+			.error = false,
+			.is_parenthesized = false
+		};
+	}
+	}
+
 	return result::null(start_i);
 }
 

@@ -73,6 +73,8 @@ SOURCES += \
 	ast/n_ary_nodes/logical/logical_or_node.cpp \
 	ast/n_ary_nodes/logical_node.cpp \
 	ast/n_ary_nodes/subscope_modifier_node.cpp \
+	ast/ternary_node.cpp \
+	ast/ternary_nodes/if_else_node.cpp \
 	ast/unary_node.cpp \
 	ast/unary_nodes/negation_node.cpp \
 	ast/unary_nodes/negative_node.cpp \
@@ -90,6 +92,7 @@ SOURCES += \
 	parser/arithmetic_expression.cpp \
 	parser/assignation_declaration.cpp \
 	parser/boolean_expression.cpp \
+	parser/if_else_statement.cpp \
 	parser/parser.cpp \
 	program.cpp
 
@@ -118,6 +121,8 @@ HEADERS += \
 	ast/n_ary_nodes/subscope_modifier_node.hpp \
 	ast/node.hpp \
 	ast/node_type.hpp \
+	ast/ternary_node.hpp \
+	ast/ternary_nodes/if_else_node.hpp \
 	ast/unary_node.hpp \
 	ast/unary_nodes/negation_node.hpp \
 	ast/unary_nodes/negative_node.hpp \
@@ -140,6 +145,7 @@ HEADERS += \
 	parser/arithmetic_expression.hpp \
 	parser/assignation_declaration.hpp \
 	parser/boolean_expression.hpp \
+	parser/if_else_statement.hpp \
 	parser/parser.hpp \
 	parser/result.hpp \
 	program.hpp
