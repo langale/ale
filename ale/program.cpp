@@ -45,7 +45,9 @@ program::program() noexcept {
 
 void program::clear() noexcept {
 	for (std::unique_ptr<AST::nodes::node>& i : m_instructions) {
-		i->clear();
+		if (i != nullptr) {
+			i->clear();
+		}
 	}
 	m_instructions.clear();
 }
