@@ -103,7 +103,7 @@ noexcept
 	result res = assignation_declaration(tokens, i, mem);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
+		error() << "    Something went wrong while parsing a variable declaration/assignation.\n";
 		return result::null(start_i, res.match, true);
 	}
 	if (res.match) {
@@ -129,7 +129,7 @@ noexcept
 	result res = parse_boolean_expression(tokens, i, mem);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
+		error() << "    Something went wrong while parsing a boolean expression.\n";
 		return result::null(start_i, res.match, true);
 	}
 	if (res.match) {
@@ -155,7 +155,7 @@ noexcept
 	result res = if_else_statement(tokens, i, mem);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
+		error() << "    Something went wrong while parsing an if-else statement.\n";
 		return result::null(start_i, res.match, true);
 	}
 	if (res.match) {
