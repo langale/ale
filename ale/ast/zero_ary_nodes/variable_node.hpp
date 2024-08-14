@@ -81,9 +81,6 @@ public:
 
 	/* OTHERS */
 
-	void print_code(stream& os, const std::string& tab) const noexcept
-	{ os << tab << get_name(); }
-
 	void print_tree_id(stream& os) const noexcept {
 		os << "(terminal node)\\nvalue:";
 		os << " variable: " << get_name();

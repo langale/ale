@@ -59,9 +59,7 @@ public:
 
 	/* MODIFIERS */
 
-	void clear() noexcept {
-		m_child->clear();
-	}
+	void clear() noexcept;
 
 	/**
 	 * @brief Sets the child of this node.

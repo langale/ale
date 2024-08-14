@@ -29,9 +29,6 @@
  *
  ********************************************************************/
 
-// C++ includes
-#include <string>
-
 // ale includes
 #include <ale/detail/any_output.hpp>
 
@@ -43,13 +40,6 @@ namespace AST {
 namespace nodes {
 
 /* OTHERS */
-
-void literal_node::print_code(stream& os, const std::string& tab)
-const noexcept
-{
-	using detail::operator<<;
-	os << tab << m_value;
-}
 
 void literal_node::print_tree_id(stream& os) const noexcept {
 	using detail::operator<<;

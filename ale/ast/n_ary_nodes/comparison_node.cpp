@@ -57,9 +57,9 @@ std::optional<std::any> comparison_node::evaluate() const noexcept {
 	std::optional<std::any> previous = m_children[0]->evaluate();
 	if (not previous.has_value()) {
 		error() << ERROR_LOCATION << '\n';
-		error() << "    Evaluation of node failed in"
+		error() << "    Evaluation of node failed in '"
 				<< get_operation_string()
-				<< "comparison node.\n";
+				<< "' comparison node.\n";
 		return {};
 	}
 
@@ -67,21 +67,18 @@ std::optional<std::any> comparison_node::evaluate() const noexcept {
 		std::optional<std::any> next = v->evaluate();
 		if (not next.has_value()) {
 			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of node failed in "
+			error() << "    Evaluation of node failed in '"
 					<< get_operation_string()
-					<< "comparison node.";
+					<< "' comparison node.";
 			return {};
 		}
 
 		const std::optional<bool> r = compare(*previous, *next);
 		if (not r.has_value()) {
 			error() << ERROR_LOCATION << '\n';
-			error() << "    No pair was matched for"
+			error() << "    No pair was matched for '"
 					<< get_operation_string()
-					<< "comparison.\n";
-			error() << "    In node: ";
-			print_code(error());
-			error() << '\n';
+					<< "' comparison.\n";
 			return {};
 		}
 
@@ -91,32 +88,6 @@ std::optional<std::any> comparison_node::evaluate() const noexcept {
 	}
 
 	return all;
-}
-
-/* OTHERS */
-
-void comparison_node::print_code(stream& os, const std::string& tab)
-const noexcept
-{
-	auto output_node = [&](const std::unique_ptr<node>& v) {
-		if (not v->is_terminal_node()) {
-			os << '(';
-			v->print_code(os);
-			os << ')';
-		}
-		else {
-			v->print_code(os);
-		}
-	};
-
-	output() << tab;
-	for (const std::unique_ptr<node>& v: m_children | std::views::take(1)) {
-		output_node(v);
-	}
-	for (const std::unique_ptr<node>& v: m_children | std::views::drop(1)) {
-		output() << ' ' << get_operation_string() << ' ';
-		output_node(v);
-	}
 }
 
 } // -- namespace nodes

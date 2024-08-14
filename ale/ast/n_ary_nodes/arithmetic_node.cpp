@@ -59,9 +59,9 @@ std::optional<std::any> arithmetic_node::evaluate() const noexcept {
 		const std::optional<std::any> res = v->evaluate();
 		if (not res.has_value()) {
 			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of node failed in arithmetic node"
+			error() << "    Evaluation of node failed in arithmetic node '"
 					<< get_operation_string()
-					<< ".\n";
+					<< "'.\n";
 			return {};
 		}
 		return res;
@@ -77,39 +77,13 @@ std::optional<std::any> arithmetic_node::evaluate() const noexcept {
 		r = compute(*r, *rv);
 		if (not r.has_value()) {
 			error() << ERROR_LOCATION << '\n';
-			error() << "    Operation in arithmetic node "
+			error() << "    Operation in arithmetic node '"
 					<< get_operation_string()
-					<< "failed.\n";
+					<< "' failed.\n";
 			return {};
 		}
 	}
 	return r;
-}
-
-/* OTHERS */
-
-void arithmetic_node::print_code(stream& os, const std::string& tab)
-const noexcept
-{
-	auto output_node = [&](const std::unique_ptr<node>& v) {
-		if (not v->is_terminal_node()) {
-			os << '(';
-			v->print_code(os);
-			os << ')';
-		}
-		else {
-			v->print_code(os);
-		}
-	};
-
-	output() << tab;
-	for (const std::unique_ptr<node>& v: m_children | std::views::take(1)) {
-		output_node(v);
-	}
-	for (const std::unique_ptr<node>& v: m_children | std::views::drop(1)) {
-		output() << ' ' << get_operation_string() << ' ';
-		output_node(v);
-	}
 }
 
 } // -- namespace nodes

@@ -40,11 +40,6 @@ namespace nodes {
 
 /* OTHERS */
 
-void true_node::print_code(stream& os, const std::string& tab) const noexcept
-{
-	os << tab << "true";
-}
-
 void true_node::print_tree_id(stream& os) const noexcept {
 	os << "(terminal node)\\nvalue:";
 	os << " true node";

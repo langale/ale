@@ -90,9 +90,6 @@ public:
 	/// Execute this program.
 	void run_program(stream& os) noexcept;
 
-	/// Output a program in a string format to an output stream.
-	void print_code(stream& os) const noexcept;
-
 	/// Output a program in a tree (AST) format to an output stream.
 	void print_tree(stream& os) const noexcept;
 

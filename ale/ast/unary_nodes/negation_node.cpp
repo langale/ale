@@ -74,21 +74,6 @@ std::optional<std::any> negation_node::evaluate() const noexcept {
 	return {};
 }
 
-/* OTHERS */
-
-void negation_node::print_code(stream& os, const std::string& tab) const noexcept
-{
-	os << tab << '-';
-	if (m_child->is_terminal_node()) {
-		m_child->print_code(os);
-	}
-	else {
-		os << '(';
-		m_child->print_code(os);
-		os << ')';
-	}
-}
-
 } // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

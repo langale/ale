@@ -54,14 +54,14 @@ std::optional<std::any> logical_node::evaluate() const noexcept {
 #endif
 
 	const auto node_eval =
-		[&](const std::unique_ptr<node>& v) -> std::optional<std::any>
+	[&](const std::unique_ptr<node>& v) -> std::optional<std::any>
 	{
 		const std::optional<std::any> res = v->evaluate();
 		if (not res.has_value()) {
 			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of node failed in logical node "
+			error() << "    Evaluation of node failed in logical node '"
 					<< get_operation_string()
-					<< ".\n";
+					<< "'.\n";
 			return {};
 		}
 		return res;
@@ -89,32 +89,6 @@ std::optional<std::any> logical_node::evaluate() const noexcept {
 		r = *res_comp;
 	}
 	return r;
-}
-
-/* OTHERS */
-
-void logical_node::print_code(stream& os, const std::string& tab)
-const noexcept
-{
-	auto output_node = [&](const std::unique_ptr<node>& v) {
-		if (not v->is_terminal_node()) {
-			os << '(';
-			v->print_code(os);
-			os << ')';
-		}
-		else {
-			v->print_code(os);
-		}
-	};
-
-	output() << tab;
-	for (const std::unique_ptr<node>& v: m_children | std::views::take(1)) {
-		output_node(v);
-	}
-	for (const std::unique_ptr<node>& v: m_children | std::views::drop(1)) {
-		output() << ' ' << get_operation_string() << ' ';
-		output_node(v);
-	}
 }
 
 } // -- namespace nodes

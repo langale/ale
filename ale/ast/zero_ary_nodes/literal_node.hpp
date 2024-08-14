@@ -32,7 +32,6 @@
 #pragma once
 
 // C++ includes
-#include <string>
 #include <any>
 
 // ale includes
@@ -71,8 +70,6 @@ public:
 	{ return m_value; }
 
 	/* OTHERS */
-
-	void print_code(stream& os, const std::string& tab) const noexcept;
 
 	void print_tree_id(stream& os) const noexcept;
 

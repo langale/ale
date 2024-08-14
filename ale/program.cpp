@@ -72,13 +72,6 @@ void program::run_program(stream& os) noexcept {
 
 /* OTHERS */
 
-void program::print_code(stream& os) const noexcept {
-	for (const std::unique_ptr<AST::nodes::node>& i : m_instructions) {
-		i->print_code(os, "");
-		os << '\n';
-	}
-}
-
 void program::print_tree(stream& os) const noexcept {
 	os << "= [fixedsize=false shape=none]\n";
 	os << "'PROGRAM'\n";

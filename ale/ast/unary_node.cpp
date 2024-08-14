@@ -38,6 +38,10 @@ namespace ale {
 namespace AST {
 namespace nodes {
 
+void unary_node::clear() noexcept {
+	if (m_child != nullptr) { m_child->clear(); }
+}
+
 /* OTHERS */
 
 void unary_node::print_tree(stream& os, const std::string& tab)

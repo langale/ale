@@ -71,10 +71,7 @@ public:
 
 	/* OTHERS */
 
-	std::string_view get_operation_string() const noexcept { return ""; }
-
-	void print_code(stream& os, const std::string& tab) const noexcept
-	{ os << tab << "{ .. }"; }
+	std::string_view get_operation_string() const noexcept { return "{..}"; }
 
 	void print_tree_id(stream& os) const noexcept
 	{ os << "Subscope modifier"; }

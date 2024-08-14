@@ -77,8 +77,6 @@ public:
 
 	/* OTHERS */
 
-	void print_code(stream& os, const std::string& tab = "") const noexcept;
-
 	void print_tree(stream& os, const std::string& tab = "") const noexcept;
 
 protected:

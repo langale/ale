@@ -109,14 +109,6 @@ public:
 	/* OTHER */
 
 	/**
-	 * @brief Prints this node to an output stream in a human readable format.
-	 * @param os Stream to print to.
-	 * @param tab Indentation tabulator.
-	 */
-	virtual void print_code(stream& os, const std::string& tab = "")
-	const noexcept = 0;
-
-	/**
 	 * @brief Prints this node to an output stream in a tree format.
 	 *
 	 * This function prints this node in the format of a tree, by recursively

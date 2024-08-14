@@ -31,7 +31,6 @@
 
 // C++ includes
 #include <string>
-#include <ranges>
 
 // ale includes
 #include <ale/logger.hpp>
@@ -46,7 +45,9 @@ namespace nodes {
 
 void n_ary_node::clear() noexcept {
 	for (std::unique_ptr<node>& n : m_children) {
-		n->clear();
+		if (n != nullptr) {
+			n->clear();
+		}
 	}
 	m_children.clear();
 }

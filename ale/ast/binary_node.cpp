@@ -44,8 +44,8 @@ namespace nodes {
 /* MODIFIERS */
 
 void binary_node::clear() noexcept {
-	m_left->clear();
-	m_right->clear();
+	if (m_left != nullptr) { m_left->clear(); }
+	if (m_right != nullptr) { m_right->clear(); }
 }
 
 void binary_node::set_left_child(std::unique_ptr<node> v) noexcept {
@@ -56,26 +56,6 @@ void binary_node::set_right_child(std::unique_ptr<node> v) noexcept {
 }
 
 /* OTHERS */
-
-void binary_node::print_code(stream& os, const std::string& tab)
-const noexcept
-{
-	auto output_node = [&](const std::unique_ptr<node>& v) {
-		if (not v->is_terminal_node()) {
-			os << '(';
-			v->print_code(os);
-			os << ')';
-		}
-		else {
-			v->print_code(os);
-		}
-	};
-
-	os << tab;
-	output_node(m_left);
-	os << ' ' << get_operation_string() << ' ';
-	output_node(m_right);
-}
 
 void binary_node::print_tree(stream& os, const std::string& tab)
 const noexcept
