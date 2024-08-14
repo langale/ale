@@ -62,12 +62,14 @@ const noexcept
 {
 	os << tab << "'binary node\\n";
 	print_tree_id(os);
-	os << '\'';
-	os << '\n';
+	os << " "
+	   << (m_left != nullptr ? "x" : "-")
+	   << (m_right != nullptr ? "y" : "-")
+	   << "'\n";
 
 	const std::string new_tab = tab + " ";
-	m_left->print_tree(os, new_tab);
-	m_right->print_tree(os, new_tab);
+	if (m_left != nullptr) { m_left->print_tree(os, new_tab); }
+	if (m_right != nullptr) { m_right->print_tree(os, new_tab); }
 }
 
 } // -- namespace nodes

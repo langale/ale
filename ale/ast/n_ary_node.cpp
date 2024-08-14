@@ -86,7 +86,9 @@ const noexcept
 
 	const std::string new_tab = tab + " ";
 	for (const std::unique_ptr<node>& n : m_children) {
-		n->print_tree(os, new_tab);
+		if (n != nullptr) {
+			n->print_tree(os, new_tab);
+		}
 	}
 }
 

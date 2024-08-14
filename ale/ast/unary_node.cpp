@@ -49,9 +49,11 @@ const noexcept
 {
 	os << tab << '\'';
 	print_tree_id(os);
-	os << '\'' << '\n';
+	os << " " << (m_child != nullptr ? "x" : "-") << "'\n";
 
-	m_child->print_tree(os, tab + " ");
+	if (m_child != nullptr) {
+		m_child->print_tree(os, tab + " ");
+	}
 }
 
 } // -- nodes
