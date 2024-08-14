@@ -72,9 +72,6 @@ public:
 	[[nodiscard]] bool is_unary_node() const noexcept { return false; }
 	[[nodiscard]] bool is_terminal_node() const noexcept { return false; }
 
-	[[nodiscard]]
-	virtual std::string_view get_operation_string() const noexcept = 0;
-
 	/* OTHERS */
 
 	void print_tree(stream& os, const std::string& tab = "") const noexcept;

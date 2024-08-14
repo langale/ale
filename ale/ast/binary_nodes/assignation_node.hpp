@@ -66,9 +66,6 @@ public:
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept
-	{ return "="; }
-
 	/* OTHERS */
 
 	void print_tree_id(stream& os) const noexcept {
