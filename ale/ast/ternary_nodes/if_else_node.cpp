@@ -32,9 +32,6 @@
 #include <ale/ast/ternary_nodes/if_else_node.hpp>
 
 // C++ includes
-#if defined DEBUG
-#include <cassert>
-#endif
 #include <optional>
 #include <any>
 
@@ -60,9 +57,11 @@ inline std::optional<bool> convert_to_bool(const std::any& a) noexcept {
 std::optional<std::any> if_else_node::evaluate() const noexcept {
 	using detail::operator<<;
 
-#if defined DEBUG
-	assert(m_first != nullptr);
-#endif
+	if (m_first == nullptr) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Condition node of if statement is null.\n";
+		return {};
+	}
 
 	const std::optional<std::any> cond = m_first->evaluate();
 	if (not cond.has_value()) {
