@@ -79,7 +79,7 @@ noexcept
 	if (tokens.get_token_type(i) != lexer::token_type::parenthesis_left) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected '(' at if statement\n";
-		return result::null(start_i, true);
+		return result::null(start_i, true, true);
 	}
 
 	++i;
@@ -94,7 +94,7 @@ noexcept
 	if (condition.node == nullptr) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    A Boolean expression was matched but the node is not valid.\n";
-		return result::null(start_i, true);
+		return result::null(start_i, true, true);
 	}
 
 	i = condition.next;
@@ -103,7 +103,7 @@ noexcept
 	if (tokens.get_token_type(i) != lexer::token_type::parenthesis_right) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected ')' at if statement\n";
-		return result::null(start_i, true);
+		return result::null(start_i, true, true);
 	}
 
 	++i;
@@ -112,7 +112,7 @@ noexcept
 	if (tokens.get_token_type(i) != lexer::token_type::curly_bracket_left) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected '{' at if statement\n";
-		return result::null(start_i, true);
+		return result::null(start_i, true, true);
 	}
 
 	++i;

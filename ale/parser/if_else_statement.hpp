@@ -47,7 +47,6 @@ namespace parser {
  *
  * Grammar (ANTLR format):
 @verbatim
-
 IF_STATEMENT :
 	'if' '(' bool1 ')' '{' PROGRAM '}'
 	(
