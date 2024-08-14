@@ -112,6 +112,8 @@ enum class token_type {
 	keyword_if,
 	/// @verbatim else @endverbatim
 	keyword_else,
+	/// @verbatim while @endverbatim
+	keyword_while,
 
 	/// @verbatim ; @endverbatim
 	delimiter_semicolon
@@ -149,6 +151,7 @@ inline std::string_view token_type_to_string(const token_type& t) noexcept {
 	case token_type::keyword_const: return "declaration (const)";
 	case token_type::keyword_if: return "conditional (if)";
 	case token_type::keyword_else: return "conditional (else)";
+	case token_type::keyword_while: return "loop (while)";
 	case token_type::delimiter_semicolon: return "delimiter ;";
 	}
 	return "Error: unhandled token type";

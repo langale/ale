@@ -75,6 +75,8 @@ enum class node_type {
 	/// If statement. Subtype of @ref ale::AST::nodes::ternary_ary_node.
 	IfStatement,
 
+	/// While loop. Subtype of @ref ale::AST::nodes::binary_ary_node.
+	WhileLoop,
 	/// Assignation node. Subtype of @ref ale::AST::nodes::binary_node.
 	Assignation,
 	/// Declaration node. Subtype of @ref ale::AST::nodes::binary_node.
@@ -121,6 +123,7 @@ enum class node_type {
 
 	case node_type::IfStatement: return "if statement";
 
+	case node_type::WhileLoop: return "while loop";
 	case node_type::Assignation: return "variable assignation (=)";
 	case node_type::Declaration: return "variable declaration (=)";
 

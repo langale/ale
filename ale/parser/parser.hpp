@@ -72,12 +72,14 @@ PROGRAM :
 		assignation ';' |
 		bool1 ';' |
 		IF_STATEMENT |
+		WHILE_LOOP |
 		'{' PROGRAM '}'
 	)*
 @endverbatim
  * where
  * - 'bool1' is a @ref ale::parser::boolean_expression,
- * - IF_STATEMENT is a @ref ale::parser::if_else_statement.
+ * - IF_STATEMENT is a @ref ale::parser::if_else_statement,
+ * - WHILE_LOOP is a @ref ale::parser::while_loop_statement.
  *
  * This method links all nodes created to the program's memory.
  * @param tokens The tokens of the program.

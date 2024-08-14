@@ -54,6 +54,7 @@ SOURCES += \
 	ast/binary_node.cpp \
 	ast/binary_nodes/assignation_node.cpp \
 	ast/binary_nodes/declaration_node.cpp \
+	ast/binary_nodes/while_loop_node.cpp \
 	ast/n_ary_node.cpp \
 	ast/n_ary_nodes/arithmetic/arithmetic_addition_node.cpp \
 	ast/n_ary_nodes/arithmetic/arithmetic_division_node.cpp \
@@ -94,12 +95,14 @@ SOURCES += \
 	parser/boolean_expression.cpp \
 	parser/if_else_statement.cpp \
 	parser/parser.cpp \
+	parser/while_loop_statement.cpp \
 	program.cpp
 
 HEADERS += \
 	ast/binary_node.hpp \
 	ast/binary_nodes/assignation_node.hpp \
 	ast/binary_nodes/declaration_node.hpp \
+	ast/binary_nodes/while_loop_node.hpp \
 	ast/n_ary_node.hpp \
 	ast/n_ary_nodes/arithmetic/arithmetic_addition_node.hpp \
 	ast/n_ary_nodes/arithmetic/arithmetic_division_node.hpp \
@@ -148,4 +151,5 @@ HEADERS += \
 	parser/if_else_statement.hpp \
 	parser/parser.hpp \
 	parser/result.hpp \
+	parser/while_loop_statement.hpp \
 	program.hpp

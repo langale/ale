@@ -46,6 +46,7 @@
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/assignation_declaration.hpp>
 #include <ale/parser/if_else_statement.hpp>
+#include <ale/parser/while_loop_statement.hpp>
 
 #include <ale/ast/n_ary_nodes/subscope_modifier_node.hpp>
 
@@ -156,6 +157,26 @@ noexcept
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong while parsing an if-else statement.\n";
+		return result::null(start_i, res.match, true);
+	}
+	if (res.match) {
+
+		i = res.next;
+		return {
+			.node = std::move(res.node),
+			.next = i,
+			.match = true,
+			.error = false,
+			.is_parenthesized = false
+		};
+	}
+	}
+
+	{
+	result res = while_loop_statement(tokens, i, mem);
+	if (res.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong while parsing a while loop.\n";
 		return result::null(start_i, res.match, true);
 	}
 	if (res.match) {

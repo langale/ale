@@ -48,6 +48,7 @@ inline void skip_blank_spaces(const std::string& s, std::size_t& i) noexcept {
 	}
 }
 
+[[nodiscard]]
 inline bool match(
 	const std::string::const_iterator begin,
 	const std::string::const_iterator end,
@@ -63,6 +64,7 @@ noexcept
 			false;
 }
 
+[[nodiscard]]
 inline bool match_simple(
 	const std::string::const_iterator begin,
 	const char start,
@@ -78,6 +80,7 @@ noexcept
 			false;
 }
 
+[[nodiscard]]
 inline bool match_simple(
 	const std::string::const_iterator begin,
 	const char start,
@@ -107,6 +110,7 @@ bool tokenize(token_vector& tokens) noexcept {
 
 	static const std::regex _if(R"(if)");
 	static const std::regex _else(R"(else)");
+	static const std::regex _while(R"(while)");
 
 	static const std::regex _ln(R"([_a-zA-Z0-9])");
 
@@ -335,7 +339,7 @@ bool tokenize(token_vector& tokens) noexcept {
 			i += 1;
 		}
 
-		// if, else
+		// if, else, while
 
 		else if (match_simple(stream.begin() + ii, 'i', 2, _if, _ln)) {
 			output() << "Matched 'if' conditional.\n";
@@ -347,18 +351,25 @@ bool tokenize(token_vector& tokens) noexcept {
 			tokens.add_token({}, token_type::keyword_else);
 			i += 4;
 		}
+		else if (match_simple(stream.begin() + ii, 'w', 5, _while, _ln)) {
+			output() << "Matched 'while' loop.\n";
+			tokens.add_token({}, token_type::keyword_while);
+			i += 5;
+		}
 
 		// identifier, number
 
 		else if (match(stream.begin() + ii, stream.end(), s_lit_number, lit_number, m)) {
-			output() << "Matched literal number.\n";
+			output() << "Matched literal number '";
 			std::string str = m.str();
+			output() << str << "'.\n";
 			i += str.length();
 			tokens.add_token(std::move(str), token_type::literal_number);
 		}
 		else if (match(stream.begin() + ii, stream.end(), s_identifier, identifier, m)) {
-			output() << "Matched identifier.\n";
+			output() << "Matched identifier '";
 			std::string str = m.str();
+			output() << str << "'.\n";
 			i += str.length();
 			tokens.add_token(std::move(str), token_type::identifier);
 		}
