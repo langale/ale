@@ -31,6 +31,7 @@
 
 // ale includes
 #include <ale/detail/macros.hpp>
+#include <ale/detail/any_type.hpp>
 
 #include <ale/ast/zero_ary_nodes/variable_node.hpp>
 #include <ale/logger.hpp>
@@ -52,6 +53,12 @@ std::optional<std::any> variable_node::evaluate() const noexcept {
 	if (not res.has_value()) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Variable '" << get_name() << "' undefined in the current scope.\n";
+		return {};
+	}
+
+	if (detail::is_type<void>(res->value)) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Variable '" << get_name() << "' has no value in the current scope.\n";
 		return {};
 	}
 
