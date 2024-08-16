@@ -86,6 +86,9 @@ template <typename T>
 	else if constexpr (std::is_same_v<T, std::string>) {
 		return name == "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >";
 	}
+	else if constexpr (std::is_void_v<T>) {
+		return name == "void";
+	}
 }
 
 /**

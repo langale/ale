@@ -64,6 +64,11 @@ std::optional<std::any> arithmetic_node::evaluate() const noexcept {
 					<< "'.\n";
 			return {};
 		}
+		if (detail::is_type<void>(*res)) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Evaluation of node returned a void value.\n";
+			return {};
+		}
 		return res;
 	};
 

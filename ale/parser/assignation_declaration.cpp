@@ -133,6 +133,11 @@ noexcept
 
 	const bool is_declaration =
 		tokens.get_token_type(i) == lexer::token_type::keyword_const or
+		tokens.get_token_type(i) == lexer::token_type::keyword_let or
+		tokens.get_token_type(i) == lexer::token_type::keyword_declare;
+
+	const bool is_initializer =
+		tokens.get_token_type(i) == lexer::token_type::keyword_const or
 		tokens.get_token_type(i) == lexer::token_type::keyword_let;
 
 	const bool is_constant =
@@ -163,8 +168,27 @@ noexcept
 	decl->set_left_child(std::move(var));
 	}
 
-	// ensure that next comes an '=' operator
 	++i;
+	if (not is_initializer) {
+
+		// this is the case for 'declare'. Now we should not have a '='.
+		if (tokens.get_token_type(i) == lexer::token_type::op_assignation) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Declaration 'declare' should not contain a '=' operator.\n";
+			return result::null(start_i, true, true);
+		}
+
+		return {
+			.node = std::move(decl),
+			.next = i,
+			.match = true,
+			.error = false,
+			.is_parenthesized = false
+		};
+	}
+
+	// ensure that next comes an '=' operator
+
 	if (tokens.get_token_type(i) != lexer::token_type::op_assignation) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Declaration does not contain a '=' operator.\n";

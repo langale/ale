@@ -74,6 +74,11 @@ public:
 	/* OTHERS */
 
 	void print_tree_id(stream& os) const noexcept {
+		if (m_right == nullptr) {
+			os << "Non-initializer declaration (declare)";
+			return;
+		}
+
 		if (m_is_constant) {
 			os << "Constant (const) declaration (=)";
 		}

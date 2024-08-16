@@ -108,6 +108,8 @@ enum class token_type {
 	keyword_let,
 	/// @verbatim const @endverbatim
 	keyword_const,
+	/// @verbatim declare @endverbatim
+	keyword_declare,
 	/// @verbatim if @endverbatim
 	keyword_if,
 	/// @verbatim else @endverbatim
@@ -149,6 +151,7 @@ inline std::string_view token_type_to_string(const token_type& t) noexcept {
 	case token_type::curly_bracket_right: return "curly bracket }";
 	case token_type::keyword_let: return "declaration (let)";
 	case token_type::keyword_const: return "declaration (const)";
+	case token_type::keyword_declare: return "declaration (declare)";
 	case token_type::keyword_if: return "conditional (if)";
 	case token_type::keyword_else: return "conditional (else)";
 	case token_type::keyword_while: return "loop (while)";

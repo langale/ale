@@ -52,7 +52,6 @@ namespace nodes {
 std::optional<std::any> declaration_node::evaluate() const noexcept {
 #if defined DEBUG
 	assert(m_left);
-	assert(m_right);
 #endif
 
 	if (m_left->get_node_type() != node_type::Variable) {
@@ -67,6 +66,11 @@ std::optional<std::any> declaration_node::evaluate() const noexcept {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Redeclaration of variable '" << var_name << "'.\n";
 		return {};
+	}
+
+	if (m_right == nullptr) {
+		m_memory->declare_variable(std::move(var_name), {});
+		return {{}};
 	}
 
 	std::optional<std::any> value = m_right->evaluate();

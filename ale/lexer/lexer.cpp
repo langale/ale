@@ -107,6 +107,7 @@ bool tokenize(token_vector& tokens) noexcept {
 
 	static const std::regex _let(R"(let)");
 	static const std::regex _const(R"(const)");
+	static const std::regex _declare(R"(declare)");
 
 	static const std::regex _if(R"(if)");
 	static const std::regex _else(R"(else)");
@@ -332,6 +333,11 @@ bool tokenize(token_vector& tokens) noexcept {
 			output() << "Matched 'const' declaration.\n";
 			tokens.add_token({}, token_type::keyword_const);
 			i += 5;
+		}
+		else if (match_simple(stream.begin() + ii, 'd', 7, _declare, _ln)) {
+			output() << "Matched 'declare' declaration.\n";
+			tokens.add_token({}, token_type::keyword_declare);
+			i += 7;
 		}
 		else if (match_simple(stream.begin() + ii, '=', 1, assignation)) {
 			output() << "Matched operator assignation.\n";
