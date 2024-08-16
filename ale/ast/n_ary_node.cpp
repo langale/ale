@@ -59,9 +59,9 @@ void n_ary_node::push_node(std::unique_ptr<node> v, bool prevent_uproot) noexcep
 	}
 
 	const bool is_ok_pair =
-		get_node_type() == node_type::Arithmetic_Addition or
-		get_node_type() == node_type::Arithmetic_Multiplication or
-		get_node_type() == node_type::Logical_And;
+		get_node_type() == node_type::arithmetic_addition or
+		get_node_type() == node_type::arithmetic_multiplication or
+		get_node_type() == node_type::logical_and;
 
 	n_ary_node *vv = dynamic_cast<n_ary_node *>(v.get());
 	if (not prevent_uproot or is_ok_pair) {

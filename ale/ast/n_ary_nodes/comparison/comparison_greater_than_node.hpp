@@ -70,7 +70,7 @@ public:
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::Comparison_GreaterThan; }
+	{ return node_type::comparison_greater_than; }
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
 	{ return ">"; }

@@ -75,7 +75,7 @@ public:
 	 */
 	[[nodiscard]] const std::string& get_name() const noexcept { return m_name; }
 
-	[[nodiscard]] node_type get_node_type() const noexcept { return node_type::Variable; }
+	[[nodiscard]] node_type get_node_type() const noexcept { return node_type::variable; }
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 

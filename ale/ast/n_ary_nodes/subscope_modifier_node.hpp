@@ -61,7 +61,7 @@ public:
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::SubscopeModifier; }
+	{ return node_type::subscope_modifier; }
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 

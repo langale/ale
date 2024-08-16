@@ -65,7 +65,7 @@ public:
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::Arithmetic_Addition; }
+	{ return node_type::arithmetic_addition; }
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
 	{ return "+"; }

@@ -56,7 +56,7 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept { return node_type::True; }
+	[[nodiscard]] node_type get_node_type() const noexcept { return node_type::literal_true; }
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept
 	{ return {true}; }

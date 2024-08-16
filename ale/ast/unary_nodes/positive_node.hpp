@@ -51,7 +51,7 @@ public:
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
 	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::Positive; }
+	{ return node_type::positive; }
 
 	/* OTHERS */
 

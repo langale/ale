@@ -48,7 +48,7 @@ public:
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::WhileLoop; }
+	{ return node_type::while_loop; }
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 

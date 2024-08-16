@@ -48,7 +48,7 @@ public:
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::IfStatement; }
+	{ return node_type::if_else_statement; }
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 

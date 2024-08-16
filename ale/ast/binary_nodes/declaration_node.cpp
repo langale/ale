@@ -54,7 +54,7 @@ std::optional<std::any> declaration_node::evaluate() const noexcept {
 	assert(m_left);
 #endif
 
-	if (m_left->get_node_type() != node_type::Variable) {
+	if (m_left->get_node_type() != node_type::variable) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Left handside of assignation is not a variable name.\n";
 		return {};

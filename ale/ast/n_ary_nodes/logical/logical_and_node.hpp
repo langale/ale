@@ -65,7 +65,7 @@ public:
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::Logical_And; }
+	{ return node_type::logical_and; }
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
 	{ return "and"; }

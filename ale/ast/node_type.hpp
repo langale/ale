@@ -41,62 +41,62 @@ namespace nodes {
 /// All the different types of nodes.
 enum class node_type {
 	/// Logical And. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Logical_And,
+	logical_and,
 	/// Logical Or. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Logical_Or,
+	logical_or,
 	/// Arithmetic addition. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Arithmetic_Addition,
+	arithmetic_addition,
 	/// Arithmetic substraction. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Arithmetic_Subtraction,
+	arithmetic_subtraction,
 	/// Arithmetic multiplication. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Arithmetic_Multiplication,
+	arithmetic_multiplication,
 	/// Arithmetic division. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Arithmetic_Division,
+	arithmetic_division,
 	/// Arithmetic exponentiation. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Arithmetic_Exponentiation,
+	arithmetic_exponentiation,
 	/// Arithmetic modulus. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Arithmetic_Modulus,
+	arithmetic_modulus,
 	/// Subscope modifier. Subtype of @ref ale::AST::nodes::n_ary_node.
-	SubscopeModifier,
+	subscope_modifier,
 
 	/// Equal comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Comparison_Equal,
+	comparison_equal,
 	/// Not-equal comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Comparison_NotEqual,
+	comparison_not_equal,
 	/// Less than or equal to (<=) comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Comparison_LessEqual,
+	comparison_less_equal,
 	/// Less than (<) comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Comparison_LessThan,
+	comparison_less_than,
 	/// Greater than or equal to (>=) comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Comparison_GreaterEqual,
+	comparison_greater_equal,
 	/// Greater than (>) comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
-	Comparison_GreaterThan,
+	comparison_greater_than,
 
-	/// If statement. Subtype of @ref ale::AST::nodes::ternary_ary_node.
-	IfStatement,
+	/// If-else statement. Subtype of @ref ale::AST::nodes::ternary_ary_node.
+	if_else_statement,
 
 	/// While loop. Subtype of @ref ale::AST::nodes::binary_ary_node.
-	WhileLoop,
+	while_loop,
 	/// Assignation node. Subtype of @ref ale::AST::nodes::binary_node.
-	Assignation,
+	assignation,
 	/// Declaration node. Subtype of @ref ale::AST::nodes::binary_node.
-	Declaration,
+	declaration,
 
 	/// Negation (unary not). Subtype of @ref ale::AST::nodes::unary_node.
-	Negation,
+	negation,
 	/// Negative (unary -). Subtype of @ref ale::AST::nodes::unary_node.
-	Negative,
+	negative,
 	/// Positive (unary +). Subtype of @ref ale::AST::nodes::unary_node.
-	Positive,
+	positive,
 
 	/// True node. Subtype of @ref ale::AST::nodes::zero_ary_node.
-	True,
+	literal_true,
 	/// False node. Subtype of @ref ale::AST::nodes::zero_ary_node.
-	False,
+	literal_false,
 	/// Variable name. Subtype of @ref ale::AST::nodes::zero_ary_node.
-	Variable,
+	variable,
 	/// Literal value (integer or decimal). Subtype of @ref ale::AST::nodes::zero_ary_node.
-	Literal,
+	literal,
 
 	/// Type to signal an invalid value.
 	None
@@ -105,37 +105,37 @@ enum class node_type {
 /// Converts a node type to a string.
 [[nodiscard]] inline std::string_view node_type_to_string(node_type t) noexcept {
 	switch (t) {
-	case node_type::Logical_And: return "and (logical)";
-	case node_type::Logical_Or: return "or (logical)";
-	case node_type::Arithmetic_Addition: return "arithmetic addition";
-	case node_type::Arithmetic_Subtraction: return "arithmetic subtraction";
-	case node_type::Arithmetic_Multiplication: return "arithmetic multiplication";
-	case node_type::Arithmetic_Division: return "arithmetic division";
-	case node_type::Arithmetic_Exponentiation: return "arithmetic exponentiation";
-	case node_type::Arithmetic_Modulus: return "arithmetic modulus";
+	case node_type::logical_and: return "and (logical)";
+	case node_type::logical_or: return "or (logical)";
+	case node_type::arithmetic_addition: return "arithmetic addition";
+	case node_type::arithmetic_subtraction: return "arithmetic subtraction";
+	case node_type::arithmetic_multiplication: return "arithmetic multiplication";
+	case node_type::arithmetic_division: return "arithmetic division";
+	case node_type::arithmetic_exponentiation: return "arithmetic exponentiation";
+	case node_type::arithmetic_modulus: return "arithmetic modulus";
 
-	case node_type::Comparison_Equal: return "comparison equal (==)";
-	case node_type::Comparison_NotEqual: return "comparison not-equal (!=)";
-	case node_type::Comparison_LessEqual: return "comparison less equal (<=)";
-	case node_type::Comparison_LessThan: return "comparison less than (<)";
-	case node_type::Comparison_GreaterEqual: return "comparison greater equal (>=)";
-	case node_type::Comparison_GreaterThan: return "comparison greater than (>)";
+	case node_type::comparison_equal: return "comparison equal (==)";
+	case node_type::comparison_not_equal: return "comparison not-equal (!=)";
+	case node_type::comparison_less_equal: return "comparison less equal (<=)";
+	case node_type::comparison_less_than: return "comparison less than (<)";
+	case node_type::comparison_greater_equal: return "comparison greater equal (>=)";
+	case node_type::comparison_greater_than: return "comparison greater than (>)";
 
-	case node_type::IfStatement: return "if statement";
+	case node_type::if_else_statement: return "if statement";
 
-	case node_type::WhileLoop: return "while loop";
-	case node_type::Assignation: return "variable assignation (=)";
-	case node_type::Declaration: return "variable declaration (=)";
+	case node_type::while_loop: return "while loop";
+	case node_type::assignation: return "variable assignation (=)";
+	case node_type::declaration: return "variable declaration (=)";
 
-	case node_type::Negation: return "negation (unary, Boolean)";
-	case node_type::Negative: return "negation (unary, arithmetic)";
-	case node_type::Positive: return "positive (unary, arithmetic)";
+	case node_type::negation: return "negation (unary, Boolean)";
+	case node_type::negative: return "negation (unary, arithmetic)";
+	case node_type::positive: return "positive (unary, arithmetic)";
 
-	case node_type::True: return "true (logical)";
-	case node_type::False: return "false (logical)";
-	case node_type::Variable: return "var";
-	case node_type::Literal: return "lit";
-	case node_type::SubscopeModifier: return "subscope modifier";
+	case node_type::literal_true: return "true (logical)";
+	case node_type::literal_false: return "false (logical)";
+	case node_type::variable: return "var";
+	case node_type::literal: return "lit";
+	case node_type::subscope_modifier: return "subscope modifier";
 
 	case node_type::None: return "None";
 	}
