@@ -33,7 +33,6 @@
 
 // C++ includes
 #include <memory>
-#include <string>
 
 // ale includes
 #include <ale/memory/memory.hpp>
@@ -44,7 +43,12 @@ namespace ale {
 namespace AST {
 namespace nodes {
 
-/// Node containing the name of a variable.
+/**
+ * @brief Subscope modifier.
+ *
+ * This node implements the pushing and popping of subscopes into the current
+ * scope, and the execution of all the nodes between the push and pop operations.
+ */
 class subscope_modifier_node : public n_ary_node {
 public:
 	/// Default constructor.
