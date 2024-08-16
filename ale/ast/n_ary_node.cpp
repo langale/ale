@@ -30,6 +30,9 @@
  ********************************************************************/
 
 // C++ includes
+#if defined DEBUG
+#include <cassert>
+#endif
 #include <string>
 
 // ale includes
@@ -45,14 +48,19 @@ namespace nodes {
 
 void n_ary_node::clear() noexcept {
 	for (std::unique_ptr<node>& n : m_children) {
-		if (n != nullptr) {
-			n->clear();
-		}
+#if defined DEBUG
+		assert(n != nullptr);
+#endif
+		n->clear();
 	}
 	m_children.clear();
 }
 
 void n_ary_node::push_node(std::unique_ptr<node> v, bool prevent_uproot) noexcept {
+#if defined DEBUG
+	assert(v != nullptr);
+#endif
+
 	if (v->get_node_type() != get_node_type()) {
 		m_children.push_back(std::move(v));
 		return;
@@ -86,9 +94,10 @@ const noexcept
 
 	const std::string new_tab = tab + " ";
 	for (const std::unique_ptr<node>& n : m_children) {
-		if (n != nullptr) {
-			n->print_tree(os, new_tab);
-		}
+#if defined DEBUG
+		assert(n != nullptr);
+#endif
+		n->print_tree(os, new_tab);
 	}
 }
 
