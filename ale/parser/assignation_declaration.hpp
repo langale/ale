@@ -48,8 +48,8 @@ namespace parser {
  * Grammar (ANTLR format):
 @verbatim
 assignation :
-	('let'|'const') VAR '=' bool1 |
-	'declare' VAR
+	('let'|'const') VAR (',' VAR)* '=' bool1 |
+	'declare' VAR (',' VAR)*
 
 VAR : an alphanumeric identifier
 @endverbatim

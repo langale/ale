@@ -42,6 +42,8 @@
 #include <ale/parser/result.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
+#include <ale/ast/n_ary_nodes/comma_separated_group_node.hpp>
+
 #include <ale/ast/binary_nodes/declaration_node.hpp>
 #include <ale/ast/binary_nodes/assignation_node.hpp>
 
@@ -52,6 +54,9 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
+typedef AST::nodes::n_ary_node n_ary;
+typedef AST::nodes::comma_separated_group_node comma_separated_group;
+
 typedef AST::nodes::binary_node binary;
 typedef AST::nodes::declaration_node declaration;
 typedef AST::nodes::assignation_node assignation;
@@ -60,6 +65,13 @@ typedef AST::nodes::zero_ary_node zero_ary;
 typedef AST::nodes::variable_node variable;
 
 /* -------------------------------------------------------------------------- */
+
+#define UNEXPECTED_END_OF_INPUT(msg)				\
+	if (i == tokens.get_num_tokens()) {				\
+		error() << ERROR_LOCATION << '\n';			\
+		error() << "    " << msg << '\n';			\
+		return result::null(start_i, true, true);	\
+	}
 
 result parse_assignation
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
@@ -151,8 +163,10 @@ noexcept
 	decl->set_is_constant(is_constant);
 	decl->link_memory(mem);
 
-	// retrieve the name of the variable being declared
 	++i;
+	UNEXPECTED_END_OF_INPUT("Unexpected end of program at 'const/let/declare' keyword.");
+
+	// retrieve the name of the variable being declared
 	if (tokens.get_token_type(i) != lexer::token_type::identifier) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected identifier. Found: "
@@ -161,14 +175,43 @@ noexcept
 		return result::null(start_i, true, true);
 	}
 
-	{
-	std::unique_ptr<variable> var =
-		AST::nodes::make_variable_node(std::move(tokens.get_token(i)));
+	std::unique_ptr<variable> var;
+	var = AST::nodes::make_variable_node(std::move(tokens.get_token(i)));
 	var->link_memory(mem);
-	decl->set_left_child(std::move(var));
-	}
 
 	++i;
+	UNEXPECTED_END_OF_INPUT("Unexpected end of program after identifier.");
+
+	if (tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
+		std::unique_ptr<comma_separated_group> group = std::make_unique<comma_separated_group>();
+		group->push_node(std::move(var), true);
+
+		while (tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
+			++i;
+			UNEXPECTED_END_OF_INPUT("Unexpected end of program after comma delimiter.");
+
+			if (tokens.get_token_type(i) != lexer::token_type::identifier) {
+				error() << ERROR_LOCATION << '\n';
+				error() << "    Expected identifier. Found: "
+						<< lexer::token_type_to_string(tokens.get_token_type(i))
+						<< ".\n";
+				return result::null(start_i, true, true);
+			}
+
+			var = AST::nodes::make_variable_node(std::move(tokens.get_token(i)));
+			var->link_memory(mem);
+			group->push_node(std::move(var), true);
+
+			++i;
+			UNEXPECTED_END_OF_INPUT("Unexpected end of program after identifier.");
+		}
+
+		decl->set_left_child(std::move(group));
+	}
+	else {
+		decl->set_left_child(std::move(var));
+	}
+
 	if (not is_initializer) {
 
 		// this is the case for 'declare'. Now we should not have a '='.

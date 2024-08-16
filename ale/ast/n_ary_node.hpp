@@ -113,6 +113,31 @@ protected:
 	std::vector<std::unique_ptr<node>> m_children;
 };
 
+class n_ary_node_iterator {
+public:
+	/// Constructor
+	n_ary_node_iterator(n_ary_node& node) noexcept : m_node(node) {
+		m_current_child = 0;
+	}
+
+	/// Default destructor.
+	~n_ary_node_iterator() noexcept = default;
+
+	/* GETTERS */
+
+	/// Did we reach the end of the iteration?
+	[[nodiscard]] bool end() const noexcept;
+
+	/// Returns the current child and moves the iteration forward.
+	[[nodiscard]] std::unique_ptr<node>& next_child() noexcept;
+
+private:
+	/// Constant reference to the node iterated on.
+	n_ary_node& m_node;
+	/// Current index to the list of children of @ref m_node.
+	std::size_t m_current_child;
+};
+
 } // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

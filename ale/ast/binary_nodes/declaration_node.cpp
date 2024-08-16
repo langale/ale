@@ -35,12 +35,15 @@
 #if defined DEBUG
 #include <cassert>
 #endif
+#include <string>
+#include <vector>
 
 // ale includes
 #include <ale/detail/macros.hpp>
 #include <ale/detail/any_type.hpp>
 #include <ale/logger.hpp>
 
+#include <ale/ast/n_ary_nodes/comma_separated_group_node.hpp>
 #include <ale/ast/zero_ary_nodes/variable_node.hpp>
 
 namespace ale {
@@ -51,44 +54,92 @@ namespace nodes {
 
 std::optional<std::any> declaration_node::evaluate() const noexcept {
 #if defined DEBUG
-	assert(m_left);
+	assert(m_left != nullptr);
 #endif
 
-	if (m_left->get_node_type() != node_type::variable) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Left handside of assignation is not a variable name.\n";
-		return {};
+	if (m_left->get_node_type() == node_type::variable) {
+		std::string var_name = dynamic_cast<variable_node *>(m_left.get())->get_name();
+
+		if (m_memory->variable_exists_shallow(var_name)) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Redeclaration of variable '" << var_name << "'.\n";
+			return {};
+		}
+
+		// This is a 'declare' node.
+		if (m_right == nullptr) {
+			m_memory->declare_variable(std::move(var_name), {});
+			return {{}};
+		}
+
+		std::optional<std::any> value = m_right->evaluate();
+		if (not value.has_value()) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Evaluation of node failed.\n";
+			return {};
+		}
+
+		std::optional<std::any> copy = value;
+		if (m_is_constant) {
+			m_memory->declare_constant_variable(std::move(var_name), std::move(*copy));
+		}
+		else {
+			m_memory->declare_variable(std::move(var_name), std::move(*copy));
+		}
+		return value;
 	}
 
-	std::string var_name = dynamic_cast<variable_node *>(m_left.get())->get_name();
+	if (m_left->get_node_type() == node_type::comma_separated_group) {
+		comma_separated_group_node *n = dynamic_cast<comma_separated_group_node *>(m_left.get());
+		n_ary_node_iterator iter(*n);
 
-	if (m_memory->variable_exists_shallow(var_name)) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Redeclaration of variable '" << var_name << "'.\n";
-		return {};
+		std::vector<std::string> variable_names;
+		variable_names.reserve(n->get_num_children());
+
+		while (not iter.end()) {
+			std::unique_ptr<node>& c = iter.next_child();
+			if (c->get_node_type() == node_type::variable) {
+				std::string var_name = dynamic_cast<variable_node *>(c.get())->get_name();
+				if (m_memory->variable_exists_shallow(var_name)) {
+					error() << ERROR_LOCATION << '\n';
+					error() << "    Redeclaration of variable '" << var_name << "'.\n";
+					return {};
+				}
+				variable_names.push_back(std::move(var_name));
+			}
+		}
+
+		// This is a 'declare' node.
+		if (m_right == nullptr) {
+			for (std::string& var_name : variable_names) {
+				m_memory->declare_variable(std::move(var_name), {});
+			}
+			return {{}};
+		}
+
+		std::optional<std::any> value = m_right->evaluate();
+		if (not value.has_value()) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Evaluation of node failed.\n";
+			return {};
+		}
+
+		for (std::string& var_name : variable_names) {
+			std::optional<std::any> copy = value;
+			if (m_is_constant) {
+				m_memory->declare_constant_variable(std::move(var_name), std::move(*copy));
+			}
+			else {
+				m_memory->declare_variable(std::move(var_name), std::move(*copy));
+			}
+		}
+
+		return std::move(*value);
 	}
 
-	if (m_right == nullptr) {
-		m_memory->declare_variable(std::move(var_name), {});
-		return {{}};
-	}
-
-	std::optional<std::any> value = m_right->evaluate();
-	if (not value.has_value()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Evaluation of node failed.\n";
-		return {};
-	}
-
-	std::optional<std::any> copy = value;
-	if (m_is_constant) {
-		m_memory->declare_constant_variable(std::move(var_name), std::move(*value));
-	}
-	else {
-		m_memory->declare_variable(std::move(var_name), std::move(*value));
-	}
-
-	return copy;
+	error() << ERROR_LOCATION << '\n';
+	error() << "    Left handside of assignation is not a variable name or a comma-separated group.\n";
+	return {};
 }
 
 } // -- namespace nodes

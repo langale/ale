@@ -101,6 +101,21 @@ const noexcept
 	}
 }
 
+// -------------------------------------------------------------------------- //
+
+
+/* GETTERS */
+
+/// Did we reach the end of the iteration?
+bool n_ary_node_iterator::end() const noexcept {
+	return m_current_child == m_node.get_num_children();
+}
+
+/// Returns the current child and moves the iteration forward.
+std::unique_ptr<node>& n_ary_node_iterator::next_child() noexcept {
+	return m_node.get_child(m_current_child++);
+}
+
 } // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

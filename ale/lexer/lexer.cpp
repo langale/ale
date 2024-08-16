@@ -153,6 +153,7 @@ bool tokenize(token_vector& tokens) noexcept {
 	static const std::regex assignation(R"(=)");
 
 	static const std::regex semicolon(R"(;)");
+	static const std::regex comma(R"(,)");
 
 	std::size_t i = 0;
 	while (i < stream.length()) {
@@ -301,11 +302,16 @@ bool tokenize(token_vector& tokens) noexcept {
 			i += 1;
 		}
 
-		// ;
+		// ;, ,
 
 		else if (match_simple(stream.begin() + ii, ';', 1, semicolon)) {
 			output() << "Matched terminator ;.\n";
 			tokens.add_token({}, token_type::delimiter_semicolon);
+			i += 1;
+		}
+		else if (match_simple(stream.begin() + ii, ',', 1, comma)) {
+			output() << "Matched delimiter ,.\n";
+			tokens.add_token({}, token_type::delimiter_comma);
 			i += 1;
 		}
 

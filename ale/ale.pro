@@ -63,6 +63,7 @@ SOURCES += \
 	ast/n_ary_nodes/arithmetic/arithmetic_multiplication_node.cpp \
 	ast/n_ary_nodes/arithmetic/arithmetic_subtraction_node.cpp \
 	ast/n_ary_nodes/arithmetic_node.cpp \
+	ast/n_ary_nodes/comma_separated_group_node.cpp \
 	ast/n_ary_nodes/comparison/comparison_equal_node.cpp \
 	ast/n_ary_nodes/comparison/comparison_greater_equal_node.cpp \
 	ast/n_ary_nodes/comparison/comparison_greater_than_node.cpp \
@@ -111,6 +112,7 @@ HEADERS += \
 	ast/n_ary_nodes/arithmetic/arithmetic_multiplication_node.hpp \
 	ast/n_ary_nodes/arithmetic/arithmetic_subtraction_node.hpp \
 	ast/n_ary_nodes/arithmetic_node.hpp \
+	ast/n_ary_nodes/comma_separated_group_node.hpp \
 	ast/n_ary_nodes/comparison/comparison_greater_than_node.hpp \
 	ast/n_ary_nodes/comparison/comparison_less_equal_node.hpp \
 	ast/n_ary_nodes/comparison/comparison_less_than_node.hpp \
