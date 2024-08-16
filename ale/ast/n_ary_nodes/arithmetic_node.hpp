@@ -41,10 +41,10 @@ namespace nodes {
 /// An arithmetic node.
 class arithmetic_node : public n_ary_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	arithmetic_node() noexcept : n_ary_node() { }
 	/// Default destructor.
-	virtual ~arithmetic_node() noexcept { }
+	virtual ~arithmetic_node() noexcept = default;
 
 	/* GETTERS */
 

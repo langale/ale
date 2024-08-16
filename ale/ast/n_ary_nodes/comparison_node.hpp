@@ -41,10 +41,10 @@ namespace nodes {
 /// A comparison node.
 class comparison_node : public n_ary_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	comparison_node() noexcept : n_ary_node() { }
 	/// Default destructor.
-	virtual ~comparison_node() noexcept { }
+	virtual ~comparison_node() noexcept = default;
 
 	/* GETTERS */
 

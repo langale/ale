@@ -32,6 +32,9 @@
 #pragma once
 
 // C++ includes
+#if defined DEBUG
+#include <cassert>
+#endif
 #include <memory>
 #include <vector>
 
@@ -45,10 +48,10 @@ namespace nodes {
 /// Node with many children.
 class n_ary_node : public node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	n_ary_node() noexcept : node() { }
 	/// Default destructor.
-	virtual ~n_ary_node() noexcept { }
+	virtual ~n_ary_node() noexcept = default;
 
 	/* MODIFIERS */
 
@@ -64,8 +67,9 @@ public:
 	/* GETTERS */
 
 	/// Returns the number of children in this node.
-	[[nodiscard]] std::size_t get_num_children() const noexcept
-	{ return m_children.size(); }
+	[[nodiscard]] std::size_t get_num_children() const noexcept {
+		return m_children.size();
+	}
 
 	[[nodiscard]] bool is_n_ary_node() const noexcept { return true; }
 	[[nodiscard]] bool is_ternary_node() const noexcept { return false; }
@@ -75,6 +79,30 @@ public:
 
 	[[nodiscard]]
 	virtual std::string_view get_operation_string() const noexcept = 0;
+
+	/// Moves the vector of children @ref m_children out of this object.
+	[[nodiscard]]
+	std::vector<std::unique_ptr<node>>&& retrieve_children() noexcept {
+		return std::move(m_children);
+	}
+
+	/// Returns a constant reference to the children @ref m_children of this object.
+	[[nodiscard]]
+	const std::vector<std::unique_ptr<node>>& get_children() const noexcept {
+		return m_children;
+	}
+	/// Returns a non-constant reference to the children @ref m_children of this object.
+	[[nodiscard]] std::vector<std::unique_ptr<node>>& get_children() noexcept {
+		return m_children;
+	}
+
+	/// Returns the i-th child of this node.
+	[[nodiscard]] std::unique_ptr<node>& get_child(std::size_t i) noexcept {
+#if defined DEBUG
+		assert(i < m_children.size());
+#endif
+		return m_children[i];
+	}
 
 	/* OTHERS */
 

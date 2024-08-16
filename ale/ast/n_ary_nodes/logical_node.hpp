@@ -41,10 +41,10 @@ namespace nodes {
 /// A logical node.
 class logical_node : public n_ary_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	logical_node() noexcept : n_ary_node() { }
 	/// Default destructor.
-	virtual ~logical_node() noexcept { }
+	virtual ~logical_node() noexcept = default;
 
 	/* GETTERS */
 

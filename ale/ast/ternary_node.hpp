@@ -44,10 +44,10 @@ namespace nodes {
 /// Node with many children.
 class ternary_node : public node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	ternary_node() noexcept : node() { }
 	/// Default destructor.
-	virtual ~ternary_node() noexcept { }
+	virtual ~ternary_node() noexcept = default;
 
 	/* MODIFIERS */
 

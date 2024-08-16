@@ -57,18 +57,20 @@ namespace nodes {
  */
 class logical_or_node : public logical_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	logical_or_node() noexcept : logical_node() { }
 	/// Default destructor.
-	virtual ~logical_or_node() noexcept { }
+	virtual ~logical_or_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::logical_or; }
+	[[nodiscard]] node_type get_node_type() const noexcept {
+		return node_type::logical_or;
+	}
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept
-	{ return "or"; }
+	[[nodiscard]] std::string_view get_operation_string() const noexcept {
+		return "or";
+	}
 
 	/* OTHERS */
 

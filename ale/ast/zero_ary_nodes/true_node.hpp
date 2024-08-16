@@ -45,10 +45,10 @@ namespace nodes {
 /// Node containing the 'true' value.
 class true_node : public zero_ary_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	true_node() noexcept : zero_ary_node() { }
 	/// Default destructor.
-	virtual ~true_node() noexcept { }
+	virtual ~true_node() noexcept = default;
 
 	/* MODIFIERS */
 
@@ -56,10 +56,13 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept { return node_type::literal_true; }
+	[[nodiscard]] node_type get_node_type() const noexcept {
+		return node_type::literal_true;
+	}
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept
-	{ return {true}; }
+	[[nodiscard]] std::optional<std::any> evaluate() const noexcept {
+		return {true};
+	}
 
 	/* OTHERS */
 

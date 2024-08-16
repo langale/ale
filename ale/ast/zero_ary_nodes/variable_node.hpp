@@ -47,10 +47,10 @@ namespace nodes {
 /// Node containing the name of a variable.
 class variable_node : public zero_ary_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	variable_node() noexcept : zero_ary_node() { }
 	/// Default destructor.
-	virtual ~variable_node() noexcept { }
+	virtual ~variable_node() noexcept = default;
 
 	/* MODIFIERS */
 
@@ -73,9 +73,13 @@ public:
 	 * @brief The name of this variable.
 	 * @returns The std::string that contains the name of the variable.
 	 */
-	[[nodiscard]] const std::string& get_name() const noexcept { return m_name; }
+	[[nodiscard]] const std::string& get_name() const noexcept {
+		return m_name;
+	}
 
-	[[nodiscard]] node_type get_node_type() const noexcept { return node_type::variable; }
+	[[nodiscard]] node_type get_node_type() const noexcept {
+		return node_type::variable;
+	}
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 

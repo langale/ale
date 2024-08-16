@@ -48,14 +48,14 @@ namespace nodes {
  */
 class unary_node : public node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	unary_node() noexcept :
 		node(),
 		m_child(nullptr)
 	{ }
 
 	/// Default destructor.
-	virtual ~unary_node() noexcept { }
+	virtual ~unary_node() noexcept = default;
 
 	/* MODIFIERS */
 

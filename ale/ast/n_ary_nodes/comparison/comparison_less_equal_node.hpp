@@ -62,18 +62,20 @@ namespace nodes {
  */
 class comparison_less_equal_node : public comparison_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	comparison_less_equal_node() noexcept : comparison_node() { }
 	/// Default destructor.
-	virtual ~comparison_less_equal_node() noexcept { }
+	virtual ~comparison_less_equal_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::comparison_less_equal; }
+	[[nodiscard]] node_type get_node_type() const noexcept {
+		return node_type::comparison_less_equal;
+	}
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept
-	{ return "<="; }
+	[[nodiscard]] std::string_view get_operation_string() const noexcept {
+		return "<=";
+	}
 
 	/* OTHERS */
 

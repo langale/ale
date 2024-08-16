@@ -45,10 +45,10 @@ namespace nodes {
 /// Node containing the 'false' value.
 class false_node : public zero_ary_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	false_node() noexcept : zero_ary_node() { }
 	/// Default destructor.
-	virtual ~false_node() noexcept { }
+	virtual ~false_node() noexcept = default;
 
 	/* MODIFIERS */
 
@@ -56,10 +56,13 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept { return node_type::literal_false; }
+	[[nodiscard]] node_type get_node_type() const noexcept {
+		return node_type::literal_false;
+	}
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept
-	{ return {false}; }
+	[[nodiscard]] std::optional<std::any> evaluate() const noexcept {
+		return {false};
+	}
 
 	/* OTHERS */
 

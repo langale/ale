@@ -49,10 +49,10 @@ namespace nodes {
  */
 class zero_ary_node : public node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	zero_ary_node() noexcept : node(), empty{'0'} { }
 	/// Default destructor.
-	virtual ~zero_ary_node() noexcept { }
+	virtual ~zero_ary_node() noexcept = default;
 
 	/* GETTERS */
 

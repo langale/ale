@@ -57,18 +57,20 @@ namespace nodes {
  */
 class arithmetic_exponentiation_node : public arithmetic_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	arithmetic_exponentiation_node() noexcept : arithmetic_node() { }
 	/// Default destructor.
-	virtual ~arithmetic_exponentiation_node() noexcept { }
+	virtual ~arithmetic_exponentiation_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::arithmetic_exponentiation; }
+	[[nodiscard]] node_type get_node_type() const noexcept {
+		return node_type::arithmetic_exponentiation;
+	}
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept
-	{ return "^"; }
+	[[nodiscard]] std::string_view get_operation_string() const noexcept {
+		return "^";
+	}
 
 	/* OTHERS */
 

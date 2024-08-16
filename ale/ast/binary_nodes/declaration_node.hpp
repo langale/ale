@@ -48,10 +48,10 @@ namespace nodes {
  */
 class declaration_node : public binary_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	declaration_node() noexcept : binary_node() { }
 	/// Default destructor.
-	virtual ~declaration_node() noexcept { }
+	virtual ~declaration_node() noexcept = default;
 
 	/* SETTERS */
 
@@ -66,8 +66,9 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::declaration; }
+	[[nodiscard]] node_type get_node_type() const noexcept {
+		return node_type::declaration;
+	}
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 

@@ -41,17 +41,18 @@ namespace nodes {
 /// Unary '-'.
 class negative_node : public unary_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	negative_node() noexcept : unary_node() {}
 	/// Default destructor.
-	~negative_node() noexcept {}
+	virtual ~negative_node() noexcept = default;
 
 	/* GETTERS */
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
-	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::negative; }
+	[[nodiscard]] node_type get_node_type() const noexcept {
+		return node_type::negative;
+	}
 
 	/* OTHERS */
 

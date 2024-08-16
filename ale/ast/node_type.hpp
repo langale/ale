@@ -58,6 +58,8 @@ enum class node_type {
 	arithmetic_modulus,
 	/// Subscope modifier. Subtype of @ref ale::AST::nodes::n_ary_node.
 	subscope_modifier,
+	/// Variable group. Subtype of @ref ale::AST::nodes::n_ary_node.
+	comma_separated_group,
 
 	/// Equal comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
 	comparison_equal,
@@ -121,6 +123,9 @@ enum class node_type {
 	case node_type::comparison_greater_equal: return "comparison greater equal (>=)";
 	case node_type::comparison_greater_than: return "comparison greater than (>)";
 
+	case node_type::subscope_modifier: return "subscope modifier";
+	case node_type::comma_separated_group: return "comma separated group";
+
 	case node_type::if_else_statement: return "if statement";
 
 	case node_type::while_loop: return "while loop";
@@ -135,7 +140,6 @@ enum class node_type {
 	case node_type::literal_false: return "false (logical)";
 	case node_type::variable: return "var";
 	case node_type::literal: return "lit";
-	case node_type::subscope_modifier: return "subscope modifier";
 
 	case node_type::None: return "None";
 	}

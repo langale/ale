@@ -45,10 +45,10 @@ namespace nodes {
 /// Node containing a literal value.
 class literal_node : public zero_ary_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	literal_node() noexcept : zero_ary_node() { }
 	/// Default destructor.
-	virtual ~literal_node() noexcept { }
+	virtual ~literal_node() noexcept = default;
 
 	/* MODIFIERS */
 
@@ -64,10 +64,13 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept { return node_type::literal; }
+	[[nodiscard]] node_type get_node_type() const noexcept {
+		return node_type::literal;
+	}
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept
-	{ return m_value; }
+	[[nodiscard]] std::optional<std::any> evaluate() const noexcept {
+		return m_value;
+	}
 
 	/* OTHERS */
 

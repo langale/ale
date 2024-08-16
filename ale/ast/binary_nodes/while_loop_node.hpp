@@ -40,15 +40,16 @@ namespace nodes {
 
 class while_loop_node : public binary_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	while_loop_node() noexcept : binary_node() { }
 	/// Default destructor.
-	virtual ~while_loop_node() noexcept { }
+	virtual ~while_loop_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::while_loop; }
+	[[nodiscard]] node_type get_node_type() const noexcept {
+		return node_type::while_loop;
+	}
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 

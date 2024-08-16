@@ -57,9 +57,9 @@ namespace nodes {
 class node {
 public:
 	/// Default constructor.
-	node() noexcept { }
+	node() noexcept = default;
 	/// Default destructor.
-	virtual ~node() noexcept { }
+	virtual ~node() noexcept = default;
 
 	/// Deleted copy constructor.
 	node(node&) noexcept = delete;

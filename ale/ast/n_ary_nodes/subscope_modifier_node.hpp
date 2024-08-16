@@ -51,10 +51,10 @@ namespace nodes {
  */
 class subscope_modifier_node : public n_ary_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	subscope_modifier_node() noexcept : n_ary_node() { }
 	/// Default destructor.
-	virtual ~subscope_modifier_node() noexcept { }
+	virtual ~subscope_modifier_node() noexcept = default;
 
 	/* MODIFIERS */
 
@@ -64,21 +64,21 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::subscope_modifier; }
+	[[nodiscard]] node_type get_node_type() const noexcept {
+		return node_type::subscope_modifier;
+	}
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
-	[[nodiscard]]
-	std::vector<std::unique_ptr<node>>&& retrieve_children() noexcept
-	{ return std::move(m_children); }
-
 	/* OTHERS */
 
-	std::string_view get_operation_string() const noexcept { return "{..}"; }
+	std::string_view get_operation_string() const noexcept {
+		return "{..}";
+	}
 
-	void print_tree_id(stream& os) const noexcept
-	{ os << "Subscope modifier"; }
+	void print_tree_id(stream& os) const noexcept {
+		os << "Subscope modifier";
+	}
 
 private:
 	/// Pointer to the memory of the program this node is associated to.

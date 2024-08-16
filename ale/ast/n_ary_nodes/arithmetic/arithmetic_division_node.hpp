@@ -59,18 +59,20 @@ namespace nodes {
  */
 class arithmetic_division_node : public arithmetic_node {
 public:
-	/// Default constructor.
+	/// Constructor.
 	arithmetic_division_node() noexcept : arithmetic_node() { }
 	/// Default destructor.
-	virtual ~arithmetic_division_node() noexcept { }
+	virtual ~arithmetic_division_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
-	{ return node_type::arithmetic_division; }
+	[[nodiscard]] node_type get_node_type() const noexcept {
+		return node_type::arithmetic_division;
+	}
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept
-	{ return "/"; }
+	[[nodiscard]] std::string_view get_operation_string() const noexcept {
+		return "/";
+	}
 
 	/* OTHERS */
 
