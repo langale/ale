@@ -89,22 +89,60 @@ noexcept
 	std::unique_ptr<assignation> assign = std::make_unique<assignation>();
 	assign->link_memory(mem);
 
-	// retrieve the name of the variable being declared later
 	const std::size_t var_i = i;
+
+	++i;
+	UNEXPECTED_END_OF_INPUT("Unexpected end of program after identifier.");
+
+	// check that the next tokens are part of an assignation
+	if (tokens.get_token_type(i) != lexer::token_type::delimiter_comma and
+		tokens.get_token_type(i) != lexer::token_type::op_assignation
+	)
+	{
+		return result::null(start_i);
+	}
+
+	// retrieve the name of the variable being declared later
+	std::unique_ptr<variable> var;
+	var = AST::nodes::make_variable_node(std::move(tokens.get_token(var_i)));
+	var->link_memory(mem);
+
+	if (tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
+		std::unique_ptr<comma_separated_group> group = std::make_unique<comma_separated_group>();
+		group->push_node(std::move(var), true);
+
+		while (tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
+			++i;
+			UNEXPECTED_END_OF_INPUT("Unexpected end of program after comma delimiter.");
+
+			if (tokens.get_token_type(i) != lexer::token_type::identifier) {
+				error() << ERROR_LOCATION << '\n';
+				error() << "    Expected identifier. Found: "
+						<< lexer::token_type_to_string(tokens.get_token_type(i))
+						<< ".\n";
+				return result::null(start_i, true, true);
+			}
+
+			var = AST::nodes::make_variable_node(std::move(tokens.get_token(i)));
+			var->link_memory(mem);
+			group->push_node(std::move(var), true);
+
+			++i;
+			UNEXPECTED_END_OF_INPUT("Unexpected end of program after identifier.");
+		}
+
+		assign->set_left_child(std::move(group));
+	}
+	else {
+		assign->set_left_child(std::move(var));
+	}
 
 	// Ensure that next comes an '=' operator. If it does not contain an '='
 	// operator, this may not be an assignation. Returning an error state is
 	// not Ok here.
-	++i;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program after identifier.");
-
 	if (tokens.get_token_type(i) != lexer::token_type::op_assignation) {
 		return result::null(start_i);
 	}
-
-	std::unique_ptr<variable> var;
-	var = AST::nodes::make_variable_node(std::move(tokens.get_token(var_i)));
-	var->link_memory(mem);
 
 	++i;
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program after assignation operator.");
