@@ -306,7 +306,7 @@ noexcept
 	};
 }
 
-result assignation_declaration
+result parse_assignation_declaration
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept
 {

@@ -48,6 +48,13 @@ struct variable_value {
 	bool is_constant;
 };
 
+/**
+ * @brief Subscope class.
+ *
+ * This implements a simple association of variable names (std::string) to their
+ * value (@ref ale::memory::variable_value). Variables can be constant or
+ * mutable.
+ */
 class subscope {
 public:
 	/* MODIFIERS */

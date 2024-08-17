@@ -57,7 +57,7 @@ typedef AST::nodes::while_loop_node while_loop;
 		return result::null(start_i, true, true);	\
 	}
 
-result while_loop_statement
+result parse_while_loop_statement
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept
 {

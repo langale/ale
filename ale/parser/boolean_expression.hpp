@@ -53,7 +53,7 @@ bool3 : bool4 ( "!="^ bool4)?
 bool4 : "not"^ bool1 |
 		expr1 ( "=="^|"<="^|"<"^|">"^|">="^ expr1 )*
 @endverbatim
- * where 'expr1' is an @ref ale::parser::arithmetic_expression.
+ * where 'expr1' is an @ref ale::parser::parse_arithmetic_expression.
  *
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.

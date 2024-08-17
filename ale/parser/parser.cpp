@@ -101,7 +101,7 @@ noexcept
 	}
 
 	{
-	result res = assignation_declaration(tokens, i, mem);
+	result res = parse_assignation_declaration(tokens, i, mem);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong while parsing a variable declaration/assignation.\n";
@@ -153,7 +153,7 @@ noexcept
 	}
 
 	{
-	result res = if_else_statement(tokens, i, mem);
+	result res = parse_if_else_statement(tokens, i, mem);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong while parsing an if-else statement.\n";
@@ -173,7 +173,7 @@ noexcept
 	}
 
 	{
-	result res = while_loop_statement(tokens, i, mem);
+	result res = parse_while_loop_statement(tokens, i, mem);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong while parsing a while loop.\n";

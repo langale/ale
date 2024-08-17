@@ -74,10 +74,10 @@ enum class node_type {
 	/// Greater than (>) comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
 	comparison_greater_than,
 
-	/// If-else statement. Subtype of @ref ale::AST::nodes::ternary_ary_node.
+	/// If-else statement. Subtype of @ref ale::AST::nodes::ternary_node.
 	if_else_statement,
 
-	/// While loop. Subtype of @ref ale::AST::nodes::binary_ary_node.
+	/// While loop. Subtype of @ref ale::AST::nodes::binary_node.
 	while_loop,
 	/// Assignation node. Subtype of @ref ale::AST::nodes::binary_node.
 	assignation,

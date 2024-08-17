@@ -38,6 +38,11 @@ namespace ale {
 namespace AST {
 namespace nodes {
 
+/**
+ * @brief While loop node.
+ *
+ * This node implements the tree structure of a while loop statement.
+ */
 class while_loop_node : public binary_node {
 public:
 	/// Constructor.

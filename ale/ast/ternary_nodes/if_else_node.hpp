@@ -38,6 +38,11 @@ namespace ale {
 namespace AST {
 namespace nodes {
 
+/**
+ * @brief If-else statement.
+ *
+ * This node implements the tree structure of an if-else statement.
+ */
 class if_else_node : public ternary_node {
 public:
 	/// Constructor.

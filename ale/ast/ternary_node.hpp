@@ -41,7 +41,11 @@ namespace ale {
 namespace AST {
 namespace nodes {
 
-/// Node with many children.
+/**
+ * @brief Ternary node
+ *
+ * A node with only three children.
+ */
 class ternary_node : public node {
 public:
 	/// Constructor.

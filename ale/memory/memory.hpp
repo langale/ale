@@ -47,7 +47,7 @@ namespace memory {
  * @brief The memory class
  *
  * This class holds all the variables declared in the program, organized in
- * scopes (@ref ale::memory::scope) and subscopes (@ref ale::memory::subscopes).
+ * scopes (@ref ale::memory::scope) and subscopes (@ref ale::memory::subscope).
  */
 class memory {
 public:

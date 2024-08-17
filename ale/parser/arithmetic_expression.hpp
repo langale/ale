@@ -60,7 +60,7 @@ expr4 : ("-"^|"+"^|"not"^)? expr4 |
 NUM : (integer or decimal number)
 VAR : an alphanumeric identifier
 @endverbatim
- * where 'bool1' is a @ref ale::parser::boolean_expression.
+ * where 'bool1' is a @ref ale::parser::parse_boolean_expression.
  *
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.

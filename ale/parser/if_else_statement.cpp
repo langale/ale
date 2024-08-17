@@ -62,7 +62,7 @@ typedef AST::nodes::if_else_node if_else;
 		return result::null(start_i, true, true);	\
 	}
 
-result if_else_statement
+result parse_if_else_statement
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept
 {
@@ -188,7 +188,7 @@ noexcept
 			++i;
 		}
 		else if (tokens.get_token_type(i) == lexer::token_type::keyword_if) {
-			result second_body = if_else_statement(tokens, i, mem);
+			result second_body = parse_if_else_statement(tokens, i, mem);
 			if (second_body.error) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Something went wrong.\n";
