@@ -121,6 +121,8 @@ enum class token_type {
 	delimiter_semicolon,
 	/// @verbatim , @endverbatim
 	delimiter_comma,
+	/// @verbatim ... @endverbatim
+	sequence_dotdotdot,
 };
 
 inline std::string_view token_type_to_string(const token_type& t) noexcept {
@@ -159,6 +161,7 @@ inline std::string_view token_type_to_string(const token_type& t) noexcept {
 	case token_type::keyword_while: return "loop (while)";
 	case token_type::delimiter_semicolon: return "delimiter ;";
 	case token_type::delimiter_comma: return "delimiter ,";
+	case token_type::sequence_dotdotdot: return "sequence (...)";
 	}
 	return "Error: unhandled token type";
 }
