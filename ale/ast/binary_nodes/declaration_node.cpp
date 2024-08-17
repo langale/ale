@@ -72,19 +72,19 @@ std::optional<std::any> declaration_node::evaluate() const noexcept {
 			return {{}};
 		}
 
-		std::optional<std::any> value = m_right->evaluate();
+		const std::optional<std::any> value = m_right->evaluate();
 		if (not value.has_value()) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Evaluation of node failed.\n";
 			return {};
 		}
 
-		std::optional<std::any> copy = value;
+		std::any copy = *value;
 		if (m_is_constant) {
-			m_memory->declare_constant_variable(std::move(var_name), std::move(*copy));
+			m_memory->declare_constant_variable(std::move(var_name), std::move(copy));
 		}
 		else {
-			m_memory->declare_variable(std::move(var_name), std::move(*copy));
+			m_memory->declare_variable(std::move(var_name), std::move(copy));
 		}
 		return value;
 	}
@@ -117,7 +117,7 @@ std::optional<std::any> declaration_node::evaluate() const noexcept {
 			return {{}};
 		}
 
-		std::optional<std::any> value = m_right->evaluate();
+		const std::optional<std::any> value = m_right->evaluate();
 		if (not value.has_value()) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Evaluation of node failed.\n";
@@ -125,16 +125,16 @@ std::optional<std::any> declaration_node::evaluate() const noexcept {
 		}
 
 		for (std::string& var_name : variable_names) {
-			std::optional<std::any> copy = value;
+			std::any copy = *value;
 			if (m_is_constant) {
-				m_memory->declare_constant_variable(std::move(var_name), std::move(*copy));
+				m_memory->declare_constant_variable(std::move(var_name), std::move(copy));
 			}
 			else {
-				m_memory->declare_variable(std::move(var_name), std::move(*copy));
+				m_memory->declare_variable(std::move(var_name), std::move(copy));
 			}
 		}
 
-		return std::move(*value);
+		return value;
 	}
 
 	error() << ERROR_LOCATION << '\n';
