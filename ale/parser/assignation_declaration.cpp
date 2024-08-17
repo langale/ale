@@ -67,11 +67,11 @@ typedef AST::nodes::variable_node variable;
 /* -------------------------------------------------------------------------- */
 
 #define UNEXPECTED_END_OF_INPUT(msg)				\
-	if (i == tokens.get_num_tokens()) {				\
+if (i == tokens.get_num_tokens()) {				\
 		error() << ERROR_LOCATION << '\n';			\
 		error() << "    " << msg << '\n';			\
 		return result::null(start_i, true, true);	\
-	}
+}
 
 result parse_assignation
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
@@ -96,18 +96,19 @@ noexcept
 	// operator, this may not be an assignation. Returning an error state is
 	// not Ok here.
 	++i;
+	UNEXPECTED_END_OF_INPUT("Unexpected end of program after identifier.");
+
 	if (tokens.get_token_type(i) != lexer::token_type::op_assignation) {
 		return result::null(start_i);
 	}
 
-	{
-	std::unique_ptr<variable> var =
-		AST::nodes::make_variable_node(std::move(tokens.get_token(var_i)));
+	std::unique_ptr<variable> var;
+	var = AST::nodes::make_variable_node(std::move(tokens.get_token(var_i)));
 	var->link_memory(mem);
-	assign->set_left_child(std::move(var));
-	}
 
 	++i;
+	UNEXPECTED_END_OF_INPUT("Unexpected end of program after assignation operator.");
+
 	result value_to_assign = parse_boolean_expression(tokens, i, mem);
 	if (value_to_assign.error) {
 		error() << ERROR_LOCATION << '\n';
@@ -275,33 +276,33 @@ noexcept
 	const std::size_t start_i = i;
 
 	{
-	auto res = parse_declaration(tokens, i, mem);
-	if (res.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::null(start_i, res.match, true);
-	}
-	if (res.match) {
+		auto res = parse_declaration(tokens, i, mem);
+		if (res.error) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Something went wrong.\n";
+			return result::null(start_i, res.match, true);
+		}
+		if (res.match) {
 #if defined DEBUG
-		assert(res.node != nullptr);
+			assert(res.node != nullptr);
 #endif
-		return res;
-	}
+			return res;
+		}
 	}
 
 	{
-	auto res = parse_assignation(tokens, i, mem);
-	if (res.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::null(start_i, res.match, true);
-	}
-	if (res.match) {
+		auto res = parse_assignation(tokens, i, mem);
+		if (res.error) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Something went wrong.\n";
+			return result::null(start_i, res.match, true);
+		}
+		if (res.match) {
 #if defined DEBUG
-		assert(res.node != nullptr);
+			assert(res.node != nullptr);
 #endif
-		return res;
-	}
+			return res;
+		}
 	}
 
 	return result::null(i);
