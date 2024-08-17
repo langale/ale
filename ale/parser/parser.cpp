@@ -97,7 +97,7 @@ noexcept
 
 	// ignore semicolons
 	if (tokens.get_token_type(i) == lexer::token_type::delimiter_semicolon) {
-		return result::null(i + 1);
+		return result::null(i + 1, true);
 	}
 
 	{
