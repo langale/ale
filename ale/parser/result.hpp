@@ -55,7 +55,7 @@ struct result {
 
 	/// make a result that does not contain an error
 	[[nodiscard]]
-	static result null(
+	static result make_null(
 		std::size_t i = 0,
 		bool m = false,
 		bool e = false,
@@ -68,6 +68,19 @@ struct result {
 			.next = i,
 			.match = m,
 			.error = e,
+			.is_parenthesized = p
+		};
+	}
+
+	/// make a result that does not contain an error
+	[[nodiscard]]
+	static result make_error(std::size_t i = 0, bool p = false) noexcept
+	{
+		return {
+			.node = nullptr,
+			.next = i,
+			.match = true,
+			.error = true,
 			.is_parenthesized = p
 		};
 	}

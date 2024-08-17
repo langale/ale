@@ -66,23 +66,23 @@ typedef AST::nodes::variable_node variable;
 
 /* -------------------------------------------------------------------------- */
 
-#define UNEXPECTED_END_OF_INPUT(msg)				\
-if (i == tokens.get_num_tokens()) {				\
-		error() << ERROR_LOCATION << '\n';			\
-		error() << "    " << msg << '\n';			\
-		return result::null(start_i, true, true);	\
-}
+#define UNEXPECTED_END_OF_INPUT(msg)			\
+	if (i == tokens.get_num_tokens()) {			\
+		error() << ERROR_LOCATION << '\n';		\
+		error() << "    " << msg << '\n';		\
+		return result::make_error(start_i);		\
+	}
 
 result parse_assignation
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::null(i); }
+	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
 
 	// first, ensure we found an identifier.
 	if (tokens.get_token_type(i) != lexer::token_type::identifier) {
-		return result::null(start_i);
+		return result::make_null(start_i);
 	}
 
 	// construct the node now
@@ -99,7 +99,7 @@ noexcept
 		tokens.get_token_type(i) != lexer::token_type::op_assignation
 	)
 	{
-		return result::null(start_i);
+		return result::make_null(start_i);
 	}
 
 	// retrieve the name of the variable being declared later
@@ -120,7 +120,7 @@ noexcept
 				error() << "    Expected identifier. Found: "
 						<< lexer::token_type_to_string(tokens.get_token_type(i))
 						<< ".\n";
-				return result::null(start_i, true, true);
+				return result::make_error(start_i);
 			}
 
 			var = AST::nodes::make_variable_node(std::move(tokens.get_token(i)));
@@ -141,7 +141,7 @@ noexcept
 	// operator, this may not be an assignation. Returning an error state is
 	// not Ok here.
 	if (tokens.get_token_type(i) != lexer::token_type::op_assignation) {
-		return result::null(start_i);
+		return result::make_null(start_i);
 	}
 
 	++i;
@@ -151,12 +151,12 @@ noexcept
 	if (value_to_assign.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
-		return result::null(start_i, value_to_assign.match, true);
+		return result::make_null(start_i, value_to_assign.match, true);
 	}
 	if (not value_to_assign.match) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    A Boolean expression could not be matched after operator '='.\n";
-		return result::null(start_i, true, true);
+		return result::make_error(start_i);
 	}
 
 #if defined DEBUG
@@ -179,7 +179,7 @@ result parse_declaration
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::null(i); }
+	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
 
 	const bool is_declaration =
@@ -195,7 +195,7 @@ noexcept
 		tokens.get_token_type(i) == lexer::token_type::keyword_const;
 
 	// this is not a declaration of a variable
-	if (not is_declaration) { return result::null(start_i); }
+	if (not is_declaration) { return result::make_null(start_i); }
 
 	// construct the node now
 	std::unique_ptr<declaration> decl = std::make_unique<declaration>();
@@ -211,7 +211,7 @@ noexcept
 		error() << "    Expected identifier. Found: "
 				<< lexer::token_type_to_string(tokens.get_token_type(i))
 				<< ".\n";
-		return result::null(start_i, true, true);
+		return result::make_error(start_i);
 	}
 
 	std::unique_ptr<variable> var;
@@ -234,7 +234,7 @@ noexcept
 				error() << "    Expected identifier. Found: "
 						<< lexer::token_type_to_string(tokens.get_token_type(i))
 						<< ".\n";
-				return result::null(start_i, true, true);
+				return result::make_error(start_i);
 			}
 
 			var = AST::nodes::make_variable_node(std::move(tokens.get_token(i)));
@@ -257,7 +257,7 @@ noexcept
 		if (tokens.get_token_type(i) == lexer::token_type::op_assignation) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Declaration 'declare' should not contain a '=' operator.\n";
-			return result::null(start_i, true, true);
+			return result::make_error(start_i);
 		}
 
 		return {
@@ -277,7 +277,7 @@ noexcept
 		error() << "    Found, instead, a: "
 				<< lexer::token_type_to_string(tokens.get_token_type(i))
 				<< ".\n";
-		return result::null(start_i, true, true);
+		return result::make_error(start_i);
 	}
 
 	++i;
@@ -285,12 +285,12 @@ noexcept
 	if (value_to_assign.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
-		return result::null(start_i, value_to_assign.match, true);
+		return result::make_null(start_i, value_to_assign.match, true);
 	}
 	if (not value_to_assign.match) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    A Boolean expression could not be matched after operator '='.\n";
-		return result::null(start_i, true, true);
+		return result::make_error(start_i);
 	}
 
 #if defined DEBUG
@@ -313,7 +313,7 @@ result parse_assignation_declaration
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()){ return result::null(i); }
+	if (i == tokens.get_num_tokens()){ return result::make_null(i); }
 	const std::size_t start_i = i;
 
 	{
@@ -321,7 +321,7 @@ noexcept
 		if (res.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
-			return result::null(start_i, res.match, true);
+			return result::make_null(start_i, res.match, true);
 		}
 		if (res.match) {
 #if defined DEBUG
@@ -336,7 +336,7 @@ noexcept
 		if (res.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
-			return result::null(start_i, res.match, true);
+			return result::make_null(start_i, res.match, true);
 		}
 		if (res.match) {
 #if defined DEBUG
@@ -346,7 +346,7 @@ noexcept
 		}
 	}
 
-	return result::null(i);
+	return result::make_null(i);
 }
 
 } // -- namespace parser

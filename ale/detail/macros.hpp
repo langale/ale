@@ -37,12 +37,6 @@
 namespace ale {
 namespace detail {
 
-#define UNIMPLEMENTED								\
-	error()											\
-		<< "Error ("								\
-		<< __PRETTY_FUNCTION__ << '/' << __LINE__	\
-		<< ") : Unimplemented\n"
-
 template <typename T>
 [[nodiscard]] double to_double(const T& x) noexcept
 { return static_cast<double>(x); }

@@ -60,12 +60,12 @@ result parse_elements
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::null(i); }
+	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
 
 	// ignore semicolons
 	if (tokens.get_token_type(i) == lexer::token_type::delimiter_semicolon) {
-		return result::null(i + 1, true);
+		return result::make_null(i + 1, true);
 	}
 
 	if (tokens.get_token_type(i) == lexer::token_type::curly_bracket_left) {
@@ -75,19 +75,19 @@ noexcept
 		if (prog.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
-			return result::null(start_i, prog.match, true);
+			return result::make_null(start_i, prog.match, true);
 		}
 		if (not prog.match) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    We required another program in Ale within the block.\n";
-			return result::null(start_i, true, true);
+			return result::make_error(start_i);
 		}
 
 		i = prog.next;
 		if (tokens.get_token_type(i) != lexer::token_type::curly_bracket_right) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Unmatched left curly bracket '{'.\n";
-			return result::null(start_i, true, true);
+			return result::make_error(start_i);
 		}
 
 		++i;
@@ -105,7 +105,7 @@ noexcept
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong while parsing a variable declaration/assignation.\n";
-		return result::null(start_i, res.match, true);
+		return result::make_null(start_i, res.match, true);
 	}
 	if (res.match) {
 
@@ -113,7 +113,7 @@ noexcept
 		if (tokens.get_token_type(i) != lexer::token_type::delimiter_semicolon) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Assignation/Declaration is not terminated with a ';'.\n";
-			return result::null(i + 1, true, true);
+			return result::make_error(start_i);
 		}
 
 		return {
@@ -131,7 +131,7 @@ noexcept
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong while parsing a boolean expression.\n";
-		return result::null(start_i, res.match, true);
+		return result::make_null(start_i, res.match, true);
 	}
 	if (res.match) {
 
@@ -139,7 +139,7 @@ noexcept
 		if (tokens.get_token_type(i) != lexer::token_type::delimiter_semicolon) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Boolean expression not terminated with a ';'.\n";
-			return result::null(i + 1, true, true);
+			return result::make_error(start_i);
 		}
 
 		return {
@@ -157,7 +157,7 @@ noexcept
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong while parsing an if-else statement.\n";
-		return result::null(start_i, res.match, true);
+		return result::make_null(start_i, res.match, true);
 	}
 	if (res.match) {
 
@@ -177,7 +177,7 @@ noexcept
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong while parsing a while loop.\n";
-		return result::null(start_i, res.match, true);
+		return result::make_null(start_i, res.match, true);
 	}
 	if (res.match) {
 
@@ -192,14 +192,14 @@ noexcept
 	}
 	}
 
-	return result::null(start_i);
+	return result::make_null(start_i);
 }
 
 result parse_program
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::null(i); }
+	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
 
 	std::unique_ptr<subscope_modifier> n = std::make_unique<subscope_modifier>();
@@ -209,7 +209,7 @@ noexcept
 		result res = parse_elements(tokens, i, mem);
 
 		if (res.error) {
-			return result::null(start_i, matched, true);
+			return result::make_null(start_i, matched, true);
 		}
 		if (not res.match) {
 			break;
