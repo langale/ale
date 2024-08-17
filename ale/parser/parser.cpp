@@ -63,6 +63,11 @@ noexcept
 	if (i == tokens.get_num_tokens()) { return result::null(i); }
 	const std::size_t start_i = i;
 
+	// ignore semicolons
+	if (tokens.get_token_type(i) == lexer::token_type::delimiter_semicolon) {
+		return result::null(i + 1, true);
+	}
+
 	if (tokens.get_token_type(i) == lexer::token_type::curly_bracket_left) {
 		++i;
 
@@ -93,11 +98,6 @@ noexcept
 			.error = false,
 			.is_parenthesized = false
 		};
-	}
-
-	// ignore semicolons
-	if (tokens.get_token_type(i) == lexer::token_type::delimiter_semicolon) {
-		return result::null(i + 1, true);
 	}
 
 	{
