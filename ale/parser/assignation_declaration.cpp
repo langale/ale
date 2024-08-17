@@ -66,11 +66,11 @@ typedef AST::nodes::variable_node variable;
 
 /* -------------------------------------------------------------------------- */
 
-#define UNEXPECTED_END_OF_INPUT(msg)			\
-	if (i == tokens.get_num_tokens()) {			\
-		error() << ERROR_LOCATION << '\n';		\
-		error() << "    " << msg << '\n';		\
-		return result::make_error(start_i);		\
+#define UNEXPECTED_END_OF_INPUT(msg)				\
+	if (i == tokens.get_num_tokens()) {				\
+		error() << ERROR_LOCATION << '\n';			\
+		error() << "    " << msg << '\n';			\
+		return result::make_match_error(start_i);	\
 	}
 
 result parse_assignation
@@ -120,7 +120,7 @@ noexcept
 				error() << "    Expected identifier. Found: "
 						<< lexer::token_type_to_string(tokens.get_token_type(i))
 						<< ".\n";
-				return result::make_error(start_i);
+				return result::make_match_error(start_i);
 			}
 
 			var = AST::nodes::make_variable_node(std::move(tokens.get_token(i)));
@@ -156,7 +156,7 @@ noexcept
 	if (not value_to_assign.match) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    A Boolean expression could not be matched after operator '='.\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 #if defined DEBUG
@@ -211,7 +211,7 @@ noexcept
 		error() << "    Expected identifier. Found: "
 				<< lexer::token_type_to_string(tokens.get_token_type(i))
 				<< ".\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	std::unique_ptr<variable> var;
@@ -234,7 +234,7 @@ noexcept
 				error() << "    Expected identifier. Found: "
 						<< lexer::token_type_to_string(tokens.get_token_type(i))
 						<< ".\n";
-				return result::make_error(start_i);
+				return result::make_match_error(start_i);
 			}
 
 			var = AST::nodes::make_variable_node(std::move(tokens.get_token(i)));
@@ -257,7 +257,7 @@ noexcept
 		if (tokens.get_token_type(i) == lexer::token_type::op_assignation) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Declaration 'declare' should not contain a '=' operator.\n";
-			return result::make_error(start_i);
+			return result::make_match_error(start_i);
 		}
 
 		return {
@@ -277,7 +277,7 @@ noexcept
 		error() << "    Found, instead, a: "
 				<< lexer::token_type_to_string(tokens.get_token_type(i))
 				<< ".\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	++i;
@@ -290,7 +290,7 @@ noexcept
 	if (not value_to_assign.match) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    A Boolean expression could not be matched after operator '='.\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 #if defined DEBUG

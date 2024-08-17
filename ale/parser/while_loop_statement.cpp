@@ -50,11 +50,11 @@ typedef AST::nodes::while_loop_node while_loop;
 
 /* -------------------------------------------------------------------------- */
 
-#define UNEXPECTED_END_OF_INPUT(msg)			\
-	if (i == tokens.get_num_tokens()) {			\
-		error() << ERROR_LOCATION << '\n';		\
-		error() << "    " << msg << '\n';		\
-		return result::make_error(start_i);		\
+#define UNEXPECTED_END_OF_INPUT(msg)				\
+	if (i == tokens.get_num_tokens()) {				\
+		error() << ERROR_LOCATION << '\n';			\
+		error() << "    " << msg << '\n';			\
+		return result::make_match_error(start_i);	\
 	}
 
 result parse_while_loop_statement
@@ -74,7 +74,7 @@ noexcept
 	if (tokens.get_token_type(i) != lexer::token_type::parenthesis_left) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected '(' at while statement\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	++i;
@@ -84,12 +84,12 @@ noexcept
 	if (not condition.match) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected Boolean expression.\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 	if (condition.node == nullptr) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    A Boolean expression was matched but the node is not valid.\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	i = condition.next;
@@ -98,7 +98,7 @@ noexcept
 	if (tokens.get_token_type(i) != lexer::token_type::parenthesis_right) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected ')' at while statement\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	++i;
@@ -107,7 +107,7 @@ noexcept
 	if (tokens.get_token_type(i) != lexer::token_type::curly_bracket_left) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected '{' at while statement\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	++i;
@@ -120,7 +120,7 @@ noexcept
 	if (not first_body.match) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    We required another program in Ale within the block.\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	i = first_body.next;
@@ -130,7 +130,7 @@ noexcept
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Unmatched left curly bracket '{'.\n";
 		error() << "    Found '" << lexer::token_type_to_string(tokens.get_token_type(i)) << "' instead.\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	std::unique_ptr<while_loop> n = std::make_unique<while_loop>();

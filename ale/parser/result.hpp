@@ -74,7 +74,7 @@ struct result {
 
 	/// make a result that does not contain an error
 	[[nodiscard]]
-	static result make_error(std::size_t i = 0, bool p = false) noexcept
+	static result make_match_error(std::size_t i = 0, bool p = false) noexcept
 	{
 		return {
 			.node = nullptr,

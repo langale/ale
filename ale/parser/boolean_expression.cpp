@@ -122,7 +122,7 @@ noexcept
 				<< "-th operator '"
 				<< token_type_to_string(tokens.get_token_type(i))
 				<< "'.\n";
-			return result::make_error(start_i);
+			return result::make_match_error(start_i);
 		}
 
 		i = res_right.next;
@@ -210,7 +210,7 @@ noexcept
 				<< "-th operator '"
 				<< token_type_to_string(tokens.get_token_type(i))
 				<< "'.\n";
-			return result::make_error(start_i);
+			return result::make_match_error(start_i);
 		}
 
 		i = res_right.next;
@@ -285,7 +285,7 @@ noexcept
 				<< "-th operator '"
 				<< token_type_to_string(tokens.get_token_type(i))
 				<< "'.\n";
-			return result::make_error(start_i);
+			return result::make_match_error(start_i);
 		}
 
 		i = res_right.next;
@@ -360,7 +360,7 @@ noexcept
 				<< "-th operator '"
 				<< token_type_to_string(tokens.get_token_type(i))
 				<< "'.\n";
-			return result::make_error(start_i);
+			return result::make_match_error(start_i);
 		}
 
 		i = res_right.next;

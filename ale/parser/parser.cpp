@@ -80,14 +80,14 @@ noexcept
 		if (not prog.match) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    We required another program in Ale within the block.\n";
-			return result::make_error(start_i);
+			return result::make_match_error(start_i);
 		}
 
 		i = prog.next;
 		if (tokens.get_token_type(i) != lexer::token_type::curly_bracket_right) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Unmatched left curly bracket '{'.\n";
-			return result::make_error(start_i);
+			return result::make_match_error(start_i);
 		}
 
 		++i;
@@ -113,7 +113,7 @@ noexcept
 		if (tokens.get_token_type(i) != lexer::token_type::delimiter_semicolon) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Assignation/Declaration is not terminated with a ';'.\n";
-			return result::make_error(start_i);
+			return result::make_match_error(start_i);
 		}
 
 		return {
@@ -139,7 +139,7 @@ noexcept
 		if (tokens.get_token_type(i) != lexer::token_type::delimiter_semicolon) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Boolean expression not terminated with a ';'.\n";
-			return result::make_error(start_i);
+			return result::make_match_error(start_i);
 		}
 
 		return {

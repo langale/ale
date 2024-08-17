@@ -55,11 +55,11 @@ typedef AST::nodes::if_else_node if_else;
 
 /* -------------------------------------------------------------------------- */
 
-#define UNEXPECTED_END_OF_INPUT(msg)			\
-	if (i == tokens.get_num_tokens()) {			\
-		error() << ERROR_LOCATION << '\n';		\
-		error() << "    " << msg << '\n';		\
-		return result::make_error(start_i);		\
+#define UNEXPECTED_END_OF_INPUT(msg)				\
+	if (i == tokens.get_num_tokens()) {				\
+		error() << ERROR_LOCATION << '\n';			\
+		error() << "    " << msg << '\n';			\
+		return result::make_match_error(start_i);	\
 	}
 
 result parse_if_else_statement
@@ -79,7 +79,7 @@ noexcept
 	if (tokens.get_token_type(i) != lexer::token_type::parenthesis_left) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected '(' at if statement\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	++i;
@@ -94,7 +94,7 @@ noexcept
 	if (condition.node == nullptr) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    A Boolean expression was matched but the node is not valid.\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	i = condition.next;
@@ -103,7 +103,7 @@ noexcept
 	if (tokens.get_token_type(i) != lexer::token_type::parenthesis_right) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected ')' at if statement\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	++i;
@@ -112,7 +112,7 @@ noexcept
 	if (tokens.get_token_type(i) != lexer::token_type::curly_bracket_left) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected '{' at if statement\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	++i;
@@ -125,7 +125,7 @@ noexcept
 	if (not first_body.match) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    We required another program in Ale within the block.\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	i = first_body.next;
@@ -135,7 +135,7 @@ noexcept
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Unmatched left curly bracket '{'.\n";
 		error() << "    Found '" << lexer::token_type_to_string(tokens.get_token_type(i)) << "' instead.\n";
-		return result::make_error(start_i);
+		return result::make_match_error(start_i);
 	}
 
 	++i;
@@ -172,7 +172,7 @@ noexcept
 			if (not second_body.match) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Another program in Ale is required within the block.\n";
-				return result::make_error(start_i);
+				return result::make_match_error(start_i);
 			}
 			conditional_if_else->set_third_child(std::move(second_body.node));
 
@@ -182,7 +182,7 @@ noexcept
 			if (tokens.get_token_type(i) != lexer::token_type::curly_bracket_right) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Unmatched left curly bracket '{'.\n";
-				return result::make_error(start_i);
+				return result::make_match_error(start_i);
 			}
 
 			++i;
@@ -197,7 +197,7 @@ noexcept
 			if (not second_body.match) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Another program in Ale is required within the block.\n";
-				return result::make_error(start_i);
+				return result::make_match_error(start_i);
 			}
 			conditional_if_else->set_third_child(std::move(second_body.node));
 			i = second_body.next;
@@ -205,7 +205,7 @@ noexcept
 		else {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Expected either 'if' or '{' after 'else'.\n";
-			return result::make_error(start_i);
+			return result::make_match_error(start_i);
 		}
 	}
 
