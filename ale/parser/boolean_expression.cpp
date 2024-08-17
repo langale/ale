@@ -56,7 +56,7 @@
 namespace ale {
 namespace parser {
 
-[[nodiscard]] result boolean_expression_1
+[[nodiscard]] result parse_boolean_expression_1
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept;
 
@@ -76,7 +76,7 @@ typedef AST::nodes::comparison_less_than_node less_than;
 
 /* -------------------------------------------------------------------------- */
 
-result boolean_expression_4
+result parse_boolean_expression_4
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept
 {
@@ -151,13 +151,12 @@ noexcept
 		if (parent == nullptr) {
 			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
 			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
-			parent = std::move(op);
 		}
 		else {
 			op->push_node(std::move(parent), false);
 			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
-			parent = std::move(op);
 		}
+		parent = std::move(op);
 	}
 
 	return {
@@ -169,14 +168,14 @@ noexcept
 	};
 }
 
-result boolean_expression_3
+result parse_boolean_expression_3
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::null(i); }
 	const std::size_t start_i = i;
 
-	result res_left = boolean_expression_4(tokens, i, mem);
+	result res_left = parse_boolean_expression_4(tokens, i, mem);
 	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -197,7 +196,7 @@ noexcept
 		const std::size_t op_i = i;
 
 		++i;
-		result res_right = boolean_expression_4(tokens, i, mem);
+		result res_right = parse_boolean_expression_4(tokens, i, mem);
 		if (res_right.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -228,13 +227,12 @@ noexcept
 		if (parent == nullptr) {
 			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
 			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
-			parent = std::move(op);
 		}
 		else {
 			op->push_node(std::move(parent), false);
 			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
-			parent = std::move(op);
 		}
+		parent = std::move(op);
 	}
 
 	return {
@@ -246,14 +244,14 @@ noexcept
 	};
 }
 
-result boolean_expression_2
+result parse_boolean_expression_2
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::null(i); }
 	const std::size_t start_i = i;
 
-	result res_left = boolean_expression_3(tokens, i, mem);
+	result res_left = parse_boolean_expression_3(tokens, i, mem);
 	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -273,7 +271,7 @@ noexcept
 		const std::size_t op_i = i;
 
 		++i;
-		result res_right = boolean_expression_3(tokens, i, mem);
+		result res_right = parse_boolean_expression_3(tokens, i, mem);
 		if (res_right.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -304,13 +302,12 @@ noexcept
 		if (parent == nullptr) {
 			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
 			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
-			parent = std::move(op);
 		}
 		else {
 			op->push_node(std::move(parent), false);
 			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
-			parent = std::move(op);
 		}
+		parent = std::move(op);
 	}
 
 	return {
@@ -322,14 +319,14 @@ noexcept
 	};
 }
 
-result boolean_expression_1
+result parse_boolean_expression_1
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::null(i); }
 	const std::size_t start_i = i;
 
-	result res_left = boolean_expression_2(tokens, i, mem);
+	result res_left = parse_boolean_expression_2(tokens, i, mem);
 	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -349,7 +346,7 @@ noexcept
 		const std::size_t op_i = i;
 
 		++i;
-		result res_right = boolean_expression_2(tokens, i, mem);
+		result res_right = parse_boolean_expression_2(tokens, i, mem);
 		if (res_right.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -380,13 +377,12 @@ noexcept
 		if (parent == nullptr) {
 			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
 			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
-			parent = std::move(op);
 		}
 		else {
 			op->push_node(std::move(parent), false);
 			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
-			parent = std::move(op);
 		}
+		parent = std::move(op);
 	}
 
 	return {
@@ -402,7 +398,7 @@ result parse_boolean_expression
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept
 {
-	return boolean_expression_1(tokens, i, mem);
+	return parse_boolean_expression_1(tokens, i, mem);
 }
 
 } // -- namespace parser
