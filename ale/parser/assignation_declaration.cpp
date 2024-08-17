@@ -274,6 +274,9 @@ noexcept
 	if (tokens.get_token_type(i) != lexer::token_type::op_assignation) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Declaration does not contain a '=' operator.\n";
+		error() << "    Found, instead, a: "
+				<< lexer::token_type_to_string(tokens.get_token_type(i))
+				<< ".\n";
 		return result::null(start_i, true, true);
 	}
 
