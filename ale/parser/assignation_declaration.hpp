@@ -48,19 +48,22 @@ namespace parser {
  * Grammar (ANTLR format):
 @verbatim
 ASSIGNATION :
-	('let'|'const') VAR (',' VAR)* '=' bool1 |
-	'declare' VAR (',' VAR)*
+	('let'|'const') VARIABLE_LIST '=' bool1 |
+	'declare' VARIABLE_LIST
 
-VAR : an alphanumeric identifier
+VARIABLE_LIST : VARIABLE_TERM (',' VARIABLE_TERM)*
+VARIABLE_TERM : SUBSCRIPTED_VARIABLE (',' '...' ',' SUBSCRIPTED_VARIABLE)?
 @endverbatim
- * where 'bool1' is a @ref ale::parser::parse_boolean_expression.
+ * where
+ * - 'bool1' is a @ref ale::parser::parse_boolean_expression,
+ * - SUBSCRIPTED_VARIABLE is a @ref ale::parser::parse_subscripted_variable.
  *
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.
  * @param i Where to start parsing tokens.
  * @param mem Pointer to the program's memory the result will be associated to.
- * @returns Whether parsing starting at @e i resulted in a match for
- * a Boolean expression.
+ * @returns Whether parsing starting at @e i resulted in a match for an assignation
+ * or a declaration.
  */
 [[nodiscard]] result parse_assignation_declaration
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)

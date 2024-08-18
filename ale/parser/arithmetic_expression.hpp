@@ -43,6 +43,54 @@ namespace ale {
 namespace parser {
 
 /**
+ * @brief Parses a subscripted variable.
+ *
+ * Grammar (ANTLR format):
+@verbatim
+SUBSCRIPTED_VARIABLE : ID ('_' '{' expr1 '}' )*
+@endverbatim
+ * where
+ * - 'expr1' is a @ref ale::parser::parse_arithmetic_expression,
+ * - 'ID' is an alphanumeric identifier that has to end in '_'.
+ *
+ * This method links all nodes created to the program's memory pointed by @e mem.
+ * @param tokens List of tokens.
+ * @param i Where to start parsing tokens.
+ * @param mem Pointer to the program's memory the result will be associated to.
+ * @returns Whether parsing starting at @e i resulted in a match for a subscripted
+ * variable.
+ */
+[[nodiscard]] result parse_subscripted_variable
+(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+noexcept;
+
+/**
+ * @brief Parses a variable.
+ * @param tokens List of tokens.
+ * @param i Where to start parsing tokens.
+ * @param mem Pointer to the program's memory the result will be associated to.
+ * @returns Whether parsing starting at @e i resulted in a match for a subscripted
+ * variable or a variable.
+ * @pre The @e i-th token is a @ref lexer::token_type::identifier.
+ */
+[[nodiscard]] result parse_variable
+(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+noexcept;
+
+/**
+ * @brief Parses a subscripted variable or a variable.
+ * @param tokens List of tokens.
+ * @param i Where to start parsing tokens.
+ * @param mem Pointer to the program's memory the result will be associated to.
+ * @returns Whether parsing starting at @e i resulted in a match for a subscripted
+ * variable or a variable.
+ * @pre The @e i-th token is a @ref lexer::token_type::identifier.
+ */
+[[nodiscard]] result parse_subscripted_variable__or__variable
+(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+noexcept;
+
+/**
  * @brief Parses an arithmetic expression.
  *
  * Grammar (ANTLR format):
@@ -53,14 +101,15 @@ expr3 : expr4 ( "^"^|"%"^ expr4 )*
 expr4 : ("-"^|"+"^|"not"^)? expr4 |
 		"("! bool1 ")"! |
 		NUM^ |
-		VAR^ |
+		SUBSCRIPTED_VARIABLE |
 		"true"^ |
 		"false"^
 
 NUM : (integer or decimal number)
-VAR : an alphanumeric identifier
 @endverbatim
- * where 'bool1' is a @ref ale::parser::parse_boolean_expression.
+ * where
+ * - 'bool1' is a @ref ale::parser::parse_boolean_expression,
+ * - SUBSCRIPTED_VARIABLE is a @ref ale::parser::parse_subscripted_variable.
  *
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.

@@ -40,9 +40,12 @@
 #include <ale/logger.hpp>
 
 #include <ale/parser/result.hpp>
+#include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/boolean_expression.hpp>
+#include <ale/parser/variable_sequence.hpp>
 
 #include <ale/ast/n_ary_nodes/comma_separated_group_node.hpp>
+#include <ale/ast/n_ary_nodes/subscripted_variable_node.hpp>
 
 #include <ale/ast/binary_nodes/declaration_node.hpp>
 #include <ale/ast/binary_nodes/assignation_node.hpp>
@@ -56,6 +59,7 @@ namespace parser {
 
 typedef AST::nodes::n_ary_node n_ary;
 typedef AST::nodes::comma_separated_group_node comma_separated_group;
+typedef AST::nodes::subscripted_variable_node subscripted_variable;
 
 typedef AST::nodes::binary_node binary;
 typedef AST::nodes::declaration_node declaration;
@@ -73,6 +77,37 @@ typedef AST::nodes::variable_node variable;
 		return result::make_match_error(start_i);	\
 	}
 
+result parse_variable_sequence__or__variable
+(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+noexcept
+{
+	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
+	const std::size_t start_i = i;
+
+#if defined DEBUG
+	assert(tokens.get_token_type(i) == lexer::token_type::identifier);
+#endif
+
+	result res = parse_variable_sequence(tokens, i, mem);
+	if (res.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::make_match_error(start_i);
+	}
+	if (res.match) {
+		// a variable sequence was matched: Ok!
+		return {
+			.node = std::move(res.node),
+			.next = res.next,
+			.match = true,
+			.error = false,
+			.is_parenthesized = false
+		};
+	}
+
+	return parse_variable(tokens, i, mem);
+}
+
 result parse_assignation
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
 noexcept
@@ -89,9 +124,20 @@ noexcept
 	std::unique_ptr<assignation> assign = std::make_unique<assignation>();
 	assign->link_memory(mem);
 
-	const std::size_t var_i = i;
+	// to recover the variable name in case we cannot continue matching
+	const std::size_t var_index = i;
 
-	++i;
+	result var = parse_subscripted_variable__or__variable(tokens, i, mem);
+	if (var.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::make_null(start_i, var.match, true);
+	}
+	if (not var.match) {
+		return result::make_null(start_i);
+	}
+
+	i = var.next;
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program after identifier.");
 
 	// check that the next tokens are part of an assignation
@@ -99,19 +145,23 @@ noexcept
 		tokens.get_token_type(i) != lexer::token_type::op_assignation
 	)
 	{
+		if (var.node->get_node_type() == AST::nodes::node_type::subscripted_variable) {
+			subscripted_variable *n = dynamic_cast<subscripted_variable *>(var.node.get());
+			tokens.get_token(var_index) = std::move(n->get_variable_name());
+		}
+		else if (var.node->get_node_type() == AST::nodes::node_type::variable) {
+			variable *n = dynamic_cast<variable *>(var.node.get());
+			tokens.get_token(var_index) = std::move(n->get_name());
+		}
+
 		return result::make_null(start_i);
 	}
 
-	// retrieve the name of the variable being declared later
-	std::unique_ptr<variable> var;
-	var = AST::nodes::make_variable_node(std::move(tokens.get_token(var_i)));
-	var->link_memory(mem);
-
 	if (tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
 		std::unique_ptr<comma_separated_group> group = std::make_unique<comma_separated_group>();
-		group->push_node(std::move(var), true);
+		group->push_node(std::move(var.node), true);
 
-		while (tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
+		while (i < tokens.get_num_tokens() and tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
 			++i;
 			UNEXPECTED_END_OF_INPUT("Unexpected end of program after comma delimiter.");
 
@@ -123,18 +173,28 @@ noexcept
 				return result::make_match_error(start_i);
 			}
 
-			var = AST::nodes::make_variable_node(std::move(tokens.get_token(i)));
-			var->link_memory(mem);
-			group->push_node(std::move(var), true);
+			var = parse_subscripted_variable__or__variable(tokens, i, mem);
+			if (var.error) {
+				error() << ERROR_LOCATION << '\n';
+				error() << "    Something went wrong.\n";
+				return result::make_null(start_i, var.match, true);
+			}
+			if (not var.match) {
+				error() << ERROR_LOCATION << '\n';
+				error() << "    A subscripted variable or a variable was expected.\n";
+				return result::make_match_error(start_i);
+			}
 
-			++i;
+			group->push_node(std::move(var.node), true);
+
+			i = var.next;
 			UNEXPECTED_END_OF_INPUT("Unexpected end of program after identifier.");
 		}
 
 		assign->set_left_child(std::move(group));
 	}
 	else {
-		assign->set_left_child(std::move(var));
+		assign->set_left_child(std::move(var.node));
 	}
 
 	// Ensure that next comes an '=' operator. If it does not contain an '='
@@ -197,15 +257,9 @@ noexcept
 	// this is not a declaration of a variable
 	if (not is_declaration) { return result::make_null(start_i); }
 
-	// construct the node now
-	std::unique_ptr<declaration> decl = std::make_unique<declaration>();
-	decl->set_is_constant(is_constant);
-	decl->link_memory(mem);
-
 	++i;
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program at 'const/let/declare' keyword.");
 
-	// retrieve the name of the variable being declared
 	if (tokens.get_token_type(i) != lexer::token_type::identifier) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected identifier. Found: "
@@ -214,16 +268,28 @@ noexcept
 		return result::make_match_error(start_i);
 	}
 
-	std::unique_ptr<variable> var;
-	var = AST::nodes::make_variable_node(std::move(tokens.get_token(i)));
-	var->link_memory(mem);
-
-	++i;
+	result varseq_or_var = parse_variable_sequence__or__variable(tokens, i, mem);
+	if (varseq_or_var.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::make_match_error(start_i);
+	}
+	if (not varseq_or_var.match) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Expected either a subscripted variable or a variable.\n";
+		return result::make_null(start_i, true, true);
+	}
+	i = varseq_or_var.next;
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program after identifier.");
+
+	// construct the node now
+	std::unique_ptr<declaration> decl = std::make_unique<declaration>();
+	decl->set_is_constant(is_constant);
+	decl->link_memory(mem);
 
 	if (tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
 		std::unique_ptr<comma_separated_group> group = std::make_unique<comma_separated_group>();
-		group->push_node(std::move(var), true);
+		group->push_node(std::move(varseq_or_var.node), true);
 
 		while (tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
 			++i;
@@ -237,18 +303,27 @@ noexcept
 				return result::make_match_error(start_i);
 			}
 
-			var = AST::nodes::make_variable_node(std::move(tokens.get_token(i)));
-			var->link_memory(mem);
-			group->push_node(std::move(var), true);
-
-			++i;
+			varseq_or_var = parse_variable_sequence__or__variable(tokens, i, mem);
+			if (varseq_or_var.error) {
+				error() << ERROR_LOCATION << '\n';
+				error() << "    Something went wrong.\n";
+				return result::make_match_error(start_i);
+			}
+			if (not varseq_or_var.match) {
+				error() << ERROR_LOCATION << '\n';
+				error() << "    Expected either a subscripted variable or a variable.\n";
+				return result::make_null(start_i, true, true);
+			}
+			i = varseq_or_var.next;
 			UNEXPECTED_END_OF_INPUT("Unexpected end of program after identifier.");
+
+			group->push_node(std::move(varseq_or_var.node), true);
 		}
 
 		decl->set_left_child(std::move(group));
 	}
 	else {
-		decl->set_left_child(std::move(var));
+		decl->set_left_child(std::move(varseq_or_var.node));
 	}
 
 	if (not is_initializer) {
@@ -317,33 +392,33 @@ noexcept
 	const std::size_t start_i = i;
 
 	{
-		auto res = parse_declaration(tokens, i, mem);
-		if (res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res.match, true);
-		}
-		if (res.match) {
+	result res = parse_declaration(tokens, i, mem);
+	if (res.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::make_null(start_i, res.match, true);
+	}
+	if (res.match) {
 #if defined DEBUG
-			assert(res.node != nullptr);
+		assert(res.node != nullptr);
 #endif
-			return res;
-		}
+		return res;
+	}
 	}
 
 	{
-		auto res = parse_assignation(tokens, i, mem);
-		if (res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res.match, true);
-		}
-		if (res.match) {
+	result res = parse_assignation(tokens, i, mem);
+	if (res.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::make_null(start_i, res.match, true);
+	}
+	if (res.match) {
 #if defined DEBUG
-			assert(res.node != nullptr);
+		assert(res.node != nullptr);
 #endif
-			return res;
-		}
+		return res;
+	}
 	}
 
 	return result::make_null(i);

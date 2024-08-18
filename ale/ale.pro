@@ -98,6 +98,7 @@ SOURCES += \
 	parser/boolean_expression.cpp \
 	parser/if_else_statement.cpp \
 	parser/parser.cpp \
+	parser/variable_sequence.cpp \
 	parser/while_loop_statement.cpp \
 	program.cpp
 
@@ -157,5 +158,6 @@ HEADERS += \
 	parser/if_else_statement.hpp \
 	parser/parser.hpp \
 	parser/result.hpp \
+	parser/variable_sequence.hpp \
 	parser/while_loop_statement.hpp \
 	program.hpp
