@@ -6,17 +6,6 @@ namespace ale {
  */
 namespace AST {
 
-
-/**
- * @brief The namespace where all the code concerning the AST nodes is defined.
- */
-namespace nodes {
-
-} // -- namespace nodes
-
-
-
-
 } // -- namespace AST
 
 } // -- namespace ale
