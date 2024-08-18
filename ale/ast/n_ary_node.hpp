@@ -77,9 +77,6 @@ public:
 	[[nodiscard]] bool is_unary_node() const noexcept { return false; }
 	[[nodiscard]] bool is_terminal_node() const noexcept { return false; }
 
-	[[nodiscard]]
-	virtual std::string_view get_operation_string() const noexcept = 0;
-
 	/// Moves the vector of children @ref m_children out of this object.
 	[[nodiscard]]
 	std::vector<std::unique_ptr<node>>&& retrieve_children() noexcept {
@@ -97,7 +94,7 @@ public:
 	}
 
 	/// Returns the i-th child of this node.
-	[[nodiscard]] std::unique_ptr<node>& get_child(std::size_t i) noexcept {
+	[[nodiscard]] const std::unique_ptr<node>& get_child(std::size_t i) const noexcept {
 #if defined DEBUG
 		assert(i < m_children.size());
 #endif
@@ -116,7 +113,7 @@ protected:
 class n_ary_node_iterator {
 public:
 	/// Constructor
-	n_ary_node_iterator(n_ary_node& node) noexcept : m_node(node) {
+	n_ary_node_iterator(const n_ary_node& node) noexcept : m_node(node) {
 		m_current_child = 0;
 	}
 
@@ -129,11 +126,11 @@ public:
 	[[nodiscard]] bool end() const noexcept;
 
 	/// Returns the current child and moves the iteration forward.
-	[[nodiscard]] std::unique_ptr<node>& next_child() noexcept;
+	[[nodiscard]] const std::unique_ptr<node>& next_child() noexcept;
 
 private:
 	/// Constant reference to the node iterated on.
-	n_ary_node& m_node;
+	const n_ary_node& m_node;
 	/// Current index to the list of children of @ref m_node.
 	std::size_t m_current_child;
 };
