@@ -50,6 +50,9 @@ public:
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
+	[[nodiscard]]
+	virtual std::string_view get_operation_string() const noexcept = 0;
+
 protected:
 
 	/**

@@ -68,7 +68,7 @@ inline stream& operator<< (stream& os, const std::any& a) noexcept {
 		os << std::any_cast<std::string>(a);
 	}
 	else {
-		os	<< ERROR_LOCATION << "Unhandled type '" << name << '\'';
+		os << ERROR_LOCATION << "Unhandled type '" << name << '\'';
 	}
 
 	return os;
