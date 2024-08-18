@@ -29,11 +29,17 @@
  *
  ********************************************************************/
 
+#include <ale/ast/zero_ary_nodes/variable_node.hpp>
+
+// C++ includes
+#if defined DEBUG
+#include <cassert>
+#endif
+
 // ale includes
 #include <ale/detail/macros.hpp>
 #include <ale/detail/any_type.hpp>
 
-#include <ale/ast/zero_ary_nodes/variable_node.hpp>
 #include <ale/logger.hpp>
 
 namespace ale {
@@ -49,12 +55,16 @@ std::optional<std::any> variable_node::evaluate() const noexcept {
 		return {};
 	}
 
-	std::optional<memory::variable_value> res = m_memory.get()->get_variable(get_name());
-	if (not res.has_value()) {
+	if (not m_memory->variable_exists(get_name())) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Variable '" << get_name() << "' undefined in the current scope.\n";
 		return {};
 	}
+
+	std::optional<memory::variable_value> res = m_memory->get_variable(get_name());
+#if defined DEBUG
+	assert(res.has_value());
+#endif
 
 	if (detail::is_type<void>(res->value)) {
 		error() << ERROR_LOCATION << '\n';
