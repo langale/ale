@@ -78,7 +78,7 @@ public:
 	 * @param n Input node.
 	 * @post Ownership of @e n is taken by this class.
 	 */
-	void push_node(std::unique_ptr<AST::nodes::node> n) noexcept;
+	void push_node(std::unique_ptr<AST::node> n) noexcept;
 
 	/* GETTERS */
 
@@ -95,7 +95,7 @@ public:
 
 private:
 	/// All the instructions in this program.
-	std::vector<std::unique_ptr<AST::nodes::node>> m_instructions;
+	std::vector<std::unique_ptr<AST::node>> m_instructions;
 	/// This program's memory.
 	std::shared_ptr<memory::memory> m_memory;
 };

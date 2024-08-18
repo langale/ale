@@ -53,8 +53,8 @@
 namespace ale {
 namespace parser {
 
-typedef AST::nodes::n_ary_node n_ary;
-typedef AST::nodes::subscope_modifier_node subscope_modifier;
+typedef AST::n_ary_node n_ary;
+typedef AST::subscope_modifier_node subscope_modifier;
 
 result parse_elements
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory>& mem)
@@ -254,11 +254,11 @@ std::optional<program> parse_program(lexer::token_vector& tokens) noexcept {
 	}
 
 	if (res.match and res.node != nullptr) {
-		AST::nodes::subscope_modifier_node *n =
-			dynamic_cast<AST::nodes::subscope_modifier_node *>(res.node.get());
+		AST::subscope_modifier_node *n =
+			dynamic_cast<AST::subscope_modifier_node *>(res.node.get());
 
-		std::vector<std::unique_ptr<AST::nodes::node>>&& children = n->retrieve_children();
-		for (std::unique_ptr<AST::nodes::node>& v : children) {
+		std::vector<std::unique_ptr<AST::node>>&& children = n->retrieve_children();
+		for (std::unique_ptr<AST::node>& v : children) {
 			p.push_node(std::move(v));
 		}
 	}

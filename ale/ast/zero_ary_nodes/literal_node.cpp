@@ -37,7 +37,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /* OTHERS */
 
@@ -48,6 +47,5 @@ void literal_node::print_tree_id(stream& os) const noexcept {
 	os << " literal: " << m_value;
 }
 
-} // -- nodes
 } // -- AST
 } // -- namespace

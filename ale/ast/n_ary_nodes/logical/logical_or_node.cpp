@@ -39,7 +39,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /* PROTECTED */
 
@@ -56,6 +55,5 @@ const noexcept
 	return a or std::any_cast<bool>(b);
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

@@ -47,11 +47,11 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-typedef AST::nodes::n_ary_node n_ary;
-typedef AST::nodes::subscripted_variable_node subscripted_variable;
+typedef AST::n_ary_node n_ary;
+typedef AST::subscripted_variable_node subscripted_variable;
 
-typedef AST::nodes::binary_node binary;
-typedef AST::nodes::variable_sequence_node variable_sequence;
+typedef AST::binary_node binary;
+typedef AST::variable_sequence_node variable_sequence;
 
 /* -------------------------------------------------------------------------- */
 

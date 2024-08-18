@@ -36,7 +36,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /**
  * @brief Arithmetic division node.
@@ -87,6 +86,5 @@ protected:
 	const noexcept;
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

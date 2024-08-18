@@ -39,7 +39,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /* MODIFIERS */
 
@@ -72,6 +71,5 @@ const noexcept
 	if (m_right != nullptr) { m_right->print_tree(os, new_tab); }
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

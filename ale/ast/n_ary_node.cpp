@@ -42,7 +42,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /* MODIFIERS */
 
@@ -115,6 +114,5 @@ const std::unique_ptr<node>& n_ary_node_iterator::next_child() noexcept {
 	return m_node.get_child(m_current_child++);
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

@@ -36,7 +36,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /* GETTERS */
 
@@ -46,6 +45,5 @@ std::optional<std::any> comma_separated_group_node::evaluate() const noexcept {
 	return {};
 }
 
-} // -- nodes
 } // -- AST
 } // -- namespace

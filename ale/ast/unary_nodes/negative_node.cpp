@@ -40,7 +40,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /* GETTERS */
 
@@ -73,6 +72,5 @@ std::optional<std::any> negative_node::evaluate() const noexcept {
 	return {};
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

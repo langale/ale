@@ -37,7 +37,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /**
  * @brief Variable sequence node.
@@ -131,6 +130,5 @@ private:
 	std::vector<uint64_t> m_last_indices;
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

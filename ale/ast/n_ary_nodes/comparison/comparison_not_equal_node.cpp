@@ -42,7 +42,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 template <typename T, typename U>
 [[nodiscard]] inline std::optional<bool> any_compare_not_equal
@@ -121,6 +120,5 @@ const noexcept
 	return {};
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

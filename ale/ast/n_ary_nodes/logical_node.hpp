@@ -36,7 +36,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /// A logical node.
 class logical_node : public n_ary_node {
@@ -69,6 +68,5 @@ protected:
 	const noexcept = 0;
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

@@ -36,7 +36,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /// Unary '+'.
 class positive_node : public unary_node {
@@ -61,6 +60,5 @@ public:
 	}
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

@@ -43,16 +43,15 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /**
  * @brief The (abstract) node class.
  *
  * This class represents a node in the AST of the language. It can be of many
  * different types:
- * - @ref ale::AST::nodes::zero_ary_node
- * - @ref ale::AST::nodes::unary_node
- * - @ref ale::AST::nodes::n_ary_node
+ * - @ref ale::AST::zero_ary_node
+ * - @ref ale::AST::unary_node
+ * - @ref ale::AST::n_ary_node
  */
 class node {
 public:
@@ -80,7 +79,7 @@ public:
 	 * @brief Links this node to the program's memory it is associated to.
 	 *
 	 * This is reimplemented in
-	 * - @ref ale::AST::nodes::variable_node.
+	 * - @ref ale::AST::variable_node.
 	 */
 	virtual void link_memory(std::shared_ptr<memory::memory>) noexcept { }
 
@@ -142,6 +141,5 @@ protected:
 	}
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

@@ -36,72 +36,71 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /// All the different types of nodes.
 enum class node_type {
-	/// Logical And. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Logical And. Subtype of @ref ale::AST::n_ary_node.
 	logical_and,
-	/// Logical Or. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Logical Or. Subtype of @ref ale::AST::n_ary_node.
 	logical_or,
-	/// Arithmetic addition. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Arithmetic addition. Subtype of @ref ale::AST::n_ary_node.
 	arithmetic_addition,
-	/// Arithmetic substraction. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Arithmetic substraction. Subtype of @ref ale::AST::n_ary_node.
 	arithmetic_subtraction,
-	/// Arithmetic multiplication. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Arithmetic multiplication. Subtype of @ref ale::AST::n_ary_node.
 	arithmetic_multiplication,
-	/// Arithmetic division. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Arithmetic division. Subtype of @ref ale::AST::n_ary_node.
 	arithmetic_division,
-	/// Arithmetic exponentiation. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Arithmetic exponentiation. Subtype of @ref ale::AST::n_ary_node.
 	arithmetic_exponentiation,
-	/// Arithmetic modulus. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Arithmetic modulus. Subtype of @ref ale::AST::n_ary_node.
 	arithmetic_modulus,
-	/// Subscope modifier. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Subscope modifier. Subtype of @ref ale::AST::n_ary_node.
 	subscope_modifier,
-	/// Variable group. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Variable group. Subtype of @ref ale::AST::n_ary_node.
 	comma_separated_group,
 
-	/// Equal comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Equal comparison. Subtype of @ref ale::AST::n_ary_node.
 	comparison_equal,
-	/// Not-equal comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Not-equal comparison. Subtype of @ref ale::AST::n_ary_node.
 	comparison_not_equal,
-	/// Less than or equal to (<=) comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Less than or equal to (<=) comparison. Subtype of @ref ale::AST::n_ary_node.
 	comparison_less_equal,
-	/// Less than (<) comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Less than (<) comparison. Subtype of @ref ale::AST::n_ary_node.
 	comparison_less_than,
-	/// Greater than or equal to (>=) comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Greater than or equal to (>=) comparison. Subtype of @ref ale::AST::n_ary_node.
 	comparison_greater_equal,
-	/// Greater than (>) comparison. Subtype of @ref ale::AST::nodes::n_ary_node.
+	/// Greater than (>) comparison. Subtype of @ref ale::AST::n_ary_node.
 	comparison_greater_than,
 
-	/// If-else statement. Subtype of @ref ale::AST::nodes::ternary_node.
+	/// If-else statement. Subtype of @ref ale::AST::ternary_node.
 	if_else_statement,
 
-	/// While loop. Subtype of @ref ale::AST::nodes::binary_node.
+	/// While loop. Subtype of @ref ale::AST::binary_node.
 	while_loop,
-	/// Assignation node. Subtype of @ref ale::AST::nodes::binary_node.
+	/// Assignation node. Subtype of @ref ale::AST::binary_node.
 	assignation,
-	/// Declaration node. Subtype of @ref ale::AST::nodes::binary_node.
+	/// Declaration node. Subtype of @ref ale::AST::binary_node.
 	declaration,
-	/// Variable sequence node. Subtype of @ref ale::AST::nodes::binary_node.
+	/// Variable sequence node. Subtype of @ref ale::AST::binary_node.
 	variable_sequence,
 
-	/// Negation (unary not). Subtype of @ref ale::AST::nodes::unary_node.
+	/// Negation (unary not). Subtype of @ref ale::AST::unary_node.
 	negation,
-	/// Negative (unary -). Subtype of @ref ale::AST::nodes::unary_node.
+	/// Negative (unary -). Subtype of @ref ale::AST::unary_node.
 	negative,
-	/// Positive (unary +). Subtype of @ref ale::AST::nodes::unary_node.
+	/// Positive (unary +). Subtype of @ref ale::AST::unary_node.
 	positive,
-	/// Subscripted variable. Subtype of @ref ale::AST::nodes::unary_node.
+	/// Subscripted variable. Subtype of @ref ale::AST::unary_node.
 	subscripted_variable,
 
-	/// True node. Subtype of @ref ale::AST::nodes::zero_ary_node.
+	/// True node. Subtype of @ref ale::AST::zero_ary_node.
 	literal_true,
-	/// False node. Subtype of @ref ale::AST::nodes::zero_ary_node.
+	/// False node. Subtype of @ref ale::AST::zero_ary_node.
 	literal_false,
-	/// Variable name. Subtype of @ref ale::AST::nodes::zero_ary_node.
+	/// Variable name. Subtype of @ref ale::AST::zero_ary_node.
 	variable,
-	/// Literal value (integer or decimal). Subtype of @ref ale::AST::nodes::zero_ary_node.
+	/// Literal value (integer or decimal). Subtype of @ref ale::AST::zero_ary_node.
 	literal,
 
 	/// Type to signal an invalid value.
@@ -152,6 +151,5 @@ enum class node_type {
 	return "?";
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

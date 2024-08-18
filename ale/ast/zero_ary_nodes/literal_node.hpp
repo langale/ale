@@ -40,7 +40,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /// Node containing a literal value.
 class literal_node : public zero_ary_node {
@@ -89,6 +88,5 @@ inline std::unique_ptr<literal_node> make_literal_node(std::any&& v) noexcept {
 	return n;
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

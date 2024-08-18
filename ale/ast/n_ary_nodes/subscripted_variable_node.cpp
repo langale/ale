@@ -46,7 +46,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /* GETTERS */
 
@@ -121,6 +120,5 @@ std::vector<uint64_t> subscripted_variable_node::get_index_sequence() const noex
 	return indices;
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

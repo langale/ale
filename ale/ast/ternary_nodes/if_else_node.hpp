@@ -36,7 +36,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /**
  * @brief If-else statement.
@@ -63,6 +62,5 @@ public:
 	void print_tree_id(stream& os) const noexcept;
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

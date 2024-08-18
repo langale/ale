@@ -79,25 +79,25 @@ noexcept;
 
 /* -------------------------------------------------------------------------- */
 
-typedef AST::nodes::n_ary_node n_ary;
-typedef AST::nodes::arithmetic_addition_node addition;
-typedef AST::nodes::arithmetic_subtraction_node subtraction;
-typedef AST::nodes::arithmetic_multiplication_node multiplication;
-typedef AST::nodes::arithmetic_division_node division;
-typedef AST::nodes::arithmetic_exponentiation_node exponentiation;
-typedef AST::nodes::arithmetic_modulus_node modulus;
-typedef AST::nodes::subscripted_variable_node subscripted_variable;
+typedef AST::n_ary_node n_ary;
+typedef AST::arithmetic_addition_node addition;
+typedef AST::arithmetic_subtraction_node subtraction;
+typedef AST::arithmetic_multiplication_node multiplication;
+typedef AST::arithmetic_division_node division;
+typedef AST::arithmetic_exponentiation_node exponentiation;
+typedef AST::arithmetic_modulus_node modulus;
+typedef AST::subscripted_variable_node subscripted_variable;
 
-typedef AST::nodes::unary_node unary;
-typedef AST::nodes::negation_node negation;
-typedef AST::nodes::negative_node negative;
-typedef AST::nodes::positive_node positive;
+typedef AST::unary_node unary;
+typedef AST::negation_node negation;
+typedef AST::negative_node negative;
+typedef AST::positive_node positive;
 
-typedef AST::nodes::zero_ary_node zero_ary;
-typedef AST::nodes::literal_node literal;
-typedef AST::nodes::variable_node variable;
-typedef AST::nodes::true_node True;
-typedef AST::nodes::false_node False;
+typedef AST::zero_ary_node zero_ary;
+typedef AST::literal_node literal;
+typedef AST::variable_node variable;
+typedef AST::true_node True;
+typedef AST::false_node False;
 
 /* -------------------------------------------------------------------------- */
 
@@ -119,14 +119,14 @@ inline std::unique_ptr<literal> parse_value(const std::string& s) noexcept {
 		auto r = parse_value<uint64_t>(s);
 		return
 			r.has_value() ?
-				AST::nodes::make_literal_node(std::move(*r)) :
-				AST::nodes::make_literal_node({});
+				AST::make_literal_node(std::move(*r)) :
+				AST::make_literal_node({});
 	}
 	const auto r = parse_value<double>(s);
 	return
 		r.has_value() ?
-			AST::nodes::make_literal_node(std::move(*r)) :
-			AST::nodes::make_literal_node({});
+			AST::make_literal_node(std::move(*r)) :
+			AST::make_literal_node({});
 }
 
 /* -------------------------------------------------------------------------- */
@@ -218,7 +218,7 @@ noexcept
 #endif
 
 	std::unique_ptr<variable> var;
-	var = AST::nodes::make_variable_node(std::move(tokens.get_token(i)));
+	var = AST::make_variable_node(std::move(tokens.get_token(i)));
 	var->link_memory(mem);
 
 	return {

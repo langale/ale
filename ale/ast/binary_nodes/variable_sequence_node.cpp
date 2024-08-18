@@ -44,7 +44,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 std::optional<std::any> variable_sequence_node::evaluate() const noexcept {
 	error() << ERROR_LOCATION << '\n';
@@ -112,6 +111,5 @@ void variable_sequence_node_iterator::next_indices() noexcept {
 	++m_current_indices[i];
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

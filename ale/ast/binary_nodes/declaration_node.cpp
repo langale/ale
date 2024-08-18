@@ -51,7 +51,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /* OTHERS */
 
@@ -235,6 +234,5 @@ const noexcept
 	return true;
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

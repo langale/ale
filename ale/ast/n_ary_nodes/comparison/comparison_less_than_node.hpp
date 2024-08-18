@@ -36,7 +36,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /**
  * @brief less than comparison node.
@@ -90,6 +89,5 @@ protected:
 	const noexcept;
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

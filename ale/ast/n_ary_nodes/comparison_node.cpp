@@ -46,7 +46,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 std::optional<std::any> comparison_node::evaluate() const noexcept {
 #if defined DEBUG
@@ -90,6 +89,5 @@ std::optional<std::any> comparison_node::evaluate() const noexcept {
 	return all;
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

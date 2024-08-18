@@ -36,7 +36,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /**
  * @brief Logical and node.
@@ -85,6 +84,5 @@ protected:
 	const noexcept;
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

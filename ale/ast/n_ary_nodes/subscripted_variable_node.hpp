@@ -36,7 +36,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /**
  * @brief Subscripted variable node.
@@ -102,6 +101,5 @@ private:
 	std::shared_ptr<memory::memory> m_memory;
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

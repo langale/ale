@@ -62,17 +62,17 @@ noexcept;
 
 /* -------------------------------------------------------------------------- */
 
-typedef AST::nodes::node node;
+typedef AST::node node;
 
-typedef AST::nodes::n_ary_node n_ary;
-typedef AST::nodes::logical_or_node logical_or;
-typedef AST::nodes::logical_and_node logical_and;
-typedef AST::nodes::comparison_equal_node comparison_equal;
-typedef AST::nodes::comparison_not_equal_node comparison_not_equal;
-typedef AST::nodes::comparison_greater_equal_node greater_equal;
-typedef AST::nodes::comparison_greater_than_node greater_than;
-typedef AST::nodes::comparison_less_equal_node less_equal;
-typedef AST::nodes::comparison_less_than_node less_than;
+typedef AST::n_ary_node n_ary;
+typedef AST::logical_or_node logical_or;
+typedef AST::logical_and_node logical_and;
+typedef AST::comparison_equal_node comparison_equal;
+typedef AST::comparison_not_equal_node comparison_not_equal;
+typedef AST::comparison_greater_equal_node greater_equal;
+typedef AST::comparison_greater_than_node greater_than;
+typedef AST::comparison_less_equal_node less_equal;
+typedef AST::comparison_less_than_node less_than;
 
 /* -------------------------------------------------------------------------- */
 

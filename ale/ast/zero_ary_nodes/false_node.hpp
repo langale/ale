@@ -40,7 +40,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /// Node containing the 'false' value.
 class false_node : public zero_ary_node {
@@ -69,6 +68,5 @@ public:
 	void print_tree_id(stream& os) const noexcept;
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

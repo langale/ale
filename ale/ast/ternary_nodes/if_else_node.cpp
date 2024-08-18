@@ -43,7 +43,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 [[nodiscard]]
 inline std::optional<bool> convert_to_bool(const std::any& a) noexcept {
@@ -96,6 +95,5 @@ void if_else_node::print_tree_id(stream& os) const noexcept {
 	os << "if statement";
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

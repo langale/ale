@@ -50,8 +50,8 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-typedef AST::nodes::ternary_node ternary;
-typedef AST::nodes::if_else_node if_else;
+typedef AST::ternary_node ternary;
+typedef AST::if_else_node if_else;
 
 /* -------------------------------------------------------------------------- */
 

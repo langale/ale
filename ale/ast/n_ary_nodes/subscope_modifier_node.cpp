@@ -36,7 +36,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /* GETTERS */
 
@@ -60,6 +59,5 @@ std::optional<std::any> subscope_modifier_node::evaluate() const noexcept {
 	return {{}};
 }
 
-} // -- nodes
 } // -- AST
 } // -- namespace

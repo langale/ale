@@ -39,7 +39,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /// Node with many children.
 class binary_node : public node {
@@ -92,6 +91,5 @@ protected:
 	std::unique_ptr<node> m_right;
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

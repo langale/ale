@@ -36,7 +36,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 void unary_node::clear() noexcept {
 	if (m_child != nullptr) { m_child->clear(); }
@@ -56,6 +55,5 @@ const noexcept
 	}
 }
 
-} // -- nodes
 } // -- AST
 } // -- namespace

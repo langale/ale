@@ -39,7 +39,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 std::optional<std::any> arithmetic_modulus_node::compute
 (const std::any& a, const std::any& b)
@@ -82,6 +81,5 @@ const noexcept
 	return {};
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

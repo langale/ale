@@ -41,7 +41,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /**
  * @brief Subscope modifier.
@@ -81,6 +80,5 @@ private:
 	std::shared_ptr<memory::memory> m_memory;
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

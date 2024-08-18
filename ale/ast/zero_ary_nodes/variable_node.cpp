@@ -44,7 +44,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /* GETTERS */
 
@@ -75,6 +74,5 @@ std::optional<std::any> variable_node::evaluate() const noexcept {
 	return std::move(res->value);
 }
 
-} // -- nodes
 } // -- AST
 } // -- namespace

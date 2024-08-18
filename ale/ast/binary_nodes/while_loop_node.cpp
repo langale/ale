@@ -43,7 +43,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 [[nodiscard]]
 inline std::optional<bool> convert_to_bool(const std::any& a) noexcept {
@@ -104,6 +103,5 @@ void while_loop_node::print_tree_id(stream& os) const noexcept {
 	os << "while loop";
 }
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

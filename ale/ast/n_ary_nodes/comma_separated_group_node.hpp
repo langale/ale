@@ -41,7 +41,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /**
  * @brief Variable group node.
@@ -75,6 +74,5 @@ public:
 	}
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale

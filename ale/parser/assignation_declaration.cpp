@@ -57,16 +57,16 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-typedef AST::nodes::n_ary_node n_ary;
-typedef AST::nodes::comma_separated_group_node comma_separated_group;
-typedef AST::nodes::subscripted_variable_node subscripted_variable;
+typedef AST::n_ary_node n_ary;
+typedef AST::comma_separated_group_node comma_separated_group;
+typedef AST::subscripted_variable_node subscripted_variable;
 
-typedef AST::nodes::binary_node binary;
-typedef AST::nodes::declaration_node declaration;
-typedef AST::nodes::assignation_node assignation;
+typedef AST::binary_node binary;
+typedef AST::declaration_node declaration;
+typedef AST::assignation_node assignation;
 
-typedef AST::nodes::zero_ary_node zero_ary;
-typedef AST::nodes::variable_node variable;
+typedef AST::zero_ary_node zero_ary;
+typedef AST::variable_node variable;
 
 /* -------------------------------------------------------------------------- */
 
@@ -145,11 +145,11 @@ noexcept
 		tokens.get_token_type(i) != lexer::token_type::op_assignation
 	)
 	{
-		if (var.node->get_node_type() == AST::nodes::node_type::subscripted_variable) {
+		if (var.node->get_node_type() == AST::node_type::subscripted_variable) {
 			subscripted_variable *n = dynamic_cast<subscripted_variable *>(var.node.get());
 			tokens.get_token(var_index) = std::move(n->get_variable_name());
 		}
-		else if (var.node->get_node_type() == AST::nodes::node_type::variable) {
+		else if (var.node->get_node_type() == AST::node_type::variable) {
 			variable *n = dynamic_cast<variable *>(var.node.get());
 			tokens.get_token(var_index) = std::move(n->get_name());
 		}

@@ -36,7 +36,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /* OTHERS */
 
@@ -48,6 +47,5 @@ const noexcept
 	os << '\'' << '\n';
 }
 
-} // -- nodes
 } // -- AST
 } // -- namespace

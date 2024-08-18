@@ -40,7 +40,6 @@
 
 namespace ale {
 namespace AST {
-namespace nodes {
 
 /**
  * @brief Zero-ary node.
@@ -71,6 +70,5 @@ private:
 	const std::any empty;
 };
 
-} // -- namespace nodes
 } // -- namespace AST
 } // -- namespace ale
