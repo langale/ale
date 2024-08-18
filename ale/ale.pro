@@ -54,6 +54,7 @@ SOURCES += \
 	ast/binary_node.cpp \
 	ast/binary_nodes/assignation_node.cpp \
 	ast/binary_nodes/declaration_node.cpp \
+	ast/binary_nodes/variable_sequence_node.cpp \
 	ast/binary_nodes/while_loop_node.cpp \
 	ast/n_ary_node.cpp \
 	ast/n_ary_nodes/arithmetic/arithmetic_addition_node.cpp \
@@ -75,6 +76,7 @@ SOURCES += \
 	ast/n_ary_nodes/logical/logical_or_node.cpp \
 	ast/n_ary_nodes/logical_node.cpp \
 	ast/n_ary_nodes/subscope_modifier_node.cpp \
+	ast/n_ary_nodes/subscripted_variable_node.cpp \
 	ast/ternary_node.cpp \
 	ast/ternary_nodes/if_else_node.cpp \
 	ast/unary_node.cpp \
@@ -103,6 +105,7 @@ HEADERS += \
 	ast/binary_node.hpp \
 	ast/binary_nodes/assignation_node.hpp \
 	ast/binary_nodes/declaration_node.hpp \
+	ast/binary_nodes/variable_sequence_node.hpp \
 	ast/binary_nodes/while_loop_node.hpp \
 	ast/n_ary_node.hpp \
 	ast/n_ary_nodes/arithmetic/arithmetic_addition_node.hpp \
@@ -124,6 +127,7 @@ HEADERS += \
 	ast/n_ary_nodes/logical/logical_or_node.hpp \
 	ast/n_ary_nodes/logical_node.hpp \
 	ast/n_ary_nodes/subscope_modifier_node.hpp \
+	ast/n_ary_nodes/subscripted_variable_node.hpp \
 	ast/node.hpp \
 	ast/node_type.hpp \
 	ast/ternary_node.hpp \

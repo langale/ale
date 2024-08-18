@@ -83,6 +83,8 @@ enum class node_type {
 	assignation,
 	/// Declaration node. Subtype of @ref ale::AST::nodes::binary_node.
 	declaration,
+	/// Variable sequence node. Subtype of @ref ale::AST::nodes::binary_node.
+	variable_sequence,
 
 	/// Negation (unary not). Subtype of @ref ale::AST::nodes::unary_node.
 	negation,
@@ -90,6 +92,8 @@ enum class node_type {
 	negative,
 	/// Positive (unary +). Subtype of @ref ale::AST::nodes::unary_node.
 	positive,
+	/// Subscripted variable. Subtype of @ref ale::AST::nodes::unary_node.
+	subscripted_variable,
 
 	/// True node. Subtype of @ref ale::AST::nodes::zero_ary_node.
 	literal_true,
@@ -131,10 +135,12 @@ enum class node_type {
 	case node_type::while_loop: return "while loop";
 	case node_type::assignation: return "variable assignation (=)";
 	case node_type::declaration: return "variable declaration (=)";
+	case node_type::variable_sequence: return "variable sequence (...)";
 
 	case node_type::negation: return "negation (unary, Boolean)";
 	case node_type::negative: return "negation (unary, arithmetic)";
 	case node_type::positive: return "positive (unary, arithmetic)";
+	case node_type::subscripted_variable: return "subscripted variable";
 
 	case node_type::literal_true: return "true (logical)";
 	case node_type::literal_false: return "false (logical)";

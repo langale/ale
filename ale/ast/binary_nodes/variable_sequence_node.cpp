@@ -1,0 +1,117 @@
+/*********************************************************************
+ *
+ * ALE language -- an interpreted programming language
+ * Copyright (C) 2024 Lluís Alemany Puig
+ *
+ * This file is part of the implementation of ALE. The full code is
+ * available at:
+ *
+ *     https://github.com/lluisalemanypuig/alelang
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Contact:
+ *
+ *     Lluís Alemany Puig
+ *     lluis.alemany.puig@gmail.com
+ *     https://github.com/lluisalemanypuig
+ *
+ ********************************************************************/
+
+#include <ale/ast/binary_nodes/declaration_node.hpp>
+
+// C++ includes
+#include <vector>
+
+// ale includes
+#include <ale/detail/macros.hpp>
+#include <ale/detail/any_type.hpp>
+#include <ale/logger.hpp>
+
+#include <ale/ast/binary_nodes/variable_sequence_node.hpp>
+#include <ale/ast/n_ary_nodes/subscripted_variable_node.hpp>
+
+namespace ale {
+namespace AST {
+namespace nodes {
+
+std::optional<std::any> variable_sequence_node::evaluate() const noexcept {
+	error() << ERROR_LOCATION << '\n';
+	error() << "    Variable sequence nodes cannot be evaluated.\n";
+	return {};
+}
+
+bool variable_sequence_node::check_range_is_Ok() const noexcept {
+	const subscripted_variable_node *left = dynamic_cast<subscripted_variable_node *>(m_left.get());
+	const subscripted_variable_node *right = dynamic_cast<subscripted_variable_node *>(m_right.get());
+
+	if (left->get_variable_name() != right->get_variable_name()) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Variable names do not coincide.\n";
+		error() << "    Left variable: '" << left->get_variable_name() << "'.\n";
+		error() << "    Right variable: '" << right->get_variable_name() << "'.\n";
+		return false;
+	}
+
+	return true;
+}
+
+std::string variable_sequence_node::make_variable_name
+(const std::vector<uint64_t>& indices)
+const noexcept
+{
+	std::string var_name = dynamic_cast<subscripted_variable_node *>(m_left.get())->get_variable_name();
+	for (uint64_t v : indices) {
+		var_name += "_" + std::to_string(v);
+	}
+	return var_name;
+}
+
+// -------------------------------------------------------------------------- //
+
+variable_sequence_node_iterator::variable_sequence_node_iterator
+(const variable_sequence_node& node)
+noexcept
+	:
+	m_node(node)
+{
+	m_first_indices = dynamic_cast<subscripted_variable_node *>(m_node.get_left_child())->get_index_sequence();
+	m_current_indices = m_first_indices;
+	m_last_indices = dynamic_cast<subscripted_variable_node *>(m_node.get_right_child())->get_index_sequence();
+	m_reached_end = false;
+}
+
+void variable_sequence_node_iterator::next_indices() noexcept {
+	std::size_t i = 0;
+	if (m_current_indices[i] < m_last_indices[i]) {
+		++m_current_indices[i];
+		return;
+	}
+
+	while (i < m_current_indices.size() and m_current_indices[i] == m_last_indices[i]) {
+		m_current_indices[i] = m_first_indices[i];
+		++i;
+	}
+
+	if (i == m_current_indices.size()) {
+		m_reached_end = true;
+		return;
+	}
+
+	++m_current_indices[i];
+}
+
+} // -- namespace nodes
+} // -- namespace AST
+} // -- namespace ale

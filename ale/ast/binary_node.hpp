@@ -72,6 +72,15 @@ public:
 	[[nodiscard]] bool is_unary_node() const noexcept { return false; }
 	[[nodiscard]] bool is_terminal_node() const noexcept { return false; }
 
+	/// Returns a non-owning reference to the left child.
+	[[nodiscard]] node *get_left_child() const noexcept {
+		return m_left.get();
+	}
+	/// Returns a non-owning reference to the right child.
+	[[nodiscard]] node *get_right_child() const noexcept {
+		return m_right.get();
+	}
+
 	/* OTHERS */
 
 	void print_tree(stream& os, const std::string& tab = "") const noexcept;
