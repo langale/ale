@@ -94,6 +94,8 @@ enum class token_type {
 
 	/// @verbatim = @endverbatim
 	op_assignation,
+	/// @verbatim _ @endverbatim
+	underscore,
 
 	/// @verbatim ( @endverbatim
 	parenthesis_left,
@@ -162,6 +164,7 @@ inline std::string_view token_type_to_string(const token_type& t) noexcept {
 	case token_type::delimiter_semicolon: return "delimiter ;";
 	case token_type::delimiter_comma: return "delimiter ,";
 	case token_type::sequence_dotdotdot: return "sequence (...)";
+	case token_type::underscore: return "underscore (_)";
 	}
 	return "Error: unhandled token type";
 }

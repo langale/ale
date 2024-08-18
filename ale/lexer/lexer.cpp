@@ -317,7 +317,7 @@ bool tokenize(token_vector& tokens) noexcept {
 		}
 		else if (match_simple(stream.begin() + ii, '.', 3, dotdotdot)) {
 			output() << "Matched '...'.\n";
-			tokens.add_token({}, token_type::delimiter_comma);
+			tokens.add_token({}, token_type::sequence_dotdotdot);
 			i += 3;
 		}
 
@@ -385,11 +385,24 @@ bool tokenize(token_vector& tokens) noexcept {
 			tokens.add_token(std::move(str), token_type::literal_number);
 		}
 		else if (match(stream.begin() + ii, stream.end(), s_identifier, identifier, m)) {
-			output() << "Matched identifier '";
 			std::string str = m.str();
-			output() << str << "'.\n";
 			i += str.length();
-			tokens.add_token(std::move(str), token_type::identifier);
+			if (str.length() == 1 and str == "_") {
+				output() << "Matched '_'.\n";
+				tokens.add_token({}, token_type::underscore);
+			}
+			else {
+				output() << "Matched identifier '" << str << "'.\n";
+				if (str.back() == '_') {
+					output() << "    Add identifier '" << str.substr(0, str.length() - 1) << "'.\n";
+					tokens.add_token(str.substr(0, str.length() - 1), token_type::identifier);
+					output() << "    Add an underscore '_' token.\n";
+					tokens.add_token({}, token_type::underscore);
+				}
+				else {
+					tokens.add_token(std::move(str), token_type::identifier);
+				}
+			}
 		}
 
 		else {
