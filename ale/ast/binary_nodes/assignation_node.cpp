@@ -42,6 +42,7 @@
 #include <ale/logger.hpp>
 
 #include <ale/ast/n_ary_nodes/comma_separated_group_node.hpp>
+#include <ale/ast/n_ary_nodes/subscripted_variable_node.hpp>
 
 #include <ale/ast/binary_nodes/variable_sequence_node.hpp>
 
@@ -120,11 +121,23 @@ std::optional<std::any> assignation_node::evaluate() const noexcept {
 		return value;
 	}
 
+	if (m_left->get_node_type() == node_type::subscripted_variable) {
+
+		subscripted_variable_node *n = dynamic_cast<subscripted_variable_node *>(m_left.get());
+		std::string var_name = n->make_full_variable_name();
+
+		std::any copy = *value;
+		m_memory->get_current_scope().set_variable_value(std::move(var_name), std::move(copy));
+
+		return value;
+	}
+
 	error() << ERROR_LOCATION << '\n';
 	error() << "    Left handside of assignation is not:\n";
 	error() << "        - a variable name\n";
 	error() << "        - a comma-separated group\n";
 	error() << "        - a variable sequence\n";
+	error() << "        - a subscripted variable\n";
 	error() << "    Found: '" << node_type_to_string(m_left->get_node_type()) << "'\n";
 	return {};
 }
@@ -201,9 +214,18 @@ const noexcept
 			}
 
 		}
+		else if (c->get_node_type() == node_type::subscripted_variable) {
+			subscripted_variable_node *s = dynamic_cast<subscripted_variable_node *>(c.get());
+			std::string var_name = s->make_full_variable_name();
+			names.push_back(std::move(var_name));
+		}
 		else {
 			error() << ERROR_LOCATION << '\n';
-			error() << "    Child of comma-separated group is neither a variable or a variable sequence.\n";
+			error() << "    Child of comma-separated group is not:\n";
+			error() << "        - a variable\n";
+			error() << "        - a variable sequence\n";
+			error() << "        - a subscripted variable\n";
+			error() << "    Found: '" << node_type_to_string(m_left->get_node_type()) << "'\n";
 			return false;
 		}
 	}
