@@ -74,6 +74,17 @@ public:
 	}
 
 private:
+	/// Retrieve all the names of the variables in a @ref ale::AST::nodes::variable_sequence_node.
+	bool retrieve_variable_names_from_variable_sequence
+	(const node *n, std::vector<std::string>& names)
+	const noexcept;
+
+	/// Retrieve all the names of the variables in a @ref ale::AST::nodes::comma_separated_group_node.
+	bool retrieve_variable_names_from_comma_separated_group
+	(const node *n, std::vector<std::string>& names)
+	const noexcept;
+
+private:
 	/// Pointer to the memory of the program this node is associated to.
 	std::shared_ptr<memory::memory> m_memory;
 };

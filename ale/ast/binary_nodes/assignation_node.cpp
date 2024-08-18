@@ -43,6 +43,8 @@
 
 #include <ale/ast/n_ary_nodes/comma_separated_group_node.hpp>
 
+#include <ale/ast/binary_nodes/variable_sequence_node.hpp>
+
 #include <ale/ast/zero_ary_nodes/variable_node.hpp>
 
 namespace ale {
@@ -57,21 +59,25 @@ std::optional<std::any> assignation_node::evaluate() const noexcept {
 	assert(m_right != nullptr);
 #endif
 
+	const std::optional<std::any> value = m_right->evaluate();
+	if (not value.has_value()) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Evaluation of node failed.\n";
+		return {};
+	}
+
 	if (m_left->get_node_type() == node_type::variable) {
 		variable_node *left_var = dynamic_cast<variable_node *>(m_left.get());
 		const std::string var_name = left_var->get_name();
 
-		// when the current scope is a local scope, we need to look for 'var_name'
-		// in both the global scope and the current scope (and all of its subscopes).
-
-		std::optional<memory::variable_value> var = m_memory->get_variable(var_name);
-		if (not var.has_value()) {
+		if (not m_memory->variable_exists(var_name)) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Trying to set a value to an undeclared variable '"
 					<< var_name << "'.\n";
 			return {};
 		}
 
+		const std::optional<memory::variable_value> var = m_memory->get_variable(var_name);
 		if (var->is_constant) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Trying to assign a value to constant variable '"
@@ -79,51 +85,31 @@ std::optional<std::any> assignation_node::evaluate() const noexcept {
 			return {};
 		}
 
-		const std::optional<std::any> value = m_right->evaluate();
-		if (not value.has_value()) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of node failed.\n";
-			return {};
-		}
-
 		std::any copy = *value;
 		m_memory->get_current_scope().set_variable_value(var_name, std::move(copy));
-
 		return value;
 	}
 
 	if (m_left->get_node_type() == node_type::comma_separated_group) {
-		comma_separated_group_node *n = dynamic_cast<comma_separated_group_node *>(m_left.get());
-		n_ary_node_iterator iter(*n);
-
 		std::vector<std::string> variable_names;
-		variable_names.reserve(n->get_num_children());
-
-		while (not iter.end()) {
-			std::unique_ptr<node>& c = iter.next_child();
-			if (c->get_node_type() == node_type::variable) {
-				std::string var_name = dynamic_cast<variable_node *>(c.get())->get_name();
-				std::optional<memory::variable_value> var = m_memory->get_variable(var_name);
-				if (not var.has_value()) {
-					error() << ERROR_LOCATION << '\n';
-					error() << "    Trying to set a value to an undeclared variable '"
-							<< var_name << "'.\n";
-					return {};
-				}
-				if (var->is_constant) {
-					error() << ERROR_LOCATION << '\n';
-					error() << "    Trying to assign a value to constant variable '"
-							<< var_name << "'.\n";
-					return {};
-				}
-				variable_names.push_back(std::move(var_name));
-			}
+		const bool r = retrieve_variable_names_from_comma_separated_group(m_left.get(), variable_names);
+		if (not r) {
+			return {};
 		}
 
-		const std::optional<std::any> value = m_right->evaluate();
-		if (not value.has_value()) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of node failed.\n";
+		for (std::string& var_name : variable_names) {
+			std::any copy = *value;
+			m_memory->get_current_scope().set_variable_value(std::move(var_name), std::move(copy));
+		}
+
+		return value;
+	}
+
+	if (m_left->get_node_type() == node_type::variable_sequence) {
+
+		std::vector<std::string> variable_names;
+		const bool r = retrieve_variable_names_from_variable_sequence(m_left.get(), variable_names);
+		if (not r) {
 			return {};
 		}
 
@@ -136,8 +122,93 @@ std::optional<std::any> assignation_node::evaluate() const noexcept {
 	}
 
 	error() << ERROR_LOCATION << '\n';
-	error() << "    Left handside of assignation is not a variable name or a comma-separated group.\n";
+	error() << "    Left handside of assignation is not:\n";
+	error() << "        - a variable name\n";
+	error() << "        - a comma-separated group\n";
+	error() << "        - a variable sequence\n";
+	error() << "    Found: '" << node_type_to_string(m_left->get_node_type()) << "'\n";
 	return {};
+}
+
+/* PRIVATE */
+
+bool assignation_node::retrieve_variable_names_from_variable_sequence
+(const node *n, std::vector<std::string>& names)
+const noexcept
+{
+	const variable_sequence_node *seq = dynamic_cast<const variable_sequence_node *>(n);
+
+	variable_sequence_node_iterator iter_seq(*seq);
+	while (not iter_seq.end()) {
+		const std::vector<uint64_t>& cur_indices = iter_seq.get_current_indices();
+
+		std::string var_name = seq->make_variable_name(cur_indices);
+		if (not m_memory->variable_exists(var_name)) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Trying to set a value to an undeclared variable '"
+					<< var_name << "'.\n";
+			return {};
+		}
+
+		const std::optional<memory::variable_value> var = m_memory->get_variable(var_name);
+		if (var->is_constant) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Trying to assign a value to constant variable '"
+					<< var_name << "'.\n";
+			return {};
+		}
+
+		names.push_back(std::move(var_name));
+		iter_seq.next_indices();
+	}
+
+	return true;
+}
+
+bool assignation_node::retrieve_variable_names_from_comma_separated_group
+(const node *n, std::vector<std::string>& names)
+const noexcept
+{
+	const comma_separated_group_node *group = dynamic_cast<const comma_separated_group_node *>(n);
+	n_ary_node_iterator iter(*group);
+
+	while (not iter.end()) {
+		const std::unique_ptr<node>& c = iter.next_child();
+		if (c->get_node_type() == node_type::variable) {
+
+			std::string var_name = dynamic_cast<variable_node *>(c.get())->get_name();
+			if (not m_memory->variable_exists(var_name)) {
+				error() << ERROR_LOCATION << '\n';
+				error() << "    Trying to set a value to an undeclared variable '"
+						<< var_name << "'.\n";
+				return false;
+			}
+
+			const std::optional<memory::variable_value> var = m_memory->get_variable(var_name);
+			if (var->is_constant) {
+				error() << ERROR_LOCATION << '\n';
+				error() << "    Trying to assign a value to constant variable '"
+						<< var_name << "'.\n";
+				return false;
+			}
+
+			names.push_back(std::move(var_name));
+		}
+		else if (c->get_node_type() == node_type::variable_sequence) {
+
+			const bool r = retrieve_variable_names_from_variable_sequence(c.get(), names);
+			if (not r) {
+				return false;
+			}
+
+		}
+		else {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Child of comma-separated group is neither a variable or a variable sequence.\n";
+			return false;
+		}
+	}
+	return true;
 }
 
 } // -- namespace nodes
