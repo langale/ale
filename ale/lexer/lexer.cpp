@@ -35,7 +35,6 @@
 #include <regex>
 
 // ale includes
-#include <ale/detail/macros.hpp>
 #include <ale/logger.hpp>
 
 namespace ale {

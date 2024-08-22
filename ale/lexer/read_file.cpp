@@ -40,10 +40,9 @@
 #include <stack>
 
 // ale includes
-#include <ale/detail/macros.hpp>
+#include <ale/logger.hpp>
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
-#include <ale/logger.hpp>
 
 namespace ale {
 namespace lexer {
