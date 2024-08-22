@@ -31,6 +31,7 @@
 
 // C++ includes
 #include <iostream>
+#include <optional>
 
 // ale includes
 #include <ale/program.hpp>
@@ -51,6 +52,9 @@ int main(int argc, char *argv[]) {
 		return 1;
 	}
 
+	auto& l = ale::logger::get_instance();
+	l.use_terminal_stream();
+
 	std::cout << "File contents: '" << f->get_all_chars() << "'\n";
 	const bool res = ale::lexer::tokenize(*f);
 	if (not res) {
@@ -65,17 +69,11 @@ int main(int argc, char *argv[]) {
 	*/
 
 	std::cout << "Parsing program...\n";
-	ale::program p = ale::parser::parse_program(*f);
-
-	std::cout << "---------------\n";
-	std::cout << "Program's code:\n";
-	p.print_code(ale::output());
-
-	p.print_tree(ale::output());
+	std::optional<ale::program> p = ale::parser::parse_program(*f);
 
 	std::cout << "---------------\n";
 	std::cout << "Program's evaluation:\n";
-	p.run_program(ale::output());
+	p->run_program(ale::output());
 
-	p.clear();
+	p->clear();
 }
