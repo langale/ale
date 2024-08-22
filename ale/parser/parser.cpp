@@ -35,7 +35,6 @@
 // ale includes
 #include <ale/logger.hpp>
 
-#include <ale/program.hpp>
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
 

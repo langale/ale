@@ -37,12 +37,11 @@
 #include <optional>
 
 // ale includes
-#include <ale/detail/macros.hpp>
-
 #include <ale/logger.hpp>
 
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
+
 #include <ale/parser/result.hpp>
 #include <ale/parser/boolean_expression.hpp>
 

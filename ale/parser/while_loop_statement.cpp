@@ -30,8 +30,6 @@
  ********************************************************************/
 
 // ale includes
-#include <ale/detail/macros.hpp>
-
 #include <ale/logger.hpp>
 
 #include <ale/parser/result.hpp>
