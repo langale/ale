@@ -47,6 +47,8 @@ namespace lexer {
 enum class token_type {
 	/// @verbatim \d+(\.\d+)? @endverbatim
 	literal_number,
+	/// @verbatim "[^"]*" @endverbatim
+	literal_string,
 	/// @verbatim [_a-zA-Z]+[_a-zA-Z0-9]* @endverbatim
 	identifier,
 
@@ -130,6 +132,7 @@ enum class token_type {
 inline std::string_view token_type_to_string(const token_type& t) noexcept {
 	switch (t) {
 	case token_type::literal_number: return "literal_number";
+	case token_type::literal_string: return "literal_string";
 	case token_type::identifier: return "identifier";
 	case token_type::True: return "True";
 	case token_type::False: return "False";

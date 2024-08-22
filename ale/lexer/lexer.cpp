@@ -104,6 +104,8 @@ bool tokenize(token_vector& tokens) noexcept {
 
 	static const std::regex lit_number(R"(\d+(\.\d+)?)");
 	static const std::regex s_lit_number(R"(\d)");
+	static const std::regex lit_string(R"("[^"]*")");
+	static const std::regex s_lit_string(R"(")");
 
 	static const std::regex _let(R"(let)");
 	static const std::regex _const(R"(const)");
@@ -383,6 +385,13 @@ bool tokenize(token_vector& tokens) noexcept {
 			output() << str << "'.\n";
 			i += str.length();
 			tokens.add_token(std::move(str), token_type::literal_number);
+		}
+		else if (match(stream.begin() + ii, stream.end(), s_lit_string, lit_string, m)) {
+			output() << "Matched literal string '";
+			std::string str = m.str();
+			output() << str << "'.\n";
+			i += str.length();
+			tokens.add_token(std::move(str), token_type::literal_string);
 		}
 		else if (match(stream.begin() + ii, stream.end(), s_identifier, identifier, m)) {
 			std::string str = m.str();
