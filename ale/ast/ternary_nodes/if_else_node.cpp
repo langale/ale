@@ -36,10 +36,11 @@
 #include <any>
 
 // ale includes
+#include <ale/logger.hpp>
+
 #include <ale/detail/any_type.hpp>
 #include <ale/detail/any_output.hpp>
 #include <ale/detail/macros.hpp>
-#include <ale/logger.hpp>
 
 namespace ale {
 namespace AST {

@@ -32,6 +32,7 @@
 #include <ale/ast/ternary_node.hpp>
 
 // C++ includes
+#include <memory>
 #include <string>
 
 // ale includes

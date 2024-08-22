@@ -29,16 +29,17 @@
  *
  ********************************************************************/
 
+#include <ale/ast/n_ary_node.hpp>
+
 // C++ includes
 #if defined DEBUG
 #include <cassert>
 #endif
+#include <memory>
 #include <string>
 
 // ale includes
 #include <ale/logger.hpp>
-
-#include <ale/ast/n_ary_node.hpp>
 
 namespace ale {
 namespace AST {

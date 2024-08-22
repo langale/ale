@@ -35,12 +35,13 @@
 #if defined DEBUG
 #include <cassert>
 #endif
+#include <optional>
+#include <any>
 
 // ale includes
-#include <ale/detail/macros.hpp>
-#include <ale/detail/any_type.hpp>
-
 #include <ale/logger.hpp>
+
+#include <ale/detail/any_type.hpp>
 
 namespace ale {
 namespace AST {

@@ -29,9 +29,13 @@
  *
  ********************************************************************/
 
-// ale includes
 #include <ale/ast/n_ary_nodes/comma_separated_group_node.hpp>
-#include <ale/detail/any_output.hpp>
+
+// C++ includes
+#include <optional>
+#include <any>
+
+// ale includes
 #include <ale/logger.hpp>
 
 namespace ale {

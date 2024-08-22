@@ -29,10 +29,16 @@
  *
  ********************************************************************/
 
-// ale includes
 #include <ale/ast/n_ary_nodes/subscope_modifier_node.hpp>
-#include <ale/detail/any_output.hpp>
+
+// C++ includes
+#include <optional>
+#include <any>
+
+// ale includes
 #include <ale/logger.hpp>
+
+#include <ale/detail/any_output.hpp>
 
 namespace ale {
 namespace AST {

@@ -31,6 +31,9 @@
 
 #include <ale/ast/unary_node.hpp>
 
+// C++ includes
+#include <string>
+
 // ale includes
 #include <ale/logger.hpp>
 

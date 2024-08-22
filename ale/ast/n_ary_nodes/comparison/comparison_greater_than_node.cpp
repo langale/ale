@@ -33,12 +33,14 @@
 
 // C++ includes
 #include <optional>
+#include <string>
+#include <any>
 
 // ale includes
+#include <ale/logger.hpp>
+
 #include <ale/detail/macros.hpp>
 #include <ale/detail/any_type.hpp>
-
-#include <ale/logger.hpp>
 
 namespace ale {
 namespace AST {

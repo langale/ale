@@ -29,11 +29,12 @@
  *
  ********************************************************************/
 
-// ale includes
-#include <ale/detail/any_output.hpp>
-
 #include <ale/ast/zero_ary_nodes/literal_node.hpp>
+
+// ale includes
 #include <ale/logger.hpp>
+
+#include <ale/detail/any_output.hpp>
 
 namespace ale {
 namespace AST {

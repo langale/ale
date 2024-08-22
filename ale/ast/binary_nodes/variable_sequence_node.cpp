@@ -32,12 +32,16 @@
 #include <ale/ast/binary_nodes/declaration_node.hpp>
 
 // C++ includes
+#include <optional>
 #include <vector>
+#include <string>
+#include <any>
 
 // ale includes
+#include <ale/logger.hpp>
+
 #include <ale/detail/macros.hpp>
 #include <ale/detail/any_type.hpp>
-#include <ale/logger.hpp>
 
 #include <ale/ast/binary_nodes/variable_sequence_node.hpp>
 #include <ale/ast/n_ary_nodes/subscripted_variable_node.hpp>
