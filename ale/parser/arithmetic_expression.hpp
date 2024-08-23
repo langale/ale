@@ -45,7 +45,7 @@ namespace parser {
 /**
  * @brief Parses a subscripted variable.
  *
- * Grammar (ANTLR format):
+ * Grammar:
 @verbatim
 SUBSCRIPTED_VARIABLE : ID ('_' '{' expr1 '}' )*
 @endverbatim
@@ -69,8 +69,7 @@ noexcept;
  * @param tokens List of tokens.
  * @param i Where to start parsing tokens.
  * @param mem Pointer to the program's memory the result will be associated to.
- * @returns Whether parsing starting at @e i resulted in a match for a subscripted
- * variable or a variable.
+ * @returns Whether parsing starting at @e i resulted in a match for a variable.
  * @pre The @e i-th token is a @ref lexer::token_type::identifier.
  */
 [[nodiscard]] result parse_variable
@@ -95,15 +94,15 @@ noexcept;
  *
  * Grammar (ANTLR format):
 @verbatim
-expr1 : expr2 ( "+"^|"-"^ expr2 )*
-expr2 : expr3 ( "*"^|"/"^ expr3 )*
-expr3 : expr4 ( "^"^|"%"^ expr4 )*
-expr4 : ("-"^|"+"^|"not"^)? expr4 |
-		"("! bool1 ")"! |
-		NUM^ |
+expr1 : expr2 ( '+' | '-'  expr2 )*
+expr2 : expr3 ( '*' | '/'  expr3 )*
+expr3 : expr4 ( ' ' | '%'  expr4 )*
+expr4 : ( '-' | '+' | 'not' )? expr4 |
+		'(' bool1 ')' |
+		NUM  |
 		SUBSCRIPTED_VARIABLE |
-		"true"^ |
-		"false"^
+		'true'  |
+		'false'
 
 NUM : (integer or decimal number)
 @endverbatim

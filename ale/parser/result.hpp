@@ -53,7 +53,7 @@ struct result {
 	/// Is the result contained within a parenthesized expression?
 	bool is_parenthesized;
 
-	/// make a result that does not contain an error
+	/// Make a result that does not contain an error
 	[[nodiscard]]
 	static result make_null(
 		std::size_t i = 0,

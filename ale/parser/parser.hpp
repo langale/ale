@@ -65,7 +65,7 @@ noexcept;
 /**
  * @brief Parses a program written in Ale.
  *
- * The grammar (in ANTLR format) of Ale is as follows:
+ * The grammar of Ale is as follows:
 @verbatim
 PROGRAM :
 	(

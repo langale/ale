@@ -45,7 +45,7 @@ namespace parser {
 /**
  * @brief Parses a variable sequence.
  *
- * Grammar (ANTLR format):
+ * Grammar:
 @verbatim
 VAR_SEQUENCE :
 	SUBSCRIPTED_VARIABLE ',' '...' ',' SUBSCRIPTED_VARIABLE
@@ -59,7 +59,8 @@ VAR_SEQUENCE :
  * @param tokens List of tokens.
  * @param i Where to start parsing tokens.
  * @param mem Pointer to the program's memory the result will be associated to.
- * @returns Whether parsing starting at @e i resulted in a match for an if statement.
+ * @returns Whether parsing starting at @e i resulted in a match for a variable
+ * sequence.
  */
 [[nodiscard]] result parse_variable_sequence
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)

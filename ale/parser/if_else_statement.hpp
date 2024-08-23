@@ -45,7 +45,7 @@ namespace parser {
 /**
  * @brief Parses an if statement.
  *
- * Grammar (ANTLR format):
+ * Grammar:
 @verbatim
 IF_STATEMENT :
 	'if' '(' bool1 ')' '{' PROGRAM '}'

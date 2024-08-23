@@ -45,13 +45,13 @@ namespace parser {
 /**
  * @brief Parses a Boolean expression.
  *
- * Grammar (ANTLR format):
+ * Grammar:
 @verbatim
-bool1 : bool2 ( "||"^|"or"^ bool2 )*
-bool2 : bool3 ( "&&"^|"and"^ bool3 )*
-bool3 : bool4 ( "!="^ bool4)?
-bool4 : "not"^ bool1 |
-		expr1 ( "=="^|"<="^|"<"^|">"^|">="^ expr1 )*
+bool1 : bool2 ( '||' | 'or' bool2 )*
+bool2 : bool3 ( '&&' | 'and' bool3 )*
+bool3 : bool4 ( '!=' bool4)?
+bool4 : 'not' bool1 |
+		expr1 ( '==' | '<=' | '<' | '>' | '>=' expr1 )*
 @endverbatim
  * where 'expr1' is an @ref ale::parser::parse_arithmetic_expression.
  *

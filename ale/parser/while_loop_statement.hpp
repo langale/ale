@@ -45,17 +45,20 @@ namespace parser {
 /**
  * @brief Parses a while loop.
  *
- * Grammar (ANTLR format):
+ * Grammar:
 @verbatim
 WHILE_LOOP : 'while' '(' bool1 ')' '{' PROGRAM '}'
 @endverbatim
- * where 'bool1' is a @ref ale::parser::parse_boolean_expression.
+ * where
+ * - 'bool1' is a @ref ale::parser::parse_boolean_expression,
+ * - PROGRAM is a @ref ale::parser::parse_program.
  *
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.
  * @param i Where to start parsing tokens.
  * @param mem Pointer to the program's memory the result will be associated to.
- * @returns Whether parsing starting at @e i resulted in a match for an if statement.
+ * @returns Whether parsing starting at @e i resulted in a match for a while
+ * statement.
  */
 [[nodiscard]] result parse_while_loop_statement
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)

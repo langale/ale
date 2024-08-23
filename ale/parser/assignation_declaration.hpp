@@ -43,9 +43,9 @@ namespace ale {
 namespace parser {
 
 /**
- * @brief Parses an assignation.
+ * @brief Parses an assignation or a declaration of variables.
  *
- * Grammar (ANTLR format):
+ * Grammar:
 @verbatim
 ASSIGNATION :
 	('let'|'const') VARIABLE_LIST '=' bool1 |
