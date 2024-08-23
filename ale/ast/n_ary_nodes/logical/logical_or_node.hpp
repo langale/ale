@@ -63,6 +63,10 @@ public:
 
 	/* GETTERS */
 
+	[[nodiscard]] bool break_when() const noexcept {
+		return true;
+	}
+
 	[[nodiscard]] node_type get_node_type() const noexcept {
 		return node_type::logical_or;
 	}

@@ -60,6 +60,12 @@ public:
 
 	/* GETTERS */
 
+	/**
+	 * @brief Break the evaluation when a certain value is found.
+	 * @returns True or False, as the value that determines when to stop evaluating.
+	 */
+	[[nodiscard]] virtual bool break_when() const noexcept = 0;
+
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
 	[[nodiscard]]
@@ -77,7 +83,7 @@ protected:
 	[[nodiscard]]
 	virtual bool compute(const bool left, const bool right) const noexcept = 0;
 
-	/// Evaluation of a node.
+	/// Evaluation of a node @e v.
 	std::optional<bool> node_eval(const std::unique_ptr<node>& v) const noexcept;
 
 protected:
