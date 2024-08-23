@@ -38,7 +38,7 @@
 #include <ale/logger.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /* OTHERS */
 

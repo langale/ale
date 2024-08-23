@@ -43,7 +43,7 @@
 #include <ale/detail/macros.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 [[nodiscard]]
 inline std::optional<bool> convert_to_bool(const std::any& a) noexcept {
@@ -104,5 +104,5 @@ void while_loop_node::print_tree_id(stream& os) const noexcept {
 	os << "while loop";
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

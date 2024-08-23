@@ -40,7 +40,7 @@
 #include <ale/ast/n_ary_node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /**
  * @brief Variable group node.
@@ -74,5 +74,5 @@ public:
 	}
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

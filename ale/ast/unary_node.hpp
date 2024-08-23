@@ -38,7 +38,7 @@
 #include <ale/ast/node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /**
  * @brief Unary node
@@ -86,5 +86,5 @@ protected:
 	std::unique_ptr<node> m_child;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

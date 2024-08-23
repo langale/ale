@@ -35,7 +35,7 @@
 #include <ale/ast/unary_node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /// Unary '-'.
 class negative_node : public unary_node {
@@ -60,5 +60,5 @@ public:
 	}
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

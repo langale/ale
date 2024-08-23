@@ -38,7 +38,7 @@
 #include <ale/logger.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 void unary_node::clear() noexcept {
 	if (m_child != nullptr) { m_child->clear(); }

@@ -42,7 +42,7 @@
 #include <ale/ast/node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /// Node with many children.
 class n_ary_node : public node {
@@ -134,5 +134,5 @@ private:
 	std::size_t m_current_child;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

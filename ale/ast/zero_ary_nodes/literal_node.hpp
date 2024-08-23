@@ -39,7 +39,7 @@
 #include <ale/ast/zero_ary_node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /// Node containing a literal value.
 class literal_node : public zero_ary_node {
@@ -88,5 +88,5 @@ inline std::unique_ptr<literal_node> make_literal_node(std::any&& v) noexcept {
 	return n;
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

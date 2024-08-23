@@ -54,7 +54,7 @@
 #include <ale/ast/zero_ary_nodes/variable_node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /* OTHERS */
 
@@ -237,5 +237,5 @@ const noexcept
 	return true;
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

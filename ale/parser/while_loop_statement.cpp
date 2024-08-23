@@ -43,8 +43,8 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-typedef AST::binary_node binary;
-typedef AST::while_loop_node while_loop;
+typedef ast::binary_node binary;
+typedef ast::while_loop_node while_loop;
 
 /* -------------------------------------------------------------------------- */
 

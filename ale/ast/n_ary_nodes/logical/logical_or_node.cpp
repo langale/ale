@@ -42,7 +42,7 @@
 #include <ale/detail/any_type.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /* PROTECTED */
 
@@ -59,5 +59,5 @@ const noexcept
 	return a or std::any_cast<bool>(b);
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

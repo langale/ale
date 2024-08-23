@@ -43,7 +43,7 @@ namespace parser {
 /// Result of matching a certain rule in the grammar.
 struct result {
 	/// The node that was constructed while trying to match the grammar rule.
-	std::unique_ptr<AST::node> node;
+	std::unique_ptr<ast::node> node;
 	/// Next token in the sequence.
 	std::size_t next;
 	/// Was the grammar rule actually matched?

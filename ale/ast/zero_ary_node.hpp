@@ -39,7 +39,7 @@
 #include <ale/ast/node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /**
  * @brief Zero-ary node.
@@ -70,5 +70,5 @@ private:
 	const std::any empty;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

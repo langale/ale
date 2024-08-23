@@ -45,11 +45,11 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-typedef AST::n_ary_node n_ary;
-typedef AST::subscripted_variable_node subscripted_variable;
+typedef ast::n_ary_node n_ary;
+typedef ast::subscripted_variable_node subscripted_variable;
 
-typedef AST::binary_node binary;
-typedef AST::variable_sequence_node variable_sequence;
+typedef ast::binary_node binary;
+typedef ast::variable_sequence_node variable_sequence;
 
 /* -------------------------------------------------------------------------- */
 
@@ -140,8 +140,8 @@ noexcept
 	i = second_variable.next;
 
 #if defined DEBUG
-	assert(first_variable.node->get_node_type() == AST::node_type::subscripted_variable);
-	assert(second_variable.node->get_node_type() == AST::node_type::subscripted_variable);
+	assert(first_variable.node->get_node_type() == ast::node_type::subscripted_variable);
+	assert(second_variable.node->get_node_type() == ast::node_type::subscripted_variable);
 #endif
 
 	subscripted_variable *first = dynamic_cast<subscripted_variable *>(first_variable.node.get());

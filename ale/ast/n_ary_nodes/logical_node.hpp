@@ -35,7 +35,7 @@
 #include <ale/ast/n_ary_node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /// A logical node.
 class logical_node : public n_ary_node {
@@ -68,5 +68,5 @@ protected:
 	const noexcept = 0;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

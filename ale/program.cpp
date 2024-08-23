@@ -44,7 +44,7 @@ program::program() noexcept {
 /* MODIFIERS */
 
 void program::clear() noexcept {
-	for (std::unique_ptr<AST::node>& i : m_instructions) {
+	for (std::unique_ptr<ast::node>& i : m_instructions) {
 		if (i != nullptr) {
 			i->clear();
 		}
@@ -52,14 +52,14 @@ void program::clear() noexcept {
 	m_instructions.clear();
 }
 
-void program::push_node(std::unique_ptr<AST::node> n) noexcept {
+void program::push_node(std::unique_ptr<ast::node> n) noexcept {
 	m_instructions.push_back(std::move(n));
 }
 
 void program::run_program(stream& os) noexcept {
 	using detail::operator<<;
 
-	for (std::unique_ptr<AST::node>& i : m_instructions) {
+	for (std::unique_ptr<ast::node>& i : m_instructions) {
 		const std::optional<std::any> r = i->evaluate();
 
 		// the evaluation of this node failed and there is no reason to
@@ -77,7 +77,7 @@ void program::run_program(stream& os) noexcept {
 void program::print_tree(stream& os) const noexcept {
 	os << "= [fixedsize=false shape=none]\n";
 	os << "'PROGRAM'\n";
-	for (const std::unique_ptr<AST::node>& i : m_instructions) {
+	for (const std::unique_ptr<ast::node>& i : m_instructions) {
 		i->print_tree(os, " ");
 	}
 }

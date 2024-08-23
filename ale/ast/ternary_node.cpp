@@ -39,7 +39,7 @@
 #include <ale/logger.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /* MODIFIERS */
 
@@ -84,5 +84,5 @@ const noexcept
 	}
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

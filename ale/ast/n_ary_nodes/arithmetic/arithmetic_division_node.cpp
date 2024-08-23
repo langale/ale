@@ -42,7 +42,7 @@
 #include <ale/detail/any_type.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 std::optional<std::any> arithmetic_division_node::compute
 (const std::any& a, const std::any& b)
@@ -115,5 +115,5 @@ const noexcept
 	return {};
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

@@ -45,7 +45,7 @@
 #include <ale/detail/any_output.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /* GETTERS */
 
@@ -120,5 +120,5 @@ std::vector<uint64_t> subscripted_variable_node::get_index_sequence() const noex
 	return indices;
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

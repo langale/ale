@@ -35,7 +35,7 @@
 #include <ale/ast/n_ary_nodes/arithmetic_node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /**
  * @brief Arithmetic addition node.
@@ -84,5 +84,5 @@ protected:
 	const noexcept;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

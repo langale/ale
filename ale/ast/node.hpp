@@ -42,16 +42,16 @@
 #include <ale/memory/memory.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /**
  * @brief The (abstract) node class.
  *
  * This class represents a node in the AST of the language. It can be of many
  * different types:
- * - @ref ale::AST::zero_ary_node
- * - @ref ale::AST::unary_node
- * - @ref ale::AST::n_ary_node
+ * - @ref ale::ast::zero_ary_node
+ * - @ref ale::ast::unary_node
+ * - @ref ale::ast::n_ary_node
  */
 class node {
 public:
@@ -79,7 +79,7 @@ public:
 	 * @brief Links this node to the program's memory it is associated to.
 	 *
 	 * This is reimplemented in
-	 * - @ref ale::AST::variable_node.
+	 * - @ref ale::ast::variable_node.
 	 */
 	virtual void link_memory(std::shared_ptr<memory::memory>) noexcept { }
 
@@ -128,5 +128,5 @@ public:
 	virtual void print_tree_id(stream& os) const noexcept = 0;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

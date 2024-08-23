@@ -35,7 +35,7 @@
 #include <ale/ast/ternary_node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /**
  * @brief If-else statement.
@@ -62,5 +62,5 @@ public:
 	void print_tree_id(stream& os) const noexcept;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

@@ -36,7 +36,7 @@
 #include <ale/memory/memory.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /**
  * @brief Variable sequence node.
@@ -130,5 +130,5 @@ private:
 	std::vector<uint64_t> m_last_indices;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

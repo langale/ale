@@ -35,7 +35,7 @@
 #include <ale/ast/n_ary_nodes/comparison_node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /**
  * @brief Not-equal comparison node.
@@ -80,5 +80,5 @@ protected:
 	const noexcept;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

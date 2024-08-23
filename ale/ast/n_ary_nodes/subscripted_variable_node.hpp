@@ -35,7 +35,7 @@
 #include <ale/ast/n_ary_node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /**
  * @brief Subscripted variable node.
@@ -101,5 +101,5 @@ private:
 	std::shared_ptr<memory::memory> m_memory;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

@@ -37,7 +37,7 @@
 #include <ale/detail/any_output.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /* OTHERS */
 

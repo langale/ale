@@ -38,7 +38,7 @@
 #include <ale/ast/node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /**
  * @brief Ternary node
@@ -93,5 +93,5 @@ protected:
 	std::unique_ptr<node> m_third;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

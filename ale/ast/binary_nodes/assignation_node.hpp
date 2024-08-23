@@ -36,7 +36,7 @@
 #include <ale/memory/memory.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /**
  * @brief Assignation node.
@@ -73,12 +73,12 @@ public:
 	}
 
 private:
-	/// Retrieve all the names of the variables in a @ref ale::AST::variable_sequence_node.
+	/// Retrieve all the names of the variables in a @ref ale::ast::variable_sequence_node.
 	bool retrieve_variable_names_from_variable_sequence
 	(const node *n, std::vector<std::string>& names)
 	const noexcept;
 
-	/// Retrieve all the names of the variables in a @ref ale::AST::comma_separated_group_node.
+	/// Retrieve all the names of the variables in a @ref ale::ast::comma_separated_group_node.
 	bool retrieve_variable_names_from_comma_separated_group
 	(const node *n, std::vector<std::string>& names)
 	const noexcept;
@@ -88,5 +88,5 @@ private:
 	std::shared_ptr<memory::memory> m_memory;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

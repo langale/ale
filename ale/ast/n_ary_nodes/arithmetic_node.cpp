@@ -46,7 +46,7 @@
 #include <ale/detail/any_type.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 std::optional<std::any> arithmetic_node::evaluate() const noexcept {
 #if defined DEBUG
@@ -91,5 +91,5 @@ std::optional<std::any> arithmetic_node::evaluate() const noexcept {
 	return r;
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

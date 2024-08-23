@@ -39,7 +39,7 @@
 #include <ale/logger.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /* MODIFIERS */
 
@@ -72,5 +72,5 @@ const noexcept
 	if (m_right != nullptr) { m_right->print_tree(os, new_tab); }
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

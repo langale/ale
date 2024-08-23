@@ -43,7 +43,7 @@
 #include <ale/detail/any_type.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 template <typename T, typename U>
 [[nodiscard]] inline std::optional<bool> any_compare_equal
@@ -122,5 +122,5 @@ const noexcept
 	return {};
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

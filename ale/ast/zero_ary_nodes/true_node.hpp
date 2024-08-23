@@ -39,7 +39,7 @@
 #include <ale/ast/zero_ary_node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /// Node containing the 'true' value.
 class true_node : public zero_ary_node {
@@ -68,5 +68,5 @@ public:
 	void print_tree_id(stream& os) const noexcept;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

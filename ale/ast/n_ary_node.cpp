@@ -42,7 +42,7 @@
 #include <ale/logger.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /* MODIFIERS */
 
@@ -115,5 +115,5 @@ const std::unique_ptr<node>& n_ary_node_iterator::next_child() noexcept {
 	return m_node.get_child(m_current_child++);
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

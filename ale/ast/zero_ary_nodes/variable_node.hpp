@@ -41,7 +41,7 @@
 #include <ale/ast/zero_ary_node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /// Node containing the name of a variable.
 class variable_node : public zero_ary_node {
@@ -105,5 +105,5 @@ inline std::unique_ptr<variable_node> make_variable_node(std::string&& v) noexce
 	return n;
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

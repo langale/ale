@@ -38,7 +38,7 @@
 #include <ale/ast/node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /// Node with many children.
 class binary_node : public node {
@@ -91,5 +91,5 @@ protected:
 	std::unique_ptr<node> m_right;
 };
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

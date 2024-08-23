@@ -42,7 +42,7 @@
 #include <ale/detail/any_type.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 /* GETTERS */
 
@@ -75,5 +75,5 @@ std::optional<std::any> negative_node::evaluate() const noexcept {
 	return {};
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale

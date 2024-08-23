@@ -47,7 +47,7 @@
 #include <ale/ast/n_ary_nodes/subscripted_variable_node.hpp>
 
 namespace ale {
-namespace AST {
+namespace ast {
 
 std::optional<std::any> variable_sequence_node::evaluate() const noexcept {
 	error() << ERROR_LOCATION << '\n';
@@ -115,5 +115,5 @@ void variable_sequence_node_iterator::next_indices() noexcept {
 	++m_current_indices[i];
 }
 
-} // -- namespace AST
+} // -- namespace ast
 } // -- namespace ale
