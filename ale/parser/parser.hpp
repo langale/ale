@@ -59,7 +59,7 @@ namespace parser {
  */
 [[nodiscard]]
 result parse_program
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept;
 
 /**

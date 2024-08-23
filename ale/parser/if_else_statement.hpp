@@ -65,7 +65,7 @@ IF_STATEMENT :
  * @returns Whether parsing starting at @e i resulted in a match for an if statement.
  */
 [[nodiscard]] result parse_if_else_statement
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept;
 
 } // -- namespace parser

@@ -56,7 +56,7 @@ typedef ast::n_ary_node n_ary;
 typedef ast::subscope_modifier_node subscope_modifier;
 
 result parse_elements
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
@@ -195,7 +195,7 @@ noexcept
 }
 
 result parse_program
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
@@ -243,7 +243,7 @@ noexcept
 
 std::optional<program> parse_program(lexer::token_vector& tokens) noexcept {
 	program p;
-	std::shared_ptr<memory::memory> mem = p.get_memory();
+	const std::shared_ptr<memory::memory>& mem = p.get_memory();
 
 	result res = parse_program(tokens, 0, mem);
 	if (res.error) {

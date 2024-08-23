@@ -47,19 +47,23 @@ namespace parser {
  *
  * Grammar:
 @verbatim
-bool1 : bool2.1 ( ('||' | 'or') bool2.1 )*
+bool1 : bool1.1 ( OR bool1.1 )*
+bool1.1 : VAR_SEQUENCE(OR) | bool2
+OR : '||' | 'or'
 
-bool2.1 : VAR_SEQUENCE('||' | 'or') bool1 | bool2
+bool2 : bool2.1 ( AND bool2.1 )*
+bool2.1 : VAR_SEQUENCE(AND) | bool3
+AND : '&&' | 'and'
 
-bool2 : bool3 ( ('&&' | 'and') bool3 )*
+bool3 : bool4 ( '!=' bool4 )?
 
-bool3.1 : VAR_SEQUENCE('&&' | 'and') bool2 | bool3
-
-bool3 : bool4 ( '!=' bool4)?
-bool4 : 'not' bool1 |
-		expr1 ( ('==' | '<=' | '<' | '>' | '>=') expr1 )*
+bool4 : 'not' bool1 | bool4.1 ( COMP bool4.1 )*
+bool4.1 : VAR_SEQUENCE(COMP) | expr1
+COMP : '==' | '<=' | '<' | '>' | '>='
 @endverbatim
- * where 'expr1' is an @ref ale::parser::parse_arithmetic_expression.
+ * where
+ * - 'expr1' is an @ref ale::parser::parse_arithmetic_expression,
+ * - VAR_SEQUENCE(op) is a @ref ale::parser::parse_variable_sequence.
  *
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.
@@ -69,7 +73,7 @@ bool4 : 'not' bool1 |
  * a Boolean expression.
  */
 [[nodiscard]] result parse_boolean_expression
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept;
 
 } // -- namespace parser

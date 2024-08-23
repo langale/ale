@@ -56,7 +56,7 @@ typedef ast::while_loop_node while_loop;
 	}
 
 result parse_while_loop_statement
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }

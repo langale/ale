@@ -64,7 +64,7 @@ typedef ast::if_else_node if_else;
 	}
 
 result parse_if_else_statement
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }

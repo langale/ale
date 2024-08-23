@@ -69,7 +69,7 @@ typedef ast::variable_node variable;
 /* -------------------------------------------------------------------------- */
 
 result parse_subscripted_variable
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
@@ -145,7 +145,7 @@ noexcept
 }
 
 result parse_variable
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
@@ -168,7 +168,7 @@ noexcept
 }
 
 result parse_subscripted_variable__or__variable
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }

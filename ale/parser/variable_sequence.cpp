@@ -72,9 +72,10 @@ noexcept
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
 
-#if defined DEBUG
-	assert(tokens.get_token_type(i) == lexer::token_type::identifier);
-#endif
+	if (tokens.get_token_type(i) != lexer::token_type::identifier) {
+		// this is not a variable sequence
+		return result::make_null(start_i);
+	}
 
 	/* ---------------------------------------------------------------------- */
 	// parse subscripted variable
@@ -144,25 +145,14 @@ noexcept
 	}
 	i = second_variable.next;
 
-#if defined DEBUG
-	assert(first_variable.node->get_node_type() == ast::node_type::subscripted_variable);
-	assert(second_variable.node->get_node_type() == ast::node_type::subscripted_variable);
-#endif
-
-	subscripted_variable *first = dynamic_cast<subscripted_variable *>(first_variable.node.get());
-	subscripted_variable *second = dynamic_cast<subscripted_variable *>(second_variable.node.get());
-
-	if (first->get_variable_name() != second->get_variable_name()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Variable names in variable sequence differ\n";
-		error() << "    First variable:  " << first->get_variable_name() << '\n';
-		error() << "    Second variable: " << second->get_variable_name() << '\n';
-		return result::make_match_error(start_i);
-	}
-
 	std::unique_ptr<variable_sequence> var_seq = std::make_unique<variable_sequence>();
 	var_seq->set_left_child(std::move(first_variable.node));
 	var_seq->set_right_child(std::move(second_variable.node));
+	if (not var_seq->check_range_is_Ok()) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Range of variables is not Ok.\n";
+		return result::make_match_error(start_i);
+	}
 
 	return {
 		.node = std::move(var_seq),

@@ -61,7 +61,7 @@ WHILE_LOOP : 'while' '(' bool1 ')' '{' PROGRAM '}'
  * statement.
  */
 [[nodiscard]] result parse_while_loop_statement
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept;
 
 } // -- namespace parser

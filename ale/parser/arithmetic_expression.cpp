@@ -75,7 +75,7 @@ namespace parser {
 	}
 
 [[nodiscard]] result parse_arithmetic_expression_1
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept;
 
 /* -------------------------------------------------------------------------- */
@@ -133,7 +133,7 @@ inline std::unique_ptr<literal> parse_value(const std::string& s) noexcept {
 /* -------------------------------------------------------------------------- */
 
 result parse_arithmetic_expression_4
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
@@ -288,7 +288,7 @@ noexcept
 }
 
 result parse_arithmetic_expression_3
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
@@ -369,7 +369,7 @@ noexcept
 }
 
 result parse_arithmetic_expression_2
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
@@ -450,7 +450,7 @@ noexcept
 }
 
 result parse_arithmetic_expression_1
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
@@ -529,7 +529,7 @@ noexcept
 }
 
 result parse_arithmetic_expression
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	return parse_arithmetic_expression_1(tokens, i, mem);

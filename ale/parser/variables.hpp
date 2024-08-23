@@ -61,7 +61,7 @@ SUBSCRIPTED_VARIABLE : ID ('_' '{' expr1 '}' )*
  * variable.
  */
 [[nodiscard]] result parse_subscripted_variable
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept;
 
 /**
@@ -73,7 +73,7 @@ noexcept;
 * @pre The @e i-th token is a @ref lexer::token_type::identifier.
 */
 [[nodiscard]] result parse_variable
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept;
 
 /**
@@ -86,7 +86,7 @@ noexcept;
 * @pre The @e i-th token is a @ref lexer::token_type::identifier.
 */
 [[nodiscard]] result parse_subscripted_variable__or__variable
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept;
 
 } // -- namespace parser

@@ -42,6 +42,7 @@
 
 #include <ale/parser/result.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
+#include <ale/parser/variable_sequence.hpp>
 
 #include <ale/ast/n_ary_nodes/logical/logical_or_node.hpp>
 #include <ale/ast/n_ary_nodes/logical/logical_and_node.hpp>
@@ -56,7 +57,7 @@ namespace ale {
 namespace parser {
 
 [[nodiscard]] result parse_boolean_expression_1
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept;
 
 /* -------------------------------------------------------------------------- */
@@ -64,8 +65,11 @@ noexcept;
 typedef ast::node node;
 
 typedef ast::n_ary_node n_ary;
+
+typedef ast::logical_node logical;
 typedef ast::logical_or_node logical_or;
 typedef ast::logical_and_node logical_and;
+
 typedef ast::comparison_equal_node comparison_equal;
 typedef ast::comparison_not_equal_node comparison_not_equal;
 typedef ast::comparison_greater_equal_node greater_equal;
@@ -76,7 +80,7 @@ typedef ast::comparison_less_than_node less_than;
 /* -------------------------------------------------------------------------- */
 
 result parse_boolean_expression_4
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
@@ -168,7 +172,7 @@ noexcept
 }
 
 result parse_boolean_expression_3
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
@@ -244,7 +248,7 @@ noexcept
 }
 
 result parse_boolean_expression_2
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
@@ -319,7 +323,7 @@ noexcept
 }
 
 result parse_boolean_expression_1
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
@@ -394,7 +398,7 @@ noexcept
 }
 
 result parse_boolean_expression
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	return parse_boolean_expression_1(tokens, i, mem);

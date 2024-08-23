@@ -47,9 +47,15 @@ namespace parser {
  *
  * Grammar (ANTLR format):
 @verbatim
-expr1 : expr2 ( '+' | '-'  expr2 )*
+expr1 : expr1.1 ( '+' | '-'  expr1.1 )*
+expr1.1 : VAR_SEQUENCE( '+' | '-' ) | expr2
+
 expr2 : expr3 ( '*' | '/'  expr3 )*
-expr3 : expr4 ( ' ' | '%'  expr4 )*
+expr2.1 : VAR_SEQUENCE( '*' | '/' ) | expr3
+
+expr3 : expr4 ( '^' | '%'  expr4 )*
+expr3.1 : VAR_SEQUENCE( '^' | '%' ) | expr4
+
 expr4 : ( '-' | '+' | 'not' )? expr4 |
 		'(' bool1 ')' |
 		NUM  |
@@ -71,7 +77,7 @@ NUM : (integer or decimal number)
  * an arithmetic expression.
  */
 [[nodiscard]] result parse_arithmetic_expression
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept;
 
 } // -- namespace parser

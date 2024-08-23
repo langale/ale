@@ -83,7 +83,7 @@ public:
 	/* GETTERS */
 
 	/// Returns the memory of this program.
-	std::shared_ptr<memory::memory> get_memory() noexcept { return m_memory; }
+	const std::shared_ptr<memory::memory>& get_memory() noexcept { return m_memory; }
 
 	/* OTHER */
 
