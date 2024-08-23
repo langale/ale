@@ -31,6 +31,12 @@
 
 #pragma once
 
+// C++ includes
+#include <string_view>
+#include <optional>
+#include <memory>
+#include <any>
+
 // ale includes
 #include <ale/ast/n_ary_node.hpp>
 
@@ -55,7 +61,7 @@ public:
 protected:
 
 	/**
-	 * @brief Computes a bool and a std::any and returns a bool as the result.
+	 * @brief Computes two Boolean values.
 	 *
 	 * This computation is a logical operation.
 	 * @param left Left hand-side of the operation.
@@ -63,9 +69,9 @@ protected:
 	 * @returns A bool if the operation was successful.
 	 */
 	[[nodiscard]]
-	virtual std::optional<bool> compute
-	(const bool left, const std::any& right)
-	const noexcept = 0;
+	virtual bool compute(const bool left, const bool right) const noexcept = 0;
+
+	std::optional<bool> node_eval(const std::unique_ptr<node>& v) const noexcept;
 };
 
 } // -- namespace ast

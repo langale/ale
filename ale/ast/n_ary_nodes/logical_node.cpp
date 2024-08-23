@@ -45,43 +45,20 @@
 #include <ale/detail/macros.hpp>
 #include <ale/detail/any_type.hpp>
 
+#include <ale/ast/binary_nodes/variable_sequence_node.hpp>
+
 namespace ale {
 namespace ast {
 
 std::optional<std::any> logical_node::evaluate() const noexcept {
-#if defined DEBUG
-	assert(m_children.size() >= 2);
-#endif
-
-	const auto node_eval =
-	[&](const std::unique_ptr<node>& v) -> std::optional<std::any>
-	{
-		const std::optional<std::any> res = v->evaluate();
-		if (not res.has_value()) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of node failed in logical node '"
-					<< get_operation_string()
-					<< "'.\n";
-			return {};
-		}
-		return res;
-	};
-
-	const std::optional<std::any> rc = node_eval(m_children[0]);
+	const std::optional<bool> rc = node_eval(m_children[0]);
 	if (not rc.has_value()) { return {}; }
 
-	const std::any& rr = *rc;
-	if (not detail::is_type<bool>(rr)) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Left-hand side of logical expression is not a Boolean value.\n";
-		return {};
-	}
-
-	bool r = std::any_cast<bool>(rr);
+	bool r = *rc;
 	for (const std::unique_ptr<node>& v : m_children | std::views::drop(1)) {
 		if (not r) { break; }
 
-		const std::optional<std::any> rv = node_eval(v);
+		const std::optional<bool> rv = node_eval(v);
 		if (not rv.has_value()) { return {}; }
 
 		const std::optional<bool> res_comp = compute(r, *rv);
@@ -89,6 +66,24 @@ std::optional<std::any> logical_node::evaluate() const noexcept {
 		r = *res_comp;
 	}
 	return r;
+}
+
+std::optional<bool> logical_node::node_eval(const std::unique_ptr<node>& v) const noexcept {
+	const std::optional<std::any> res = v->evaluate();
+	if (not res.has_value()) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Evaluation of node failed in logical node '"
+				<< get_operation_string()
+				<< "'.\n";
+		return {};
+	}
+	const std::any& r = *res;
+	if (not detail::is_type<bool>(r)) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Evaluation of node is not a Boolean value.\n";
+		return {};
+	}
+	return { std::any_cast<bool>(r) };
 }
 
 } // -- namespace ast

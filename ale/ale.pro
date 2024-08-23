@@ -72,8 +72,6 @@ SOURCES += \
 	ast/n_ary_nodes/comparison/comparison_less_than_node.cpp \
 	ast/n_ary_nodes/comparison/comparison_not_equal_node.cpp \
 	ast/n_ary_nodes/comparison_node.cpp \
-	ast/n_ary_nodes/logical/logical_and_node.cpp \
-	ast/n_ary_nodes/logical/logical_or_node.cpp \
 	ast/n_ary_nodes/logical_node.cpp \
 	ast/n_ary_nodes/subscope_modifier_node.cpp \
 	ast/n_ary_nodes/subscripted_variable_node.cpp \

@@ -31,9 +31,14 @@
 
 #pragma once
 
+// C++ includes
+#include <optional>
+#include <string>
+#include <vector>
+#include <any>
+
 // ale includes
 #include <ale/ast/binary_node.hpp>
-#include <ale/memory/memory.hpp>
 
 namespace ale {
 namespace ast {
@@ -51,12 +56,6 @@ public:
 	variable_sequence_node() noexcept : binary_node() { }
 	/// Default destructor.
 	virtual ~variable_sequence_node() noexcept = default;
-
-	/* MODIFIERS */
-
-	void link_memory(std::shared_ptr<memory::memory> mem) noexcept {
-		m_memory = mem;
-	}
 
 	/* GETTERS */
 
@@ -87,12 +86,13 @@ public:
 	void print_tree_id(stream& os) const noexcept {
 		os << "Variable sequence (...)";
 	}
-
-private:
-	/// Pointer to the memory of the program this node is associated to.
-	std::shared_ptr<memory::memory> m_memory;
 };
 
+/**
+ * @brief Iterator over a sequence of variables.
+ *
+ * Iterates over a sequence of variables encoded in a @ref ale::ast::variable_sequence_node.
+ */
 class variable_sequence_node_iterator {
 public:
 	/// Constructor

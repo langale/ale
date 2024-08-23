@@ -78,10 +78,9 @@ public:
 	}
 
 protected:
-	[[nodiscard]]
-	std::optional<bool> compute
-	(const bool left, const std::any& right)
-	const noexcept;
+	[[nodiscard]] bool compute(const bool left, const bool right) const noexcept {
+		return left or right;
+	}
 };
 
 } // -- namespace ast

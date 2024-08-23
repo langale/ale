@@ -56,6 +56,17 @@ std::optional<std::any> variable_sequence_node::evaluate() const noexcept {
 }
 
 bool variable_sequence_node::check_range_is_Ok() const noexcept {
+	if (m_left->get_node_type() != ast::node_type::subscripted_variable) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Left child of variable sequence node is not a subscripted variable.\n";
+		return false;
+	}
+	if (m_right->get_node_type() != ast::node_type::subscripted_variable) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Right child of variable sequence node is not a subscripted variable.\n";
+		return false;
+	}
+
 	const subscripted_variable_node *left = dynamic_cast<subscripted_variable_node *>(m_left.get());
 	const subscripted_variable_node *right = dynamic_cast<subscripted_variable_node *>(m_right.get());
 
