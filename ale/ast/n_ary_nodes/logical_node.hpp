@@ -39,6 +39,7 @@
 
 // ale includes
 #include <ale/ast/n_ary_node.hpp>
+#include <ale/memory/memory.hpp>
 
 namespace ale {
 namespace ast {
@@ -51,6 +52,12 @@ public:
 	/// Default destructor.
 	virtual ~logical_node() noexcept = default;
 
+	/* MODIFIERS */
+
+	void link_memory(const std::shared_ptr<memory::memory>& mem) noexcept {
+		m_memory = mem;
+	}
+
 	/* GETTERS */
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
@@ -59,7 +66,6 @@ public:
 	virtual std::string_view get_operation_string() const noexcept = 0;
 
 protected:
-
 	/**
 	 * @brief Computes two Boolean values.
 	 *
@@ -71,7 +77,12 @@ protected:
 	[[nodiscard]]
 	virtual bool compute(const bool left, const bool right) const noexcept = 0;
 
+	/// Evaluation of a node.
 	std::optional<bool> node_eval(const std::unique_ptr<node>& v) const noexcept;
+
+protected:
+	/// Pointer to the memory of the program this node is associated to.
+	std::shared_ptr<memory::memory> m_memory;
 };
 
 } // -- namespace ast

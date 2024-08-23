@@ -81,7 +81,7 @@ public:
 	 * This is reimplemented in
 	 * - @ref ale::ast::variable_node.
 	 */
-	virtual void link_memory(std::shared_ptr<memory::memory>) noexcept { }
+	virtual void link_memory(const std::shared_ptr<memory::memory>&) noexcept { }
 
 	/* GETTERS */
 

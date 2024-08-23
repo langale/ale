@@ -66,7 +66,9 @@ std::optional<std::any> logical_node::evaluate() const noexcept {
 	return r;
 }
 
-std::optional<bool> logical_node::node_eval(const std::unique_ptr<node>& v) const noexcept {
+std::optional<bool> logical_node::node_eval(const std::unique_ptr<node>& v)
+const noexcept
+{
 	const std::optional<std::any> res = v->evaluate();
 	if (not res.has_value()) {
 		error() << ERROR_LOCATION << '\n';

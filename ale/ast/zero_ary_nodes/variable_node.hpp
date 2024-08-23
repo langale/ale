@@ -55,7 +55,7 @@ public:
 
 	void clear() noexcept { }
 
-	void link_memory(std::shared_ptr<memory::memory> mem) noexcept {
+	void link_memory(const std::shared_ptr<memory::memory>& mem) noexcept {
 		m_memory = mem;
 	}
 
