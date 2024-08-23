@@ -61,7 +61,12 @@ typedef ast::variable_sequence_node variable_sequence;
 	}
 
 result parse_variable_sequence
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(
+	lexer::token_vector& tokens,
+	std::size_t i,
+	std::shared_ptr<memory::memory> mem,
+	const lexer::token_type op
+)
 noexcept
 {
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
@@ -94,15 +99,14 @@ noexcept
 	/* ---------------------------------------------------------------------- */
 	// parse ',' '...' ','
 
-	if (tokens.get_token_type(i) != lexer::token_type::delimiter_comma) {
-		// This is not a variable sequence if it does not have a comma.
-		// The first variable has to be restored.
+	if (tokens.get_token_type(i) != op) {
+		// This is not a variable sequence if it is not separated by 'op'.
 		subscripted_variable *n = dynamic_cast<subscripted_variable *>(first_variable.node.get());
 		tokens.get_token(first_var_index) = std::move(n->get_variable_name());
 		return result::make_null(start_i);
 	}
 	++i;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program after ','.\n");
+	UNEXPECTED_END_OF_INPUT("Unexpected end of program after '" << lexer::token_type_to_string(op) << "'.\n");
 
 	if (tokens.get_token_type(i) != lexer::token_type::sequence_dotdotdot) {
 		// This is not a variable sequence if it does not have a '...'.
@@ -114,15 +118,14 @@ noexcept
 	++i;
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program after '...'.\n");
 
-	if (tokens.get_token_type(i) != lexer::token_type::delimiter_comma) {
-		// This is not a variable sequence if it does not have a comma.
-		// The first variable has to be restored.
+	if (tokens.get_token_type(i) != op) {
+		// This is not a variable sequence if it is not separated by 'op'.
 		subscripted_variable *n = dynamic_cast<subscripted_variable *>(first_variable.node.get());
 		tokens.get_token(first_var_index) = std::move(n->get_variable_name());
 		return result::make_null(start_i);
 	}
 	++i;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program after ','.\n");
+	UNEXPECTED_END_OF_INPUT("Unexpected end of program after '" << lexer::token_type_to_string(op) << "'.\n");
 
 	/* ---------------------------------------------------------------------- */
 
@@ -134,7 +137,9 @@ noexcept
 	}
 	if (not second_variable.match) {
 		error() << ERROR_LOCATION << '\n';
-		error() << "    Expected another subscripted variable after '..., '.\n";
+		error() << "    Expected another subscripted variable after\n"
+				<< "        " << lexer::token_type_to_string(lexer::token_type::sequence_dotdotdot)
+				<< "        " << lexer::token_type_to_string(op);
 		return result::make_match_error(start_i);
 	}
 	i = second_variable.next;

@@ -90,7 +90,7 @@ noexcept
 	assert(tokens.get_token_type(i) == lexer::token_type::identifier);
 #endif
 
-	result res = parse_variable_sequence(tokens, i, mem);
+	result res = parse_variable_sequence(tokens, i, mem, lexer::token_type::delimiter_comma);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";

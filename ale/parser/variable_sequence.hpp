@@ -47,23 +47,28 @@ namespace parser {
  *
  * Grammar:
 @verbatim
-VAR_SEQUENCE :
-	SUBSCRIPTED_VARIABLE ',' '...' ',' SUBSCRIPTED_VARIABLE
+VAR_SEQUENCE(op) :
+	SUBSCRIPTED_VARIABLE op '...' op SUBSCRIPTED_VARIABLE
 @endverbatim
  * where
  * - 'expr1' is a @ref ale::parser::parse_arithmetic_expression,
- * - 'SUBSCRIPTED_VARIABLE' is a @ref ale::parser::parse_subscripted_variable,
- * - 'ID' is an alphanumeric identifier that has to end in '_'.
+ * - 'SUBSCRIPTED_VARIABLE' is a @ref ale::parser::parse_subscripted_variable.
  *
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.
  * @param i Where to start parsing tokens.
  * @param mem Pointer to the program's memory the result will be associated to.
+ * @param op The separating token for this variable sequence.
  * @returns Whether parsing starting at @e i resulted in a match for a variable
  * sequence.
  */
 [[nodiscard]] result parse_variable_sequence
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
+(
+	lexer::token_vector& tokens,
+	std::size_t i,
+	std::shared_ptr<memory::memory> mem,
+	const lexer::token_type op
+)
 noexcept;
 
 } // -- namespace parser
