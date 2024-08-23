@@ -47,8 +47,14 @@ namespace parser {
  *
  * Grammar:
 @verbatim
-bool1 : bool2 ( ('||' | 'or') bool2 )*
+bool1 : bool2.1 ( ('||' | 'or') bool2.1 )*
+
+bool2.1 : VAR_SEQUENCE('||' | 'or') bool1 | bool2
+
 bool2 : bool3 ( ('&&' | 'and') bool3 )*
+
+bool3.1 : VAR_SEQUENCE('&&' | 'and') bool2 | bool3
+
 bool3 : bool4 ( '!=' bool4)?
 bool4 : 'not' bool1 |
 		expr1 ( ('==' | '<=' | '<' | '>' | '>=') expr1 )*

@@ -44,6 +44,7 @@
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/variable_sequence.hpp>
+#include <ale/parser/variables.hpp>
 
 #include <ale/ast/n_ary_nodes/comma_separated_group_node.hpp>
 #include <ale/ast/n_ary_nodes/subscripted_variable_node.hpp>

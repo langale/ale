@@ -35,6 +35,7 @@
 #endif
 #include <charconv>
 #include <optional>
+#include <string>
 
 // ale includes
 #include <ale/logger.hpp>
@@ -44,6 +45,7 @@
 
 #include <ale/parser/result.hpp>
 #include <ale/parser/boolean_expression.hpp>
+#include <ale/parser/variables.hpp>
 
 #include <ale/ast/n_ary_nodes/arithmetic/arithmetic_addition_node.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/arithmetic_subtraction_node.hpp>
@@ -129,138 +131,6 @@ inline std::unique_ptr<literal> parse_value(const std::string& s) noexcept {
 }
 
 /* -------------------------------------------------------------------------- */
-
-result parse_subscripted_variable
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
-noexcept
-{
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
-	const std::size_t start_i = i;
-
-#if defined DEBUG
-	assert(tokens.get_token_type(i) == lexer::token_type::identifier);
-#endif
-
-	std::string& var_id = tokens.get_token(i);
-
-	++i;
-	if (i == tokens.get_num_tokens()) {
-		// Program ends here. This is not a subscripted variable
-		return result::make_null(start_i);
-	}
-
-	if (tokens.get_token_type(i) != lexer::token_type::underscore) {
-		// this is not a *subscripted* variable
-		return result::make_null(start_i);
-	}
-
-	std::unique_ptr<subscripted_variable> var = std::make_unique<subscripted_variable>();
-	var->set_variable_name(std::move(var_id));
-	var->link_memory(mem);
-
-	while (i < tokens.get_num_tokens() and tokens.get_token_type(i) == lexer::token_type::underscore) {
-		++i;
-		UNEXPECTED_END_OF_INPUT("Unexpected end of program after underscore '_'.\n");
-
-		if (tokens.get_token_type(i) != lexer::token_type::curly_bracket_left) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Expected left curly bracket '{'.\n";
-			return result::make_match_error(start_i);
-		}
-
-		++i;
-		UNEXPECTED_END_OF_INPUT("Unexpected end of program after '{'.\n");
-
-		result expr = parse_arithmetic_expression_1(tokens, i, mem);
-		if (expr.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_match_error(start_i);
-		}
-		if (not expr.match) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    No arithmetic expression could be matched.\n";
-			return result::make_match_error(start_i);
-		}
-		i = expr.next;
-		UNEXPECTED_END_OF_INPUT("Unexpected end of program after arithmetic expression.\n");
-
-		var->push_node(std::move(expr.node), true);
-
-		if (tokens.get_token_type(i) != lexer::token_type::curly_bracket_right) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Unmatched left curly bracket '{'.\n";
-			error() << "    Found '" << lexer::token_type_to_string(tokens.get_token_type(i)) << "'.\n";
-			return result::make_match_error(start_i);
-		}
-
-		++i;
-	}
-
-	return {
-		.node = std::move(var),
-		.next = i,
-		.match = true,
-		.error = false,
-		.is_parenthesized = false
-	};
-}
-
-result parse_variable
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
-noexcept
-{
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
-
-#if defined DEBUG
-	assert(tokens.get_token_type(i) == lexer::token_type::identifier);
-#endif
-
-	std::unique_ptr<variable> var;
-	var = ast::make_variable_node(std::move(tokens.get_token(i)));
-	var->link_memory(mem);
-
-	return {
-		.node = std::move(var),
-		.next = i + 1,
-		.match = true,
-		.error = false,
-		.is_parenthesized = false
-	};
-}
-
-result parse_subscripted_variable__or__variable
-(lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)
-noexcept
-{
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
-	const std::size_t start_i = i;
-
-#if defined DEBUG
-	assert(tokens.get_token_type(i) == lexer::token_type::identifier);
-#endif
-
-	// Try parsing a subscripted variable first. If that fails, we have
-	// a single variable
-
-	result subscript = parse_subscripted_variable(tokens, i, mem);
-	if (subscript.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, subscript.match, true);
-	}
-	if (subscript.match) {
-		return {
-			.node = std::move(subscript.node),
-			.next = subscript.next,
-			.match = true,
-			.error = false,
-			.is_parenthesized = false
-		};
-	}
-
-	return parse_variable(tokens, i, mem);
-}
 
 result parse_arithmetic_expression_4
 (lexer::token_vector& tokens, std::size_t i, std::shared_ptr<memory::memory> mem)

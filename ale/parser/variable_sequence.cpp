@@ -34,7 +34,7 @@
 
 #include <ale/parser/result.hpp>
 #include <ale/parser/parser.hpp>
-#include <ale/parser/arithmetic_expression.hpp>
+#include <ale/parser/variables.hpp>
 
 #include <ale/ast/n_ary_nodes/subscripted_variable_node.hpp>
 
