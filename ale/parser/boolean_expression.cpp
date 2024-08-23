@@ -339,6 +339,7 @@ noexcept
 		std::unique_ptr<logical> op = std::make_unique<logical_or>();
 		op->push_node(std::move(res_left.node), true);
 		op->link_memory(mem);
+		output() << "Matched a 'x_{i} or ... or x_{j}'\n";
 		return {
 			.node = std::move(op),
 			.next = res_left.next,
@@ -364,7 +365,6 @@ noexcept
 		error() << "    Something went wrong.\n";
 		return result::make_null(start_i, res_left.match, true);
 	}
-
 	if (not res_left.match) { return result::make_null(start_i); }
 
 	i = res_left.next;
@@ -373,7 +373,7 @@ noexcept
 		return t == lexer::token_type::op_log_or;
 	};
 
-	std::unique_ptr<n_ary> parent;
+	std::unique_ptr<logical> parent;
 	while (i < tokens.get_num_tokens() and is_op(tokens.get_token_type(i))) {
 		const std::size_t op_i = i;
 
@@ -397,10 +397,12 @@ noexcept
 
 		i = res_right.next;
 
-		std::unique_ptr<n_ary> op;
+		std::unique_ptr<logical> op;
 		if (tokens.get_token_type(op_i) == lexer::token_type::op_log_or) {
 			op = std::make_unique<logical_or>();
 		}
+
+		output() << "Found another 'or' operator.\n";
 
 #if defined DEBUG
 		assert(op != nullptr);
@@ -414,6 +416,7 @@ noexcept
 			op->push_node(std::move(parent), false);
 			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
 		}
+		op->link_memory(mem);
 		parent = std::move(op);
 	}
 
