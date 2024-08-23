@@ -48,7 +48,7 @@ namespace parser {
  * Grammar:
 @verbatim
 ASSIGNATION :
-	('let'|'const') VARIABLE_LIST '=' bool1 |
+	('let' | 'const') VARIABLE_LIST '=' bool1 |
 	'declare' VARIABLE_LIST
 
 VARIABLE_LIST : VARIABLE_TERM (',' VARIABLE_TERM)*
