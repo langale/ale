@@ -126,19 +126,6 @@ public:
 	 * @param os Stream to print to.
 	 */
 	virtual void print_tree_id(stream& os) const noexcept = 0;
-
-protected:
-	/**
-	 * @brief Clears the memory owned by the pointer @e v.
-	 *
-	 * The memory allocated by @e v has to be cleared by calling @ref clear.
-	 * @tparam node_t Type of the input node.
-	 * @param v Node to clear.
-	 * @post The contents of @e v is 'nullptr'.
-	 */
-	static void delete_node(node *v) noexcept {
-		if (v != nullptr) { delete v; }
-	}
 };
 
 } // -- namespace AST
