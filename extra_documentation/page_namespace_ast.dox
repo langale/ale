@@ -4,8 +4,8 @@ namespace ale {
 /**
  * @brief The namespace where all the code concerning the AST is defined.
  */
-namespace AST {
+namespace ast {
 
-} // -- namespace AST
+} // -- namespace ast
 
 } // -- namespace ale
