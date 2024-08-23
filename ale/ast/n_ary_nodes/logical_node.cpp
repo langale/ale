@@ -61,9 +61,7 @@ std::optional<std::any> logical_node::evaluate() const noexcept {
 		const std::optional<bool> rv = node_eval(v);
 		if (not rv.has_value()) { return {}; }
 
-		const std::optional<bool> res_comp = compute(r, *rv);
-		if (not res_comp.has_value()) { return {}; }
-		r = *res_comp;
+		r = compute(r, *rv);
 	}
 	return r;
 }
