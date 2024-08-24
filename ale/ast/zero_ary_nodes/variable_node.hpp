@@ -62,9 +62,7 @@ public:
 	/* SETTERS */
 
 	/// Sets an integer value to this node.
-	void set_name(std::string&& v) noexcept {
-		m_name = std::move(v);
-	}
+	void set_name(std::string&& v) noexcept;
 
 	/* GETTERS */
 
