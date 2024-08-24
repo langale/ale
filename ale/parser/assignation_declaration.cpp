@@ -79,7 +79,7 @@ typedef ast::variable_node variable;
 		return result::make_match_error(start_i);	\
 	}
 
-result parse_variable_sequence__or__variable
+result parse_variable_sequence__or__subscripted_variable__or__variable
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
@@ -98,6 +98,23 @@ noexcept
 	}
 	if (res.match) {
 		// a variable sequence was matched: Ok!
+		return {
+			.node = std::move(res.node),
+			.next = res.next,
+			.match = true,
+			.error = false,
+			.is_parenthesized = false
+		};
+	}
+
+	res = parse_subscripted_variable(tokens, i, mem);
+	if (res.error) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Something went wrong.\n";
+		return result::make_match_error(start_i);
+	}
+	if (res.match) {
+		// a subscripted variable was matched: Ok!
 		return {
 			.node = std::move(res.node),
 			.next = res.next,
@@ -129,7 +146,7 @@ noexcept
 	// to recover the variable name in case we cannot continue matching
 	const std::size_t var_index = i;
 
-	result var = parse_subscripted_variable__or__variable(tokens, i, mem);
+	result var = parse_variable_sequence__or__subscripted_variable__or__variable(tokens, i, mem);
 	if (var.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -175,7 +192,7 @@ noexcept
 				return result::make_match_error(start_i);
 			}
 
-			var = parse_subscripted_variable__or__variable(tokens, i, mem);
+			var = parse_variable_sequence__or__subscripted_variable__or__variable(tokens, i, mem);
 			if (var.error) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Something went wrong.\n";
@@ -270,7 +287,7 @@ noexcept
 		return result::make_match_error(start_i);
 	}
 
-	result varseq_or_var = parse_variable_sequence__or__variable(tokens, i, mem);
+	result varseq_or_var = parse_variable_sequence__or__subscripted_variable__or__variable(tokens, i, mem);
 	if (varseq_or_var.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -305,7 +322,7 @@ noexcept
 				return result::make_match_error(start_i);
 			}
 
-			varseq_or_var = parse_variable_sequence__or__variable(tokens, i, mem);
+			varseq_or_var = parse_variable_sequence__or__subscripted_variable__or__variable(tokens, i, mem);
 			if (varseq_or_var.error) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Something went wrong.\n";
