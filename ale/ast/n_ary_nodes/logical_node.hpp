@@ -76,6 +76,7 @@ protected:
 	virtual bool compute(const bool left, const bool right) const noexcept = 0;
 
 	/// Evaluation of a node @e v.
+	[[nodiscard]]
 	std::optional<bool> node_eval(const std::unique_ptr<node>& v) const noexcept;
 };
 
