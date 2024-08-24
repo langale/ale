@@ -122,9 +122,21 @@ public:
 
 	/* GETTERS */
 
+	/// Returns the size of the variable sequence.
+	[[nodiscard]] std::size_t size() const noexcept;
+
 	/// Did we reach the end of the iteration?
 	[[nodiscard]] bool end() const noexcept {
 		return m_reached_end;
+	}
+
+	/// Returns the indices of the first variable.
+	[[nodiscard]] const std::vector<uint64_t>& get_first_indices() const noexcept {
+		return m_first_indices;
+	}
+	/// Returns the indices of the last variable.
+	[[nodiscard]] const std::vector<uint64_t>& get_last_indices() const noexcept {
+		return m_last_indices;
 	}
 
 	/// Returns the indices of the current variable.

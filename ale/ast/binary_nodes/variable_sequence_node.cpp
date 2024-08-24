@@ -137,6 +137,14 @@ noexcept
 	m_reached_end = false;
 }
 
+std::size_t variable_sequence_node_iterator::size() const noexcept {
+	std::size_t s = 1;
+	for (std::size_t i = 0; i < m_first_indices.size(); ++i) {
+		s *= m_last_indices[i] - m_first_indices[i];
+	}
+	return s;
+}
+
 void variable_sequence_node_iterator::next_indices() noexcept {
 	std::size_t i = 0;
 	if (m_current_indices[i] < m_last_indices[i]) {
