@@ -153,6 +153,7 @@ noexcept
 		error() << "    Range of variables is not Ok.\n";
 		return result::make_match_error(start_i);
 	}
+	var_seq->link_memory(mem);
 
 	return {
 		.node = std::move(var_seq),
