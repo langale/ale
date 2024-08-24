@@ -70,14 +70,67 @@ typedef ast::logical_node logical;
 typedef ast::logical_or_node logical_or;
 typedef ast::logical_and_node logical_and;
 
+typedef ast::comparison_node comparison;
 typedef ast::comparison_equal_node comparison_equal;
 typedef ast::comparison_not_equal_node comparison_not_equal;
-typedef ast::comparison_greater_equal_node greater_equal;
-typedef ast::comparison_greater_than_node greater_than;
-typedef ast::comparison_less_equal_node less_equal;
-typedef ast::comparison_less_than_node less_than;
+typedef ast::comparison_greater_equal_node comparison_greater_equal;
+typedef ast::comparison_greater_than_node comparison_greater_than;
+typedef ast::comparison_less_equal_node comparison_less_equal;
+typedef ast::comparison_less_than_node comparison_less_than;
 
 /* -------------------------------------------------------------------------- */
+
+result parse_boolean_expression_4_1
+(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+noexcept
+{
+	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
+	const std::size_t start_i = i;
+
+	std::optional<result> res;
+
+	const auto check_operator =
+	[&]<typename T>(const lexer::token_type& tt) -> std::optional<result> {
+		result local_res = parse_variable_sequence(tokens, i, mem, tt);
+		if (local_res.error) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Something went wrong.\n";
+			return result::make_null(start_i, local_res.match, true);
+		}
+		if (local_res.match) {
+			std::unique_ptr<comparison> op = std::make_unique<T>();
+			op->push_node(std::move(local_res.node), true);
+			return {{
+				.node = std::move(op),
+				.next = local_res.next,
+				.match = local_res.match,
+				.error = false,
+				.is_parenthesized = local_res.is_parenthesized
+			}};
+		}
+		return {};
+	};
+
+	res = check_operator.template operator()<comparison_equal>(lexer::token_type::op_equal);
+	if (res.has_value()) { return std::move(*res); }
+
+	res = check_operator.template operator()<comparison_not_equal>(lexer::token_type::op_not_equal);
+	if (res.has_value()) { return std::move(*res); }
+
+	res = check_operator.template operator()<comparison_greater_equal>(lexer::token_type::op_greater_equal);
+	if (res.has_value()) { return std::move(*res); }
+
+	res = check_operator.template operator()<comparison_greater_than>(lexer::token_type::op_greater_than);
+	if (res.has_value()) { return std::move(*res); }
+
+	res = check_operator.template operator()<comparison_less_equal>(lexer::token_type::op_less_equal);
+	if (res.has_value()) { return std::move(*res); }
+
+	res = check_operator.template operator()<comparison_less_than>(lexer::token_type::op_less_than);
+	if (res.has_value()) { return std::move(*res); }
+
+	return parse_arithmetic_expression(tokens, i, mem);
+}
 
 result parse_boolean_expression_4
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
@@ -86,7 +139,7 @@ noexcept
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
 
-	result res_left = parse_arithmetic_expression(tokens, i, mem);
+	result res_left = parse_boolean_expression_4_1(tokens, i, mem);
 	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -111,7 +164,7 @@ noexcept
 		const std::size_t op_i = i;
 
 		++i;
-		result res_right = parse_arithmetic_expression(tokens, i, mem);
+		result res_right = parse_boolean_expression_4_1(tokens, i, mem);
 		if (res_right.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -135,16 +188,16 @@ noexcept
 			op = std::make_unique<comparison_equal>();
 		}
 		else if (tokens.get_token_type(op_i) == lexer::token_type::op_greater_equal) {
-			op = std::make_unique<greater_equal>();
+			op = std::make_unique<comparison_greater_equal>();
 		}
 		else if (tokens.get_token_type(op_i) == lexer::token_type::op_greater_than) {
-			op = std::make_unique<greater_than>();
+			op = std::make_unique<comparison_greater_than>();
 		}
 		else if (tokens.get_token_type(op_i) == lexer::token_type::op_less_equal) {
-			op = std::make_unique<less_equal>();
+			op = std::make_unique<comparison_less_equal>();
 		}
 		else if (tokens.get_token_type(op_i) == lexer::token_type::op_less_than) {
-			op = std::make_unique<less_than>();
+			op = std::make_unique<comparison_less_than>();
 		}
 
 #if defined DEBUG
@@ -254,21 +307,21 @@ noexcept
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
 
-	result res_left = parse_variable_sequence(tokens, i, mem, lexer::token_type::op_log_and);
-	if (res_left.error) {
+	result res = parse_variable_sequence(tokens, i, mem, lexer::token_type::op_log_and);
+	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, res_left.match, true);
+		return result::make_null(start_i, res.match, true);
 	}
-	if (res_left.match) {
+	if (res.match) {
 		std::unique_ptr<logical> op = std::make_unique<logical_and>();
-		op->push_node(std::move(res_left.node), true);
+		op->push_node(std::move(res.node), true);
 		return {
 			.node = std::move(op),
-			.next = res_left.next,
-			.match = res_left.match,
+			.next = res.next,
+			.match = res.match,
 			.error = false,
-			.is_parenthesized = res_left.is_parenthesized
+			.is_parenthesized = res.is_parenthesized
 		};
 	}
 
@@ -357,21 +410,21 @@ noexcept
 	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
 
-	result res_left = parse_variable_sequence(tokens, i, mem, lexer::token_type::op_log_or);
-	if (res_left.error) {
+	result res = parse_variable_sequence(tokens, i, mem, lexer::token_type::op_log_or);
+	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, res_left.match, true);
+		return result::make_null(start_i, res.match, true);
 	}
-	if (res_left.match) {
+	if (res.match) {
 		std::unique_ptr<logical> op = std::make_unique<logical_or>();
-		op->push_node(std::move(res_left.node), true);
+		op->push_node(std::move(res.node), true);
 		return {
 			.node = std::move(op),
-			.next = res_left.next,
-			.match = res_left.match,
+			.next = res.next,
+			.match = res.match,
 			.error = false,
-			.is_parenthesized = res_left.is_parenthesized
+			.is_parenthesized = res.is_parenthesized
 		};
 	}
 
