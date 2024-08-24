@@ -91,11 +91,11 @@ const noexcept
 
 			const std::any& value = *opt_value;
 			const bool val = std::any_cast<bool>(value);
-			if (first) {
+			if (first) [[unlikely]] {
 				eval = val;
 				first = false;
 			}
-			else {
+			else [[likely]] {
 				eval = compute(eval, val);
 			}
 
