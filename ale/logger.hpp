@@ -39,6 +39,7 @@
 namespace ale {
 
 #define ERROR_LOCATION "Error (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
+#define WARNING_LOCATION "Warning (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
 
 /**
  * @brief Stream class.
