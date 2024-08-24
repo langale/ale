@@ -33,12 +33,14 @@
 
 // C++ includes
 #include <optional>
+#include <memory>
 #include <string>
 #include <vector>
 #include <any>
 
 // ale includes
 #include <ale/ast/binary_node.hpp>
+#include <ale/memory/memory.hpp>
 
 namespace ale {
 namespace ast {
@@ -56,6 +58,12 @@ public:
 	variable_sequence_node() noexcept : binary_node() { }
 	/// Default destructor.
 	virtual ~variable_sequence_node() noexcept = default;
+
+	/* MODIFIERS */
+
+	void link_memory(const std::shared_ptr<memory::memory>& mem) noexcept {
+		m_memory = mem;
+	}
 
 	/* GETTERS */
 
@@ -81,11 +89,22 @@ public:
 
 	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
+	/**
+	 * @brief Returns the value of the variable @e var.
+	 * @param var Name of the variable to get.
+	 * @returns An empty optional value if the variable is not declared.
+	 */
+	[[nodiscard]] std::optional<std::any> get_variable_value(const std::string& var) const noexcept;
+
 	/* OTHERS */
 
 	void print_tree_id(stream& os) const noexcept {
 		os << "Variable sequence (...)";
 	}
+
+protected:
+	/// Pointer to the memory of the program this node is associated to.
+	std::shared_ptr<memory::memory> m_memory;
 };
 
 /**

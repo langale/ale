@@ -72,9 +72,6 @@ std::optional<bool> logical_node::node_eval(const std::unique_ptr<node>& v)
 const noexcept
 {
 	if (v->get_node_type() == node_type::variable_sequence) {
-#if defined DEBUG
-		assert(m_memory != nullptr);
-#endif
 
 		const bool when_to_break = break_when();
 		const variable_sequence_node *vv = dynamic_cast<variable_sequence_node *>(v.get());
@@ -87,28 +84,12 @@ const noexcept
 			const std::vector<uint64_t>& current = iter.get_current_indices();
 			const std::string var = vv->make_variable_name(current);
 
-			if (not m_memory->variable_exists(var)) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Trying to use an undeclared variable '"
-						<< var
-						<< "'.\n";
+			const std::optional<std::any> opt_value = vv->get_variable_value(var);
+			if (not opt_value.has_value()) {
 				return {};
 			}
 
-			const std::optional<memory::variable_value> variable_value = m_memory->get_variable(var);
-			if (not variable_value.has_value()) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Variable '" << var << "' exists but it has no value.\n";
-				return {};
-			}
-
-			const std::any& value = variable_value->value;
-			if (not detail::is_type<bool>(value)) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Variable '" << var << "' is not a Boolean value.\n";
-				return {};
-			}
-
+			const std::any& value = *opt_value;
 			const bool val = std::any_cast<bool>(value);
 			if (first) {
 				eval = val;

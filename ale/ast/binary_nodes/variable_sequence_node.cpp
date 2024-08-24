@@ -49,12 +49,6 @@
 namespace ale {
 namespace ast {
 
-std::optional<std::any> variable_sequence_node::evaluate() const noexcept {
-	error() << ERROR_LOCATION << '\n';
-	error() << "    Variable sequence nodes cannot be evaluated.\n";
-	return {};
-}
-
 bool variable_sequence_node::check_range_is_Ok() const noexcept {
 	if (m_left->get_node_type() != ast::node_type::subscripted_variable) {
 		error() << ERROR_LOCATION << '\n';
@@ -81,10 +75,42 @@ bool variable_sequence_node::check_range_is_Ok() const noexcept {
 	return true;
 }
 
+std::optional<std::any> variable_sequence_node::evaluate() const noexcept {
+	error() << ERROR_LOCATION << '\n';
+	error() << "    Variable sequence nodes cannot be evaluated.\n";
+	return {};
+}
+
+std::optional<std::any> variable_sequence_node::get_variable_value
+(const std::string& var)
+const noexcept
+{
+	if (not m_memory->variable_exists(var)) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Trying to use an undeclared variable '"
+				<< var
+				<< "'.\n";
+		return {};
+	}
+
+	std::optional<memory::variable_value> variable_value = m_memory->get_variable(var);
+	if (not variable_value.has_value()) {
+		error() << ERROR_LOCATION << '\n';
+		error() << "    Variable '" << var << "' exists but it has no value.\n";
+		return {};
+	}
+
+	return std::move(variable_value->value);
+}
+
 std::string variable_sequence_node::make_variable_name
 (const std::vector<uint64_t>& indices)
 const noexcept
 {
+#if defined DEBUG
+	assert(m_left->get_node_type() == ast::node_type::subscripted_variable);
+#endif
+
 	std::string var_name = dynamic_cast<subscripted_variable_node *>(m_left.get())->get_variable_name();
 	for (uint64_t v : indices) {
 		var_name += "_" + std::to_string(v);
@@ -100,6 +126,11 @@ noexcept
 	:
 	m_node(node)
 {
+#if defined DEBUG
+	assert(m_node.get_left_child()->get_node_type() == ast::node_type::subscripted_variable);
+	assert(m_node.get_right_child()->get_node_type() == ast::node_type::subscripted_variable);
+#endif
+
 	m_first_indices = dynamic_cast<subscripted_variable_node *>(m_node.get_left_child())->get_index_sequence();
 	m_current_indices = m_first_indices;
 	m_last_indices = dynamic_cast<subscripted_variable_node *>(m_node.get_right_child())->get_index_sequence();

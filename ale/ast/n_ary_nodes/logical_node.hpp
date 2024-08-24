@@ -34,12 +34,10 @@
 // C++ includes
 #include <string_view>
 #include <optional>
-#include <memory>
 #include <any>
 
 // ale includes
 #include <ale/ast/n_ary_node.hpp>
-#include <ale/memory/memory.hpp>
 
 namespace ale {
 namespace ast {
@@ -51,12 +49,6 @@ public:
 	logical_node() noexcept : n_ary_node() { }
 	/// Default destructor.
 	virtual ~logical_node() noexcept = default;
-
-	/* MODIFIERS */
-
-	void link_memory(const std::shared_ptr<memory::memory>& mem) noexcept {
-		m_memory = mem;
-	}
 
 	/* GETTERS */
 
@@ -85,10 +77,6 @@ protected:
 
 	/// Evaluation of a node @e v.
 	std::optional<bool> node_eval(const std::unique_ptr<node>& v) const noexcept;
-
-protected:
-	/// Pointer to the memory of the program this node is associated to.
-	std::shared_ptr<memory::memory> m_memory;
 };
 
 } // -- namespace ast
