@@ -61,6 +61,10 @@ public:
 	void set_variable_name(std::string&& s) noexcept {
 		m_variable_name = std::move(s);
 	}
+	/// Sets the name of the variable of this subscripted variable.
+	void set_variable_name(const std::string& s) noexcept {
+		m_variable_name = s;
+	}
 
 	/* GETTERS */
 

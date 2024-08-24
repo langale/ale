@@ -61,16 +61,27 @@ public:
 
 	/* SETTERS */
 
-	/// Sets an integer value to this node.
+	/// Sets the variable name to this node.
 	void set_name(std::string&& v) noexcept;
+	/// Sets the variable name to this node.
+	void set_name(const std::string& v) noexcept;
 
 	/* GETTERS */
 
 	/**
 	 * @brief The name of this variable.
-	 * @returns The std::string that contains the name of the variable.
+	 * @returns A constant reference to the std::string that contains the name
+	 * of the variable.
 	 */
 	[[nodiscard]] const std::string& get_name() const noexcept {
+		return m_name;
+	}
+	/**
+	 * @brief The name of this variable.
+	 * @returns A non-constant reference to the std::string that contains the
+	 * name of the variable.
+	 */
+	[[nodiscard]] std::string& get_name() noexcept {
 		return m_name;
 	}
 
@@ -100,6 +111,13 @@ private:
 inline std::unique_ptr<variable_node> make_variable_node(std::string&& v) noexcept {
 	std::unique_ptr<variable_node> n = std::make_unique<variable_node>();
 	n->set_name(std::move(v));
+	return n;
+}
+/// Factory method to create a variable node.
+[[nodiscard]]
+inline std::unique_ptr<variable_node> make_variable_node(const std::string& v) noexcept {
+	std::unique_ptr<variable_node> n = std::make_unique<variable_node>();
+	n->set_name(v);
 	return n;
 }
 

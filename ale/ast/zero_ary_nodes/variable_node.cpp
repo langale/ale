@@ -54,6 +54,14 @@ void variable_node::set_name(std::string&& v) noexcept {
 	}
 }
 
+void variable_node::set_name(const std::string& v) noexcept {
+	m_name = v;
+	if (m_name.size() == 0) {
+		error() << WARNING_LOCATION << '\n';
+		error() << "    Empty variable assigned to variable node.\n";
+	}
+}
+
 std::optional<std::any> variable_node::evaluate() const noexcept {
 	if (not m_memory) {
 		error() << ERROR_LOCATION << '\n';
