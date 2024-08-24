@@ -53,7 +53,6 @@ public:
 	virtual std::string_view get_operation_string() const noexcept = 0;
 
 protected:
-
 	/**
 	 * @brief Compares two std::any and returns a bool if they could be compared.
 	 * @param left Left hand-side of the comparison.
@@ -64,6 +63,27 @@ protected:
 	virtual std::optional<bool> compare
 	(const std::any& left, const std::any& right)
 	const noexcept = 0;
+
+	/**
+	 * @brief Returns the first_value value of node @e v.
+	 * @param v Input node.
+	 * @returns The value of @e v, or the first_value value in the sequence @e v.
+	 */
+	std::optional<std::any> node_eval(const std::unique_ptr<node>& v) const noexcept;
+
+	/**
+	 * @brief Returns the first_value value of node @e v.
+	 * @param v Input node.
+	 * @returns The value of @e v, or the first_value value in the sequence @e v.
+	 */
+	std::optional<std::any> first_value(const std::unique_ptr<node>& v) const noexcept;
+
+	/**
+	 * @brief Returns the last_value value of node @e v.
+	 * @param v Input node.
+	 * @returns The value of @e v, or the last_value value in the sequence @e v.
+	 */
+	std::optional<std::any> last_value(const std::unique_ptr<node>& v) const noexcept;
 };
 
 } // -- namespace ast
