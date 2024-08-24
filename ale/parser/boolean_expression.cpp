@@ -338,8 +338,6 @@ noexcept
 	if (res_left.match) {
 		std::unique_ptr<logical> op = std::make_unique<logical_or>();
 		op->push_node(std::move(res_left.node), true);
-		op->link_memory(mem);
-		output() << "Matched a 'x_{i} or ... or x_{j}'\n";
 		return {
 			.node = std::move(op),
 			.next = res_left.next,
@@ -402,8 +400,6 @@ noexcept
 			op = std::make_unique<logical_or>();
 		}
 
-		output() << "Found another 'or' operator.\n";
-
 #if defined DEBUG
 		assert(op != nullptr);
 #endif
@@ -416,7 +412,6 @@ noexcept
 			op->push_node(std::move(parent), false);
 			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
 		}
-		op->link_memory(mem);
 		parent = std::move(op);
 	}
 
