@@ -98,7 +98,7 @@ noexcept
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program after subscripted variable.\n");
 
 	/* ---------------------------------------------------------------------- */
-	// parse ',' '...' ','
+	// parse:  op '...' op
 
 	if (tokens.get_token_type(i) != op) {
 		// This is not a variable sequence if it is not separated by 'op'.

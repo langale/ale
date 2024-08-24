@@ -79,7 +79,7 @@ noexcept
 	assert(tokens.get_token_type(i) == lexer::token_type::identifier);
 #endif
 
-	std::string& var_id = tokens.get_token(i);
+	const std::string& var_id = tokens.get_token(i);
 
 	++i;
 	if (i == tokens.get_num_tokens()) {
@@ -93,7 +93,7 @@ noexcept
 	}
 
 	std::unique_ptr<subscripted_variable> var = std::make_unique<subscripted_variable>();
-	var->set_variable_name(std::move(var_id));
+	var->set_variable_name(var_id);
 	var->link_memory(mem);
 
 	while (i < tokens.get_num_tokens() and tokens.get_token_type(i) == lexer::token_type::underscore) {
@@ -155,7 +155,7 @@ noexcept
 #endif
 
 	std::unique_ptr<variable> var;
-	var = ast::make_variable_node(std::move(tokens.get_token(i)));
+	var = ast::make_variable_node(tokens.get_token(i));
 	var->link_memory(mem);
 
 	return {

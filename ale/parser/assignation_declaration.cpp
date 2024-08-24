@@ -139,10 +139,6 @@ noexcept
 		return result::make_null(start_i);
 	}
 
-	// construct the node now
-	std::unique_ptr<assignation> assign = std::make_unique<assignation>();
-	assign->link_memory(mem);
-
 	// to recover the variable name in case we cannot continue matching
 	const std::size_t var_index = i;
 
@@ -175,6 +171,10 @@ noexcept
 
 		return result::make_null(start_i);
 	}
+
+	// construct the node now
+	std::unique_ptr<assignation> assign = std::make_unique<assignation>();
+	assign->link_memory(mem);
 
 	if (tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
 		std::unique_ptr<comma_separated_group> group = std::make_unique<comma_separated_group>();

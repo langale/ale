@@ -70,7 +70,7 @@ noexcept;
 * @param i Where to start parsing tokens.
 * @param mem Pointer to the program's memory the result will be associated to.
 * @returns Whether parsing starting at @e i resulted in a match for a variable.
-* @pre The @e i-th token is a @ref lexer::token_type::identifier.
+* @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
 */
 [[nodiscard]] result parse_variable
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
@@ -83,7 +83,7 @@ noexcept;
 * @param mem Pointer to the program's memory the result will be associated to.
 * @returns Whether parsing starting at @e i resulted in a match for a subscripted
 * variable or a variable.
-* @pre The @e i-th token is a @ref lexer::token_type::identifier.
+* @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
 */
 [[nodiscard]] result parse_subscripted_variable__or__variable
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
