@@ -151,7 +151,7 @@ std::optional<std::any> declaration_node::evaluate() const noexcept {
 	}
 
 	if (m_left->get_node_type() == node_type::subscripted_variable) {
-		subscripted_variable_node const * const n =
+		const subscripted_variable_node * const n =
 			dynamic_cast<subscripted_variable_node *>(m_left.get());
 
 		std::string var_name = n->make_full_variable_name();
@@ -179,10 +179,10 @@ std::optional<std::any> declaration_node::evaluate() const noexcept {
 /* PRIVATE */
 
 bool declaration_node::retrieve_variable_names_from_variable_sequence
-(node const * const n, std::vector<std::string>& names)
+(const node * const n, std::vector<std::string>& names)
 const noexcept
 {
-	variable_sequence_node const * const seq =
+	const variable_sequence_node * const seq =
 		dynamic_cast<variable_sequence_node const *>(n);
 
 	variable_sequence_node_iterator iter_seq(*seq);
@@ -203,10 +203,10 @@ const noexcept
 }
 
 bool declaration_node::retrieve_variable_names_from_comma_separated_group
-(node const * const n, std::vector<std::string>& names)
+(const node * const n, std::vector<std::string>& names)
 const noexcept
 {
-	comma_separated_group_node const * const group =
+	const comma_separated_group_node * const group =
 		dynamic_cast<comma_separated_group_node const *>(n);
 
 	n_ary_node_iterator iter(*group);
@@ -215,7 +215,7 @@ const noexcept
 		const std::unique_ptr<node>& c = iter.next_child();
 		if (c->get_node_type() == node_type::variable) {
 
-			std::string var_name = dynamic_cast<variable_node const * const>(c.get())->get_name();
+			std::string var_name = dynamic_cast<const variable_node * const>(c.get())->get_name();
 			if (m_memory->variable_exists_shallow(var_name)) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Redeclaration of variable '" << var_name << "'.\n";

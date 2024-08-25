@@ -201,7 +201,7 @@ std::optional<std::any> comparison_node::first_value(const std::unique_ptr<node>
 const noexcept
 {
 	if (v->get_node_type() == node_type::variable_sequence) {
-		variable_sequence_node const * const vv =
+		const variable_sequence_node * const vv =
 			dynamic_cast<variable_sequence_node *>(v.get());
 
 		variable_sequence_node_iterator iter(*vv);
@@ -232,7 +232,7 @@ std::optional<std::any> comparison_node::last_value(const std::unique_ptr<node>&
 const noexcept
 {
 	if (v->get_node_type() == node_type::variable_sequence) {
-		variable_sequence_node const * const vv =
+		const variable_sequence_node * const vv =
 			dynamic_cast<variable_sequence_node *>(v.get());
 
 		variable_sequence_node_iterator iter(*vv);
