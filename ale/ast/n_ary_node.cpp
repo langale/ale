@@ -71,7 +71,7 @@ void n_ary_node::push_node(std::unique_ptr<node> v, bool prevent_uproot) noexcep
 		get_node_type() == node_type::arithmetic_multiplication or
 		get_node_type() == node_type::logical_and;
 
-	n_ary_node *vv = dynamic_cast<n_ary_node *>(v.get());
+	n_ary_node * const vv = dynamic_cast<n_ary_node *>(v.get());
 	if (not prevent_uproot or is_ok_pair) {
 		for (std::unique_ptr<node>& n : vv->m_children) {
 			m_children.push_back(std::move(n));

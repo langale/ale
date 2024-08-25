@@ -74,7 +74,9 @@ const noexcept
 	if (v->get_node_type() == node_type::variable_sequence) {
 
 		const bool when_to_break = break_when();
-		const variable_sequence_node *vv = dynamic_cast<variable_sequence_node *>(v.get());
+		variable_sequence_node const * const vv =
+			dynamic_cast<variable_sequence_node *>(v.get());
+
 		variable_sequence_node_iterator iter(*vv);
 
 		bool eval = not when_to_break;

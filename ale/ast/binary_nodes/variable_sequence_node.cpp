@@ -61,8 +61,11 @@ bool variable_sequence_node::check_range_is_Ok() const noexcept {
 		return false;
 	}
 
-	const subscripted_variable_node *left = dynamic_cast<subscripted_variable_node *>(m_left.get());
-	const subscripted_variable_node *right = dynamic_cast<subscripted_variable_node *>(m_right.get());
+	subscripted_variable_node const * const left =
+		dynamic_cast<subscripted_variable_node *>(m_left.get());
+
+	subscripted_variable_node const * const right =
+		dynamic_cast<subscripted_variable_node *>(m_right.get());
 
 	if (left->get_variable_name() != right->get_variable_name()) {
 		error() << ERROR_LOCATION << '\n';
