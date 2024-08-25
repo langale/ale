@@ -63,13 +63,6 @@ std::optional<std::any> declaration_node::evaluate() const noexcept {
 	assert(m_left != nullptr);
 #endif
 
-	const std::optional<std::any> value = m_right->evaluate();
-	if (not value.has_value()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Evaluation of node failed.\n";
-		return {};
-	}
-
 	if (m_left->get_node_type() == node_type::variable) {
 		std::string var_name = dynamic_cast<variable_node *>(m_left.get())->get_name();
 		if (m_memory->variable_exists_shallow(var_name)) {
@@ -82,6 +75,13 @@ std::optional<std::any> declaration_node::evaluate() const noexcept {
 		if (m_right == nullptr) {
 			m_memory->declare_variable(std::move(var_name), {});
 			return {{}};
+		}
+
+		const std::optional<std::any> value = m_right->evaluate();
+		if (not value.has_value()) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Evaluation of node failed.\n";
+			return {};
 		}
 
 		std::any copy = *value;
@@ -107,6 +107,13 @@ std::optional<std::any> declaration_node::evaluate() const noexcept {
 				m_memory->declare_variable(std::move(var_name), {});
 			}
 			return {{}};
+		}
+
+		const std::optional<std::any> value = m_right->evaluate();
+		if (not value.has_value()) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Evaluation of node failed.\n";
+			return {};
 		}
 
 		for (std::string& var_name : variable_names) {
@@ -137,6 +144,13 @@ std::optional<std::any> declaration_node::evaluate() const noexcept {
 			return {{}};
 		}
 
+		const std::optional<std::any> value = m_right->evaluate();
+		if (not value.has_value()) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Evaluation of node failed.\n";
+			return {};
+		}
+
 		for (std::string& var_name : variable_names) {
 			std::any copy = *value;
 			if (m_is_constant) {
@@ -155,6 +169,19 @@ std::optional<std::any> declaration_node::evaluate() const noexcept {
 			dynamic_cast<subscripted_variable_node *>(m_left.get());
 
 		std::string var_name = n->make_full_variable_name();
+
+		// This is a 'declare' node.
+		if (m_right == nullptr) {
+			m_memory->declare_variable(std::move(var_name), {});
+			return {{}};
+		}
+
+		const std::optional<std::any> value = m_right->evaluate();
+		if (not value.has_value()) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Evaluation of node failed.\n";
+			return {};
+		}
 
 		std::any copy = *value;
 		if (m_is_constant) {
