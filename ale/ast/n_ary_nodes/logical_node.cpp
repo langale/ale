@@ -81,7 +81,7 @@ const noexcept
 		bool first = true;
 
 		while ((eval != when_to_break) and not iter.end()) {
-			const std::vector<uint64_t>& current = iter.get_current_indices();
+			const std::vector<int64_t>& current = iter.get_current_indices();
 			const std::string var = vv->make_variable_name(current);
 
 			const std::optional<std::any> opt_value = vv->get_variable_value(var);

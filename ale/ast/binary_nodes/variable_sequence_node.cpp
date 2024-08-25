@@ -104,7 +104,7 @@ const noexcept
 }
 
 std::string variable_sequence_node::make_variable_name
-(const std::vector<uint64_t>& indices)
+(const std::vector<int64_t>& indices)
 const noexcept
 {
 #if defined DEBUG
@@ -112,7 +112,7 @@ const noexcept
 #endif
 
 	std::string var_name = dynamic_cast<subscripted_variable_node *>(m_left.get())->get_variable_name();
-	for (uint64_t v : indices) {
+	for (int64_t v : indices) {
 		var_name += "_" + std::to_string(v);
 	}
 	return var_name;
@@ -140,7 +140,11 @@ noexcept
 std::size_t variable_sequence_node_iterator::size() const noexcept {
 	std::size_t s = 1;
 	for (std::size_t i = 0; i < m_first_indices.size(); ++i) {
-		s *= m_last_indices[i] - m_first_indices[i];
+		const int64_t diff = m_last_indices[i] - m_first_indices[i];
+#if defined DEBUG
+		assert(diff >= 0);
+#endif
+		s *= detail::to_uint64(diff);
 	}
 	return s;
 }

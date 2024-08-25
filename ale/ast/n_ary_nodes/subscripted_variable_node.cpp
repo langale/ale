@@ -41,6 +41,7 @@
 // ale includes
 #include <ale/logger.hpp>
 
+#include <ale/detail/macros.hpp>
 #include <ale/detail/any_type.hpp>
 #include <ale/detail/any_output.hpp>
 
@@ -82,23 +83,33 @@ std::string subscripted_variable_node::make_full_variable_name() const noexcept 
 			return {};
 		}
 		const std::any& r = *res;
-		if (not detail::is_type<uint64_t>(r)) {
+
+		const bool is_uint64 = detail::is_type<uint64_t>(r);
+		const bool is_int64 = detail::is_type<int64_t>(r);
+		if (not is_uint64 and not is_int64) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Evaluation of subscript is not an unsigned integer value.\n";
 			error() << "    Result: '" << r << "'.\n";
 			return {};
 		}
 
-		const uint64_t i = std::any_cast<uint64_t>(r);
-		full_variable_name += "_" + std::to_string(i);
+		if (is_uint64) {
+			const uint64_t j = std::any_cast<uint64_t>(r);
+			full_variable_name += "_" + std::to_string(j);
+		}
+		else {
+			const int64_t j = std::any_cast<int64_t>(r);
+			full_variable_name += "_" + std::to_string(j);
+		}
 	}
 	return full_variable_name;
 }
 
-std::vector<uint64_t> subscripted_variable_node::get_index_sequence() const noexcept {
+std::vector<int64_t> subscripted_variable_node::get_index_sequence() const noexcept {
 	using detail::operator<<;
 
-	std::vector<uint64_t> indices;
+	std::vector<int64_t> indices(m_children.size());
+	std::size_t i = 0;
 	for (const std::unique_ptr<node>& c : m_children) {
 		const std::optional<std::any> res = c->evaluate();
 		if (not res.has_value()) {
@@ -106,16 +117,25 @@ std::vector<uint64_t> subscripted_variable_node::get_index_sequence() const noex
 			error() << "    Evaluation of subscript node failed.\n";
 			return {};
 		}
+
 		const std::any& r = *res;
-		if (not detail::is_type<uint64_t>(r)) {
+		const bool is_uint64 = detail::is_type<uint64_t>(r);
+		const bool is_int64 = detail::is_type<int64_t>(r);
+		if (not is_uint64 and not is_int64) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Evaluation of subscript is not an unsigned integer value.\n";
 			error() << "    Result: '" << r << "'.\n";
 			return {};
 		}
 
-		const uint64_t i = std::any_cast<uint64_t>(r);
-		indices.push_back(i);
+		if (is_uint64) {
+			const uint64_t j = std::any_cast<uint64_t>(r);
+			indices[i++] = detail::to_int64(j);
+		}
+		else {
+			const int64_t j = std::any_cast<int64_t>(r);
+			indices[i++] = j;
+		}
 	}
 	return indices;
 }

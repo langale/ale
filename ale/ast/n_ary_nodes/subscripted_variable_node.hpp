@@ -89,7 +89,7 @@ public:
 	[[nodiscard]] std::string make_full_variable_name() const noexcept;
 
 	/// Returns the set of subscripts of this variable.
-	[[nodiscard]] std::vector<uint64_t> get_index_sequence() const noexcept;
+	[[nodiscard]] std::vector<int64_t> get_index_sequence() const noexcept;
 
 	/* OTHERS */
 

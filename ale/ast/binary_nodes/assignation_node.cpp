@@ -128,7 +128,7 @@ std::optional<std::any> assignation_node::evaluate() const noexcept {
 
 	if (m_left->get_node_type() == node_type::subscripted_variable) {
 
-		subscripted_variable_node *n = dynamic_cast<subscripted_variable_node *>(m_left.get());
+		const subscripted_variable_node * const n = dynamic_cast<subscripted_variable_node *>(m_left.get());
 		std::string var_name = n->make_full_variable_name();
 
 		std::any copy = *value;
@@ -157,7 +157,7 @@ const noexcept
 
 	variable_sequence_node_iterator iter_seq(*seq);
 	while (not iter_seq.end()) {
-		const std::vector<uint64_t>& cur_indices = iter_seq.get_current_indices();
+		const std::vector<int64_t>& cur_indices = iter_seq.get_current_indices();
 
 		std::string var_name = seq->make_variable_name(cur_indices);
 		if (not m_memory->variable_exists(var_name)) {

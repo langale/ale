@@ -80,7 +80,7 @@ public:
 	 * as parameter.
 	 */
 	[[nodiscard]]
-	std::string make_variable_name(const std::vector<uint64_t>& indices)
+	std::string make_variable_name(const std::vector<int64_t>& indices)
 	const noexcept;
 
 	[[nodiscard]] node_type get_node_type() const noexcept {
@@ -131,16 +131,16 @@ public:
 	}
 
 	/// Returns the indices of the first variable.
-	[[nodiscard]] const std::vector<uint64_t>& get_first_indices() const noexcept {
+	[[nodiscard]] const std::vector<int64_t>& get_first_indices() const noexcept {
 		return m_first_indices;
 	}
 	/// Returns the indices of the last variable.
-	[[nodiscard]] const std::vector<uint64_t>& get_last_indices() const noexcept {
+	[[nodiscard]] const std::vector<int64_t>& get_last_indices() const noexcept {
 		return m_last_indices;
 	}
 
 	/// Returns the indices of the current variable.
-	[[nodiscard]] const std::vector<uint64_t>& get_current_indices() const noexcept {
+	[[nodiscard]] const std::vector<int64_t>& get_current_indices() const noexcept {
 		return m_current_indices;
 	}
 
@@ -154,11 +154,11 @@ private:
 	/// Did the iteration reach the end?
 	bool m_reached_end;
 	/// The original of the variable sequence in @ref m_node.
-	std::vector<uint64_t> m_first_indices;
+	std::vector<int64_t> m_first_indices;
 	/// Current indices within the variable sequence in @ref m_node.
-	std::vector<uint64_t> m_current_indices;
+	std::vector<int64_t> m_current_indices;
 	/// End indices of the variable in @ref m_node.
-	std::vector<uint64_t> m_last_indices;
+	std::vector<int64_t> m_last_indices;
 };
 
 } // -- namespace ast

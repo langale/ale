@@ -153,7 +153,7 @@ const noexcept
 
 		std::optional<std::any> previous;
 		while (eval and not iter.end()) {
-			const std::vector<uint64_t>& current_idx = iter.get_current_indices();
+			const std::vector<int64_t>& current_idx = iter.get_current_indices();
 			const std::string var = vv->make_variable_name(current_idx);
 
 			std::optional<std::any> current = vv->get_variable_value(var);
@@ -204,7 +204,7 @@ const noexcept
 		const variable_sequence_node *vv = dynamic_cast<variable_sequence_node *>(v.get());
 		variable_sequence_node_iterator iter(*vv);
 
-		const std::vector<uint64_t>& current_idx = iter.get_first_indices();
+		const std::vector<int64_t>& current_idx = iter.get_first_indices();
 		const std::string var = vv->make_variable_name(current_idx);
 
 		std::optional<std::any> value = vv->get_variable_value(var);
@@ -233,7 +233,7 @@ const noexcept
 		const variable_sequence_node *vv = dynamic_cast<variable_sequence_node *>(v.get());
 		variable_sequence_node_iterator iter(*vv);
 
-		const std::vector<uint64_t>& current_idx = iter.get_last_indices();
+		const std::vector<int64_t>& current_idx = iter.get_last_indices();
 		const std::string var = vv->make_variable_name(current_idx);
 
 		std::optional<std::any> value = vv->get_variable_value(var);
