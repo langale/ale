@@ -68,8 +68,12 @@ const noexcept
 	   << "'\n";
 
 	const std::string new_tab = tab + " ";
-	if (m_left != nullptr) { m_left->print_tree(os, new_tab); }
-	if (m_right != nullptr) { m_right->print_tree(os, new_tab); }
+	if (m_left != nullptr) {
+		m_left->print_tree(os, new_tab);
+	}
+	if (m_right != nullptr) {
+		m_right->print_tree(os, new_tab);
+	}
 }
 
 } // -- namespace ast

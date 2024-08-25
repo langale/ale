@@ -44,9 +44,15 @@ namespace ast {
 /* MODIFIERS */
 
 void ternary_node::clear() noexcept {
-	if (m_first != nullptr) { m_first->clear(); }
-	if (m_second != nullptr) { m_second->clear(); }
-	if (m_third != nullptr) { m_third->clear(); }
+	if (m_first != nullptr) {
+		m_first->clear();
+	}
+	if (m_second != nullptr) {
+		m_second->clear();
+	}
+	if (m_third != nullptr) {
+		m_third->clear();
+	}
 }
 
 void ternary_node::set_first_child(std::unique_ptr<node> v) noexcept {
