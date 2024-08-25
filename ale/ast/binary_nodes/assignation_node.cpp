@@ -131,6 +131,21 @@ std::optional<std::any> assignation_node::evaluate() const noexcept {
 		const subscripted_variable_node * const n = dynamic_cast<subscripted_variable_node *>(m_left.get());
 		std::string var_name = n->make_full_variable_name();
 
+		if (not m_memory->variable_exists(var_name)) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Trying to set a value to an undeclared variable '"
+					<< var_name << "'.\n";
+			return {};
+		}
+
+		const std::optional<memory::variable_value> var = m_memory->get_variable(var_name);
+		if (var->is_constant) {
+			error() << ERROR_LOCATION << '\n';
+			error() << "    Trying to assign a value to constant variable '"
+					<< var_name << "'.\n";
+			return {};
+		}
+
 		std::any copy = *value;
 		m_memory->get_current_scope().set_variable_value(std::move(var_name), std::move(copy));
 
