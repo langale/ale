@@ -217,11 +217,12 @@ noexcept
 			break;
 		}
 
-#if defined DEBUG
-		assert(res.node != nullptr);
-#endif
-
-		n->push_node(std::move(res.node), true);
+		if (res.node != nullptr) {
+			// Even though there was no error, and there was a match, the node
+			// returned can still be null. This can happen:
+			// - when matching an empty scope.
+			n->push_node(std::move(res.node), true);
+		}
 		i = res.next;
 	}
 	while (i < tokens.get_num_tokens());
@@ -257,11 +258,10 @@ std::optional<program> parse_program(lexer::token_vector& tokens) noexcept {
 		return {};
 	}
 
-#if defined DEBUG
-	assert(res.node != nullptr);
-#endif
+	if (res.match and res.node != nullptr) {
+		// Even though there is a match for an Ale program, a null node can
+		// still be returned. For example, when parsing an empty file.
 
-	if (res.match) {
 		ast::subscope_modifier_node * const n =
 			dynamic_cast<ast::subscope_modifier_node *>(res.node.get());
 
