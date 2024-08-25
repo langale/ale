@@ -44,8 +44,12 @@ namespace ast {
 /* MODIFIERS */
 
 void binary_node::clear() noexcept {
-	if (m_left != nullptr) { m_left->clear(); }
-	if (m_right != nullptr) { m_right->clear(); }
+	if (m_left != nullptr) {
+		m_left->clear();
+	}
+	if (m_right != nullptr) {
+		m_right->clear();
+	}
 }
 
 void binary_node::set_left_child(std::unique_ptr<node> v) noexcept {

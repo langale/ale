@@ -109,7 +109,6 @@ noexcept
 		return result::make_null(start_i, res.match, true);
 	}
 	if (res.match) {
-
 		i = res.next;
 		if (tokens.get_token_type(i) != lexer::token_type::delimiter_semicolon) {
 			error() << ERROR_LOCATION << '\n';
@@ -218,9 +217,11 @@ noexcept
 			break;
 		}
 
-		if (res.node != nullptr) {
-			n->push_node(std::move(res.node), true);
-		}
+#if defined DEBUG
+		assert(res.node != nullptr);
+#endif
+
+		n->push_node(std::move(res.node), true);
 		i = res.next;
 	}
 	while (i < tokens.get_num_tokens());
@@ -256,7 +257,11 @@ std::optional<program> parse_program(lexer::token_vector& tokens) noexcept {
 		return {};
 	}
 
-	if (res.match and res.node != nullptr) {
+#if defined DEBUG
+	assert(res.node != nullptr);
+#endif
+
+	if (res.match) {
 		ast::subscope_modifier_node * const n =
 			dynamic_cast<ast::subscope_modifier_node *>(res.node.get());
 

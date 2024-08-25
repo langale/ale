@@ -416,9 +416,6 @@ noexcept
 		return result::make_null(start_i, res.match, true);
 	}
 	if (res.match) {
-#if defined DEBUG
-		assert(res.node != nullptr);
-#endif
 		return res;
 	}
 	}
@@ -431,9 +428,6 @@ noexcept
 		return result::make_null(start_i, res.match, true);
 	}
 	if (res.match) {
-#if defined DEBUG
-		assert(res.node != nullptr);
-#endif
 		return res;
 	}
 	}
