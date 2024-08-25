@@ -59,8 +59,10 @@ result parse_elements
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	// ignore semicolons
 	if (tokens.get_token_type(i) == lexer::token_type::delimiter_semicolon) {
@@ -198,8 +200,10 @@ result parse_program
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	std::unique_ptr<subscope_modifier> n = std::make_unique<subscope_modifier>();
 
@@ -253,7 +257,7 @@ std::optional<program> parse_program(lexer::token_vector& tokens) noexcept {
 	}
 
 	if (res.match and res.node != nullptr) {
-		ast::subscope_modifier_node *n =
+		ast::subscope_modifier_node * const n =
 			dynamic_cast<ast::subscope_modifier_node *>(res.node.get());
 
 		std::vector<std::unique_ptr<ast::node>>&& children = n->retrieve_children();

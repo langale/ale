@@ -59,8 +59,10 @@ result parse_while_loop_statement
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	if (tokens.get_token_type(i) != lexer::token_type::keyword_while) {
 		return result::make_null(start_i);

@@ -136,8 +136,10 @@ result parse_arithmetic_expression_4
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	if (tokens.get_token_type(i) == lexer::token_type::literal_number) {
 		return {
@@ -195,7 +197,9 @@ noexcept
 			return result::make_null(start_i, res.match, true);
 		}
 
-		if (not res.match) { return result::make_null(start_i); }
+		if (not res.match) {
+			return result::make_null(start_i);
+		}
 
 		i = res.next;
 		if (tokens.get_token_type(i) != lexer::token_type::parenthesis_right) {
@@ -223,7 +227,9 @@ noexcept
 			return result::make_null(start_i, res.match, true);
 		}
 
-		if (not res.match) { return result::make_null(start_i); }
+		if (not res.match) {
+			return result::make_null(start_i);
+		}
 
 		i = res.next;
 
@@ -247,7 +253,9 @@ noexcept
 			return result::make_null(start_i, res.match, true);
 		}
 
-		if (not res.match) { return result::make_null(start_i); }
+		if (not res.match) {
+			return result::make_null(start_i);
+		}
 
 		i = res.next;
 
@@ -271,7 +279,9 @@ noexcept
 			return result::make_null(start_i, res.match, true);
 		}
 
-		if (not res.match) { return result::make_null(start_i); }
+		if (not res.match) {
+			return result::make_null(start_i);
+		}
 
 		std::unique_ptr<negation> op = std::make_unique<negation>();
 		op->set_child(std::move(res.node));
@@ -291,8 +301,10 @@ result parse_arithmetic_expression_3
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	result res_left = parse_arithmetic_expression_4(tokens, i, mem);
 	if (res_left.error) {
@@ -301,7 +313,9 @@ noexcept
 		return result::make_null(start_i, res_left.match, true);
 	}
 
-	if (not res_left.match) { return result::make_null(start_i); }
+	if (not res_left.match) {
+		return result::make_null(start_i);
+	}
 
 	i = res_left.next;
 
@@ -372,8 +386,10 @@ result parse_arithmetic_expression_2
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	result res_left = parse_arithmetic_expression_3(tokens, i, mem);
 	if (res_left.error) {
@@ -382,7 +398,9 @@ noexcept
 		return result::make_null(start_i, res_left.match, true);
 	}
 
-	if (not res_left.match) { return result::make_null(start_i); }
+	if (not res_left.match) {
+		return result::make_null(start_i);
+	}
 
 	i = res_left.next;
 
@@ -453,8 +471,10 @@ result parse_arithmetic_expression_1
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	result res_left = parse_arithmetic_expression_2(tokens, i, mem);
 	if (res_left.error) {
@@ -463,7 +483,9 @@ noexcept
 		return result::make_null(start_i, res_left.match, true);
 	}
 
-	if (not res_left.match) { return result::make_null(start_i); }
+	if (not res_left.match) {
+		return result::make_null(start_i);
+	}
 
 	i = res_left.next;
 

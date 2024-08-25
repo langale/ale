@@ -131,16 +131,15 @@ result parse_assignation
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	// first, ensure we found an identifier.
 	if (tokens.get_token_type(i) != lexer::token_type::identifier) {
 		return result::make_null(start_i);
 	}
-
-	// to recover the variable name in case we cannot continue matching
-	const std::size_t var_index = i;
 
 	result var = parse_variable_sequence__or__subscripted_variable__or__variable(tokens, i, mem);
 	if (var.error) {
@@ -160,15 +159,6 @@ noexcept
 		tokens.get_token_type(i) != lexer::token_type::op_assignation
 	)
 	{
-		if (var.node->get_node_type() == ast::node_type::subscripted_variable) {
-			subscripted_variable *n = dynamic_cast<subscripted_variable *>(var.node.get());
-			tokens.get_token(var_index) = std::move(n->get_variable_name());
-		}
-		else if (var.node->get_node_type() == ast::node_type::variable) {
-			variable *n = dynamic_cast<variable *>(var.node.get());
-			tokens.get_token(var_index) = std::move(n->get_name());
-		}
-
 		return result::make_null(start_i);
 	}
 
@@ -258,8 +248,10 @@ result parse_declaration
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	const bool is_declaration =
 		tokens.get_token_type(i) == lexer::token_type::keyword_const or
@@ -274,7 +266,9 @@ noexcept
 		tokens.get_token_type(i) == lexer::token_type::keyword_const;
 
 	// this is not a declaration of a variable
-	if (not is_declaration) { return result::make_null(start_i); }
+	if (not is_declaration) {
+		return result::make_null(start_i);
+	}
 
 	++i;
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program at 'const/let/declare' keyword.");
@@ -407,8 +401,10 @@ result parse_assignation_declaration
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()){ return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	{
 	result res = parse_declaration(tokens, i, mem);

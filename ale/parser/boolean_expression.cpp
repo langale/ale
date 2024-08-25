@@ -84,8 +84,10 @@ result parse_boolean_expression_4_1
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	std::optional<result> res;
 
@@ -112,22 +114,34 @@ noexcept
 	};
 
 	res = check_operator.template operator()<comparison_equal>(lexer::token_type::op_equal);
-	if (res.has_value()) { return std::move(*res); }
+	if (res.has_value()) {
+		return std::move(*res);
+	}
 
 	res = check_operator.template operator()<comparison_not_equal>(lexer::token_type::op_not_equal);
-	if (res.has_value()) { return std::move(*res); }
+	if (res.has_value()) {
+		return std::move(*res);
+	}
 
 	res = check_operator.template operator()<comparison_greater_equal>(lexer::token_type::op_greater_equal);
-	if (res.has_value()) { return std::move(*res); }
+	if (res.has_value()) {
+		return std::move(*res);
+	}
 
 	res = check_operator.template operator()<comparison_greater_than>(lexer::token_type::op_greater_than);
-	if (res.has_value()) { return std::move(*res); }
+	if (res.has_value()) {
+		return std::move(*res);
+	}
 
 	res = check_operator.template operator()<comparison_less_equal>(lexer::token_type::op_less_equal);
-	if (res.has_value()) { return std::move(*res); }
+	if (res.has_value()) {
+		return std::move(*res);
+	}
 
 	res = check_operator.template operator()<comparison_less_than>(lexer::token_type::op_less_than);
-	if (res.has_value()) { return std::move(*res); }
+	if (res.has_value()) {
+		return std::move(*res);
+	}
 
 	return parse_arithmetic_expression(tokens, i, mem);
 }
@@ -136,8 +150,10 @@ result parse_boolean_expression_4
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	result res_left = parse_boolean_expression_4_1(tokens, i, mem);
 	if (res_left.error) {
@@ -146,7 +162,9 @@ noexcept
 		return result::make_null(start_i, res_left.match, true);
 	}
 
-	if (not res_left.match) { return result::make_null(start_i); }
+	if (not res_left.match) {
+		return result::make_null(start_i);
+	}
 
 	i = res_left.next;
 
@@ -228,8 +246,10 @@ result parse_boolean_expression_3
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	result res_left = parse_boolean_expression_4(tokens, i, mem);
 	if (res_left.error) {
@@ -238,7 +258,9 @@ noexcept
 		return result::make_null(start_i, res_left.match, true);
 	}
 
-	if (not res_left.match) { return result::make_null(start_i); }
+	if (not res_left.match) {
+		return result::make_null(start_i);
+	}
 
 	i = res_left.next;
 
@@ -304,8 +326,10 @@ result parse_boolean_expression_2_1
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	result res = parse_variable_sequence(tokens, i, mem, lexer::token_type::op_log_and);
 	if (res.error) {
@@ -332,8 +356,10 @@ result parse_boolean_expression_2
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	result res_left = parse_boolean_expression_2_1(tokens, i, mem);
 	if (res_left.error) {
@@ -342,7 +368,9 @@ noexcept
 		return result::make_null(start_i, res_left.match, true);
 	}
 
-	if (not res_left.match) { return result::make_null(start_i); }
+	if (not res_left.match) {
+		return result::make_null(start_i);
+	}
 
 	i = res_left.next;
 
@@ -407,8 +435,10 @@ result parse_boolean_expression_1_1
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	result res = parse_variable_sequence(tokens, i, mem, lexer::token_type::op_log_or);
 	if (res.error) {
@@ -435,8 +465,10 @@ result parse_boolean_expression_1
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
 	const std::size_t start_i = i;
+	if (i == tokens.get_num_tokens()) {
+		return result::make_null(start_i);
+	}
 
 	result res_left = parse_boolean_expression_1_1(tokens, i, mem);
 	if (res_left.error) {
@@ -444,7 +476,9 @@ noexcept
 		error() << "    Something went wrong.\n";
 		return result::make_null(start_i, res_left.match, true);
 	}
-	if (not res_left.match) { return result::make_null(start_i); }
+	if (not res_left.match) {
+		return result::make_null(start_i);
+	}
 
 	i = res_left.next;
 
