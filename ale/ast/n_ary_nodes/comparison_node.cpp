@@ -59,7 +59,7 @@ std::optional<std::any> comparison_node::evaluate() const noexcept {
 #endif
 
 	if (m_children[0]->get_node_type() == node_type::variable_sequence) {
-		std::optional<std::any> res = node_eval(m_children[0]);
+		std::optional<bool> res = node_eval_sequence(m_children[0]);
 		if (not res.has_value()) {
 			return {};
 		}
@@ -67,8 +67,7 @@ std::optional<std::any> comparison_node::evaluate() const noexcept {
 		assert(detail::is_type<bool>(*res));
 #endif
 
-		const bool comparison_result = std::any_cast<bool>(*res);
-		if (not comparison_result) {
+		if (not *res) {
 			return false;
 		}
 	}
@@ -109,25 +108,11 @@ std::optional<std::any> comparison_node::evaluate() const noexcept {
 		}
 
 		if (v->get_node_type() == node_type::variable_sequence) {
-			std::optional<std::any> res = node_eval(m_children[0]);
+			std::optional<bool> res = node_eval_sequence(v);
 			if (not res.has_value()) {
 				return {};
 			}
-#if defined DEBUG
-			assert(detail::is_type<bool>(*res));
-#endif
-
-			const std::optional<bool> comparison_result = std::any_cast<bool>(*res);
-			if (not comparison_result.has_value()) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    No pair was matched for '"
-						<< get_operation_string()
-						<< "' comparison.\n";
-				error() << "    Left:  " << *previous << '\n';
-				error() << "    Right: " << *current << '\n';
-				return {};
-			}
-			if (not *comparison_result) {
+			if (not *res) {
 				return false;
 			}
 
@@ -141,60 +126,53 @@ std::optional<std::any> comparison_node::evaluate() const noexcept {
 	return true;
 }
 
-std::optional<std::any> comparison_node::node_eval(const std::unique_ptr<node>& v)
+std::optional<bool> comparison_node::node_eval_sequence
+(const std::unique_ptr<node>& v)
 const noexcept
 {
-	if (v->get_node_type() == node_type::variable_sequence) {
-		const variable_sequence_node *vv = dynamic_cast<variable_sequence_node *>(v.get());
-		variable_sequence_node_iterator iter(*vv);
+#if defined DEBUG
+	assert(v->get_node_type() == node_type::variable_sequence);
+#endif
 
-		bool eval = true;
-		bool first = true;
+	const variable_sequence_node *vv = dynamic_cast<variable_sequence_node *>(v.get());
+	variable_sequence_node_iterator iter(*vv);
 
-		std::optional<std::any> previous;
-		while (eval and not iter.end()) {
-			const std::vector<int64_t>& current_idx = iter.get_current_indices();
-			const std::string var = vv->make_variable_name(current_idx);
+	bool eval = true;
+	bool first = true;
 
-			std::optional<std::any> current = vv->get_variable_value(var);
-			if (not current.has_value()) {
+	std::optional<std::any> previous;
+	while (eval and not iter.end()) {
+		const std::vector<int64_t>& current_idx = iter.get_current_indices();
+		const std::string var = vv->make_variable_name(current_idx);
+
+		std::optional<std::any> current = vv->get_variable_value(var);
+		if (not current.has_value()) {
+			return {};
+		}
+
+		if (first) [[unlikely]] {
+			previous = current;
+			first = false;
+		}
+		else [[likely]] {
+			std::optional<bool> res = compare(*previous, *current);
+			if (not res.has_value()) {
+				error() << ERROR_LOCATION << '\n';
+				error() << "    No pair was matched for '"
+						<< get_operation_string()
+						<< "' comparison.\n";
+				error() << "    Left:  " << *previous << '\n';
+				error() << "    Right: " << *current << '\n';
 				return {};
 			}
 
-			if (first) [[unlikely]] {
-				previous = current;
-				first = false;
-			}
-			else [[likely]] {
-				std::optional<bool> res = compare(*previous, *current);
-				if (not res.has_value()) {
-					error() << ERROR_LOCATION << '\n';
-					error() << "    No pair was matched for '"
-							<< get_operation_string()
-							<< "' comparison.\n";
-					error() << "    Left:  " << *previous << '\n';
-					error() << "    Right: " << *current << '\n';
-					return {};
-				}
-
-				eval = *res;
-				previous = std::move(current);
-			}
-			iter.next_indices();
+			eval = *res;
+			previous = std::move(current);
 		}
-
-		return eval;
+		iter.next_indices();
 	}
 
-	std::optional<std::any> value = v->evaluate();
-	if (not value.has_value()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Evaluation of node failed in '"
-				<< get_operation_string()
-				<< "' comparison node.\n";
-		return {};
-	}
-	return value;
+	return eval;
 }
 
 std::optional<std::any> comparison_node::first_value(const std::unique_ptr<node>& v)

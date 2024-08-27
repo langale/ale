@@ -69,7 +69,7 @@ protected:
 	 * @param v Input node.
 	 * @returns The value of @e v, or the first_value value in the sequence @e v.
 	 */
-	std::optional<std::any> node_eval(const std::unique_ptr<node>& v) const noexcept;
+	std::optional<bool> node_eval_sequence(const std::unique_ptr<node>& v) const noexcept;
 
 	/**
 	 * @brief Returns the first_value value of node @e v.
