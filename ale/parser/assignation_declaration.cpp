@@ -59,6 +59,11 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
+typedef lexer::_token_type toktype;
+typedef lexer::_token token;
+
+/* -------------------------------------------------------------------------- */
+
 typedef ast::n_ary_node n_ary;
 typedef ast::comma_separated_group_node comma_separated_group;
 typedef ast::subscripted_variable_node subscripted_variable;
@@ -73,7 +78,7 @@ typedef ast::variable_node variable;
 /* -------------------------------------------------------------------------- */
 
 #define UNEXPECTED_END_OF_INPUT(msg)				\
-	if (i == tokens.get_num_tokens()) {				\
+	if (i == tokens.size<token>()) {				\
 		error() << ERROR_LOCATION << '\n';			\
 		error() << "    " << msg << '\n';			\
 		return result::make_match_error(start_i);	\
@@ -84,12 +89,12 @@ result parse_variable_sequence__or__subscripted_variable__or__variable
 noexcept
 {
 	const std::size_t start_i = i;
-	if (i == tokens.get_num_tokens()) {
+	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
 
 #if defined DEBUG
-	assert(tokens.get_token_type(i) == lexer::token_type::identifier);
+	assert(tokens[toktype{i}] == lexer::token_type::identifier);
 #endif
 
 	result res = parse_variable_sequence(tokens, i, mem, lexer::token_type::delimiter_comma);
@@ -134,12 +139,12 @@ result parse_assignation
 noexcept
 {
 	const std::size_t start_i = i;
-	if (i == tokens.get_num_tokens()) {
+	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
 
 	// first, ensure we found an identifier.
-	if (tokens.get_token_type(i) != lexer::token_type::identifier) {
+	if (tokens[toktype{i}] != lexer::token_type::identifier) {
 		return result::make_null(start_i);
 	}
 
@@ -157,8 +162,8 @@ noexcept
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program after identifier.");
 
 	// check that the next tokens are part of an assignation
-	if (tokens.get_token_type(i) != lexer::token_type::delimiter_comma and
-		tokens.get_token_type(i) != lexer::token_type::op_assignation
+	if (tokens[toktype{i}] != lexer::token_type::delimiter_comma and
+		tokens[toktype{i}] != lexer::token_type::op_assignation
 	)
 	{
 		return result::make_null(start_i);
@@ -168,18 +173,18 @@ noexcept
 	std::unique_ptr<assignation> assign = std::make_unique<assignation>();
 	assign->link_memory(mem);
 
-	if (tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
+	if (tokens[toktype{i}] == lexer::token_type::delimiter_comma) {
 		std::unique_ptr<comma_separated_group> group = std::make_unique<comma_separated_group>();
 		group->push_node(std::move(var.node), true);
 
-		while (i < tokens.get_num_tokens() and tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
+		while (i < tokens.size<token>() and tokens[toktype{i}] == lexer::token_type::delimiter_comma) {
 			++i;
 			UNEXPECTED_END_OF_INPUT("Unexpected end of program after comma delimiter.");
 
-			if (tokens.get_token_type(i) != lexer::token_type::identifier) {
+			if (tokens[toktype{i}] != lexer::token_type::identifier) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Expected identifier. Found: "
-						<< lexer::token_type_to_string(tokens.get_token_type(i))
+						<< lexer::token_type_to_string(tokens[toktype{i}])
 						<< ".\n";
 				return result::make_match_error(start_i);
 			}
@@ -211,7 +216,7 @@ noexcept
 	// Ensure that next comes an '=' operator. If it does not contain an '='
 	// operator, this may not be an assignation. Returning an error state is
 	// not Ok here.
-	if (tokens.get_token_type(i) != lexer::token_type::op_assignation) {
+	if (tokens[toktype{i}] != lexer::token_type::op_assignation) {
 		return result::make_null(start_i);
 	}
 
@@ -251,21 +256,21 @@ result parse_declaration
 noexcept
 {
 	const std::size_t start_i = i;
-	if (i == tokens.get_num_tokens()) {
+	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
 
 	const bool is_declaration =
-		tokens.get_token_type(i) == lexer::token_type::keyword_const or
-		tokens.get_token_type(i) == lexer::token_type::keyword_let or
-		tokens.get_token_type(i) == lexer::token_type::keyword_declare;
+		tokens[toktype{i}] == lexer::token_type::keyword_const or
+		tokens[toktype{i}] == lexer::token_type::keyword_let or
+		tokens[toktype{i}] == lexer::token_type::keyword_declare;
 
 	const bool is_initializer =
-		tokens.get_token_type(i) == lexer::token_type::keyword_const or
-		tokens.get_token_type(i) == lexer::token_type::keyword_let;
+		tokens[toktype{i}] == lexer::token_type::keyword_const or
+		tokens[toktype{i}] == lexer::token_type::keyword_let;
 
 	const bool is_constant =
-		tokens.get_token_type(i) == lexer::token_type::keyword_const;
+		tokens[toktype{i}] == lexer::token_type::keyword_const;
 
 	// this is not a declaration of a variable
 	if (not is_declaration) {
@@ -275,10 +280,10 @@ noexcept
 	++i;
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program at 'const/let/declare' keyword.");
 
-	if (tokens.get_token_type(i) != lexer::token_type::identifier) {
+	if (tokens[toktype{i}] != lexer::token_type::identifier) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected identifier. Found: "
-				<< lexer::token_type_to_string(tokens.get_token_type(i))
+				<< lexer::token_type_to_string(tokens[toktype{i}])
 				<< ".\n";
 		return result::make_match_error(start_i);
 	}
@@ -302,18 +307,18 @@ noexcept
 	decl->set_is_constant(is_constant);
 	decl->link_memory(mem);
 
-	if (tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
+	if (tokens[toktype{i}] == lexer::token_type::delimiter_comma) {
 		std::unique_ptr<comma_separated_group> group = std::make_unique<comma_separated_group>();
 		group->push_node(std::move(varseq_or_var.node), true);
 
-		while (tokens.get_token_type(i) == lexer::token_type::delimiter_comma) {
+		while (tokens[toktype{i}] == lexer::token_type::delimiter_comma) {
 			++i;
 			UNEXPECTED_END_OF_INPUT("Unexpected end of program after comma delimiter.");
 
-			if (tokens.get_token_type(i) != lexer::token_type::identifier) {
+			if (tokens[toktype{i}] != lexer::token_type::identifier) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Expected identifier. Found: "
-						<< lexer::token_type_to_string(tokens.get_token_type(i))
+						<< lexer::token_type_to_string(tokens[toktype{i}])
 						<< ".\n";
 				return result::make_match_error(start_i);
 			}
@@ -344,7 +349,7 @@ noexcept
 	if (not is_initializer) {
 
 		// this is the case for 'declare'. Now we should not have a '='.
-		if (tokens.get_token_type(i) == lexer::token_type::op_assignation) {
+		if (tokens[toktype{i}] == lexer::token_type::op_assignation) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Declaration 'declare' should not contain a '=' operator.\n";
 			return result::make_match_error(start_i);
@@ -361,11 +366,11 @@ noexcept
 
 	// ensure that next comes an '=' operator
 
-	if (tokens.get_token_type(i) != lexer::token_type::op_assignation) {
+	if (tokens[toktype{i}] != lexer::token_type::op_assignation) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Declaration does not contain a '=' operator.\n";
 		error() << "    Found, instead, a: "
-				<< lexer::token_type_to_string(tokens.get_token_type(i))
+				<< lexer::token_type_to_string(tokens[toktype{i}])
 				<< ".\n";
 		return result::make_match_error(start_i);
 	}
@@ -404,7 +409,7 @@ result parse_assignation_declaration
 noexcept
 {
 	const std::size_t start_i = i;
-	if (i == tokens.get_num_tokens()) {
+	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
 

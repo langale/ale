@@ -52,24 +52,33 @@
 namespace ale {
 namespace parser {
 
+/* -------------------------------------------------------------------------- */
+
+typedef lexer::_token_type toktype;
+typedef lexer::_token token;
+
+/* -------------------------------------------------------------------------- */
+
 typedef ast::n_ary_node n_ary;
 typedef ast::subscope_modifier_node subscope_modifier;
+
+/* -------------------------------------------------------------------------- */
 
 result parse_elements
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
 	const std::size_t start_i = i;
-	if (i == tokens.get_num_tokens()) {
+	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
 
 	// ignore semicolons
-	if (tokens.get_token_type(i) == lexer::token_type::delimiter_semicolon) {
+	if (tokens[toktype{i}] == lexer::token_type::delimiter_semicolon) {
 		return result::make_null(i + 1, true);
 	}
 
-	if (tokens.get_token_type(i) == lexer::token_type::curly_bracket_left) {
+	if (tokens[toktype{i}] == lexer::token_type::curly_bracket_left) {
 		++i;
 
 		result prog = parse_program(tokens, i, mem);
@@ -85,7 +94,7 @@ noexcept
 		}
 
 		i = prog.next;
-		if (tokens.get_token_type(i) != lexer::token_type::curly_bracket_right) {
+		if (tokens[toktype{i}] != lexer::token_type::curly_bracket_right) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Unmatched left curly bracket '{'.\n";
 			return result::make_match_error(start_i);
@@ -110,7 +119,7 @@ noexcept
 	}
 	if (res.match) {
 		i = res.next;
-		if (tokens.get_token_type(i) != lexer::token_type::delimiter_semicolon) {
+		if (tokens[toktype{i}] != lexer::token_type::delimiter_semicolon) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Assignation/Declaration is not terminated with a ';'.\n";
 			return result::make_match_error(start_i);
@@ -136,7 +145,7 @@ noexcept
 	if (res.match) {
 
 		i = res.next;
-		if (tokens.get_token_type(i) != lexer::token_type::delimiter_semicolon) {
+		if (tokens[toktype{i}] != lexer::token_type::delimiter_semicolon) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Boolean expression not terminated with a ';'.\n";
 			return result::make_match_error(start_i);
@@ -200,7 +209,7 @@ result parse_program
 noexcept
 {
 	const std::size_t start_i = i;
-	if (i == tokens.get_num_tokens()) {
+	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
 
@@ -225,7 +234,7 @@ noexcept
 		}
 		i = res.next;
 	}
-	while (i < tokens.get_num_tokens());
+	while (i < tokens.size<token>());
 
 	if (n->get_num_children() == 0) {
 		return {

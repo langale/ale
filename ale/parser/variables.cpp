@@ -52,11 +52,16 @@ namespace ale {
 namespace parser {
 
 #define UNEXPECTED_END_OF_INPUT(msg)				\
-	if (i == tokens.get_num_tokens()) {				\
+	if (i == tokens.size<token>()) {				\
 		error() << ERROR_LOCATION << '\n';			\
 		error() << "    " << msg << '\n';			\
 		return result::make_match_error(start_i);	\
 	}
+
+/* -------------------------------------------------------------------------- */
+
+typedef lexer::_token_type toktype;
+typedef lexer::_token token;
 
 /* -------------------------------------------------------------------------- */
 
@@ -73,23 +78,23 @@ result parse_subscripted_variable
 noexcept
 {
 	const std::size_t start_i = i;
-	if (i == tokens.get_num_tokens()) {
+	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
 
 #if defined DEBUG
-	assert(tokens.get_token_type(i) == lexer::token_type::identifier);
+	assert(tokens[toktype{i}] == lexer::token_type::identifier);
 #endif
 
-	const std::string& var_id = tokens.get_token(i);
+	const std::string& var_id = tokens[token{i}];
 
 	++i;
-	if (i == tokens.get_num_tokens()) {
+	if (i == tokens.size<token>()) {
 		// Program ends here. This is not a subscripted variable
 		return result::make_null(start_i);
 	}
 
-	if (tokens.get_token_type(i) != lexer::token_type::underscore) {
+	if (tokens[toktype{i}] != lexer::token_type::underscore) {
 		// this is not a *subscripted* variable
 		return result::make_null(start_i);
 	}
@@ -98,11 +103,11 @@ noexcept
 	var->set_variable_name(var_id);
 	var->link_memory(mem);
 
-	while (i < tokens.get_num_tokens() and tokens.get_token_type(i) == lexer::token_type::underscore) {
+	while (i < tokens.size<token>() and tokens[toktype{i}] == lexer::token_type::underscore) {
 		++i;
 		UNEXPECTED_END_OF_INPUT("Unexpected end of program after underscore '_'.\n");
 
-		if (tokens.get_token_type(i) != lexer::token_type::curly_bracket_left) {
+		if (tokens[toktype{i}] != lexer::token_type::curly_bracket_left) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Expected left curly bracket '{'.\n";
 			return result::make_match_error(start_i);
@@ -127,10 +132,10 @@ noexcept
 
 		var->push_node(std::move(expr.node), true);
 
-		if (tokens.get_token_type(i) != lexer::token_type::curly_bracket_right) {
+		if (tokens[toktype{i}] != lexer::token_type::curly_bracket_right) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Unmatched left curly bracket '{'.\n";
-			error() << "    Found '" << lexer::token_type_to_string(tokens.get_token_type(i)) << "'.\n";
+			error() << "    Found '" << lexer::token_type_to_string(tokens[toktype{i}]) << "'.\n";
 			return result::make_match_error(start_i);
 		}
 
@@ -150,14 +155,14 @@ result parse_variable
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
+	if (i == tokens.size<token>()) { return result::make_null(i); }
 
 #if defined DEBUG
-	assert(tokens.get_token_type(i) == lexer::token_type::identifier);
+	assert(tokens[toktype{i}] == lexer::token_type::identifier);
 #endif
 
 	std::unique_ptr<variable> var;
-	var = ast::make_variable_node(tokens.get_token(i));
+	var = ast::make_variable_node(tokens[token{i}]);
 	var->link_memory(mem);
 
 	return {
@@ -173,11 +178,11 @@ result parse_subscripted_variable__or__variable
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept
 {
-	if (i == tokens.get_num_tokens()) { return result::make_null(i); }
+	if (i == tokens.size<token>()) { return result::make_null(i); }
 	const std::size_t start_i = i;
 
 #if defined DEBUG
-	assert(tokens.get_token_type(i) == lexer::token_type::identifier);
+	assert(tokens[toktype{i}] == lexer::token_type::identifier);
 #endif
 
 	// Try parsing a subscripted variable first. If that fails, we have

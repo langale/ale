@@ -40,6 +40,12 @@
 namespace ale {
 namespace lexer {
 
+/* -------------------------------------------------------------------------- */
+
+typedef lexer::_line_num linenum;
+
+/* -------------------------------------------------------------------------- */
+
 inline void skip_blank_spaces(const std::string& s, std::size_t& i) noexcept {
 	while (i < s.length() and (s[i] == ' ' or s[i] == '\t' or s[i] == '\\')) {
 		i += s[i] == '\\';
@@ -417,7 +423,7 @@ bool tokenize(token_vector& tokens) noexcept {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    No regular expression matched\n";
 			error() << "    At character (" << i << "): " << stream[i] << '\n';
-			error() << "    At line: " << tokens.get_line_number(i) << '\n';
+			error() << "    At line: " << tokens[linenum{i}] << '\n';
 			error() << "    The next 20 characters: " << stream.substr(i, i + 20) << '\n';
 			return false;
 		}

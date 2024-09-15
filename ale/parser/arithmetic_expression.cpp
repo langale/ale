@@ -68,7 +68,7 @@ namespace ale {
 namespace parser {
 
 #define UNEXPECTED_END_OF_INPUT(msg)				\
-	if (i == tokens.get_num_tokens()) {				\
+	if (i == tokens.size<token>()) {				\
 		error() << ERROR_LOCATION << '\n';			\
 		error() << "    " << msg << '\n';			\
 		return result::make_match_error(start_i);	\
@@ -77,6 +77,11 @@ namespace parser {
 [[nodiscard]] result parse_arithmetic_expression_1
 (lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
 noexcept;
+
+/* -------------------------------------------------------------------------- */
+
+typedef lexer::_token_type toktype;
+typedef lexer::_token token;
 
 /* -------------------------------------------------------------------------- */
 
@@ -137,13 +142,13 @@ result parse_arithmetic_expression_4
 noexcept
 {
 	const std::size_t start_i = i;
-	if (i == tokens.get_num_tokens()) {
+	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
 
-	if (tokens.get_token_type(i) == lexer::token_type::literal_number) {
+	if (tokens[toktype{i}] == lexer::token_type::literal_number) {
 		return {
-			.node = parse_value(tokens.get_token(i)),
+			.node = parse_value(tokens[token{i}]),
 			.next = i + 1,
 			.match = true,
 			.error = false,
@@ -151,7 +156,7 @@ noexcept
 		};
 	}
 
-	if (tokens.get_token_type(i) == lexer::token_type::True) {
+	if (tokens[toktype{i}] == lexer::token_type::True) {
 		return {
 			.node = std::make_unique<True>(),
 			.next = i + 1,
@@ -160,7 +165,7 @@ noexcept
 			.is_parenthesized = false
 		};
 	}
-	if (tokens.get_token_type(i) == lexer::token_type::False) {
+	if (tokens[toktype{i}] == lexer::token_type::False) {
 		return {
 			.node = std::make_unique<False>(),
 			.next = i + 1,
@@ -170,7 +175,7 @@ noexcept
 		};
 	}
 
-	if (tokens.get_token_type(i) == lexer::token_type::identifier) {
+	if (tokens[toktype{i}] == lexer::token_type::identifier) {
 		result res = parse_subscripted_variable__or__variable(tokens, i, mem);
 		if (res.error) {
 			error() << ERROR_LOCATION << '\n';
@@ -188,7 +193,7 @@ noexcept
 		}
 	}
 
-	if (tokens.get_token_type(i) == lexer::token_type::parenthesis_left) {
+	if (tokens[toktype{i}] == lexer::token_type::parenthesis_left) {
 		++i;
 		result res = parse_boolean_expression(tokens, i, mem);
 		if (res.error) {
@@ -202,7 +207,7 @@ noexcept
 		}
 
 		i = res.next;
-		if (tokens.get_token_type(i) != lexer::token_type::parenthesis_right) {
+		if (tokens[toktype{i}] != lexer::token_type::parenthesis_right) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Unmatched left parenthesis.\n";
 			return result::make_match_error(start_i);
@@ -218,7 +223,7 @@ noexcept
 		};
 	}
 
-	if (tokens.get_token_type(i) == lexer::token_type::op_minus) {
+	if (tokens[toktype{i}] == lexer::token_type::op_minus) {
 		++i;
 		result res = parse_arithmetic_expression_4(tokens, i, mem);
 		if (res.error) {
@@ -244,7 +249,7 @@ noexcept
 		};
 	}
 
-	if (tokens.get_token_type(i) == lexer::token_type::op_plus) {
+	if (tokens[toktype{i}] == lexer::token_type::op_plus) {
 		++i;
 		result res = parse_arithmetic_expression_4(tokens, i, mem);
 		if (res.error) {
@@ -270,7 +275,7 @@ noexcept
 		};
 	}
 
-	if (tokens.get_token_type(i) == lexer::token_type::op_log_not) {
+	if (tokens[toktype{i}] == lexer::token_type::op_log_not) {
 		++i;
 		result res = parse_arithmetic_expression_4(tokens, i, mem);
 		if (res.error) {
@@ -302,7 +307,7 @@ result parse_arithmetic_expression_3
 noexcept
 {
 	const std::size_t start_i = i;
-	if (i == tokens.get_num_tokens()) {
+	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
 
@@ -325,7 +330,7 @@ noexcept
 	};
 
 	std::unique_ptr<n_ary> parent;
-	while (i < tokens.get_num_tokens() and is_op(tokens.get_token_type(i))) {
+	while (i < tokens.size<token>() and is_op(tokens[toktype{i}])) {
 		const std::size_t op_i = i;
 
 		++i;
@@ -341,7 +346,7 @@ noexcept
 				<< ERROR_LOCATION << '\n'
 				<< "    Expected more arithmetic expression at " << i
 				<< "-th operator '"
-				<< token_type_to_string(tokens.get_token_type(i))
+				<< token_type_to_string(tokens[toktype{i}])
 				<< "'.\n";
 			return result::make_match_error(start_i);
 		}
@@ -349,10 +354,10 @@ noexcept
 		i = res_right.next;
 
 		std::unique_ptr<n_ary> op;
-		if (tokens.get_token_type(op_i) == lexer::token_type::op_circumflex) {
+		if (tokens[toktype{op_i}] == lexer::token_type::op_circumflex) {
 			op = std::make_unique<exponentiation>();
 		}
-		else if (tokens.get_token_type(op_i) == lexer::token_type::op_percentage) {
+		else if (tokens[toktype{op_i}] == lexer::token_type::op_percentage) {
 			op = std::make_unique<modulus>();
 		}
 
@@ -387,7 +392,7 @@ result parse_arithmetic_expression_2
 noexcept
 {
 	const std::size_t start_i = i;
-	if (i == tokens.get_num_tokens()) {
+	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
 
@@ -410,7 +415,7 @@ noexcept
 	};
 
 	std::unique_ptr<n_ary> parent;
-	while (i < tokens.get_num_tokens() and is_op(tokens.get_token_type(i))) {
+	while (i < tokens.size<token>() and is_op(tokens[toktype{i}])) {
 		const std::size_t op_i = i;
 
 		++i;
@@ -426,7 +431,7 @@ noexcept
 				<< ERROR_LOCATION << '\n'
 				<< "    Expected more arithmetic expression at " << i
 				<< "-th operator '"
-				<< token_type_to_string(tokens.get_token_type(i))
+				<< token_type_to_string(tokens[toktype{i}])
 				<< "'.\n";
 			return result::make_match_error(start_i);
 		}
@@ -434,10 +439,10 @@ noexcept
 		i = res_right.next;
 
 		std::unique_ptr<n_ary> op;
-		if (tokens.get_token_type(op_i) == lexer::token_type::op_asterisk) {
+		if (tokens[toktype{op_i}] == lexer::token_type::op_asterisk) {
 			op = std::make_unique<multiplication>();
 		}
-		else if (tokens.get_token_type(op_i) == lexer::token_type::op_slash) {
+		else if (tokens[toktype{op_i}] == lexer::token_type::op_slash) {
 			op = std::make_unique<division>();
 		}
 
@@ -472,7 +477,7 @@ result parse_arithmetic_expression_1
 noexcept
 {
 	const std::size_t start_i = i;
-	if (i == tokens.get_num_tokens()) {
+	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
 
@@ -495,7 +500,7 @@ noexcept
 	};
 
 	std::unique_ptr<n_ary> parent;
-	while (i < tokens.get_num_tokens() and is_op(tokens.get_token_type(i))) {
+	while (i < tokens.size<token>() and is_op(tokens[toktype{i}])) {
 		const std::size_t op_i = i;
 
 		++i;
@@ -511,7 +516,7 @@ noexcept
 				<< ERROR_LOCATION << '\n'
 				<< "    Expected more arithmetic expression at " << i
 				<< "-th operator '"
-				<< token_type_to_string(tokens.get_token_type(i))
+				<< token_type_to_string(tokens[toktype{i}])
 				<< "'.\n";
 			return result::make_match_error(start_i);
 		}
@@ -519,10 +524,10 @@ noexcept
 		i = res_right.next;
 
 		std::unique_ptr<n_ary> op;
-		if (tokens.get_token_type(op_i) == lexer::token_type::op_plus) {
+		if (tokens[toktype{op_i}] == lexer::token_type::op_plus) {
 			op = std::make_unique<addition>();
 		}
-		else if (tokens.get_token_type(op_i) == lexer::token_type::op_minus) {
+		else if (tokens[toktype{op_i}] == lexer::token_type::op_minus) {
 			op = std::make_unique<subtraction>();
 		}
 

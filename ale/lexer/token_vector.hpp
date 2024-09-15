@@ -44,12 +44,46 @@
 namespace ale {
 namespace lexer {
 
+/**
+ * @brief The indexer class
+ *
+ * A type-safe container of an unsigned integer value.
+ */
+struct indexer {
+	/// Constructor.
+	indexer(const std::size_t v) noexcept : m_index(v) { }
+	/// Dereference operator.
+	[[nodiscard]] std::size_t operator*() const noexcept { return m_index; }
+	/// Index.
+	std::size_t m_index;
+};
+
+/// Indexer for tokens (strings)
+struct _token : indexer { };
+/// Indexer for token types (@ref ale::lexer::token_type)
+struct _token_type : indexer { };
+/// Indexer for line numbers
+struct _line_num : indexer { };
+
+/**
+ * @brief Is type @e T an indexer type?
+ * @tparam T Type.
+ */
+template <typename T>
+concept is_indexer = std::is_base_of_v<indexer, T>;
+
+/**
+ * @brief The token_vector class
+ */
 class token_vector {
 public:
 
 	/* SETTERS */
 
-	/// Sets all characters to this object.
+	/**
+	 * @brief Sets all characters to this object.
+	 * @param s The string of all the contents of the program, except comments.
+	 */
 	void set_all_chars(std::string&& s) noexcept {
 		m_all_chars = std::move(s);
 	}
@@ -68,51 +102,82 @@ public:
 
 	/* GETTERS */
 
-	/// The number of characters in this object.
-	std::size_t get_num_chars() const noexcept {
-		return m_all_chars.size();
+	/**
+	 * @brief Access operator.
+	 * @tparam I Type of the indexer @e i.
+	 * @param i Index to an array of data.
+	 */
+	template <is_indexer I>
+	[[nodiscard]] const auto& operator[] (const I& i) const noexcept {
+		if constexpr (std::is_same_v<I, _token>) {
+#if defined DEBUG
+			assert(*i < m_tokens.size());
+#endif
+			return m_tokens[*i];
+		}
+		else if constexpr (std::is_same_v<I, _token_type>) {
+#if defined DEBUG
+			assert(*i < m_token_types.size());
+#endif
+			return m_token_types[*i];
+		}
+		else if constexpr (std::is_same_v<I, _line_num>) {
+#if defined DEBUG
+			assert(*i < m_line_numbers.size());
+#endif
+			return m_line_numbers[*i];
+		}
+	}
+
+	/**
+	 * @brief Access operator.
+	 * @tparam I Type of the indexer @e i.
+	 * @param i Index to an array of data.
+	 */
+	template <is_indexer I>
+	[[nodiscard]] auto& operator[] (const I& i) noexcept {
+		if constexpr (std::is_same_v<I, _token>) {
+#if defined DEBUG
+			assert(*i < m_tokens.size());
+#endif
+			return m_tokens[*i];
+		}
+		else if constexpr (std::is_same_v<I, _token_type>) {
+#if defined DEBUG
+			assert(*i < m_token_types.size());
+#endif
+			return m_token_types[*i];
+		}
+		else if constexpr (std::is_same_v<I, _line_num>) {
+#if defined DEBUG
+			assert(*i < m_line_numbers.size());
+#endif
+			return m_line_numbers[*i];
+		}
 	}
 
 	/// The number of tokens in this object.
-	std::size_t get_num_tokens() const noexcept {
+	[[nodiscard]] std::size_t get_num_tokens() const noexcept {
 		return m_tokens.size();
 	}
 
+	/// Returns the size of the elements referenced by @e I.
+	template <is_indexer I>
+	[[nodiscard]] std::size_t size() const noexcept {
+		if constexpr (std::is_same_v<I, _token>) {
+			return m_tokens.size();
+		}
+		else if constexpr (std::is_same_v<I, _token_type>) {
+			return m_token_types.size();
+		}
+		else if constexpr (std::is_same_v<I, _line_num>) {
+			return m_line_numbers.size();
+		}
+	}
+
 	/// All the characters in the file.
-	const std::string& get_all_chars() const noexcept {
+	[[nodiscard]] const std::string& get_all_chars() const noexcept {
 		return m_all_chars;
-	}
-
-	/// The line number of th ei-th character.
-	std::size_t get_line_number(std::size_t i) const noexcept {
-#if defined DEBUG
-		assert(i < m_line_numbers.size());
-#endif
-		return m_line_numbers[i];
-	}
-
-	/// The i-th token.
-	const std::string& get_token(std::size_t i) const noexcept {
-#if defined DEBUG
-		assert(i < m_tokens.size());
-#endif
-		return m_tokens[i];
-	}
-
-	/// The i-th token.
-	std::string& get_token(std::size_t i) noexcept {
-#if defined DEBUG
-		assert(i < m_tokens.size());
-#endif
-		return m_tokens[i];
-	}
-
-	/// The token type of the i-th token.
-	token_type get_token_type(std::size_t i) const noexcept {
-#if defined DEBUG
-		assert(i < m_token_types.size());
-#endif
-		return m_token_types[i];
 	}
 
 private:
