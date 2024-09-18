@@ -67,7 +67,7 @@ public:
 	{ }
 
 	/// Destructor
-	~stream() noexcept {
+	inline ~stream() noexcept {
 		flush();
 	}
 
@@ -244,11 +244,11 @@ private:
 };
 
 /// Shortcut to get the output stream of @ref logger.
-inline stream& output() noexcept {
+[[nodiscard]] inline stream& output() noexcept {
 	return logger::get_instance().out();
 }
 /// Shortcut to get the error stream of @ref logger.
-inline stream& error() noexcept {
+[[nodiscard]] inline stream& error() noexcept {
 	return logger::get_instance().err();
 }
 
