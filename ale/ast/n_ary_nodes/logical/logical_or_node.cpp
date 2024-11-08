@@ -29,70 +29,19 @@
  *
  ********************************************************************/
 
-#include <ale/memory/subscope.hpp>
+#include <ale/ast/n_ary_nodes/logical/logical_or_node.hpp>
 
-// C++ includes
-#if defined DEBUG
-#include <cassert>
-#endif
+// ale includes
+#include <ale/logger.hpp>
 
 namespace ale {
-namespace memory {
+namespace ast {
 
-/* MODIFIERS */
+/* OTHERS */
 
-void subscope::declare_variable(std::string&& s, std::any&& a) noexcept {
-	Collection::iterator it = find(s);
-
-#if defined DEBUG
-	assert(it == m_variables.end());
-#endif
-
-	m_variables.insert({
-		std::move(s),
-		{
-			.value = std::move(a),
-			.is_constant = false
-		}
-	});
+void logical_or_node::print_tree_id(stream& os) const noexcept  {
+	os << "Or (or, ||)";
 }
 
-void subscope::declare_constant_variable(std::string&& s, std::any&& a) noexcept {
-	Collection::iterator it = find(s);
-
-#if defined DEBUG
-	assert(it == m_variables.end());
-#endif
-
-	m_variables.insert({
-		std::move(s),
-		{
-			.value = std::move(a),
-			.is_constant = true
-		}
-	});
-}
-
-void subscope::set_variable_value(const std::string& s, std::any&& a) noexcept {
-	Collection::iterator it = find(s);
-
-#if defined DEBUG
-	assert(it != m_variables.end());
-	assert(not it->second.is_constant);
-#endif
-
-	it->second.value = std::move(a);
-}
-
-/* GETTERS */
-
-std::optional<variable_value> subscope::get_variable(const std::string& s)
-const noexcept
-{
-	const auto it = find(s);
-	if (it == m_variables.end()) { return {}; }
-	return it->second;
-}
-
-} // -- namespace memory
+} // -- namespace ast
 } // -- namespace ale

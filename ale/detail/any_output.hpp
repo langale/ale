@@ -39,6 +39,8 @@
 
 // ale includes
 #include <ale/logger.hpp>
+
+// interpreter includes
 #include <ale/detail/any_type.hpp>
 
 namespace ale {
@@ -50,7 +52,7 @@ namespace detail {
  * @param a std::any value.
  * @returns A reference to an output stream @e os.
  */
-inline stream& operator<< (stream& os, const std::any& a) noexcept {
+inline ale::stream& operator<< (ale::stream& os, const std::any& a) noexcept {
 	const std::string name = demangle_name_type(a.type().name());
 	if (is_type<bool>(name)) {
 		os << std::boolalpha << std::any_cast<bool>(a);

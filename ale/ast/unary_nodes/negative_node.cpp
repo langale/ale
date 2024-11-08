@@ -31,48 +31,16 @@
 
 #include <ale/ast/unary_nodes/negative_node.hpp>
 
-// C++ includes
-#include <optional>
-#include <any>
-
 // ale includes
 #include <ale/logger.hpp>
-
-#include <ale/detail/macros.hpp>
-#include <ale/detail/any_type.hpp>
 
 namespace ale {
 namespace ast {
 
-/* GETTERS */
+/* OTHERS */
 
-std::optional<std::any> negative_node::evaluate() const noexcept {
-	std::optional<std::any> rr = m_child->evaluate();
-	if (not rr.has_value()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Node evaluation failed.\n";
-		return {};
-	}
-
-	const std::any& r = *rr;
-	if (detail::is_type<uint64_t>(r)) {
-		const uint64_t ri = std::any_cast<uint64_t>(r);
-		return -detail::to_int64(ri);
-	}
-
-	if (detail::is_type<int64_t>(r)) {
-		const int64_t ri = std::any_cast<int64_t>(r);
-		return -ri;
-	}
-
-	if (detail::is_type<double>(r)) {
-		const double ri = std::any_cast<double>(r);
-		return -ri;
-	}
-
-	UNHANDLED_ANY(error(), r);
-
-	return {};
+void negative_node::print_tree_id(stream& os) const noexcept {
+	os << "Negative (unary -)";
 }
 
 } // -- namespace ast

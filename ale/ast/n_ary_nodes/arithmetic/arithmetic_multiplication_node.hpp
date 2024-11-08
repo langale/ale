@@ -73,15 +73,8 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept {
-		os << "Multiplication (*)";
-	}
+	void print_tree_id(stream& os) const noexcept;
 
-protected:
-	[[nodiscard]]
-	std::optional<std::any> compute
-	(const std::any& left, const std::any& right)
-	const noexcept;
 };
 
 } // -- namespace ast

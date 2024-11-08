@@ -31,9 +31,6 @@
 
 #pragma once
 
-// C++ includes
-#include <memory>
-
 // ale includes
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
@@ -57,7 +54,6 @@ VAR_SEQUENCE(op) :
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.
  * @param i Where to start parsing tokens.
- * @param mem Pointer to the program's memory the result will be associated to.
  * @param op The separating token for this variable sequence.
  * @returns Whether parsing starting at @e i resulted in a match for a variable
  * sequence.
@@ -66,7 +62,6 @@ VAR_SEQUENCE(op) :
 (
 	lexer::token_vector& tokens,
 	std::size_t i,
-	std::shared_ptr<memory::memory> mem,
 	const lexer::token_type op
 )
 noexcept;

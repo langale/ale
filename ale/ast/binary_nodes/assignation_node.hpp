@@ -33,7 +33,6 @@
 
 // ale includes
 #include <ale/ast/binary_node.hpp>
-#include <ale/memory/memory.hpp>
 
 namespace ale {
 namespace ast {
@@ -52,40 +51,17 @@ public:
 	/// Default destructor.
 	virtual ~assignation_node() noexcept = default;
 
-	/* MODIFIERS */
-
-	void link_memory(const std::shared_ptr<memory::memory>& mem) noexcept {
-		m_memory = mem;
-	}
-
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept {
 		return node_type::assignation;
 	}
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
-
 	/* OTHERS */
 
 	void print_tree_id(stream& os) const noexcept {
 		os << "Assignation (=)";
 	}
-
-private:
-	/// Retrieve all the names of the variables in a @ref ale::ast::variable_sequence_node.
-	bool retrieve_variable_names_from_variable_sequence
-	(const node * const n, std::vector<std::string>& names)
-	const noexcept;
-
-	/// Retrieve all the names of the variables in a @ref ale::ast::comma_separated_group_node.
-	bool retrieve_variable_names_from_comma_separated_group
-	(const node * const n, std::vector<std::string>& names)
-	const noexcept;
-
-private:
-	/// Pointer to the memory of the program this node is associated to.
-	std::shared_ptr<memory::memory> m_memory;
 };
 
 } // -- namespace ast

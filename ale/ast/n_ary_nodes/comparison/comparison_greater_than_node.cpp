@@ -31,95 +31,16 @@
 
 #include <ale/ast/n_ary_nodes/comparison/comparison_greater_than_node.hpp>
 
-// C++ includes
-#include <optional>
-#include <string>
-#include <any>
-
 // ale includes
 #include <ale/logger.hpp>
-
-#include <ale/detail/macros.hpp>
-#include <ale/detail/any_type.hpp>
 
 namespace ale {
 namespace ast {
 
-template <typename T, typename U>
-[[nodiscard]] inline std::optional<bool> any_compare_greater_than
-(const std::any& left, const std::any& right)
-noexcept
-{
-	if constexpr (std::equality_comparable_with<T,U>) {
-		if (detail::is_type<T>(left) and detail::is_type<U>(right)) {
-			const T l = std::any_cast<T>(left);
-			const U r = std::any_cast<U>(right);
-			if constexpr (std::is_floating_point_v<T> or std::is_floating_point_v<U>) {
-				typedef std::conditional_t<std::is_floating_point_v<T>, T, U> F;
-				const F _l = static_cast<F>(l);
-				const F _r = static_cast<F>(r);
-				return _l > _r;
-			}
-			else if (std::is_integral_v<T> and std::is_integral_v<U>){
-				typedef std::conditional_t<std::is_signed_v<T>, T, U> I;
-				const I _l = static_cast<I>(l);
-				const I _r = static_cast<I>(r);
-				return _l > _r;
-			}
-			else {
-				return l > r;
-			}
-		}
-	}
-	return {};
-}
+/* OTHERS */
 
-template <typename Left>
-[[nodiscard]] inline std::optional<bool> any_compare_greater_than_right_numeric
-(const std::any& left, const std::any& right)
-noexcept
-{
-	if (auto r = any_compare_greater_than<Left, bool>(left, right); r.has_value()) {
-		return r;
-	}
-	if (auto r = any_compare_greater_than<Left, int64_t>(left, right); r.has_value()) {
-		return r;
-	}
-	if (auto r = any_compare_greater_than<Left, uint64_t>(left, right); r.has_value()) {
-		return r;
-	}
-	if (auto r = any_compare_greater_than<Left, double>(left, right); r.has_value()) {
-		return r;
-	}
-	return {};
-}
-
-/* PROTECTED */
-
-std::optional<bool> comparison_greater_than_node::compare
-(const std::any& left, const std::any& right)
-const noexcept
-{
-	if (auto r = any_compare_greater_than_right_numeric<bool>(left, right); r.has_value()) {
-		return r;
-	}
-	if (auto r = any_compare_greater_than_right_numeric<int64_t>(left, right); r.has_value()) {
-		return r;
-	}
-	if (auto r = any_compare_greater_than_right_numeric<uint64_t>(left, right); r.has_value()) {
-		return r;
-	}
-	if (auto r = any_compare_greater_than_right_numeric<double>(left, right); r.has_value()) {
-		return r;
-	}
-
-	if (auto r = any_compare_greater_than<std::string, std::string>(left, right);
-		r.has_value()
-	)
-	{
-		return r;
-	}
-	return {};
+void comparison_greater_than_node::print_tree_id(stream& os) const noexcept {
+	os << "Greater than comparison (>)";
 }
 
 } // -- namespace ast

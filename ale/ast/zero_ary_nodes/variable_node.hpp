@@ -36,7 +36,6 @@
 #include <string>
 
 // ale includes
-#include <ale/memory/memory.hpp>
 #include <ale/ast/node_type.hpp>
 #include <ale/ast/zero_ary_node.hpp>
 
@@ -54,10 +53,6 @@ public:
 	/* MODIFIERS */
 
 	void clear() noexcept { }
-
-	void link_memory(const std::shared_ptr<memory::memory>& mem) noexcept {
-		m_memory = mem;
-	}
 
 	/* SETTERS */
 
@@ -89,8 +84,6 @@ public:
 		return node_type::variable;
 	}
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
-
 	/* OTHERS */
 
 	void print_tree_id(stream& os) const noexcept {
@@ -101,9 +94,6 @@ public:
 private:
 	/// The name of this variable.
 	std::string m_name;
-
-	/// Pointer to the memory of the program this node is associated to.
-	std::shared_ptr<memory::memory> m_memory;
 };
 
 /// Factory method to create a variable node.

@@ -29,57 +29,19 @@
  *
  ********************************************************************/
 
+#include <ale/ast/n_ary_nodes/logical/logical_and_node.hpp>
+
 // ale includes
-#include <ale/detail/any_output.hpp>
 #include <ale/logger.hpp>
-#include <ale/program.hpp>
 
 namespace ale {
-
-program::program() noexcept {
-	m_memory = std::make_shared<memory::memory>();
-	m_memory->initialize();
-}
-
-/* MODIFIERS */
-
-void program::clear() noexcept {
-	for (std::unique_ptr<ast::node>& i : m_instructions) {
-		if (i != nullptr) {
-			i->clear();
-		}
-	}
-	m_instructions.clear();
-}
-
-void program::push_node(std::unique_ptr<ast::node> n) noexcept {
-	m_instructions.push_back(std::move(n));
-}
-
-void program::run_program(stream& os) noexcept {
-	using detail::operator<<;
-
-	for (std::unique_ptr<ast::node>& i : m_instructions) {
-		const std::optional<std::any> r = i->evaluate();
-
-		// the evaluation of this node failed and there is no reason to
-		// continue the execution of the program.
-		if (not r.has_value()) { break; }
-		// (*r) is an object of type 'std::any'
-		if ((*r).has_value()) {
-			os << *r << '\n';
-		}
-	}
-}
+namespace ast {
 
 /* OTHERS */
 
-void program::print_tree(stream& os) const noexcept {
-	os << "= [fixedsize=false shape=none]\n";
-	os << "'PROGRAM'\n";
-	for (const std::unique_ptr<ast::node>& i : m_instructions) {
-		i->print_tree(os, " ");
-	}
+void logical_and_node::print_tree_id(stream& os) const noexcept  {
+	os << "And (and, &&)";
 }
 
+} // -- namespace ast
 } // -- namespace ale

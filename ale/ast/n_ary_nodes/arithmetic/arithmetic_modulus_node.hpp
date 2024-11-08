@@ -64,7 +64,7 @@ public:
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept {
-		return node_type::arithmetic_exponentiation;
+		return node_type::arithmetic_modulus;
 	}
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept {
@@ -73,15 +73,8 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept {
-		os << "Modulus (%)";
-	}
+	void print_tree_id(stream& os) const noexcept;
 
-protected:
-	[[nodiscard]]
-	std::optional<std::any> compute
-	(const std::any& left, const std::any& right)
-	const noexcept;
 };
 
 } // -- namespace ast

@@ -39,10 +39,8 @@ namespace ast {
 
 /// All the different types of nodes.
 enum class node_type {
-	/// Logical And. Subtype of @ref ale::ast::n_ary_node.
-	logical_and,
-	/// Logical Or. Subtype of @ref ale::ast::n_ary_node.
-	logical_or,
+	/* n-ary nodes */
+
 	/// Arithmetic addition. Subtype of @ref ale::ast::n_ary_node.
 	arithmetic_addition,
 	/// Arithmetic substraction. Subtype of @ref ale::ast::n_ary_node.
@@ -55,10 +53,6 @@ enum class node_type {
 	arithmetic_exponentiation,
 	/// Arithmetic modulus. Subtype of @ref ale::ast::n_ary_node.
 	arithmetic_modulus,
-	/// Subscope modifier. Subtype of @ref ale::ast::n_ary_node.
-	subscope_modifier,
-	/// Variable group. Subtype of @ref ale::ast::n_ary_node.
-	comma_separated_group,
 
 	/// Equal comparison. Subtype of @ref ale::ast::n_ary_node.
 	comparison_equal,
@@ -73,17 +67,35 @@ enum class node_type {
 	/// Greater than (>) comparison. Subtype of @ref ale::ast::n_ary_node.
 	comparison_greater_than,
 
+	/// Logical And. Subtype of @ref ale::ast::n_ary_node.
+	logical_and,
+	/// Logical Or. Subtype of @ref ale::ast::n_ary_node.
+	logical_or,
+
+	/// Subscope modifier. Subtype of @ref ale::ast::n_ary_node.
+	subscope_modifier,
+	/// Variable group. Subtype of @ref ale::ast::n_ary_node.
+	comma_separated_group,
+	/// Subscripted variable. Subtype of @ref ale::ast::unary_node.
+	subscripted_variable,
+
+	/* ternary nodes */
+
 	/// If-else statement. Subtype of @ref ale::ast::ternary_node.
 	if_else_statement,
 
-	/// While loop. Subtype of @ref ale::ast::binary_node.
-	while_loop,
+	/* binary nodes */
+
 	/// Assignation node. Subtype of @ref ale::ast::binary_node.
 	assignation,
 	/// Declaration node. Subtype of @ref ale::ast::binary_node.
 	declaration,
 	/// Variable sequence node. Subtype of @ref ale::ast::binary_node.
 	variable_sequence,
+	/// While loop. Subtype of @ref ale::ast::binary_node.
+	while_loop,
+
+	/* unary nodes */
 
 	/// Negation (unary not). Subtype of @ref ale::ast::unary_node.
 	negation,
@@ -91,8 +103,8 @@ enum class node_type {
 	negative,
 	/// Positive (unary +). Subtype of @ref ale::ast::unary_node.
 	positive,
-	/// Subscripted variable. Subtype of @ref ale::ast::unary_node.
-	subscripted_variable,
+
+	/* zero-ary nodes */
 
 	/// True node. Subtype of @ref ale::ast::zero_ary_node.
 	literal_true,
@@ -103,6 +115,8 @@ enum class node_type {
 	/// Literal value (integer or decimal). Subtype of @ref ale::ast::zero_ary_node.
 	literal,
 
+	/* invalid type */
+
 	/// Type to signal an invalid value.
 	None
 };
@@ -110,8 +124,7 @@ enum class node_type {
 /// Converts a node type to a string.
 [[nodiscard]] inline std::string_view node_type_to_string(node_type t) noexcept {
 	switch (t) {
-	case node_type::logical_and: return "and (logical)";
-	case node_type::logical_or: return "or (logical)";
+	/* n-ary nodes */
 	case node_type::arithmetic_addition: return "arithmetic addition";
 	case node_type::arithmetic_subtraction: return "arithmetic subtraction";
 	case node_type::arithmetic_multiplication: return "arithmetic multiplication";
@@ -126,25 +139,38 @@ enum class node_type {
 	case node_type::comparison_greater_equal: return "comparison greater equal (>=)";
 	case node_type::comparison_greater_than: return "comparison greater than (>)";
 
-	case node_type::subscope_modifier: return "subscope modifier";
+	case node_type::logical_and: return "and (logical)";
+	case node_type::logical_or: return "or (logical)";
+
 	case node_type::comma_separated_group: return "comma separated group";
+	case node_type::subscope_modifier: return "subscope modifier";
+	case node_type::subscripted_variable: return "subscripted variable";
+
+	/* ternary nodes */
 
 	case node_type::if_else_statement: return "if statement";
 
-	case node_type::while_loop: return "while loop";
+	/* binary nodes */
+
 	case node_type::assignation: return "variable assignation (=)";
 	case node_type::declaration: return "variable declaration (=)";
 	case node_type::variable_sequence: return "variable sequence (...)";
+	case node_type::while_loop: return "while loop";
+
+	/* unary nodes */
 
 	case node_type::negation: return "negation (unary, Boolean)";
 	case node_type::negative: return "negation (unary, arithmetic)";
 	case node_type::positive: return "positive (unary, arithmetic)";
-	case node_type::subscripted_variable: return "subscripted variable";
+
+	/* zero-ary nodes */
 
 	case node_type::literal_true: return "true (logical)";
 	case node_type::literal_false: return "false (logical)";
 	case node_type::variable: return "var";
 	case node_type::literal: return "lit";
+
+	/* invalid values */
 
 	case node_type::None: return "None";
 	}

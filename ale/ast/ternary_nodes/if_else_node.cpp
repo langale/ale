@@ -31,64 +31,11 @@
 
 #include <ale/ast/ternary_nodes/if_else_node.hpp>
 
-// C++ includes
-#include <optional>
-#include <any>
-
 // ale includes
 #include <ale/logger.hpp>
 
-#include <ale/detail/any_type.hpp>
-#include <ale/detail/any_output.hpp>
-#include <ale/detail/macros.hpp>
-
 namespace ale {
 namespace ast {
-
-[[nodiscard]]
-inline std::optional<bool> convert_to_bool(const std::any& a) noexcept {
-	if (detail::is_type<bool>(a)) { return std::any_cast<bool>(a); }
-	if (detail::is_type<int64_t>(a)) { return std::any_cast<int64_t>(a); }
-	if (detail::is_type<uint64_t>(a)) { return std::any_cast<uint64_t>(a); }
-	if (detail::is_type<double>(a)) { return detail::to_int64(std::any_cast<double>(a)); }
-	return {};
-}
-
-std::optional<std::any> if_else_node::evaluate() const noexcept {
-	using detail::operator<<;
-
-	if (m_first == nullptr) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Condition node of if statement is null.\n";
-		return {};
-	}
-
-	const std::optional<std::any> cond = m_first->evaluate();
-	if (not cond.has_value()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Evaluation of node failed.\n";
-		return {};
-	}
-
-	const std::optional<bool> cond_bool = convert_to_bool(*cond);
-	if (not cond_bool.has_value()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Condition of if statement could not be converted into a Boolean value.\n";
-		error() << "    Evaluation: " << *cond << '\n';
-		return {};
-	}
-
-	if (*cond_bool) {
-		if (m_second != nullptr) {
-			return m_second->evaluate();
-		}
-	}
-	else if (m_third != nullptr) {
-		return m_third->evaluate();
-	}
-
-	return {{}};
-}
 
 /* OTHERS */
 

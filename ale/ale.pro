@@ -9,6 +9,10 @@ CONFIG -= app_bundle
 CONFIG -= qt
 QT -= core gui
 
+isEmpty(ADDRESS_SANITIZER) {
+	ADDRESS_SANITIZER = "NO"
+}
+
 QMAKE_CXXFLAGS +=			\
 	-Wall					\
 	-Wextra					\ # reasonable and standard
@@ -34,7 +38,7 @@ QMAKE_CXXFLAGS +=			\
 	-Wuseless-cast			\ # warn if you perform a cast to the same type
 	-Wrestrict
 
-QMAKE_CXXFLAGS_DEBUG += -DDEBUG -D_GLIBCXX_DEBUG -Og
+QMAKE_CXXFLAGS_DEBUG += -DDEBUG -D_GLIBCXX_DEBUG -Og -g
 QMAKE_CXXFLAGS_RELEASE -= -O2
 QMAKE_CXXFLAGS_RELEASE += -UDEBUG -DNDEBUG -fstrict-aliasing -O3
 
@@ -52,8 +56,6 @@ INCLUDEPATH += ..
 
 SOURCES += \
 	ast/binary_node.cpp \
-	ast/binary_nodes/assignation_node.cpp \
-	ast/binary_nodes/declaration_node.cpp \
 	ast/binary_nodes/variable_sequence_node.cpp \
 	ast/binary_nodes/while_loop_node.cpp \
 	ast/n_ary_node.cpp \
@@ -63,7 +65,6 @@ SOURCES += \
 	ast/n_ary_nodes/arithmetic/arithmetic_modulus_node.cpp \
 	ast/n_ary_nodes/arithmetic/arithmetic_multiplication_node.cpp \
 	ast/n_ary_nodes/arithmetic/arithmetic_subtraction_node.cpp \
-	ast/n_ary_nodes/arithmetic_node.cpp \
 	ast/n_ary_nodes/comma_separated_group_node.cpp \
 	ast/n_ary_nodes/comparison/comparison_equal_node.cpp \
 	ast/n_ary_nodes/comparison/comparison_greater_equal_node.cpp \
@@ -71,8 +72,8 @@ SOURCES += \
 	ast/n_ary_nodes/comparison/comparison_less_equal_node.cpp \
 	ast/n_ary_nodes/comparison/comparison_less_than_node.cpp \
 	ast/n_ary_nodes/comparison/comparison_not_equal_node.cpp \
-	ast/n_ary_nodes/comparison_node.cpp \
-	ast/n_ary_nodes/logical_node.cpp \
+	ast/n_ary_nodes/logical/logical_and_node.cpp \
+	ast/n_ary_nodes/logical/logical_or_node.cpp \
 	ast/n_ary_nodes/subscope_modifier_node.cpp \
 	ast/n_ary_nodes/subscripted_variable_node.cpp \
 	ast/ternary_node.cpp \
@@ -88,9 +89,6 @@ SOURCES += \
 	ast/zero_ary_nodes/variable_node.cpp \
 	lexer/lexer.cpp \
 	lexer/read_file.cpp \
-	memory/memory.cpp \
-	memory/scope.cpp \
-	memory/subscope.cpp \
 	parser/arithmetic_expression.cpp \
 	parser/assignation_declaration.cpp \
 	parser/boolean_expression.cpp \
@@ -98,8 +96,7 @@ SOURCES += \
 	parser/parser.cpp \
 	parser/variable_sequence.cpp \
 	parser/variables.cpp \
-	parser/while_loop_statement.cpp \
-	program.cpp
+	parser/while_loop_statement.cpp
 
 HEADERS += \
 	ast/binary_node.hpp \
@@ -147,10 +144,6 @@ HEADERS += \
 	lexer/lexer.hpp \
 	lexer/token_type.hpp \
 	lexer/token_vector.hpp \
-	logger.hpp \
-	memory/memory.hpp \
-	memory/scope.hpp \
-	memory/subscope.hpp \
 	parser/arithmetic_expression.hpp \
 	parser/assignation_declaration.hpp \
 	parser/boolean_expression.hpp \
@@ -159,5 +152,4 @@ HEADERS += \
 	parser/result.hpp \
 	parser/variable_sequence.hpp \
 	parser/variables.hpp \
-	parser/while_loop_statement.hpp \
-	program.hpp
+	parser/while_loop_statement.hpp

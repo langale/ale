@@ -33,9 +33,9 @@
 
 // C++ includes
 #include <optional>
+#include <vector>
 
 // ale includes
-#include <ale/program.hpp>
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
 #include <ale/parser/result.hpp>
@@ -53,13 +53,12 @@ namespace parser {
  * memory pointed by @e mem.
  * @param tokens List of tokens.
  * @param i Where to start parsing tokens.
- * @param mem Pointer to the program's memory the result will be associated to.
  * @returns Whether parsing starting at @e i resulted in a match for a program in
  * Ale.
  */
 [[nodiscard]]
 result parse_program
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept;
 
 /**
@@ -88,7 +87,7 @@ PROGRAM :
  * @returns An executable program.
  */
 [[nodiscard]]
-std::optional<program> parse_program(lexer::token_vector& tokens) noexcept;
+std::optional<std::vector<std::unique_ptr<ast::node>>> parse_program(lexer::token_vector& tokens) noexcept;
 
 } // -- namespace parser
 } // -- namespace ale

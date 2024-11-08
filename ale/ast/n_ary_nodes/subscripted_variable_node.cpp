@@ -31,113 +31,16 @@
 
 #include <ale/ast/n_ary_nodes/subscripted_variable_node.hpp>
 
-// C++ includes
-#if defined DEBUG
-#include <cassert>
-#endif
-#include <optional>
-#include <any>
-
 // ale includes
 #include <ale/logger.hpp>
-
-#include <ale/detail/macros.hpp>
-#include <ale/detail/any_type.hpp>
-#include <ale/detail/any_output.hpp>
 
 namespace ale {
 namespace ast {
 
-/* GETTERS */
+/* OTHERS */
 
-std::optional<std::any> subscripted_variable_node::evaluate() const noexcept {
-	const std::string full_variable_name = make_full_variable_name();
-	if (not m_memory->variable_exists(full_variable_name)) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Variable '" << full_variable_name << "' does not exist in this scope.\n";
-		return {};
-	}
-	std::optional<memory::variable_value> res = m_memory->get_variable(full_variable_name);
-#if defined DEBUG
-	assert(res.has_value());
-#endif
-
-	if (detail::is_type<void>(res->value)) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Variable '" << full_variable_name << "' has no value in the current scope.\n";
-		return {};
-	}
-
-	return std::move(res->value);
-}
-
-std::string subscripted_variable_node::make_full_variable_name() const noexcept {
-	using detail::operator<<;
-
-	std::string full_variable_name = get_variable_name();
-	for (const std::unique_ptr<node>& c : m_children) {
-		const std::optional<std::any> res = c->evaluate();
-		if (not res.has_value()) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of subscript node failed.\n";
-			return {};
-		}
-		const std::any& r = *res;
-
-		const bool is_uint64 = detail::is_type<uint64_t>(r);
-		const bool is_int64 = detail::is_type<int64_t>(r);
-		if (not is_uint64 and not is_int64) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of subscript is not an unsigned integer value.\n";
-			error() << "    Result: '" << r << "'.\n";
-			return {};
-		}
-
-		if (is_uint64) {
-			const uint64_t j = std::any_cast<uint64_t>(r);
-			full_variable_name += "_" + std::to_string(j);
-		}
-		else {
-			const int64_t j = std::any_cast<int64_t>(r);
-			full_variable_name += "_" + std::to_string(j);
-		}
-	}
-	return full_variable_name;
-}
-
-std::vector<int64_t> subscripted_variable_node::get_index_sequence() const noexcept {
-	using detail::operator<<;
-
-	std::vector<int64_t> indices(m_children.size());
-	std::size_t i = 0;
-	for (const std::unique_ptr<node>& c : m_children) {
-		const std::optional<std::any> res = c->evaluate();
-		if (not res.has_value()) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of subscript node failed.\n";
-			return {};
-		}
-
-		const std::any& r = *res;
-		const bool is_uint64 = detail::is_type<uint64_t>(r);
-		const bool is_int64 = detail::is_type<int64_t>(r);
-		if (not is_uint64 and not is_int64) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of subscript is not an unsigned integer value.\n";
-			error() << "    Result: '" << r << "'.\n";
-			return {};
-		}
-
-		if (is_uint64) {
-			const uint64_t j = std::any_cast<uint64_t>(r);
-			indices[i++] = detail::to_int64(j);
-		}
-		else {
-			const int64_t j = std::any_cast<int64_t>(r);
-			indices[i++] = j;
-		}
-	}
-	return indices;
+void subscripted_variable_node::print_tree_id(stream& os) const noexcept {
+	os << "Subscripted variable (" << get_variable_name() << ')';
 }
 
 } // -- namespace ast

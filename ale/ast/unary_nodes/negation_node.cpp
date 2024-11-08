@@ -31,49 +31,16 @@
 
 #include <ale/ast/unary_nodes/negation_node.hpp>
 
-// C++ includes
-#include <optional>
-#include <any>
-
 // ale includes
 #include <ale/logger.hpp>
-
-#include <ale/ast/node.hpp>
-#include <ale/detail/any_type.hpp>
 
 namespace ale {
 namespace ast {
 
-/* GETTERS */
+/* OTHERS */
 
-std::optional<std::any> negation_node::evaluate() const noexcept {
-	std::optional<std::any> rr = m_child->evaluate();
-	if (not rr.has_value()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Node evaluation failed.\n";
-		return {};
-	}
-
-	const std::any& r = *rr;
-	if (detail::is_type<bool>(r)) {
-		return not std::any_cast<bool>(r);
-	}
-
-	if (detail::is_type<uint64_t>(r)) {
-		return not std::any_cast<uint64_t>(r);
-	}
-
-	if (detail::is_type<int64_t>(r)) {
-		return not std::any_cast<int64_t>(r);
-	}
-
-	if (detail::is_type<double>(r)) {
-		return not static_cast<int64_t>(std::any_cast<double>(r));
-	}
-
-	UNHANDLED_ANY(error(), r);
-
-	return {};
+void negation_node::print_tree_id(stream& os) const noexcept {
+	os << "Boolean negation (unary not)";
 }
 
 } // -- namespace ast

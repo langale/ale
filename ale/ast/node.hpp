@@ -31,15 +31,9 @@
 
 #pragma once
 
-// C++ includes
-#include <optional>
-#include <memory>
-#include <any>
-
 // ale includes
 #include <ale/logger.hpp>
 #include <ale/ast/node_type.hpp>
-#include <ale/memory/memory.hpp>
 
 namespace ale {
 namespace ast {
@@ -75,14 +69,6 @@ public:
 	/// Clear the memory of this node entirely.
 	virtual void clear() noexcept = 0;
 
-	/**
-	 * @brief Links this node to the program's memory it is associated to.
-	 *
-	 * This is reimplemented in
-	 * - @ref ale::ast::variable_node.
-	 */
-	virtual void link_memory(const std::shared_ptr<memory::memory>&) noexcept { }
-
 	/* GETTERS */
 
 	/// Returns the type of this node.
@@ -98,12 +84,6 @@ public:
 	[[nodiscard]] virtual bool is_unary_node() const noexcept = 0;
 	/// Is this node a terminal node?
 	[[nodiscard]] virtual bool is_terminal_node() const noexcept = 0;
-
-	/**
-	 * @brief Evaluates this node
-	 * @returns The result of the evaluation. The result may be empty.
-	 */
-	[[nodiscard]] virtual std::optional<std::any> evaluate() const noexcept = 0;
 
 	/* OTHER */
 

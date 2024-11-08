@@ -85,7 +85,7 @@ typedef ast::variable_node variable;
 	}
 
 result parse_variable_sequence__or__subscripted_variable__or__variable
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -97,7 +97,7 @@ noexcept
 	assert(tokens[toktype{i}] == lexer::token_type::identifier);
 #endif
 
-	result res = parse_variable_sequence(tokens, i, mem, lexer::token_type::delimiter_comma);
+	result res = parse_variable_sequence(tokens, i, lexer::token_type::delimiter_comma);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -114,7 +114,7 @@ noexcept
 		};
 	}
 
-	res = parse_subscripted_variable(tokens, i, mem);
+	res = parse_subscripted_variable(tokens, i);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -131,11 +131,11 @@ noexcept
 		};
 	}
 
-	return parse_variable(tokens, i, mem);
+	return parse_variable(tokens, i);
 }
 
 result parse_assignation
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -148,7 +148,7 @@ noexcept
 		return result::make_null(start_i);
 	}
 
-	result var = parse_variable_sequence__or__subscripted_variable__or__variable(tokens, i, mem);
+	result var = parse_variable_sequence__or__subscripted_variable__or__variable(tokens, i);
 	if (var.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -171,7 +171,6 @@ noexcept
 
 	// construct the node now
 	std::unique_ptr<assignation> assign = std::make_unique<assignation>();
-	assign->link_memory(mem);
 
 	if (tokens[toktype{i}] == lexer::token_type::delimiter_comma) {
 		std::unique_ptr<comma_separated_group> group = std::make_unique<comma_separated_group>();
@@ -189,7 +188,7 @@ noexcept
 				return result::make_match_error(start_i);
 			}
 
-			var = parse_variable_sequence__or__subscripted_variable__or__variable(tokens, i, mem);
+			var = parse_variable_sequence__or__subscripted_variable__or__variable(tokens, i);
 			if (var.error) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Something went wrong.\n";
@@ -223,7 +222,7 @@ noexcept
 	++i;
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program after assignation operator.");
 
-	result value_to_assign = parse_boolean_expression(tokens, i, mem);
+	result value_to_assign = parse_boolean_expression(tokens, i);
 	if (value_to_assign.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -252,7 +251,7 @@ noexcept
 }
 
 result parse_declaration
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -288,7 +287,7 @@ noexcept
 		return result::make_match_error(start_i);
 	}
 
-	result varseq_or_var = parse_variable_sequence__or__subscripted_variable__or__variable(tokens, i, mem);
+	result varseq_or_var = parse_variable_sequence__or__subscripted_variable__or__variable(tokens, i);
 	if (varseq_or_var.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -305,7 +304,6 @@ noexcept
 	// construct the node now
 	std::unique_ptr<declaration> decl = std::make_unique<declaration>();
 	decl->set_is_constant(is_constant);
-	decl->link_memory(mem);
 
 	if (tokens[toktype{i}] == lexer::token_type::delimiter_comma) {
 		std::unique_ptr<comma_separated_group> group = std::make_unique<comma_separated_group>();
@@ -323,7 +321,7 @@ noexcept
 				return result::make_match_error(start_i);
 			}
 
-			varseq_or_var = parse_variable_sequence__or__subscripted_variable__or__variable(tokens, i, mem);
+			varseq_or_var = parse_variable_sequence__or__subscripted_variable__or__variable(tokens, i);
 			if (varseq_or_var.error) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Something went wrong.\n";
@@ -376,7 +374,7 @@ noexcept
 	}
 
 	++i;
-	result value_to_assign = parse_boolean_expression(tokens, i, mem);
+	result value_to_assign = parse_boolean_expression(tokens, i);
 	if (value_to_assign.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -405,7 +403,7 @@ noexcept
 }
 
 result parse_assignation_declaration
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -414,7 +412,7 @@ noexcept
 	}
 
 	{
-	result res = parse_declaration(tokens, i, mem);
+	result res = parse_declaration(tokens, i);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -426,7 +424,7 @@ noexcept
 	}
 
 	{
-	result res = parse_assignation(tokens, i, mem);
+	result res = parse_assignation(tokens, i);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";

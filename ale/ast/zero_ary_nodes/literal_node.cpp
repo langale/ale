@@ -33,7 +33,6 @@
 
 // ale includes
 #include <ale/logger.hpp>
-
 #include <ale/detail/any_output.hpp>
 
 namespace ale {

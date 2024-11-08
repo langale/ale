@@ -63,10 +63,6 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] bool break_when() const noexcept {
-		return false;
-	}
-
 	[[nodiscard]] node_type get_node_type() const noexcept {
 		return node_type::logical_and;
 	}
@@ -77,14 +73,8 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept {
-		os << "And (and, &&)";
-	}
+	void print_tree_id(stream& os) const noexcept;
 
-protected:
-	[[nodiscard]] bool compute(const bool left, const bool right) const noexcept {
-		return left and right;
-	}
 };
 
 } // -- namespace ast

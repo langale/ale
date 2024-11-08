@@ -61,7 +61,7 @@ typedef ast::while_loop_node while_loop;
 	}
 
 result parse_while_loop_statement
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -85,7 +85,7 @@ noexcept
 	++i;
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program after 'while ('.");
 
-	result condition = parse_boolean_expression(tokens, i, mem);
+	result condition = parse_boolean_expression(tokens, i);
 	if (not condition.match) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected Boolean expression.\n";
@@ -116,7 +116,7 @@ noexcept
 	}
 
 	++i;
-	result first_body = parse_program(tokens, i, mem);
+	result first_body = parse_program(tokens, i);
 	if (first_body.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";

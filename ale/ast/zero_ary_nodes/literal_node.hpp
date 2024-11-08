@@ -32,6 +32,8 @@
 #pragma once
 
 // C++ includes
+#include <optional>
+#include <memory>
 #include <any>
 
 // ale includes
@@ -67,7 +69,7 @@ public:
 		return node_type::literal;
 	}
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept {
+	[[nodiscard]] std::optional<std::any> get_value() const noexcept {
 		return m_value;
 	}
 

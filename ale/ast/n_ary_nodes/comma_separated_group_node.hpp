@@ -35,7 +35,6 @@
 #include <memory>
 
 // ale includes
-#include <ale/memory/memory.hpp>
 #include <ale/ast/node_type.hpp>
 #include <ale/ast/n_ary_node.hpp>
 
@@ -60,8 +59,6 @@ public:
 		return node_type::comma_separated_group;
 	}
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
-
 	[[nodiscard]]
 	std::vector<std::unique_ptr<node>>&& retrieve_children() noexcept {
 		return std::move(m_children);
@@ -69,9 +66,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept {
-		os << "Comma separated group";
-	}
+	void print_tree_id(stream& os) const noexcept;
 };
 
 } // -- namespace ast

@@ -33,8 +33,6 @@
 
 // C++ includes
 #include <string_view>
-#include <optional>
-#include <any>
 
 // ale includes
 #include <ale/ast/n_ary_node.hpp>
@@ -52,32 +50,9 @@ public:
 
 	/* GETTERS */
 
-	/**
-	 * @brief Break the evaluation when a certain value is found.
-	 * @returns True or False, as the value that determines when to stop evaluating.
-	 */
-	[[nodiscard]] virtual bool break_when() const noexcept = 0;
-
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
-
 	[[nodiscard]]
 	virtual std::string_view get_operation_string() const noexcept = 0;
 
-protected:
-	/**
-	 * @brief Computes two Boolean values.
-	 *
-	 * This computation is a logical operation.
-	 * @param left Left hand-side of the operation.
-	 * @param right Right hand-side of the operation.
-	 * @returns A bool if the operation was successful.
-	 */
-	[[nodiscard]]
-	virtual bool compute(const bool left, const bool right) const noexcept = 0;
-
-	/// Evaluation of a node @e v.
-	[[nodiscard]]
-	std::optional<bool> node_eval(const std::unique_ptr<node>& v) const noexcept;
 };
 
 } // -- namespace ast

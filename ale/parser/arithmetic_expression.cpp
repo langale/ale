@@ -75,7 +75,7 @@ namespace parser {
 	}
 
 [[nodiscard]] result parse_arithmetic_expression_1
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept;
 
 /* -------------------------------------------------------------------------- */
@@ -138,7 +138,7 @@ inline std::unique_ptr<literal> parse_value(const std::string& s) noexcept {
 /* -------------------------------------------------------------------------- */
 
 result parse_arithmetic_expression_4
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -176,7 +176,7 @@ noexcept
 	}
 
 	if (tokens[toktype{i}] == lexer::token_type::identifier) {
-		result res = parse_subscripted_variable__or__variable(tokens, i, mem);
+		result res = parse_subscripted_variable__or__variable(tokens, i);
 		if (res.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -195,7 +195,7 @@ noexcept
 
 	if (tokens[toktype{i}] == lexer::token_type::parenthesis_left) {
 		++i;
-		result res = parse_boolean_expression(tokens, i, mem);
+		result res = parse_boolean_expression(tokens, i);
 		if (res.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -225,7 +225,7 @@ noexcept
 
 	if (tokens[toktype{i}] == lexer::token_type::op_minus) {
 		++i;
-		result res = parse_arithmetic_expression_4(tokens, i, mem);
+		result res = parse_arithmetic_expression_4(tokens, i);
 		if (res.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -251,7 +251,7 @@ noexcept
 
 	if (tokens[toktype{i}] == lexer::token_type::op_plus) {
 		++i;
-		result res = parse_arithmetic_expression_4(tokens, i, mem);
+		result res = parse_arithmetic_expression_4(tokens, i);
 		if (res.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -277,7 +277,7 @@ noexcept
 
 	if (tokens[toktype{i}] == lexer::token_type::op_log_not) {
 		++i;
-		result res = parse_arithmetic_expression_4(tokens, i, mem);
+		result res = parse_arithmetic_expression_4(tokens, i);
 		if (res.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -303,7 +303,7 @@ noexcept
 }
 
 result parse_arithmetic_expression_3
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -311,7 +311,7 @@ noexcept
 		return result::make_null(start_i);
 	}
 
-	result res_left = parse_arithmetic_expression_4(tokens, i, mem);
+	result res_left = parse_arithmetic_expression_4(tokens, i);
 	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -334,7 +334,7 @@ noexcept
 		const std::size_t op_i = i;
 
 		++i;
-		result res_right = parse_arithmetic_expression_4(tokens, i, mem);
+		result res_right = parse_arithmetic_expression_4(tokens, i);
 		if (res_right.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -388,7 +388,7 @@ noexcept
 }
 
 result parse_arithmetic_expression_2
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -396,7 +396,7 @@ noexcept
 		return result::make_null(start_i);
 	}
 
-	result res_left = parse_arithmetic_expression_3(tokens, i, mem);
+	result res_left = parse_arithmetic_expression_3(tokens, i);
 	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -419,7 +419,7 @@ noexcept
 		const std::size_t op_i = i;
 
 		++i;
-		result res_right = parse_arithmetic_expression_3(tokens, i, mem);
+		result res_right = parse_arithmetic_expression_3(tokens, i);
 		if (res_right.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -473,7 +473,7 @@ noexcept
 }
 
 result parse_arithmetic_expression_1
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -481,7 +481,7 @@ noexcept
 		return result::make_null(start_i);
 	}
 
-	result res_left = parse_arithmetic_expression_2(tokens, i, mem);
+	result res_left = parse_arithmetic_expression_2(tokens, i);
 	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -504,7 +504,7 @@ noexcept
 		const std::size_t op_i = i;
 
 		++i;
-		result res_right = parse_arithmetic_expression_2(tokens, i, mem);
+		result res_right = parse_arithmetic_expression_2(tokens, i);
 		if (res_right.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -556,10 +556,10 @@ noexcept
 }
 
 result parse_arithmetic_expression
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
-	return parse_arithmetic_expression_1(tokens, i, mem);
+	return parse_arithmetic_expression_1(tokens, i);
 }
 
 } // -- namespace parser

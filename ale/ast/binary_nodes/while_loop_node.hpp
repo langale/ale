@@ -55,8 +55,6 @@ public:
 		return node_type::while_loop;
 	}
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
-
 	/* OTHERS */
 
 	void print_tree_id(stream& os) const noexcept;

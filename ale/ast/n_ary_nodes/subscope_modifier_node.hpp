@@ -31,11 +31,7 @@
 
 #pragma once
 
-// C++ includes
-#include <memory>
-
 // ale includes
-#include <ale/memory/memory.hpp>
 #include <ale/ast/node_type.hpp>
 #include <ale/ast/n_ary_node.hpp>
 
@@ -55,29 +51,15 @@ public:
 	/// Default destructor.
 	virtual ~subscope_modifier_node() noexcept = default;
 
-	/* MODIFIERS */
-
-	void link_memory(const std::shared_ptr<memory::memory>& mem) noexcept {
-		m_memory = mem;
-	}
-
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept {
 		return node_type::subscope_modifier;
 	}
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
-
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept {
-		os << "Subscope modifier";
-	}
-
-private:
-	/// Pointer to the memory of the program this node is associated to.
-	std::shared_ptr<memory::memory> m_memory;
+	void print_tree_id(stream& os) const noexcept;
 };
 
 } // -- namespace ast

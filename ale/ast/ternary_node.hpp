@@ -80,6 +80,18 @@ public:
 	[[nodiscard]] bool is_unary_node() const noexcept { return false; }
 	[[nodiscard]] bool is_terminal_node() const noexcept { return false; }
 
+	/// Returns a constant reference to the first child.
+	[[nodiscard]] const std::unique_ptr<node>& get_first_child() const noexcept
+	{ return m_first; }
+
+	/// Returns a constant reference to the second child.
+	[[nodiscard]] const std::unique_ptr<node>& get_second_child() const noexcept
+	{ return m_second; }
+
+	/// Returns a constant reference to the third child.
+	[[nodiscard]] const std::unique_ptr<node>& get_third_child() const noexcept
+	{ return m_third; }
+
 	/* OTHERS */
 
 	void print_tree(stream& os, const std::string& tab = "") const noexcept;

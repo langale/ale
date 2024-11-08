@@ -31,23 +31,17 @@
 
 #include <ale/ast/n_ary_nodes/comma_separated_group_node.hpp>
 
-// C++ includes
-#include <optional>
-#include <any>
-
 // ale includes
 #include <ale/logger.hpp>
 
 namespace ale {
 namespace ast {
 
-/* GETTERS */
+/* OTHERS */
 
-std::optional<std::any> comma_separated_group_node::evaluate() const noexcept {
-	error() << ERROR_LOCATION << '\n';
-	error() << "    Comma-separated group nodes cannot be evaluated.\n";
-	return {};
+void comma_separated_group_node::print_tree_id(stream& os) const noexcept {
+	os << "Comma separated group";
 }
 
-} // -- AST
-} // -- namespace
+} // -- namespace ast
+} // -- namespace ale

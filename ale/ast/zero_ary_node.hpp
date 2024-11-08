@@ -31,9 +31,6 @@
 
 #pragma once
 
-// C++ includes
-#include <any>
-
 // ale includes
 #include <ale/ast/node_type.hpp>
 #include <ale/ast/node.hpp>
@@ -49,7 +46,7 @@ namespace ast {
 class zero_ary_node : public node {
 public:
 	/// Constructor.
-	zero_ary_node() noexcept : node(), empty{'0'} { }
+	zero_ary_node() noexcept : node() { }
 	/// Default destructor.
 	virtual ~zero_ary_node() noexcept = default;
 
@@ -64,10 +61,6 @@ public:
 	/* OTHERS */
 
 	void print_tree(stream& os, const std::string& tab) const noexcept;
-
-private:
-	/// 'Empty' value holding a char.
-	const std::any empty;
 };
 
 } // -- namespace ast

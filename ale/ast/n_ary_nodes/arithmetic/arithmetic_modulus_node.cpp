@@ -31,58 +31,16 @@
 
 #include <ale/ast/n_ary_nodes/arithmetic/arithmetic_modulus_node.hpp>
 
-// C++ includes
-#include <optional>
-#include <any>
-
 // ale includes
 #include <ale/logger.hpp>
-
-#include <ale/detail/macros.hpp>
-#include <ale/detail/any_type.hpp>
 
 namespace ale {
 namespace ast {
 
-std::optional<std::any> arithmetic_modulus_node::compute
-(const std::any& a, const std::any& b)
-const noexcept
-{
-	if (detail::is_type<uint64_t>(a)) {
-		const uint64_t ai = std::any_cast<uint64_t>(a);
+/* OTHERS */
 
-		if (detail::is_type<uint64_t>(b)) {
-			const uint64_t bi = std::any_cast<uint64_t>(b);
-			return ai%bi;
-		}
-
-		if (detail::is_type<int64_t>(b)) {
-			const int64_t bi = std::any_cast<int64_t>(b);
-			return detail::to_int64(ai)%bi;
-		}
-
-		UNHANDLED_ANY(error(), b);
-	}
-
-	if (detail::is_type<int64_t>(a)) {
-		const int64_t ai = std::any_cast<int64_t>(a);
-
-		if (detail::is_type<uint64_t>(b)) {
-			const uint64_t bi = std::any_cast<uint64_t>(b);
-			return ai%detail::to_int64(bi);
-		}
-
-		if (detail::is_type<int64_t>(b)) {
-			const int64_t bi = std::any_cast<int64_t>(b);
-			return ai%bi;
-		}
-
-		UNHANDLED_ANY(error(), b);
-	}
-
-	UNHANDLED_ANY(error(), a);
-
-	return {};
+void arithmetic_modulus_node::print_tree_id(stream& os) const noexcept {
+	os << "Modulus (%)";
 }
 
 } // -- namespace ast

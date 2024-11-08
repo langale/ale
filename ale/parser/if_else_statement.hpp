@@ -31,9 +31,6 @@
 
 #pragma once
 
-// C++ includes
-#include <memory>
-
 // ale includes
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
@@ -61,11 +58,10 @@ IF_STATEMENT :
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.
  * @param i Where to start parsing tokens.
- * @param mem Pointer to the program's memory the result will be associated to.
  * @returns Whether parsing starting at @e i resulted in a match for an if statement.
  */
 [[nodiscard]] result parse_if_else_statement
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept;
 
 } // -- namespace parser

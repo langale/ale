@@ -31,9 +31,6 @@
 
 #pragma once
 
-// C++ includes
-#include <any>
-
 // ale includes
 #include <ale/ast/node_type.hpp>
 #include <ale/ast/zero_ary_node.hpp>
@@ -57,10 +54,6 @@ public:
 
 	[[nodiscard]] node_type get_node_type() const noexcept {
 		return node_type::literal_true;
-	}
-
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept {
-		return {true};
 	}
 
 	/* OTHERS */

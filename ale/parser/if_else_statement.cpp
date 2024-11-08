@@ -69,7 +69,7 @@ typedef ast::if_else_node if_else;
 	}
 
 result parse_if_else_statement
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -93,7 +93,7 @@ noexcept
 	++i;
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program after 'if ('.");
 
-	result condition = parse_boolean_expression(tokens, i, mem);
+	result condition = parse_boolean_expression(tokens, i);
 	if (not condition.match) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected Boolean expression.\n";
@@ -124,7 +124,7 @@ noexcept
 	}
 
 	++i;
-	result first_body = parse_program(tokens, i, mem);
+	result first_body = parse_program(tokens, i);
 	if (first_body.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -171,7 +171,7 @@ noexcept
 		if (tokens[toktype{i}] == lexer::token_type::curly_bracket_left) {
 
 			++i;
-			result second_body = parse_program(tokens, i, mem);
+			result second_body = parse_program(tokens, i);
 			if (second_body.error) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Something went wrong.\n";
@@ -196,7 +196,7 @@ noexcept
 			++i;
 		}
 		else if (tokens[toktype{i}] == lexer::token_type::keyword_if) {
-			result second_body = parse_if_else_statement(tokens, i, mem);
+			result second_body = parse_if_else_statement(tokens, i);
 			if (second_body.error) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Something went wrong.\n";

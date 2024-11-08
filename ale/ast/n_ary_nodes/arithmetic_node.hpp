@@ -47,25 +47,9 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
-
 	[[nodiscard]]
 	virtual std::string_view get_operation_string() const noexcept = 0;
 
-protected:
-
-	/**
-	 * @brief Computes two std::any and returns another std::any as the result.
-	 *
-	 * This computation is an arithmetic operation.
-	 * @param left Left hand-side of the operation.
-	 * @param right Right hand-side of the operation.
-	 * @returns Another std::any if the operation was successful.
-	 */
-	[[nodiscard]]
-	virtual std::optional<std::any> compute
-	(const std::any& left, const std::any& right)
-	const noexcept = 0;
 };
 
 } // -- namespace ast

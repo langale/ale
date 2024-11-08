@@ -1,10 +1,10 @@
 /*********************************************************************
  *
- * ALE language -- an interpreted programming language
+ * ALE interpreter -- a command line utility to run programs written in ALE
  * Copyright (C) 2024 Lluís Alemany Puig
  *
- * This file is part of the implementation of ALE. The full code is
- * available at:
+ * This file is part of the implementation of an interpreter for ALE.
+ * The full code is available at:
  *
  *     https://github.com/lluisalemanypuig/alelang
  *

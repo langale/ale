@@ -55,11 +55,10 @@ public:
 		return node_type::if_else_statement;
 	}
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
-
 	/* OTHERS */
 
 	void print_tree_id(stream& os) const noexcept;
+
 };
 
 } // -- namespace ast

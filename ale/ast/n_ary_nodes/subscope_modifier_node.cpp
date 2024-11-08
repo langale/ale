@@ -31,10 +31,6 @@
 
 #include <ale/ast/n_ary_nodes/subscope_modifier_node.hpp>
 
-// C++ includes
-#include <optional>
-#include <any>
-
 // ale includes
 #include <ale/logger.hpp>
 
@@ -43,27 +39,11 @@
 namespace ale {
 namespace ast {
 
-/* GETTERS */
+/* OTHERS */
 
-std::optional<std::any> subscope_modifier_node::evaluate() const noexcept {
-	using detail::operator<<;
-
-	m_memory->get_current_scope().push_subscope();
-	for (const std::unique_ptr<node>& v : m_children) {
-		const std::optional<std::any> r = v->evaluate();
-		if (not r.has_value()) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Evaluation of node failed.\n";
-			return {};
-		}
-		const std::any& value = *r;
-		if (value.has_value()) {
-			output() << value << '\n';
-		}
-	}
-	m_memory->get_current_scope().pop_subscope();
-	return {{}};
+void subscope_modifier_node::print_tree_id(stream& os) const noexcept {
+	os << "Subscope modifier";
 }
 
-} // -- AST
-} // -- namespace
+} // -- namespace ast
+} // -- namespace ale

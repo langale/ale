@@ -65,7 +65,7 @@ typedef ast::subscope_modifier_node subscope_modifier;
 /* -------------------------------------------------------------------------- */
 
 result parse_elements
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -81,7 +81,7 @@ noexcept
 	if (tokens[toktype{i}] == lexer::token_type::curly_bracket_left) {
 		++i;
 
-		result prog = parse_program(tokens, i, mem);
+		result prog = parse_program(tokens, i);
 		if (prog.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -111,7 +111,7 @@ noexcept
 	}
 
 	{
-	result res = parse_assignation_declaration(tokens, i, mem);
+	result res = parse_assignation_declaration(tokens, i);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong while parsing a variable declaration/assignation.\n";
@@ -136,7 +136,7 @@ noexcept
 	}
 
 	{
-	result res = parse_boolean_expression(tokens, i, mem);
+	result res = parse_boolean_expression(tokens, i);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong while parsing a boolean expression.\n";
@@ -162,7 +162,7 @@ noexcept
 	}
 
 	{
-	result res = parse_if_else_statement(tokens, i, mem);
+	result res = parse_if_else_statement(tokens, i);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong while parsing an if-else statement.\n";
@@ -182,7 +182,7 @@ noexcept
 	}
 
 	{
-	result res = parse_while_loop_statement(tokens, i, mem);
+	result res = parse_while_loop_statement(tokens, i);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong while parsing a while loop.\n";
@@ -205,7 +205,7 @@ noexcept
 }
 
 result parse_program
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -217,7 +217,7 @@ noexcept
 
 	bool matched = false;
 	do {
-		result res = parse_elements(tokens, i, mem);
+		result res = parse_elements(tokens, i);
 
 		if (res.error) {
 			return result::make_null(start_i, matched, true);
@@ -246,7 +246,6 @@ noexcept
 		};
 	}
 
-	n->link_memory(mem);
 	return {
 		.node = std::move(n),
 		.next = i,
@@ -256,11 +255,12 @@ noexcept
 	};
 }
 
-std::optional<program> parse_program(lexer::token_vector& tokens) noexcept {
-	program p;
-	const std::shared_ptr<memory::memory>& mem = p.get_memory();
+std::optional<std::vector<std::unique_ptr<ast::node>>>
+parse_program(lexer::token_vector& tokens) noexcept
+{
+	std::vector<std::unique_ptr<ast::node>> instructions;
 
-	result res = parse_program(tokens, 0, mem);
+	result res = parse_program(tokens, 0);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    The program could not be parsed.\n";
@@ -276,11 +276,11 @@ std::optional<program> parse_program(lexer::token_vector& tokens) noexcept {
 
 		std::vector<std::unique_ptr<ast::node>>&& children = n->retrieve_children();
 		for (std::unique_ptr<ast::node>& v : children) {
-			p.push_node(std::move(v));
+			instructions.push_back(std::move(v));
 		}
 	}
 
-	return {std::move(p)};
+	return {std::move(instructions)};
 }
 
 } // -- namespace parser

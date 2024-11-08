@@ -77,6 +77,10 @@ public:
 	[[nodiscard]] bool is_unary_node() const noexcept { return true; }
 	[[nodiscard]] bool is_terminal_node() const noexcept { return false; }
 
+	[[nodiscard]] const std::unique_ptr<node>& get_child() const noexcept {
+		return m_child;
+	}
+
 	/* OTHERS */
 
 	void print_tree(stream& os, const std::string& tab = "") const noexcept;

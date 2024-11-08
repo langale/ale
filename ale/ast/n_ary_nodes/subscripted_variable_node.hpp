@@ -49,12 +49,6 @@ public:
 	/// Default destructor.
 	virtual ~subscripted_variable_node() noexcept = default;
 
-	/* MODIFIERS */
-
-	void link_memory(const std::shared_ptr<memory::memory>& mem) noexcept {
-		m_memory = mem;
-	}
-
 	/* SETTERS */
 
 	/// Sets the name of the variable of this subscripted variable.
@@ -67,8 +61,6 @@ public:
 	}
 
 	/* GETTERS */
-
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
 
 	[[nodiscard]] node_type get_node_type() const noexcept {
 		return node_type::subscripted_variable;
@@ -85,24 +77,13 @@ public:
 		return m_variable_name;
 	}
 
-	/// Returns the full variable name of this variable.
-	[[nodiscard]] std::string make_full_variable_name() const noexcept;
-
-	/// Returns the set of subscripts of this variable.
-	[[nodiscard]] std::vector<int64_t> get_index_sequence() const noexcept;
-
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept {
-		os << "Subscripted variable (" << get_variable_name() << ')';
-	}
+	void print_tree_id(stream& os) const noexcept;
 
 private:
 	/// The name of the variable of this subscripted variable.
 	std::string m_variable_name;
-
-	/// Pointer to the memory of the program this node is associated to.
-	std::shared_ptr<memory::memory> m_memory;
 };
 
 } // -- namespace ast

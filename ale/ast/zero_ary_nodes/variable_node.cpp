@@ -35,13 +35,9 @@
 #if defined DEBUG
 #include <cassert>
 #endif
-#include <optional>
-#include <any>
 
 // ale includes
 #include <ale/logger.hpp>
-
-#include <ale/detail/any_type.hpp>
 
 namespace ale {
 namespace ast {
@@ -62,32 +58,5 @@ void variable_node::set_name(const std::string& v) noexcept {
 	}
 }
 
-std::optional<std::any> variable_node::evaluate() const noexcept {
-	if (not m_memory) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Node not associated to any ale::memory.\n";
-		return {};
-	}
-
-	if (not m_memory->variable_exists(get_name())) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Variable '" << get_name() << "' undefined in the current scope.\n";
-		return {};
-	}
-
-	std::optional<memory::variable_value> res = m_memory->get_variable(get_name());
-#if defined DEBUG
-	assert(res.has_value());
-#endif
-
-	if (detail::is_type<void>(res->value)) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Variable '" << get_name() << "' has no value in the current scope.\n";
-		return {};
-	}
-
-	return std::move(res->value);
-}
-
-} // -- AST
-} // -- namespace
+} // -- namespace ast
+} // -- namespace ale

@@ -47,17 +47,14 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
-
 	[[nodiscard]] node_type get_node_type() const noexcept {
 		return node_type::negation;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept {
-		os << "Boolean negation (unary not)";
-	}
+	void print_tree_id(stream& os) const noexcept;
+
 };
 
 } // -- namespace ast

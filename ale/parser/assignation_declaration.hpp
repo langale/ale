@@ -31,9 +31,6 @@
 
 #pragma once
 
-// C++ includes
-#include <memory>
-
 // ale includes
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
@@ -61,12 +58,11 @@ VARIABLE_TERM : SUBSCRIPTED_VARIABLE (',' '...' ',' SUBSCRIPTED_VARIABLE)?
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.
  * @param i Where to start parsing tokens.
- * @param mem Pointer to the program's memory the result will be associated to.
  * @returns Whether parsing starting at @e i resulted in a match for an assignation
  * or a declaration.
  */
 [[nodiscard]] result parse_assignation_declaration
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept;
 
 } // -- namespace parser

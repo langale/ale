@@ -74,7 +74,7 @@ typedef ast::variable_node variable;
 /* -------------------------------------------------------------------------- */
 
 result parse_subscripted_variable
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -101,7 +101,6 @@ noexcept
 
 	std::unique_ptr<subscripted_variable> var = std::make_unique<subscripted_variable>();
 	var->set_variable_name(var_id);
-	var->link_memory(mem);
 
 	while (i < tokens.size<token>() and tokens[toktype{i}] == lexer::token_type::underscore) {
 		++i;
@@ -116,7 +115,7 @@ noexcept
 		++i;
 		UNEXPECTED_END_OF_INPUT("Unexpected end of program after '{'.\n");
 
-		result expr = parse_arithmetic_expression(tokens, i, mem);
+		result expr = parse_arithmetic_expression(tokens, i);
 		if (expr.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -152,7 +151,7 @@ noexcept
 }
 
 result parse_variable
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	if (i == tokens.size<token>()) { return result::make_null(i); }
@@ -163,7 +162,6 @@ noexcept
 
 	std::unique_ptr<variable> var;
 	var = ast::make_variable_node(tokens[token{i}]);
-	var->link_memory(mem);
 
 	return {
 		.node = std::move(var),
@@ -175,7 +173,7 @@ noexcept
 }
 
 result parse_subscripted_variable__or__variable
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	if (i == tokens.size<token>()) { return result::make_null(i); }
@@ -188,7 +186,7 @@ noexcept
 	// Try parsing a subscripted variable first. If that fails, we have
 	// a single variable
 
-	result subscript = parse_subscripted_variable(tokens, i, mem);
+	result subscript = parse_subscripted_variable(tokens, i);
 	if (subscript.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -204,7 +202,7 @@ noexcept
 		};
 	}
 
-	return parse_variable(tokens, i, mem);
+	return parse_variable(tokens, i);
 }
 
 } // -- namespace parser

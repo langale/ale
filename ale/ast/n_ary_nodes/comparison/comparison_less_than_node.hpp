@@ -78,15 +78,8 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept {
-		os << "Less than comparison (<)";
-	}
+	void print_tree_id(stream& os) const noexcept;
 
-protected:
-	[[nodiscard]]
-	std::optional<bool> compare
-	(const std::any& left, const std::any& right)
-	const noexcept;
 };
 
 } // -- namespace ast

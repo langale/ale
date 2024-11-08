@@ -32,19 +32,16 @@
 #include <ale/ast/binary_nodes/declaration_node.hpp>
 
 // C++ includes
-#include <optional>
 #include <vector>
 #include <string>
-#include <any>
 
 // ale includes
 #include <ale/logger.hpp>
 
-#include <ale/detail/macros.hpp>
-#include <ale/detail/any_type.hpp>
-
 #include <ale/ast/binary_nodes/variable_sequence_node.hpp>
 #include <ale/ast/n_ary_nodes/subscripted_variable_node.hpp>
+
+#include <ale/detail/macros.hpp>
 
 namespace ale {
 namespace ast {
@@ -78,34 +75,6 @@ bool variable_sequence_node::check_range_is_Ok() const noexcept {
 	return true;
 }
 
-std::optional<std::any> variable_sequence_node::evaluate() const noexcept {
-	error() << ERROR_LOCATION << '\n';
-	error() << "    Variable sequence nodes cannot be evaluated.\n";
-	return {};
-}
-
-std::optional<std::any> variable_sequence_node::get_variable_value
-(const std::string& var)
-const noexcept
-{
-	if (not m_memory->variable_exists(var)) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Trying to use an undeclared variable '"
-				<< var
-				<< "'.\n";
-		return {};
-	}
-
-	std::optional<memory::variable_value> variable_value = m_memory->get_variable(var);
-	if (not variable_value.has_value()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Variable '" << var << "' exists but it has no value.\n";
-		return {};
-	}
-
-	return std::move(variable_value->value);
-}
-
 std::string variable_sequence_node::make_variable_name
 (const std::vector<int64_t>& indices)
 const noexcept
@@ -121,22 +90,25 @@ const noexcept
 	return var_name;
 }
 
+/* OTHERS */
+
+void variable_sequence_node::print_tree_id(stream& os) const noexcept {
+	os << "Variable sequence (...)";
+}
+
 // -------------------------------------------------------------------------- //
 
 variable_sequence_node_iterator::variable_sequence_node_iterator
-(const variable_sequence_node& node)
+(
+	std::vector<int64_t>&& first_indices,
+	std::vector<int64_t>&& last_indices
+)
 noexcept
-	:
-	m_node(node)
 {
-#if defined DEBUG
-	assert(m_node.get_left_child()->get_node_type() == ast::node_type::subscripted_variable);
-	assert(m_node.get_right_child()->get_node_type() == ast::node_type::subscripted_variable);
-#endif
-
-	m_first_indices = dynamic_cast<subscripted_variable_node *>(m_node.get_left_child())->get_index_sequence();
+	m_first_indices = std::move(first_indices);
 	m_current_indices = m_first_indices;
-	m_last_indices = dynamic_cast<subscripted_variable_node *>(m_node.get_right_child())->get_index_sequence();
+	m_last_indices = std::move(last_indices);
+
 	m_reached_end = false;
 }
 

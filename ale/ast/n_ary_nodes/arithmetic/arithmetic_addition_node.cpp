@@ -31,88 +31,16 @@
 
 #include <ale/ast/n_ary_nodes/arithmetic/arithmetic_addition_node.hpp>
 
-// C++ includes
-#include <optional>
-#include <any>
-
 // ale includes
 #include <ale/logger.hpp>
-
-#include <ale/detail/macros.hpp>
-#include <ale/detail/any_type.hpp>
 
 namespace ale {
 namespace ast {
 
-std::optional<std::any> arithmetic_addition_node::compute
-(const std::any& a, const std::any& b)
-const noexcept
-{
-	if (detail::is_type<uint64_t>(a)) {
-		const uint64_t ai = std::any_cast<uint64_t>(a);
+/* OTHERS */
 
-		if (detail::is_type<uint64_t>(b)) {
-			const uint64_t bi = std::any_cast<uint64_t>(b);
-			return ai + bi;
-		}
-
-		if (detail::is_type<int64_t>(b)) {
-			const int64_t bi = std::any_cast<int64_t>(b);
-			return detail::to_int64(ai) + bi;
-		}
-
-		if (detail::is_type<double>(b)) {
-			const double bd = std::any_cast<double>(b);
-			return detail::to_double(ai) + bd;
-		}
-
-		UNHANDLED_ANY(error(), b);
-	}
-
-	if (detail::is_type<int64_t>(a)) {
-		const int64_t ai = std::any_cast<int64_t>(a);
-
-		if (detail::is_type<uint64_t>(b)) {
-			const uint64_t bi = std::any_cast<uint64_t>(b);
-			return ai + detail::to_int64(bi);
-		}
-
-		if (detail::is_type<int64_t>(b)) {
-			const int64_t bi = std::any_cast<int64_t>(b);
-			return ai + bi;
-		}
-
-		if (detail::is_type<double>(b)) {
-			return detail::to_double(ai) + std::any_cast<double>(b);
-		}
-
-		UNHANDLED_ANY(error(), b);
-	}
-
-	if (detail::is_type<double>(a)) {
-		const double ai = std::any_cast<double>(a);
-
-		if (detail::is_type<uint64_t>(b)) {
-			const uint64_t bi = std::any_cast<uint64_t>(b);
-			return ai + detail::to_double(bi);
-		}
-
-		if (detail::is_type<int64_t>(b)) {
-			const int64_t bi = std::any_cast<int64_t>(b);
-			return ai + detail::to_double(bi);
-		}
-
-		if (detail::is_type<double>(b)) {
-			const double bd = std::any_cast<double>(b);
-			return ai + bd;
-		}
-
-		UNHANDLED_ANY(error(), b);
-	}
-
-	UNHANDLED_ANY(error(), a);
-
-	return {};
+void arithmetic_addition_node::print_tree_id(stream& os) const noexcept {
+	os << "Addtition (+)";
 }
 
 } // -- namespace ast

@@ -33,6 +33,7 @@
 #if defined DEBUG
 #include <cassert>
 #endif
+#include <optional>
 
 // ale includes
 #include <ale/logger.hpp>
@@ -57,7 +58,7 @@ namespace ale {
 namespace parser {
 
 [[nodiscard]] result parse_boolean_expression_1
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept;
 
 /* -------------------------------------------------------------------------- */
@@ -86,7 +87,7 @@ typedef ast::comparison_less_than_node comparison_less_than;
 /* -------------------------------------------------------------------------- */
 
 result parse_boolean_expression_4_1
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -98,7 +99,7 @@ noexcept
 
 	const auto check_operator =
 	[&]<typename T>(const lexer::token_type& tt) -> std::optional<result> {
-		result local_res = parse_variable_sequence(tokens, i, mem, tt);
+		result local_res = parse_variable_sequence(tokens, i, tt);
 		if (local_res.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -148,11 +149,11 @@ noexcept
 		return std::move(*res);
 	}
 
-	return parse_arithmetic_expression(tokens, i, mem);
+	return parse_arithmetic_expression(tokens, i);
 }
 
 result parse_boolean_expression_4
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -160,7 +161,7 @@ noexcept
 		return result::make_null(start_i);
 	}
 
-	result res_left = parse_boolean_expression_4_1(tokens, i, mem);
+	result res_left = parse_boolean_expression_4_1(tokens, i);
 	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -187,7 +188,7 @@ noexcept
 		const std::size_t op_i = i;
 
 		++i;
-		result res_right = parse_boolean_expression_4_1(tokens, i, mem);
+		result res_right = parse_boolean_expression_4_1(tokens, i);
 		if (res_right.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -248,7 +249,7 @@ noexcept
 }
 
 result parse_boolean_expression_3
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -256,7 +257,7 @@ noexcept
 		return result::make_null(start_i);
 	}
 
-	result res_left = parse_boolean_expression_4(tokens, i, mem);
+	result res_left = parse_boolean_expression_4(tokens, i);
 	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -279,7 +280,7 @@ noexcept
 		const std::size_t op_i = i;
 
 		++i;
-		result res_right = parse_boolean_expression_4(tokens, i, mem);
+		result res_right = parse_boolean_expression_4(tokens, i);
 		if (res_right.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -328,7 +329,7 @@ noexcept
 }
 
 result parse_boolean_expression_2_1
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -336,7 +337,7 @@ noexcept
 		return result::make_null(start_i);
 	}
 
-	result res = parse_variable_sequence(tokens, i, mem, lexer::token_type::op_log_and);
+	result res = parse_variable_sequence(tokens, i, lexer::token_type::op_log_and);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -354,11 +355,11 @@ noexcept
 		};
 	}
 
-	return parse_boolean_expression_3(tokens, i, mem);
+	return parse_boolean_expression_3(tokens, i);
 }
 
 result parse_boolean_expression_2
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -366,7 +367,7 @@ noexcept
 		return result::make_null(start_i);
 	}
 
-	result res_left = parse_boolean_expression_2_1(tokens, i, mem);
+	result res_left = parse_boolean_expression_2_1(tokens, i);
 	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -388,7 +389,7 @@ noexcept
 		const std::size_t op_i = i;
 
 		++i;
-		result res_right = parse_boolean_expression_2_1(tokens, i, mem);
+		result res_right = parse_boolean_expression_2_1(tokens, i);
 		if (res_right.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -437,7 +438,7 @@ noexcept
 }
 
 result parse_boolean_expression_1_1
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -445,7 +446,7 @@ noexcept
 		return result::make_null(start_i);
 	}
 
-	result res = parse_variable_sequence(tokens, i, mem, lexer::token_type::op_log_or);
+	result res = parse_variable_sequence(tokens, i, lexer::token_type::op_log_or);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -463,11 +464,11 @@ noexcept
 		};
 	}
 
-	return parse_boolean_expression_2(tokens, i, mem);
+	return parse_boolean_expression_2(tokens, i);
 }
 
 result parse_boolean_expression_1
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
 	const std::size_t start_i = i;
@@ -475,7 +476,7 @@ noexcept
 		return result::make_null(start_i);
 	}
 
-	result res_left = parse_boolean_expression_1_1(tokens, i, mem);
+	result res_left = parse_boolean_expression_1_1(tokens, i);
 	if (res_left.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -496,7 +497,7 @@ noexcept
 		const std::size_t op_i = i;
 
 		++i;
-		result res_right = parse_boolean_expression_1_1(tokens, i, mem);
+		result res_right = parse_boolean_expression_1_1(tokens, i);
 		if (res_right.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -545,10 +546,10 @@ noexcept
 }
 
 result parse_boolean_expression
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept
 {
-	return parse_boolean_expression_1(tokens, i, mem);
+	return parse_boolean_expression_1(tokens, i);
 }
 
 } // -- namespace parser

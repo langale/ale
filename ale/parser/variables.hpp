@@ -31,9 +31,6 @@
 
 #pragma once
 
-// C++ includes
-#include <memory>
-
 // ale includes
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
@@ -56,37 +53,34 @@ SUBSCRIPTED_VARIABLE : ID ('_' '{' expr1 '}' )*
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.
  * @param i Where to start parsing tokens.
- * @param mem Pointer to the program's memory the result will be associated to.
  * @returns Whether parsing starting at @e i resulted in a match for a subscripted
  * variable.
  */
 [[nodiscard]] result parse_subscripted_variable
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept;
 
 /**
 * @brief Parses a variable.
 * @param tokens List of tokens.
 * @param i Where to start parsing tokens.
-* @param mem Pointer to the program's memory the result will be associated to.
 * @returns Whether parsing starting at @e i resulted in a match for a variable.
 * @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
 */
 [[nodiscard]] result parse_variable
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept;
 
 /**
 * @brief Parses a subscripted variable or a variable.
 * @param tokens List of tokens.
 * @param i Where to start parsing tokens.
-* @param mem Pointer to the program's memory the result will be associated to.
 * @returns Whether parsing starting at @e i resulted in a match for a subscripted
 * variable or a variable.
 * @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
 */
 [[nodiscard]] result parse_subscripted_variable__or__variable
-(lexer::token_vector& tokens, std::size_t i, const std::shared_ptr<memory::memory>& mem)
+(lexer::token_vector& tokens, std::size_t i)
 noexcept;
 
 } // -- namespace parser

@@ -69,7 +69,6 @@ result parse_variable_sequence
 (
 	lexer::token_vector& tokens,
 	std::size_t i,
-	std::shared_ptr<memory::memory> mem,
 	const lexer::token_type op
 )
 noexcept
@@ -87,7 +86,7 @@ noexcept
 	/* ---------------------------------------------------------------------- */
 	// parse subscripted variable
 
-	result first_variable = parse_subscripted_variable(tokens, i, mem);
+	result first_variable = parse_subscripted_variable(tokens, i);
 	if (first_variable.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -125,7 +124,7 @@ noexcept
 
 	/* ---------------------------------------------------------------------- */
 
-	result second_variable = parse_subscripted_variable(tokens, i, mem);
+	result second_variable = parse_subscripted_variable(tokens, i);
 	if (second_variable.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -148,7 +147,6 @@ noexcept
 		error() << "    Range of variables is not Ok.\n";
 		return result::make_match_error(start_i);
 	}
-	var_seq->link_memory(mem);
 
 	return {
 		.node = std::move(var_seq),

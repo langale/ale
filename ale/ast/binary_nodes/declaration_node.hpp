@@ -31,9 +31,11 @@
 
 #pragma once
 
+// C++ includes
+#include <vector>
+
 // ale includes
 #include <ale/ast/binary_node.hpp>
-#include <ale/memory/memory.hpp>
 
 namespace ale {
 namespace ast {
@@ -57,19 +59,16 @@ public:
 	/// Sets whether or not this declares a constant variable.
 	void set_is_constant(bool v) noexcept { m_is_constant = v; }
 
-	/* MODIFIERS */
-
-	void link_memory(const std::shared_ptr<memory::memory>& mem) noexcept {
-		m_memory = mem;
-	}
-
 	/* GETTERS */
 
 	[[nodiscard]] node_type get_node_type() const noexcept {
 		return node_type::declaration;
 	}
 
-	[[nodiscard]] std::optional<std::any> evaluate() const noexcept;
+	/// Returns whether this declaration node is constant or not.
+	[[nodiscard]] bool is_constant() const noexcept {
+		return m_is_constant;
+	}
 
 	/* OTHERS */
 
@@ -88,22 +87,8 @@ public:
 	}
 
 private:
-	/// Retrieve all the names of the variables in a @ref ale::ast::variable_sequence_node.
-	bool retrieve_variable_names_from_variable_sequence
-	(const node * const n, std::vector<std::string>& names)
-	const noexcept;
-
-	/// Retrieve all the names of the variables in a @ref ale::ast::comma_separated_group_node.
-	bool retrieve_variable_names_from_comma_separated_group
-	(const node * const n, std::vector<std::string>& names)
-	const noexcept;
-
-private:
 	/// Does this declaration define a constant variable?
 	bool m_is_constant;
-
-	/// Pointer to the memory of the program this node is associated to.
-	std::shared_ptr<memory::memory> m_memory;
 };
 
 } // -- namespace ast
