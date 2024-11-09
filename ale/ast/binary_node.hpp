@@ -69,7 +69,7 @@ public:
 	[[nodiscard]] bool is_ternary_node() const noexcept { return false; }
 	[[nodiscard]] bool is_binary_node() const noexcept { return true; }
 	[[nodiscard]] bool is_unary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_terminal_node() const noexcept { return false; }
+	[[nodiscard]] bool is_zero_ary_node() const noexcept { return false; }
 
 	/// Returns a non-owning reference to the left child.
 	[[nodiscard]] const std::unique_ptr<node>& get_left_child() const noexcept {

@@ -74,7 +74,7 @@ public:
 	[[nodiscard]] bool is_ternary_node() const noexcept { return false; }
 	[[nodiscard]] bool is_binary_node() const noexcept { return false; }
 	[[nodiscard]] bool is_unary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_terminal_node() const noexcept { return false; }
+	[[nodiscard]] bool is_zero_ary_node() const noexcept { return false; }
 
 	/// Moves the vector of children @ref m_children out of this object.
 	[[nodiscard]]

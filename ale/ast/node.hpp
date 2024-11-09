@@ -83,7 +83,7 @@ public:
 	/// Is this node a unary node?
 	[[nodiscard]] virtual bool is_unary_node() const noexcept = 0;
 	/// Is this node a terminal node?
-	[[nodiscard]] virtual bool is_terminal_node() const noexcept = 0;
+	[[nodiscard]] virtual bool is_zero_ary_node() const noexcept = 0;
 
 	/* OTHER */
 
