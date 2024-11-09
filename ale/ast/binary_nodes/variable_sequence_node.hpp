@@ -70,7 +70,8 @@ public:
 	 * as parameter.
 	 */
 	[[nodiscard]]
-	std::string make_variable_name(const std::vector<int64_t>& indices)
+	std::string make_variable_name
+	(const std::vector<int64_t>& indices)
 	const noexcept;
 
 	[[nodiscard]] node_type get_node_type() const noexcept {
@@ -79,7 +80,10 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept {
+	void print_tree_id
+	(stream& os)
+	const noexcept
+	{
 		os << "Variable sequence (...)";
 	}
 

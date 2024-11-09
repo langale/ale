@@ -61,7 +61,9 @@ public:
 	 * @param v Input node.
 	 * @param prevent_uproot Prevent moving the children of @e v into this node.
 	 */
-	void push_node(std::unique_ptr<node> v, bool prevent_uproot) noexcept;
+	void push_node
+	(std::unique_ptr<node> v, bool prevent_uproot)
+	noexcept;
 
 	/* GETTERS */
 
@@ -93,7 +95,10 @@ public:
 	}
 
 	/// Returns the i-th child of this node.
-	[[nodiscard]] const std::unique_ptr<node>& get_child(std::size_t i) const noexcept {
+	[[nodiscard]] const std::unique_ptr<node>& get_child
+	(std::size_t i)
+	const noexcept
+	{
 #if defined DEBUG
 		assert(i < m_children.size());
 #endif
@@ -102,7 +107,9 @@ public:
 
 	/* OTHERS */
 
-	void print_tree(stream& os, const std::string& tab = "") const noexcept;
+	void print_tree
+	(stream& os, const std::string& tab = "")
+	const noexcept;
 
 protected:
 	/// The children of this node.

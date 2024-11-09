@@ -57,7 +57,12 @@ public:
 	/* SETTERS */
 
 	/// Sets whether or not this declares a constant variable.
-	void set_is_constant(bool v) noexcept { m_is_constant = v; }
+	void set_is_constant
+	(bool v)
+	noexcept
+	{
+		m_is_constant = v;
+	}
 
 	/* GETTERS */
 
@@ -72,7 +77,10 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept {
+	void print_tree_id
+	(stream& os)
+	const noexcept
+	{
 		if (m_right == nullptr) {
 			os << "Non-initializer declaration (declare)";
 			return;

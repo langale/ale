@@ -42,7 +42,8 @@ namespace ast {
 
 /* OTHERS */
 
-void zero_ary_node::print_tree(stream& os, const std::string& tab)
+void zero_ary_node::print_tree
+(stream& os, const std::string& tab)
 const noexcept
 {
 	os << tab << '\'';

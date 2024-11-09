@@ -75,7 +75,9 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept;
+	void print_tree_id
+	(stream& os)
+	const noexcept;
 
 private:
 	/// The value held in this node.
@@ -84,7 +86,10 @@ private:
 
 /// Factory method to create a literal node.
 [[nodiscard]]
-inline std::unique_ptr<literal_node> make_literal_node(std::any&& v) noexcept {
+inline std::unique_ptr<literal_node> make_literal_node
+(std::any&& v)
+noexcept
+{
 	std::unique_ptr<literal_node> n = std::make_unique<literal_node>();
 	n->set_value(std::move(v));
 	return n;

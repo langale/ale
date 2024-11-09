@@ -84,18 +84,27 @@ public:
 	 * @brief Sets all characters to this object.
 	 * @param s The string of all the contents of the program, except comments.
 	 */
-	void set_all_chars(std::string&& s) noexcept {
+	void set_all_chars
+	(std::string&& s)
+	noexcept
+	{
 		m_all_chars = std::move(s);
 	}
 	/// Sets all the line numbers to this object.
-	void set_all_line_numbers(std::vector<std::size_t>&& ls) noexcept {
+	void set_all_line_numbers
+	(std::vector<std::size_t>&& ls)
+	noexcept
+	{
 		m_line_numbers = std::move(ls);
 	}
 
 	/* MODIFIERS */
 
 	/// Adds a token and its type.
-	void add_token(std::string&& s, const token_type& tt) noexcept {
+	void add_token
+	(std::string&& s, const token_type& tt)
+	noexcept
+	{
 		m_tokens.push_back(std::move(s));
 		m_token_types.push_back(tt);
 	}
@@ -108,7 +117,10 @@ public:
 	 * @param i Index to an array of data.
 	 */
 	template <is_indexer I>
-	[[nodiscard]] const auto& operator[] (const I& i) const noexcept {
+	[[nodiscard]] const auto& operator[]
+	(const I& i)
+	const noexcept
+	{
 		if constexpr (std::is_same_v<I, _token>) {
 #if defined DEBUG
 			assert(*i < m_tokens.size());
@@ -135,7 +147,10 @@ public:
 	 * @param i Index to an array of data.
 	 */
 	template <is_indexer I>
-	[[nodiscard]] auto& operator[] (const I& i) noexcept {
+	[[nodiscard]] auto& operator[]
+	(const I& i)
+	noexcept
+	{
 		if constexpr (std::is_same_v<I, _token>) {
 #if defined DEBUG
 			assert(*i < m_tokens.size());

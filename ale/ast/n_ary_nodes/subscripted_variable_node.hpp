@@ -52,11 +52,17 @@ public:
 	/* SETTERS */
 
 	/// Sets the name of the variable of this subscripted variable.
-	void set_variable_name(std::string&& s) noexcept {
+	void set_variable_name
+	(std::string&& s)
+	noexcept
+	{
 		m_variable_name = std::move(s);
 	}
 	/// Sets the name of the variable of this subscripted variable.
-	void set_variable_name(const std::string& s) noexcept {
+	void set_variable_name
+	(const std::string& s)
+	noexcept
+	{
 		m_variable_name = s;
 	}
 
@@ -79,7 +85,10 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept {
+	void print_tree_id
+	(stream& os)
+	const noexcept
+	{
 		os << "Subscripted variable (" << get_variable_name() << ')';
 	}
 

@@ -256,7 +256,8 @@ noexcept
 }
 
 std::optional<std::vector<std::unique_ptr<ast::node>>>
-parse_program(lexer::token_vector& tokens) noexcept
+parse_program(lexer::token_vector& tokens)
+noexcept
 {
 	std::vector<std::unique_ptr<ast::node>> instructions;
 

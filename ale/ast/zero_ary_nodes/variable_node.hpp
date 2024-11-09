@@ -57,9 +57,13 @@ public:
 	/* SETTERS */
 
 	/// Sets the variable name to this node.
-	void set_name(std::string&& v) noexcept;
+	void set_name
+	(std::string&& v)
+	noexcept;
 	/// Sets the variable name to this node.
-	void set_name(const std::string& v) noexcept;
+	void set_name
+	(const std::string& v)
+	noexcept;
 
 	/* GETTERS */
 
@@ -86,7 +90,10 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept {
+	void print_tree_id
+	(stream& os)
+	const noexcept
+	{
 		os << "(terminal node)\\nvalue:";
 		os << " variable: " << get_name();
 	}
@@ -98,14 +105,20 @@ private:
 
 /// Factory method to create a variable node.
 [[nodiscard]]
-inline std::unique_ptr<variable_node> make_variable_node(std::string&& v) noexcept {
+inline std::unique_ptr<variable_node> make_variable_node
+(std::string&& v)
+noexcept
+{
 	std::unique_ptr<variable_node> n = std::make_unique<variable_node>();
 	n->set_name(std::move(v));
 	return n;
 }
 /// Factory method to create a variable node.
 [[nodiscard]]
-inline std::unique_ptr<variable_node> make_variable_node(const std::string& v) noexcept {
+inline std::unique_ptr<variable_node> make_variable_node
+(const std::string& v)
+noexcept
+{
 	std::unique_ptr<variable_node> n = std::make_unique<variable_node>();
 	n->set_name(v);
 	return n;

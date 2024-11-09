@@ -60,17 +60,23 @@ public:
 	 * @brief Sets the first child of this node.
 	 * @param v Input node.
 	 */
-	void set_first_child(std::unique_ptr<node> v) noexcept;
+	void set_first_child
+	(std::unique_ptr<node> v)
+	noexcept;
 	/**
 	 * @brief Sets the second child of this node.
 	 * @param v Input node.
 	 */
-	void set_second_child(std::unique_ptr<node> v) noexcept;
+	void set_second_child
+	(std::unique_ptr<node> v)
+	noexcept;
 	/**
 	 * @brief Sets the third child of this node.
 	 * @param v Input node.
 	 */
-	void set_third_child(std::unique_ptr<node> v) noexcept;
+	void set_third_child
+	(std::unique_ptr<node> v)
+	noexcept;
 
 	/* GETTERS */
 
@@ -94,7 +100,9 @@ public:
 
 	/* OTHERS */
 
-	void print_tree(stream& os, const std::string& tab = "") const noexcept;
+	void print_tree
+	(stream& os, const std::string& tab = "")
+	const noexcept;
 
 protected:
 	/// The first child of this node.

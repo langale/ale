@@ -56,12 +56,16 @@ public:
 	 * @brief Sets the left child of this node.
 	 * @param v Input node.
 	 */
-	void set_left_child(std::unique_ptr<node> v) noexcept;
+	void set_left_child
+	(std::unique_ptr<node> v)
+	noexcept;
 	/**
 	 * @brief Sets the right child of this node.
 	 * @param v Input node.
 	 */
-	void set_right_child(std::unique_ptr<node> v) noexcept;
+	void set_right_child
+	(std::unique_ptr<node> v)
+	noexcept;
 
 	/* GETTERS */
 
@@ -82,7 +86,9 @@ public:
 
 	/* OTHERS */
 
-	void print_tree(stream& os, const std::string& tab = "") const noexcept;
+	void print_tree
+	(stream& os, const std::string& tab = "")
+	const noexcept;
 
 protected:
 	/// The left child of this node.

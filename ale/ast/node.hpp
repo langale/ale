@@ -95,7 +95,8 @@ public:
 	 * @param os Stream to print to.
 	 * @param tab Indentation tabulator.
 	 */
-	virtual void print_tree(stream& os, const std::string& tab = "")
+	virtual void print_tree
+	(stream& os, const std::string& tab = "")
 	const noexcept = 0;
 
 	/**
@@ -105,7 +106,9 @@ public:
 	 * for this node in the tree output.
 	 * @param os Stream to print to.
 	 */
-	virtual void print_tree_id(stream& os) const noexcept = 0;
+	virtual void print_tree_id
+	(stream& os)
+	const noexcept = 0;
 };
 
 } // -- namespace ast

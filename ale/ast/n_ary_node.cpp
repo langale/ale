@@ -56,7 +56,10 @@ void n_ary_node::clear() noexcept {
 	m_children.clear();
 }
 
-void n_ary_node::push_node(std::unique_ptr<node> v, bool prevent_uproot) noexcept {
+void n_ary_node::push_node
+(std::unique_ptr<node> v, bool prevent_uproot)
+noexcept
+{
 #if defined DEBUG
 	assert(v != nullptr);
 #endif
@@ -84,7 +87,8 @@ void n_ary_node::push_node(std::unique_ptr<node> v, bool prevent_uproot) noexcep
 
 /* OTHERS */
 
-void n_ary_node::print_tree(stream& os, const std::string& tab)
+void n_ary_node::print_tree
+(stream& os, const std::string& tab)
 const noexcept
 {
 	os << tab << "'n-ary node (" << m_children.size() << ")\\n";

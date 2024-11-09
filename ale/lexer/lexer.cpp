@@ -46,7 +46,10 @@ typedef lexer::_line_num linenum;
 
 /* -------------------------------------------------------------------------- */
 
-inline void skip_blank_spaces(const std::string& s, std::size_t& i) noexcept {
+inline void skip_blank_spaces
+(const std::string& s, std::size_t& i)
+noexcept
+{
 	while (i < s.length() and (s[i] == ' ' or s[i] == '\t' or s[i] == '\\')) {
 		i += s[i] == '\\';
 		++i;
@@ -54,7 +57,8 @@ inline void skip_blank_spaces(const std::string& s, std::size_t& i) noexcept {
 }
 
 [[nodiscard]]
-inline bool match(
+inline bool match
+(
 	const std::string::const_iterator begin,
 	const std::string::const_iterator end,
 	const std::regex& start,
@@ -70,7 +74,8 @@ noexcept
 }
 
 [[nodiscard]]
-inline bool match_simple(
+inline bool match_simple
+(
 	const std::string::const_iterator begin,
 	const char start,
 	const std::size_t size,
@@ -86,7 +91,8 @@ noexcept
 }
 
 [[nodiscard]]
-inline bool match_simple(
+inline bool match_simple
+(
 	const std::string::const_iterator begin,
 	const char start,
 	const std::size_t size,
@@ -104,7 +110,10 @@ noexcept
 		not std::regex_search(begin + dsize, begin + dsize + 1, forbidden_next_char);
 }
 
-bool tokenize(token_vector& tokens) noexcept {
+bool tokenize
+(token_vector& tokens)
+noexcept
+{
 	const std::string& stream = tokens.get_all_chars();
 
 	static const std::regex lit_number(R"(\d+(\.\d+)?)");

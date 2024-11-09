@@ -60,7 +60,9 @@ public:
 
 	/* OTHERS */
 
-	void print_tree(stream& os, const std::string& tab) const noexcept;
+	void print_tree
+	(stream& os, const std::string& tab)
+	const noexcept;
 };
 
 } // -- namespace ast

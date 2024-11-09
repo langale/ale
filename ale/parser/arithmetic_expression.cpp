@@ -108,7 +108,10 @@ typedef ast::false_node False;
 /* -------------------------------------------------------------------------- */
 
 template <typename T>
-inline std::optional<T> parse_value(const std::string& s) noexcept {
+inline std::optional<T> parse_value
+(const std::string& s)
+noexcept
+{
 	T value;
 	const auto result = std::from_chars(&s[0], (&s[s.size() - 1]) + 1, value);
 	if (result.ec == std::errc::invalid_argument) {
@@ -119,7 +122,10 @@ inline std::optional<T> parse_value(const std::string& s) noexcept {
 	return {value};
 }
 
-inline std::unique_ptr<literal> parse_value(const std::string& s) noexcept {
+inline std::unique_ptr<literal> parse_value
+(const std::string& s)
+noexcept
+{
 	if (s.find('.') == std::string::npos) {
 		// this is a natural number
 		auto r = parse_value<uint64_t>(s);

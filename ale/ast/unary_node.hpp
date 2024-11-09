@@ -65,7 +65,10 @@ public:
 	 * @param c Child node.
 	 * @post This node takes ownership of node @e c.
 	 */
-	void set_child(std::unique_ptr<node> c) noexcept {
+	void set_child
+	(std::unique_ptr<node> c)
+	noexcept
+	{
 		m_child = std::move(c);
 	}
 
@@ -83,7 +86,9 @@ public:
 
 	/* OTHERS */
 
-	void print_tree(stream& os, const std::string& tab = "") const noexcept;
+	void print_tree
+	(stream& os, const std::string& tab = "")
+	const noexcept;
 
 protected:
 	/// The only child of this node.

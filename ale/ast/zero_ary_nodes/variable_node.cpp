@@ -42,7 +42,10 @@
 namespace ale {
 namespace ast {
 
-void variable_node::set_name(std::string&& v) noexcept {
+void variable_node::set_name
+(std::string&& v)
+noexcept
+{
 	m_name = std::move(v);
 	if (m_name.size() == 0) {
 		error() << WARNING_LOCATION << '\n';
@@ -50,7 +53,10 @@ void variable_node::set_name(std::string&& v) noexcept {
 	}
 }
 
-void variable_node::set_name(const std::string& v) noexcept {
+void variable_node::set_name
+(const std::string& v)
+noexcept
+{
 	m_name = v;
 	if (m_name.size() == 0) {
 		error() << WARNING_LOCATION << '\n';

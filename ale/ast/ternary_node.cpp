@@ -55,19 +55,29 @@ void ternary_node::clear() noexcept {
 	}
 }
 
-void ternary_node::set_first_child(std::unique_ptr<node> v) noexcept {
+void ternary_node::set_first_child
+(std::unique_ptr<node> v)
+noexcept
+{
 	m_first = std::move(v);
 }
-void ternary_node::set_second_child(std::unique_ptr<node> v) noexcept {
+void ternary_node::set_second_child
+(std::unique_ptr<node> v)
+noexcept
+{
 	m_second = std::move(v);
 }
-void ternary_node::set_third_child(std::unique_ptr<node> v) noexcept {
+void ternary_node::set_third_child
+(std::unique_ptr<node> v)
+noexcept
+{
 	m_third = std::move(v);
 }
 
 /* OTHERS */
 
-void ternary_node::print_tree(stream& os, const std::string& tab)
+void ternary_node::print_tree
+(stream& os, const std::string& tab)
 const noexcept
 {
 	os << tab << "'ternary node\\n";

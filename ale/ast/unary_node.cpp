@@ -48,7 +48,8 @@ void unary_node::clear() noexcept {
 
 /* OTHERS */
 
-void unary_node::print_tree(stream& os, const std::string& tab)
+void unary_node::print_tree
+(stream& os, const std::string& tab)
 const noexcept
 {
 	os << tab << '\'';
