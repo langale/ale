@@ -90,12 +90,6 @@ const noexcept
 	return var_name;
 }
 
-/* OTHERS */
-
-void variable_sequence_node::print_tree_id(stream& os) const noexcept {
-	os << "Variable sequence (...)";
-}
-
 // -------------------------------------------------------------------------- //
 
 variable_sequence_node_iterator::variable_sequence_node_iterator

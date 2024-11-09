@@ -57,35 +57,11 @@ INCLUDEPATH += ..
 SOURCES += \
 	ast/binary_node.cpp \
 	ast/binary_nodes/variable_sequence_node.cpp \
-	ast/binary_nodes/while_loop_node.cpp \
 	ast/n_ary_node.cpp \
-	ast/n_ary_nodes/arithmetic/arithmetic_addition_node.cpp \
-	ast/n_ary_nodes/arithmetic/arithmetic_division_node.cpp \
-	ast/n_ary_nodes/arithmetic/arithmetic_exponentiation_node.cpp \
-	ast/n_ary_nodes/arithmetic/arithmetic_modulus_node.cpp \
-	ast/n_ary_nodes/arithmetic/arithmetic_multiplication_node.cpp \
-	ast/n_ary_nodes/arithmetic/arithmetic_subtraction_node.cpp \
-	ast/n_ary_nodes/comma_separated_group_node.cpp \
-	ast/n_ary_nodes/comparison/comparison_equal_node.cpp \
-	ast/n_ary_nodes/comparison/comparison_greater_equal_node.cpp \
-	ast/n_ary_nodes/comparison/comparison_greater_than_node.cpp \
-	ast/n_ary_nodes/comparison/comparison_less_equal_node.cpp \
-	ast/n_ary_nodes/comparison/comparison_less_than_node.cpp \
-	ast/n_ary_nodes/comparison/comparison_not_equal_node.cpp \
-	ast/n_ary_nodes/logical/logical_and_node.cpp \
-	ast/n_ary_nodes/logical/logical_or_node.cpp \
-	ast/n_ary_nodes/subscope_modifier_node.cpp \
-	ast/n_ary_nodes/subscripted_variable_node.cpp \
 	ast/ternary_node.cpp \
-	ast/ternary_nodes/if_else_node.cpp \
 	ast/unary_node.cpp \
-	ast/unary_nodes/negation_node.cpp \
-	ast/unary_nodes/negative_node.cpp \
-	ast/unary_nodes/positive_node.cpp \
 	ast/zero_ary_node.cpp \
-	ast/zero_ary_nodes/false_node.cpp \
 	ast/zero_ary_nodes/literal_node.cpp \
-	ast/zero_ary_nodes/true_node.cpp \
 	ast/zero_ary_nodes/variable_node.cpp \
 	lexer/lexer.cpp \
 	lexer/read_file.cpp \

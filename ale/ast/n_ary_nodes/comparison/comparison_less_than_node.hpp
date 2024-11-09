@@ -78,7 +78,9 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept;
+	void print_tree_id(stream& os) const noexcept {
+		os << "Less than comparison (<)";
+	}
 
 };
 

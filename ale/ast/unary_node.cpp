@@ -41,7 +41,9 @@ namespace ale {
 namespace ast {
 
 void unary_node::clear() noexcept {
-	if (m_child != nullptr) { m_child->clear(); }
+	if (m_child != nullptr) {
+		m_child->clear();
+	}
 }
 
 /* OTHERS */

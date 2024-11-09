@@ -79,7 +79,9 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept;
+	void print_tree_id(stream& os) const noexcept {
+		os << "Subscripted variable (" << get_variable_name() << ')';
+	}
 
 private:
 	/// The name of the variable of this subscripted variable.
