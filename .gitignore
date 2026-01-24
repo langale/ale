@@ -1,11 +1,7 @@
-ale-debug/
-ale-release/
-ale-profile/
-
-interpreter-debug/
-interpreter-release/
-interpreter-profile/
+cmake-build-debug/
+cmake-build-release/
+cmake-build-profile/
 
 docshtml/
 
-*.pro.user
+.idea
