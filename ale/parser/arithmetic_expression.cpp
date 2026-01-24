@@ -108,7 +108,7 @@ typedef ast::false_node False;
 /* -------------------------------------------------------------------------- */
 
 template <typename T>
-inline std::optional<T> parse_value(const std::string& s) noexcept
+[[nodiscard]] inline std::optional<T> parse_value(const std::string& s) noexcept
 {
 	T value;
 	const auto result = std::from_chars(&s[0], (&s[s.size() - 1]) + 1, value);
@@ -120,23 +120,25 @@ inline std::optional<T> parse_value(const std::string& s) noexcept
 	return {value};
 }
 
-inline std::unique_ptr<literal> parse_value(const std::string& s) noexcept
+[[nodiscard]] inline std::unique_ptr<literal> parse_value(const std::string& s
+) noexcept
 {
 	if (s.find('.') == std::string::npos) {
 		// this is a natural number
 		auto r = parse_value<uint64_t>(s);
-		return r.has_value() ? ast::make_literal_node(std::move(*r))
+		return r.has_value() ? ast::make_literal_node(*r)
 							 : ast::make_literal_node({});
 	}
 	const auto r = parse_value<double>(s);
-	return r.has_value() ? ast::make_literal_node(std::move(*r))
+	return r.has_value() ? ast::make_literal_node(*r)
 						 : ast::make_literal_node({});
 }
 
 /* -------------------------------------------------------------------------- */
 
-result parse_arithmetic_expression_4(lexer::token_vector& tokens, std::size_t i)
-	noexcept
+[[nodiscard]] result parse_arithmetic_expression_4(
+	lexer::token_vector& tokens, std::size_t i
+) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -173,7 +175,7 @@ result parse_arithmetic_expression_4(lexer::token_vector& tokens, std::size_t i)
 	}
 
 	if (tokens[toktype{i}] == lexer::token_type::identifier) {
-		result res = parse_subscripted_variable__or__variable(tokens, i);
+		result res = parse_subscripted_variable_or_variable(tokens, i);
 		if (res.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -235,7 +237,7 @@ result parse_arithmetic_expression_4(lexer::token_vector& tokens, std::size_t i)
 
 		i = res.next;
 
-		std::unique_ptr<negative> neg = std::make_unique<negative>();
+		auto neg = std::make_unique<negative>();
 		neg->set_child(std::move(res.node));
 		return {
 			.node = std::move(neg),
@@ -261,7 +263,7 @@ result parse_arithmetic_expression_4(lexer::token_vector& tokens, std::size_t i)
 
 		i = res.next;
 
-		std::unique_ptr<positive> pos = std::make_unique<positive>();
+		auto pos = std::make_unique<positive>();
 		pos->set_child(std::move(res.node));
 		return {
 			.node = std::move(pos),
@@ -285,7 +287,7 @@ result parse_arithmetic_expression_4(lexer::token_vector& tokens, std::size_t i)
 			return result::make_null(start_i);
 		}
 
-		std::unique_ptr<negation> op = std::make_unique<negation>();
+		auto op = std::make_unique<negation>();
 		op->set_child(std::move(res.node));
 		return {
 			.node = std::move(op),
@@ -299,8 +301,9 @@ result parse_arithmetic_expression_4(lexer::token_vector& tokens, std::size_t i)
 	return result::make_null(start_i);
 }
 
-result parse_arithmetic_expression_3(lexer::token_vector& tokens, std::size_t i)
-	noexcept
+[[nodiscard]] result parse_arithmetic_expression_3(
+	lexer::token_vector& tokens, std::size_t i
+) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -385,8 +388,9 @@ result parse_arithmetic_expression_3(lexer::token_vector& tokens, std::size_t i)
 							   };
 }
 
-result parse_arithmetic_expression_2(lexer::token_vector& tokens, std::size_t i)
-	noexcept
+[[nodiscard]] result parse_arithmetic_expression_2(
+	lexer::token_vector& tokens, std::size_t i
+) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -471,8 +475,9 @@ result parse_arithmetic_expression_2(lexer::token_vector& tokens, std::size_t i)
 							   };
 }
 
-result parse_arithmetic_expression_1(lexer::token_vector& tokens, std::size_t i)
-	noexcept
+[[nodiscard]] result parse_arithmetic_expression_1(
+	lexer::token_vector& tokens, std::size_t i
+) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -558,8 +563,9 @@ result parse_arithmetic_expression_1(lexer::token_vector& tokens, std::size_t i)
 	};
 }
 
-result
-parse_arithmetic_expression(lexer::token_vector& tokens, std::size_t i) noexcept
+result parse_arithmetic_expression(
+	lexer::token_vector& tokens, const std::size_t i
+) noexcept
 {
 	return parse_arithmetic_expression_1(tokens, i);
 }

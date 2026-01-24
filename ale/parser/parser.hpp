@@ -75,10 +75,10 @@ PROGRAM :
 	)*
 @endverbatim
  * where
- * - ASSIGNATION is a @ref ale::parser::parse_assignation_declaration,
- * - 'bool1' is a @ref ale::parser::parse_boolean_expression,
- * - IF_STATEMENT is a @ref ale::parser::parse_if_else_statement,
- * - WHILE_LOOP is a @ref ale::parser::parse_while_loop_statement.
+ * - ASSIGNATION is an @ref ale::parser::parse_assignation_declaration,
+ * - 'bool1' is an @ref ale::parser::parse_boolean_expression,
+ * - IF_STATEMENT is an @ref ale::parser::parse_if_else_statement,
+ * - WHILE_LOOP is an @ref ale::parser::parse_while_loop_statement.
  *
  * This method links all nodes created to the program's memory.
  * @param tokens The tokens of the program.

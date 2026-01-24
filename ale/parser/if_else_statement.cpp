@@ -68,7 +68,7 @@ typedef ast::if_else_node if_else;
 		return result::make_match_error(start_i);                              \
 	}
 
-result
+[[nodiscard]] result
 parse_if_else_statement(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	const std::size_t start_i = i;
@@ -153,7 +153,7 @@ parse_if_else_statement(lexer::token_vector& tokens, std::size_t i) noexcept
 
 	++i;
 
-	std::unique_ptr<if_else> conditional_if_else = std::make_unique<if_else>();
+	auto conditional_if_else = std::make_unique<if_else>();
 	conditional_if_else->set_first_child(std::move(condition.node));
 	conditional_if_else->set_second_child(std::move(first_body.node));
 

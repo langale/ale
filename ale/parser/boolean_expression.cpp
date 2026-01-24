@@ -85,15 +85,14 @@ typedef ast::comparison_less_than_node comparison_less_than;
 
 /* -------------------------------------------------------------------------- */
 
-result parse_boolean_expression_4_1(lexer::token_vector& tokens, std::size_t i)
-	noexcept
+[[nodiscard]] result parse_boolean_expression_4_1(
+	lexer::token_vector& tokens, const std::size_t i
+) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
-
-	std::optional<result> res;
 
 	const auto check_operator = [&]<typename T>(const lexer::token_type& tt
 								) -> std::optional<result>
@@ -118,7 +117,7 @@ result parse_boolean_expression_4_1(lexer::token_vector& tokens, std::size_t i)
 		return {};
 	};
 
-	res = check_operator.template operator(
+	std::optional<result> res = check_operator.template operator(
 	)<comparison_equal>(lexer::token_type::op_equal);
 	if (res.has_value()) {
 		return std::move(*res);
@@ -157,7 +156,7 @@ result parse_boolean_expression_4_1(lexer::token_vector& tokens, std::size_t i)
 	return parse_arithmetic_expression(tokens, i);
 }
 
-result
+[[nodiscard]] result
 parse_boolean_expression_4(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	const std::size_t start_i = i;
@@ -256,7 +255,7 @@ parse_boolean_expression_4(lexer::token_vector& tokens, std::size_t i) noexcept
 	};
 }
 
-result
+[[nodiscard]] result
 parse_boolean_expression_3(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	const std::size_t start_i = i;
@@ -339,8 +338,9 @@ parse_boolean_expression_3(lexer::token_vector& tokens, std::size_t i) noexcept
 	};
 }
 
-result parse_boolean_expression_2_1(lexer::token_vector& tokens, std::size_t i)
-	noexcept
+[[nodiscard]] result parse_boolean_expression_2_1(
+	lexer::token_vector& tokens, std::size_t i
+) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -369,7 +369,7 @@ result parse_boolean_expression_2_1(lexer::token_vector& tokens, std::size_t i)
 	return parse_boolean_expression_3(tokens, i);
 }
 
-result
+[[nodiscard]] result
 parse_boolean_expression_2(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	const std::size_t start_i = i;
@@ -452,8 +452,9 @@ parse_boolean_expression_2(lexer::token_vector& tokens, std::size_t i) noexcept
 	};
 }
 
-result parse_boolean_expression_1_1(lexer::token_vector& tokens, std::size_t i)
-	noexcept
+[[nodiscard]] result parse_boolean_expression_1_1(
+	lexer::token_vector& tokens, const std::size_t i
+) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -482,7 +483,7 @@ result parse_boolean_expression_1_1(lexer::token_vector& tokens, std::size_t i)
 	return parse_boolean_expression_2(tokens, i);
 }
 
-result
+[[nodiscard]] result
 parse_boolean_expression_1(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	const std::size_t start_i = i;
@@ -564,8 +565,9 @@ parse_boolean_expression_1(lexer::token_vector& tokens, std::size_t i) noexcept
 	};
 }
 
-result
-parse_boolean_expression(lexer::token_vector& tokens, std::size_t i) noexcept
+result parse_boolean_expression(
+	lexer::token_vector& tokens, const std::size_t i
+) noexcept
 {
 	return parse_boolean_expression_1(tokens, i);
 }

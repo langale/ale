@@ -52,8 +52,8 @@ VARIABLE_LIST : VARIABLE_TERM (',' VARIABLE_TERM)*
 VARIABLE_TERM : SUBSCRIPTED_VARIABLE (',' '...' ',' SUBSCRIPTED_VARIABLE)?
 @endverbatim
  * where
- * - 'bool1' is a @ref ale::parser::parse_boolean_expression,
- * - SUBSCRIPTED_VARIABLE is a @ref ale::parser::parse_subscripted_variable.
+ * - 'bool1' is an @ref ale::parser::parse_boolean_expression,
+ * - SUBSCRIPTED_VARIABLE is an @ref ale::parser::parse_subscripted_variable.
  *
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.
@@ -62,7 +62,7 @@ VARIABLE_TERM : SUBSCRIPTED_VARIABLE (',' '...' ',' SUBSCRIPTED_VARIABLE)?
  * or a declaration.
  */
 [[nodiscard]] result parse_assignation_declaration(
-	lexer::token_vector& tokens, std::size_t i
+	lexer::token_vector& tokens, const std::size_t i
 ) noexcept;
 
 } // namespace parser

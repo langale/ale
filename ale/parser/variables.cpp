@@ -167,8 +167,7 @@ result parse_variable(lexer::token_vector& tokens, std::size_t i) noexcept
 	assert(tokens[toktype{i}] == lexer::token_type::identifier);
 #endif
 
-	std::unique_ptr<variable> var;
-	var = ast::make_variable_node(tokens[token{i}]);
+	auto var = ast::make_variable_node(tokens[token{i}]);
 
 	return {
 		.node = std::move(var),
@@ -179,7 +178,7 @@ result parse_variable(lexer::token_vector& tokens, std::size_t i) noexcept
 	};
 }
 
-result parse_subscripted_variable__or__variable(
+result parse_subscripted_variable_or_variable(
 	lexer::token_vector& tokens, std::size_t i
 ) noexcept
 {

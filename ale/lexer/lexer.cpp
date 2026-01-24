@@ -166,8 +166,7 @@ bool tokenize(token_vector& tokens) noexcept
 
 		std::smatch m;
 
-		const std::string::difference_type ii =
-			static_cast<std::string::difference_type>(i);
+		const auto ii = static_cast<std::string::difference_type>(i);
 
 		// ==, !=, <=, <, >=, >
 

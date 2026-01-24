@@ -84,8 +84,9 @@ typedef ast::variable_node variable;
 		return result::make_match_error(start_i);                              \
 	}
 
-result parse_variable_sequence__or__subscripted_variable__or__variable(
-	lexer::token_vector& tokens, std::size_t i
+[[nodiscard]] result
+parse_variable_sequence_or_subscripted_variable_or_variable(
+	lexer::token_vector& tokens, const std::size_t i
 ) noexcept
 {
 	const std::size_t start_i = i;
@@ -135,7 +136,8 @@ result parse_variable_sequence__or__subscripted_variable__or__variable(
 	return parse_variable(tokens, i);
 }
 
-result parse_assignation(lexer::token_vector& tokens, std::size_t i) noexcept
+[[nodiscard]] result
+parse_assignation(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -148,9 +150,7 @@ result parse_assignation(lexer::token_vector& tokens, std::size_t i) noexcept
 	}
 
 	result var =
-		parse_variable_sequence__or__subscripted_variable__or__variable(
-			tokens, i
-		);
+		parse_variable_sequence_or_subscripted_variable_or_variable(tokens, i);
 	if (var.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -170,11 +170,10 @@ result parse_assignation(lexer::token_vector& tokens, std::size_t i) noexcept
 	}
 
 	// construct the node now
-	std::unique_ptr<assignation> assign = std::make_unique<assignation>();
+	auto assign = std::make_unique<assignation>();
 
 	if (tokens[toktype{i}] == lexer::token_type::delimiter_comma) {
-		std::unique_ptr<comma_separated_group> group =
-			std::make_unique<comma_separated_group>();
+		auto group = std::make_unique<comma_separated_group>();
 		group->push_node(std::move(var.node), true);
 
 		while (i < tokens.size<token>() and
@@ -192,10 +191,9 @@ result parse_assignation(lexer::token_vector& tokens, std::size_t i) noexcept
 				return result::make_match_error(start_i);
 			}
 
-			var =
-				parse_variable_sequence__or__subscripted_variable__or__variable(
-					tokens, i
-				);
+			var = parse_variable_sequence_or_subscripted_variable_or_variable(
+				tokens, i
+			);
 			if (var.error) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Something went wrong.\n";
@@ -203,8 +201,8 @@ result parse_assignation(lexer::token_vector& tokens, std::size_t i) noexcept
 			}
 			if (not var.match) {
 				error() << ERROR_LOCATION << '\n';
-				error(
-				) << "    A subscripted variable or a variable was expected.\n";
+				error() << "    A subscripted variable or a variable was "
+						   "expected.\n";
 				return result::make_match_error(start_i);
 			}
 
@@ -300,9 +298,7 @@ result parse_declaration(lexer::token_vector& tokens, std::size_t i) noexcept
 	}
 
 	result varseq_or_var =
-		parse_variable_sequence__or__subscripted_variable__or__variable(
-			tokens, i
-		);
+		parse_variable_sequence_or_subscripted_variable_or_variable(tokens, i);
 	if (varseq_or_var.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -318,12 +314,11 @@ result parse_declaration(lexer::token_vector& tokens, std::size_t i) noexcept
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program after identifier.");
 
 	// construct the node now
-	std::unique_ptr<declaration> decl = std::make_unique<declaration>();
+	auto decl = std::make_unique<declaration>();
 	decl->set_is_constant(is_constant);
 
 	if (tokens[toktype{i}] == lexer::token_type::delimiter_comma) {
-		std::unique_ptr<comma_separated_group> group =
-			std::make_unique<comma_separated_group>();
+		auto group = std::make_unique<comma_separated_group>();
 		group->push_node(std::move(varseq_or_var.node), true);
 
 		while (tokens[toktype{i}] == lexer::token_type::delimiter_comma) {
@@ -341,7 +336,7 @@ result parse_declaration(lexer::token_vector& tokens, std::size_t i) noexcept
 			}
 
 			varseq_or_var =
-				parse_variable_sequence__or__subscripted_variable__or__variable(
+				parse_variable_sequence_or_subscripted_variable_or_variable(
 					tokens, i
 				);
 			if (varseq_or_var.error) {

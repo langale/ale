@@ -145,8 +145,7 @@ result parse_variable_sequence(
 	}
 	i = second_variable.next;
 
-	std::unique_ptr<variable_sequence> var_seq =
-		std::make_unique<variable_sequence>();
+	auto var_seq = std::make_unique<variable_sequence>();
 	var_seq->set_left_child(std::move(first_variable.node));
 	var_seq->set_right_child(std::move(second_variable.node));
 	if (not var_seq->check_range_is_Ok()) {

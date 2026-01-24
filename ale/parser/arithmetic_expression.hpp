@@ -63,8 +63,8 @@ expr4 : ( '-' | '+' | 'not' )? expr4 |
 NUM : (integer or decimal number)
 @endverbatim
  * where
- * - 'bool1' is a @ref ale::parser::parse_boolean_expression,
- * - SUBSCRIPTED_VARIABLE is a @ref ale::parser::parse_subscripted_variable.
+ * - 'bool1' is an @ref ale::parser::parse_boolean_expression,
+ * - SUBSCRIPTED_VARIABLE is an @ref ale::parser::parse_subscripted_variable.
  *
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.
@@ -73,7 +73,7 @@ NUM : (integer or decimal number)
  * an arithmetic expression.
  */
 [[nodiscard]] result parse_arithmetic_expression(
-	lexer::token_vector& tokens, std::size_t i
+	lexer::token_vector& tokens, const std::size_t i
 ) noexcept;
 
 } // namespace parser

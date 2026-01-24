@@ -64,7 +64,8 @@ typedef ast::subscope_modifier_node subscope_modifier;
 
 /* -------------------------------------------------------------------------- */
 
-result parse_elements(lexer::token_vector& tokens, std::size_t i) noexcept
+[[nodiscard]] result
+parse_elements(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -215,9 +216,7 @@ result parse_program(lexer::token_vector& tokens, std::size_t i) noexcept
 		return result::make_null(start_i);
 	}
 
-	std::unique_ptr<subscope_modifier> n =
-		std::make_unique<subscope_modifier>();
-
+	auto n = std::make_unique<subscope_modifier>();
 	bool matched = false;
 	do {
 		result res = parse_elements(tokens, i);
@@ -263,7 +262,7 @@ parse_program(lexer::token_vector& tokens) noexcept
 {
 	std::vector<std::unique_ptr<ast::node>> instructions;
 
-	result res = parse_program(tokens, 0);
+	const result res = parse_program(tokens, 0);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    The program could not be parsed.\n";
@@ -274,7 +273,7 @@ parse_program(lexer::token_vector& tokens) noexcept
 		// Even though there is a match for an Ale program, a null node can
 		// still be returned. For example, when parsing an empty file.
 
-		ast::subscope_modifier_node * const n =
+		auto * const n =
 			dynamic_cast<ast::subscope_modifier_node *>(res.node.get());
 
 		std::vector<std::unique_ptr<ast::node>>&& children =

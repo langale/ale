@@ -77,7 +77,7 @@ parse_variable(lexer::token_vector& tokens, std::size_t i) noexcept;
 * variable or a variable.
 * @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
 */
-[[nodiscard]] result parse_subscripted_variable__or__variable(
+[[nodiscard]] result parse_subscripted_variable_or_variable(
 	lexer::token_vector& tokens, std::size_t i
 ) noexcept;
 

@@ -142,7 +142,7 @@ parse_while_loop_statement(lexer::token_vector& tokens, std::size_t i) noexcept
 		return result::make_match_error(start_i);
 	}
 
-	std::unique_ptr<while_loop> n = std::make_unique<while_loop>();
+	auto n = std::make_unique<while_loop>();
 	n->set_left_child(std::move(condition.node));
 	n->set_right_child(std::move(first_body.node));
 	return {
