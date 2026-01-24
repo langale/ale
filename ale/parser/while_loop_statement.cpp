@@ -53,16 +53,15 @@ typedef ast::while_loop_node while_loop;
 
 /* -------------------------------------------------------------------------- */
 
-#define UNEXPECTED_END_OF_INPUT(msg)				\
-	if (i == tokens.size<token>()) {				\
-		error() << ERROR_LOCATION << '\n';			\
-		error() << "    " << msg << '\n';			\
-		return result::make_match_error(start_i);	\
+#define UNEXPECTED_END_OF_INPUT(msg)                                           \
+	if (i == tokens.size<token>()) {                                           \
+		error() << ERROR_LOCATION << '\n';                                     \
+		error() << "    " << msg << '\n';                                      \
+		return result::make_match_error(start_i);                              \
 	}
 
-result parse_while_loop_statement
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result
+parse_while_loop_statement(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -93,12 +92,14 @@ noexcept
 	}
 	if (condition.node == nullptr) {
 		error() << ERROR_LOCATION << '\n';
-		error() << "    A Boolean expression was matched but the node is not valid.\n";
+		error() << "    A Boolean expression was matched but the node is not "
+				   "valid.\n";
 		return result::make_match_error(start_i);
 	}
 
 	i = condition.next;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program when trying to match a ')' after 'while (...'.");
+	UNEXPECTED_END_OF_INPUT("Unexpected end of program when trying to match a "
+							"')' after 'while (...'.");
 
 	if (tokens[toktype{i}] != lexer::token_type::parenthesis_right) {
 		error() << ERROR_LOCATION << '\n';
@@ -129,12 +130,15 @@ noexcept
 	}
 
 	i = first_body.next;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program when trying to match a '}' after while (...) {...'.");
+	UNEXPECTED_END_OF_INPUT("Unexpected end of program when trying to match a "
+							"'}' after while (...) {...'.");
 
 	if (tokens[toktype{i}] != lexer::token_type::curly_bracket_right) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Unmatched left curly bracket '{'.\n";
-		error() << "    Found '" << lexer::token_type_to_string(tokens[toktype{i}]) << "' instead.\n";
+		error() << "    Found '"
+				<< lexer::token_type_to_string(tokens[toktype{i}])
+				<< "' instead.\n";
 		return result::make_match_error(start_i);
 	}
 
@@ -150,5 +154,5 @@ noexcept
 	};
 }
 
-} // -- namespace parser
-} // -- namespace ale
+} // namespace parser
+} // namespace ale

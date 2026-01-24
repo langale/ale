@@ -42,14 +42,13 @@ namespace ast {
 
 /* OTHERS */
 
-void zero_ary_node::print_tree
-(stream& os, const std::string& tab)
-const noexcept
+void zero_ary_node::print_tree(stream& os, const std::string& tab)
+	const noexcept
 {
 	os << tab << '\'';
 	print_tree_id(os);
 	os << '\'' << '\n';
 }
 
-} // -- AST
-} // -- namespace
+} // namespace ast
+} // namespace ale

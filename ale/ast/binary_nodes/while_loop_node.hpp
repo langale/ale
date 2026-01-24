@@ -44,26 +44,28 @@ namespace ast {
  */
 class while_loop_node : public binary_node {
 public:
+
 	/// Constructor.
-	while_loop_node() noexcept : binary_node() { }
+	while_loop_node() noexcept
+		: binary_node()
+	{ }
 	/// Default destructor.
 	virtual ~while_loop_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::while_loop;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "while loop";
 	}
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

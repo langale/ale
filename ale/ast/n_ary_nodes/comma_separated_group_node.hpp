@@ -48,31 +48,34 @@ namespace ast {
  */
 class comma_separated_group_node : public n_ary_node {
 public:
+
 	/// Constructor.
-	comma_separated_group_node() noexcept : n_ary_node() { }
+	comma_separated_group_node() noexcept
+		: n_ary_node()
+	{ }
 	/// Default destructor.
 	virtual ~comma_separated_group_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::comma_separated_group;
 	}
 
-	[[nodiscard]]
-	std::vector<std::unique_ptr<node>>&& retrieve_children() noexcept {
+	[[nodiscard]] std::vector<std::unique_ptr<node>>&&
+	retrieve_children() noexcept
+	{
 		return std::move(m_children);
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "Comma separated group";
 	}
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

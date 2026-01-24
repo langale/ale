@@ -46,9 +46,7 @@ typedef lexer::_line_num linenum;
 
 /* -------------------------------------------------------------------------- */
 
-inline void skip_blank_spaces
-(const std::string& s, std::size_t& i)
-noexcept
+inline void skip_blank_spaces(const std::string& s, std::size_t& i) noexcept
 {
 	while (i < s.length() and (s[i] == ' ' or s[i] == '\t' or s[i] == '\\')) {
 		i += s[i] == '\\';
@@ -56,63 +54,50 @@ noexcept
 	}
 }
 
-[[nodiscard]]
-inline bool match
-(
+[[nodiscard]] inline bool match(
 	const std::string::const_iterator begin,
 	const std::string::const_iterator end,
 	const std::regex& start,
 	const std::regex& full_exp,
 	std::smatch& match
-)
-noexcept
+) noexcept
 {
-	return
-		std::regex_search(begin, begin + 1, start) ?
-			std::regex_search(begin, end, match, full_exp) :
-			false;
+	return std::regex_search(begin, begin + 1, start)
+			   ? std::regex_search(begin, end, match, full_exp)
+			   : false;
 }
 
-[[nodiscard]]
-inline bool match_simple
-(
+[[nodiscard]] inline bool match_simple(
 	const std::string::const_iterator begin,
 	const char start,
 	const std::size_t size,
 	const std::regex& full_exp
-)
-noexcept
+) noexcept
 {
 	const auto dsize = static_cast<std::string::difference_type>(size);
-	return
-		*begin == start ?
-			std::regex_search(begin, begin + dsize, full_exp) :
-			false;
+	return *begin == start ? std::regex_search(begin, begin + dsize, full_exp)
+						   : false;
 }
 
-[[nodiscard]]
-inline bool match_simple
-(
+[[nodiscard]] inline bool match_simple(
 	const std::string::const_iterator begin,
 	const char start,
 	const std::size_t size,
 	const std::regex& full_exp,
 	const std::regex& forbidden_next_char
-)
-noexcept
+) noexcept
 {
 	const auto dsize = static_cast<std::string::difference_type>(size);
 	if (*begin != start) {
 		return false;
 	}
-	return
-		std::regex_search(begin, begin + dsize, full_exp) and
-		not std::regex_search(begin + dsize, begin + dsize + 1, forbidden_next_char);
+	return std::regex_search(begin, begin + dsize, full_exp) and
+		   not std::regex_search(
+			   begin + dsize, begin + dsize + 1, forbidden_next_char
+		   );
 }
 
-bool tokenize
-(token_vector& tokens)
-noexcept
+bool tokenize(token_vector& tokens) noexcept
 {
 	const std::string& stream = tokens.get_all_chars();
 
@@ -175,7 +160,9 @@ noexcept
 	std::size_t i = 0;
 	while (i < stream.length()) {
 		skip_blank_spaces(stream, i);
-		if (i == stream.length()) { break; }
+		if (i == stream.length()) {
+			break;
+		}
 
 		std::smatch m;
 
@@ -295,12 +282,16 @@ noexcept
 			tokens.add_token({}, token_type::parenthesis_right);
 			i += 1;
 		}
-		else if (match_simple(stream.begin() + ii, '{', 1, curly_bracket_left)) {
+		else if (match_simple(
+					 stream.begin() + ii, '{', 1, curly_bracket_left
+				 )) {
 			output() << "Matched curly bracket {.\n";
 			tokens.add_token({}, token_type::curly_bracket_left);
 			i += 1;
 		}
-		else if (match_simple(stream.begin() + ii, '}', 1, curly_bracket_right)) {
+		else if (match_simple(
+					 stream.begin() + ii, '}', 1, curly_bracket_right
+				 )) {
 			output() << "Matched curly bracket }.\n";
 			tokens.add_token({}, token_type::curly_bracket_right);
 			i += 1;
@@ -393,21 +384,39 @@ noexcept
 
 		// identifier, number
 
-		else if (match(stream.begin() + ii, stream.end(), s_lit_number, lit_number, m)) {
+		else if (match(
+					 stream.begin() + ii,
+					 stream.end(),
+					 s_lit_number,
+					 lit_number,
+					 m
+				 )) {
 			output() << "Matched literal number '";
 			std::string str = m.str();
 			output() << str << "'.\n";
 			i += str.length();
 			tokens.add_token(std::move(str), token_type::literal_number);
 		}
-		else if (match(stream.begin() + ii, stream.end(), s_lit_string, lit_string, m)) {
+		else if (match(
+					 stream.begin() + ii,
+					 stream.end(),
+					 s_lit_string,
+					 lit_string,
+					 m
+				 )) {
 			output() << "Matched literal string '";
 			std::string str = m.str();
 			output() << str << "'.\n";
 			i += str.length();
 			tokens.add_token(std::move(str), token_type::literal_string);
 		}
-		else if (match(stream.begin() + ii, stream.end(), s_identifier, identifier, m)) {
+		else if (match(
+					 stream.begin() + ii,
+					 stream.end(),
+					 s_identifier,
+					 identifier,
+					 m
+				 )) {
 			std::string str = m.str();
 			i += str.length();
 			if (str.length() == 1 and str == "_") {
@@ -417,8 +426,11 @@ noexcept
 			else {
 				output() << "Matched identifier '" << str << "'.\n";
 				if (str.back() == '_') {
-					output() << "    Add identifier '" << str.substr(0, str.length() - 1) << "'.\n";
-					tokens.add_token(str.substr(0, str.length() - 1), token_type::identifier);
+					output() << "    Add identifier '"
+							 << str.substr(0, str.length() - 1) << "'.\n";
+					tokens.add_token(
+						str.substr(0, str.length() - 1), token_type::identifier
+					);
 					output() << "    Add an underscore '_' token.\n";
 					tokens.add_token({}, token_type::underscore);
 				}
@@ -433,7 +445,8 @@ noexcept
 			error() << "    No regular expression matched\n";
 			error() << "    At character (" << i << "): " << stream[i] << '\n';
 			error() << "    At line: " << tokens[linenum{i}] << '\n';
-			error() << "    The next 20 characters: " << stream.substr(i, i + 20) << '\n';
+			error() << "    The next 20 characters: "
+					<< stream.substr(i, i + 20) << '\n';
 			return false;
 		}
 
@@ -443,5 +456,5 @@ noexcept
 	return true;
 }
 
-} // -- namespace lexer
-} // -- namespace ale
+} // namespace lexer
+} // namespace ale

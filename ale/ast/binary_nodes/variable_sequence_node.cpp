@@ -46,15 +46,18 @@
 namespace ale {
 namespace ast {
 
-bool variable_sequence_node::check_range_is_Ok() const noexcept {
+bool variable_sequence_node::check_range_is_Ok() const noexcept
+{
 	if (m_left->get_node_type() != ast::node_type::subscripted_variable) {
 		error() << ERROR_LOCATION << '\n';
-		error() << "    Left child of variable sequence node is not a subscripted variable.\n";
+		error() << "    Left child of variable sequence node is not a "
+				   "subscripted variable.\n";
 		return false;
 	}
 	if (m_right->get_node_type() != ast::node_type::subscripted_variable) {
 		error() << ERROR_LOCATION << '\n';
-		error() << "    Right child of variable sequence node is not a subscripted variable.\n";
+		error() << "    Right child of variable sequence node is not a "
+				   "subscripted variable.\n";
 		return false;
 	}
 
@@ -67,23 +70,27 @@ bool variable_sequence_node::check_range_is_Ok() const noexcept {
 	if (left->get_variable_name() != right->get_variable_name()) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Variable names do not coincide.\n";
-		error() << "    Left variable: '" << left->get_variable_name() << "'.\n";
-		error() << "    Right variable: '" << right->get_variable_name() << "'.\n";
+		error() << "    Left variable: '" << left->get_variable_name()
+				<< "'.\n";
+		error() << "    Right variable: '" << right->get_variable_name()
+				<< "'.\n";
 		return false;
 	}
 
 	return true;
 }
 
-std::string variable_sequence_node::make_variable_name
-(const std::vector<int64_t>& indices)
-const noexcept
+std::string
+variable_sequence_node::make_variable_name(const std::vector<int64_t>& indices
+) const noexcept
 {
 #if defined DEBUG
 	assert(m_left->get_node_type() == ast::node_type::subscripted_variable);
 #endif
 
-	std::string var_name = dynamic_cast<subscripted_variable_node *>(m_left.get())->get_variable_name();
+	std::string var_name =
+		dynamic_cast<subscripted_variable_node *>(m_left.get())
+			->get_variable_name();
 	for (int64_t v : indices) {
 		var_name += "_" + std::to_string(v);
 	}
@@ -92,12 +99,9 @@ const noexcept
 
 // -------------------------------------------------------------------------- //
 
-variable_sequence_node_iterator::variable_sequence_node_iterator
-(
-	std::vector<int64_t>&& first_indices,
-	std::vector<int64_t>&& last_indices
-)
-noexcept
+variable_sequence_node_iterator::variable_sequence_node_iterator(
+	std::vector<int64_t>&& first_indices, std::vector<int64_t>&& last_indices
+) noexcept
 {
 	m_first_indices = std::move(first_indices);
 	m_current_indices = m_first_indices;
@@ -106,7 +110,8 @@ noexcept
 	m_reached_end = false;
 }
 
-std::size_t variable_sequence_node_iterator::size() const noexcept {
+std::size_t variable_sequence_node_iterator::size() const noexcept
+{
 	std::size_t s = 1;
 	for (std::size_t i = 0; i < m_first_indices.size(); ++i) {
 		const int64_t diff = m_last_indices[i] - m_first_indices[i];
@@ -118,14 +123,16 @@ std::size_t variable_sequence_node_iterator::size() const noexcept {
 	return s;
 }
 
-void variable_sequence_node_iterator::next_indices() noexcept {
+void variable_sequence_node_iterator::next_indices() noexcept
+{
 	std::size_t i = 0;
 	if (m_current_indices[i] < m_last_indices[i]) {
 		++m_current_indices[i];
 		return;
 	}
 
-	while (i < m_current_indices.size() and m_current_indices[i] == m_last_indices[i]) {
+	while (i < m_current_indices.size() and
+		   m_current_indices[i] == m_last_indices[i]) {
 		m_current_indices[i] = m_first_indices[i];
 		++i;
 	}
@@ -138,5 +145,5 @@ void variable_sequence_node_iterator::next_indices() noexcept {
 	++m_current_indices[i];
 }
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

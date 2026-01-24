@@ -44,58 +44,59 @@ namespace ast {
  */
 class subscripted_variable_node : public n_ary_node {
 public:
+
 	/// Constructor.
-	subscripted_variable_node() noexcept : n_ary_node() {}
+	subscripted_variable_node() noexcept
+		: n_ary_node()
+	{ }
 	/// Default destructor.
 	virtual ~subscripted_variable_node() noexcept = default;
 
 	/* SETTERS */
 
 	/// Sets the name of the variable of this subscripted variable.
-	void set_variable_name
-	(std::string&& s)
-	noexcept
+	void set_variable_name(std::string&& s) noexcept
 	{
 		m_variable_name = std::move(s);
 	}
 	/// Sets the name of the variable of this subscripted variable.
-	void set_variable_name
-	(const std::string& s)
-	noexcept
+	void set_variable_name(const std::string& s) noexcept
 	{
 		m_variable_name = s;
 	}
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::subscripted_variable;
 	}
 
 	/// Returns a constant reference to the name of the variable of this
 	/// subscripted variable.
-	[[nodiscard]] const std::string& get_variable_name() const noexcept {
+	[[nodiscard]] const std::string& get_variable_name() const noexcept
+	{
 		return m_variable_name;
 	}
 	/// Returns a non-constant reference to the name of the variable of this
 	/// subscripted variable.
-	[[nodiscard]] std::string& get_variable_name() noexcept {
+	[[nodiscard]] std::string& get_variable_name() noexcept
+	{
 		return m_variable_name;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "Subscripted variable (" << get_variable_name() << ')';
 	}
 
 private:
+
 	/// The name of the variable of this subscripted variable.
 	std::string m_variable_name;
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

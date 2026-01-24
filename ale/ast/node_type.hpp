@@ -122,60 +122,70 @@ enum class node_type {
 };
 
 /// Converts a node type to a string.
-[[nodiscard]] inline std::string_view node_type_to_string(node_type t) noexcept {
+[[nodiscard]] inline std::string_view node_type_to_string(node_type t) noexcept
+{
 	switch (t) {
 	/* n-ary nodes */
-	case node_type::arithmetic_addition: return "arithmetic addition";
+	case node_type::arithmetic_addition:	return "arithmetic addition";
 	case node_type::arithmetic_subtraction: return "arithmetic subtraction";
-	case node_type::arithmetic_multiplication: return "arithmetic multiplication";
+	case node_type::arithmetic_multiplication:
+		return "arithmetic multiplication";
 	case node_type::arithmetic_division: return "arithmetic division";
-	case node_type::arithmetic_exponentiation: return "arithmetic exponentiation";
-	case node_type::arithmetic_modulus: return "arithmetic modulus";
+	case node_type::arithmetic_exponentiation:
+		return "arithmetic exponentiation";
+	case node_type::arithmetic_modulus:	   return "arithmetic modulus";
 
-	case node_type::comparison_equal: return "comparison equal (==)";
-	case node_type::comparison_not_equal: return "comparison not-equal (!=)";
+	case node_type::comparison_equal:	   return "comparison equal (==)";
+	case node_type::comparison_not_equal:  return "comparison not-equal (!=)";
 	case node_type::comparison_less_equal: return "comparison less equal (<=)";
-	case node_type::comparison_less_than: return "comparison less than (<)";
-	case node_type::comparison_greater_equal: return "comparison greater equal (>=)";
-	case node_type::comparison_greater_than: return "comparison greater than (>)";
+	case node_type::comparison_less_than:  return "comparison less than (<)";
+	case node_type::comparison_greater_equal:
+		return "comparison greater equal (>=)";
+	case node_type::comparison_greater_than:
+		return "comparison greater than (>)";
 
-	case node_type::logical_and: return "and (logical)";
-	case node_type::logical_or: return "or (logical)";
+	case node_type::logical_and:		   return "and (logical)";
+	case node_type::logical_or:			   return "or (logical)";
 
 	case node_type::comma_separated_group: return "comma separated group";
-	case node_type::subscope_modifier: return "subscope modifier";
-	case node_type::subscripted_variable: return "subscripted variable";
+	case node_type::subscope_modifier:	   return "subscope modifier";
+	case node_type::subscripted_variable:
+		return "subscripted variable";
 
-	/* ternary nodes */
+		/* ternary nodes */
 
-	case node_type::if_else_statement: return "if statement";
+	case node_type::if_else_statement:
+		return "if statement";
 
-	/* binary nodes */
+		/* binary nodes */
 
-	case node_type::assignation: return "variable assignation (=)";
-	case node_type::declaration: return "variable declaration (=)";
+	case node_type::assignation:	   return "variable assignation (=)";
+	case node_type::declaration:	   return "variable declaration (=)";
 	case node_type::variable_sequence: return "variable sequence (...)";
-	case node_type::while_loop: return "while loop";
+	case node_type::while_loop:
+		return "while loop";
 
-	/* unary nodes */
+		/* unary nodes */
 
 	case node_type::negation: return "negation (unary, Boolean)";
 	case node_type::negative: return "negation (unary, arithmetic)";
-	case node_type::positive: return "positive (unary, arithmetic)";
+	case node_type::positive:
+		return "positive (unary, arithmetic)";
 
-	/* zero-ary nodes */
+		/* zero-ary nodes */
 
-	case node_type::literal_true: return "true (logical)";
+	case node_type::literal_true:  return "true (logical)";
 	case node_type::literal_false: return "false (logical)";
-	case node_type::variable: return "var";
-	case node_type::literal: return "lit";
+	case node_type::variable:	   return "var";
+	case node_type::literal:
+		return "lit";
 
-	/* invalid values */
+		/* invalid values */
 
 	case node_type::None: return "None";
 	}
 	return "?";
 }
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

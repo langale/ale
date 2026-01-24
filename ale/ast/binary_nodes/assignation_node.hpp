@@ -46,26 +46,28 @@ namespace ast {
  */
 class assignation_node : public binary_node {
 public:
+
 	/// Constructor.
-	assignation_node() noexcept : binary_node() { }
+	assignation_node() noexcept
+		: binary_node()
+	{ }
 	/// Default destructor.
 	virtual ~assignation_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::assignation;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "Assignation (=)";
 	}
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

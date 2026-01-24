@@ -52,9 +52,7 @@ namespace detail {
  * @param a std::any value.
  * @returns A reference to an output stream @e os.
  */
-inline ale::stream& operator<<
-(ale::stream& os, const std::any& a)
-noexcept
+inline ale::stream& operator<< (ale::stream& os, const std::any& a) noexcept
 {
 	const std::string name = demangle_name_type(a.type().name());
 	if (is_type<bool>(name)) {
@@ -79,5 +77,5 @@ noexcept
 	return os;
 }
 
-} // -- namespace detail
-} // -- namespace ale
+} // namespace detail
+} // namespace ale

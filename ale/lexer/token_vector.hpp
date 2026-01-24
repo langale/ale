@@ -51,9 +51,14 @@ namespace lexer {
  */
 struct indexer {
 	/// Constructor.
-	indexer(const std::size_t v) noexcept : m_index(v) { }
+	indexer(const std::size_t v) noexcept
+		: m_index(v)
+	{ }
 	/// Dereference operator.
-	[[nodiscard]] std::size_t operator*() const noexcept { return m_index; }
+	[[nodiscard]] std::size_t operator* () const noexcept
+	{
+		return m_index;
+	}
 	/// Index.
 	std::size_t m_index;
 };
@@ -84,16 +89,12 @@ public:
 	 * @brief Sets all characters to this object.
 	 * @param s The string of all the contents of the program, except comments.
 	 */
-	void set_all_chars
-	(std::string&& s)
-	noexcept
+	void set_all_chars(std::string&& s) noexcept
 	{
 		m_all_chars = std::move(s);
 	}
 	/// Sets all the line numbers to this object.
-	void set_all_line_numbers
-	(std::vector<std::size_t>&& ls)
-	noexcept
+	void set_all_line_numbers(std::vector<std::size_t>&& ls) noexcept
 	{
 		m_line_numbers = std::move(ls);
 	}
@@ -101,9 +102,7 @@ public:
 	/* MODIFIERS */
 
 	/// Adds a token and its type.
-	void add_token
-	(std::string&& s, const token_type& tt)
-	noexcept
+	void add_token(std::string&& s, const token_type& tt) noexcept
 	{
 		m_tokens.push_back(std::move(s));
 		m_token_types.push_back(tt);
@@ -117,9 +116,7 @@ public:
 	 * @param i Index to an array of data.
 	 */
 	template <is_indexer I>
-	[[nodiscard]] const auto& operator[]
-	(const I& i)
-	const noexcept
+	[[nodiscard]] const auto& operator[] (const I& i) const noexcept
 	{
 		if constexpr (std::is_same_v<I, _token>) {
 #if defined DEBUG
@@ -147,9 +144,7 @@ public:
 	 * @param i Index to an array of data.
 	 */
 	template <is_indexer I>
-	[[nodiscard]] auto& operator[]
-	(const I& i)
-	noexcept
+	[[nodiscard]] auto& operator[] (const I& i) noexcept
 	{
 		if constexpr (std::is_same_v<I, _token>) {
 #if defined DEBUG
@@ -172,13 +167,15 @@ public:
 	}
 
 	/// The number of tokens in this object.
-	[[nodiscard]] std::size_t get_num_tokens() const noexcept {
+	[[nodiscard]] std::size_t get_num_tokens() const noexcept
+	{
 		return m_tokens.size();
 	}
 
 	/// Returns the size of the elements referenced by @e I.
 	template <is_indexer I>
-	[[nodiscard]] std::size_t size() const noexcept {
+	[[nodiscard]] std::size_t size() const noexcept
+	{
 		if constexpr (std::is_same_v<I, _token>) {
 			return m_tokens.size();
 		}
@@ -191,11 +188,13 @@ public:
 	}
 
 	/// All the characters in the file.
-	[[nodiscard]] const std::string& get_all_chars() const noexcept {
+	[[nodiscard]] const std::string& get_all_chars() const noexcept
+	{
 		return m_all_chars;
 	}
 
 private:
+
 	/// All the characters in the file.
 	std::string m_all_chars;
 	/// The line number of each character in @ref m_all_chars.
@@ -207,5 +206,5 @@ private:
 	std::vector<token_type> m_token_types;
 };
 
-} // -- namespace lexer
-} // -- namespace ale
+} // namespace lexer
+} // namespace ale

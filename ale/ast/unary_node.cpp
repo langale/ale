@@ -40,7 +40,8 @@
 namespace ale {
 namespace ast {
 
-void unary_node::clear() noexcept {
+void unary_node::clear() noexcept
+{
 	if (m_child != nullptr) {
 		m_child->clear();
 	}
@@ -48,9 +49,7 @@ void unary_node::clear() noexcept {
 
 /* OTHERS */
 
-void unary_node::print_tree
-(stream& os, const std::string& tab)
-const noexcept
+void unary_node::print_tree(stream& os, const std::string& tab) const noexcept
 {
 	os << tab << '\'';
 	print_tree_id(os);
@@ -61,5 +60,5 @@ const noexcept
 	}
 }
 
-} // -- AST
-} // -- namespace
+} // namespace ast
+} // namespace ale

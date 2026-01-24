@@ -43,7 +43,8 @@ namespace ast {
 
 /* MODIFIERS */
 
-void ternary_node::clear() noexcept {
+void ternary_node::clear() noexcept
+{
 	if (m_first != nullptr) {
 		m_first->clear();
 	}
@@ -55,37 +56,27 @@ void ternary_node::clear() noexcept {
 	}
 }
 
-void ternary_node::set_first_child
-(std::unique_ptr<node> v)
-noexcept
+void ternary_node::set_first_child(std::unique_ptr<node> v) noexcept
 {
 	m_first = std::move(v);
 }
-void ternary_node::set_second_child
-(std::unique_ptr<node> v)
-noexcept
+void ternary_node::set_second_child(std::unique_ptr<node> v) noexcept
 {
 	m_second = std::move(v);
 }
-void ternary_node::set_third_child
-(std::unique_ptr<node> v)
-noexcept
+void ternary_node::set_third_child(std::unique_ptr<node> v) noexcept
 {
 	m_third = std::move(v);
 }
 
 /* OTHERS */
 
-void ternary_node::print_tree
-(stream& os, const std::string& tab)
-const noexcept
+void ternary_node::print_tree(stream& os, const std::string& tab) const noexcept
 {
 	os << tab << "'ternary node\\n";
 	print_tree_id(os);
-	os << " "
-	   << (m_first != nullptr ? "x" : "-")
-	   << (m_second != nullptr ? "y" : "-")
-	   << (m_third != nullptr ? "z" : "-")
+	os << " " << (m_first != nullptr ? "x" : "-")
+	   << (m_second != nullptr ? "y" : "-") << (m_third != nullptr ? "z" : "-")
 	   << "'\n";
 
 	const std::string new_tab = tab + " ";
@@ -100,5 +91,5 @@ const noexcept
 	}
 }
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

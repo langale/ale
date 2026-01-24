@@ -40,27 +40,28 @@ namespace ast {
 /// Unary '+'.
 class positive_node : public unary_node {
 public:
+
 	/// Constructor.
-	positive_node() noexcept : unary_node() {}
+	positive_node() noexcept
+		: unary_node()
+	{ }
 	/// Default destructor.
 	virtual ~positive_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::positive;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "Positive (unary +)";
 	}
-
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

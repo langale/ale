@@ -54,14 +54,9 @@ struct result {
 	bool is_parenthesized;
 
 	/// Make a result that does not contain an error
-	[[nodiscard]]
-	static result make_null(
-		std::size_t i = 0,
-		bool m = false,
-		bool e = false,
-		bool p = false
-	)
-	noexcept
+	[[nodiscard]] static result make_null(
+		std::size_t i = 0, bool m = false, bool e = false, bool p = false
+	) noexcept
 	{
 		return {
 			.node = nullptr,
@@ -73,8 +68,8 @@ struct result {
 	}
 
 	/// make a result that does not contain an error
-	[[nodiscard]]
-	static result make_match_error(std::size_t i = 0, bool p = false) noexcept
+	[[nodiscard]] static result
+	make_match_error(std::size_t i = 0, bool p = false) noexcept
 	{
 		return {
 			.node = nullptr,
@@ -86,5 +81,5 @@ struct result {
 	}
 };
 
-} // -- namespace parser
-} // -- namespace ale
+} // namespace parser
+} // namespace ale

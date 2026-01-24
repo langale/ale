@@ -38,8 +38,10 @@
 
 namespace ale {
 
-#define ERROR_LOCATION "Error (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
-#define WARNING_LOCATION "Warning (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
+#define ERROR_LOCATION                                                         \
+	"Error (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
+#define WARNING_LOCATION                                                       \
+	"Warning (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
 
 /**
  * @brief Stream class.
@@ -49,6 +51,7 @@ namespace ale {
  */
 class stream {
 public:
+
 	/// Constructor
 	stream(
 		const bool& state_os,
@@ -56,23 +59,23 @@ public:
 		const bool& use_os,
 		std::ostream& os,
 		std::ofstream& fos
-	)
-	noexcept
-		:
-		m_state_os(state_os),
-		m_state_fos(state_fos),
-		m_use_os(use_os),
-		m_os(os),
-		m_fos(fos)
+	) noexcept
+		: m_state_os(state_os),
+		  m_state_fos(state_fos),
+		  m_use_os(use_os),
+		  m_os(os),
+		  m_fos(fos)
 	{ }
 
 	/// Destructor
-	inline ~stream() noexcept {
+	inline ~stream() noexcept
+	{
 		flush();
 	}
 
 	template <typename T>
-	inline stream& operator<< (const T& t) noexcept {
+	inline stream& operator<< (const T& t) noexcept
+	{
 		if (m_use_os and m_state_os) {
 			m_os << t;
 		}
@@ -83,7 +86,8 @@ public:
 	}
 
 	/// Flush the steam into its output
-	void flush() noexcept {
+	void flush() noexcept
+	{
 		if (m_use_os and m_state_os) {
 			m_os.flush();
 		}
@@ -93,6 +97,7 @@ public:
 	}
 
 private:
+
 	/// Is the @ref m_os stream enabled?
 	const bool& m_state_os;
 	/// Is the @ref m_fos stream enabled?
@@ -112,25 +117,30 @@ private:
  */
 class logger {
 public:
+
 	/// Returns the only instance that can exist for this class.
-	static logger& get_instance() noexcept {
+	static logger& get_instance() noexcept
+	{
 		static logger instance;
 		return instance;
 	}
 
-	logger(logger const&) = delete;
-	logger& operator= (logger const&) = delete;
+	logger(const logger&) = delete;
+	logger& operator= (const logger&) = delete;
 
 	/// Returns a reference to @ref m_cout.
-	stream& out() noexcept {
+	stream& out() noexcept
+	{
 		return m_cout;
 	}
 	/// Returns a reference to @ref m_cerr.
-	stream& err() noexcept {
+	stream& err() noexcept
+	{
 		return m_cerr;
 	}
 
-	void force_flush() noexcept {
+	void force_flush() noexcept
+	{
 		m_cerr.flush();
 		m_ferr.flush();
 		m_cout.flush();
@@ -153,8 +163,7 @@ public:
 		bool state_file_err,
 		bool use_terminal_out,
 		bool use_terminal_err
-	)
-	noexcept
+	) noexcept
 	{
 		m_state_out = state_terminal_out;
 		m_state_err = state_terminal_err;
@@ -165,58 +174,76 @@ public:
 	}
 
 	/// Disable all streams.
-	void disable_all() noexcept {
+	void disable_all() noexcept
+	{
 		configure(false, false, false, false, false, false);
 	}
 
 	/// Configure this logger to use a terminal stream.
-	void use_terminal_stream() noexcept {
+	void use_terminal_stream() noexcept
+	{
 		configure(true, true, false, false, true, true);
 	}
 	/// Set the state of the terminal output.
-	void configure_terminal_output(bool s) noexcept {
+	void configure_terminal_output(bool s) noexcept
+	{
 		m_state_out = s;
 	}
 	/// Set the state of the terminal error.
-	void configure_terminal_error(bool s) noexcept {
+	void configure_terminal_error(bool s) noexcept
+	{
 		m_state_err = s;
 	}
 
 	/// Configure this logger to use a terminal stream.
-	void use_file_stream() noexcept {
+	void use_file_stream() noexcept
+	{
 		configure(false, false, true, true, false, false);
 	}
 	/// Set the state of the file output.
-	void configure_file_output(bool s) noexcept {
+	void configure_file_output(bool s) noexcept
+	{
 		m_state_fout = s;
 	}
 	/// Set the state of the file error.
-	void configure_file_error(bool s) noexcept {
+	void configure_file_error(bool s) noexcept
+	{
 		m_state_ferr = s;
 	}
 
 	/// Initializes file output stream @ref m_fout.
-	void open_file_output(const std::string& name) noexcept {
-		if (m_fout.is_open()) { m_fout.close(); }
+	void open_file_output(const std::string& name) noexcept
+	{
+		if (m_fout.is_open()) {
+			m_fout.close();
+		}
 		m_fout.open(name);
 	}
 	/// Initializes file output stream @ref m_fout.
-	void open_file_error(const std::string& name) noexcept {
-		if (m_ferr.is_open()) { m_ferr.close(); }
+	void open_file_error(const std::string& name) noexcept
+	{
+		if (m_ferr.is_open()) {
+			m_ferr.close();
+		}
 		m_ferr.open(name);
 	}
 
 private:
+
 	/// Constructor
 	logger() noexcept
-		:
-		m_cout(m_state_out, m_state_fout, m_use_terminal_out, std::cout, m_fout),
-		m_cerr(m_state_err, m_state_ferr, m_use_terminal_err, std::cerr, m_ferr)
+		: m_cout(
+			  m_state_out, m_state_fout, m_use_terminal_out, std::cout, m_fout
+		  ),
+		  m_cerr(
+			  m_state_err, m_state_ferr, m_use_terminal_err, std::cerr, m_ferr
+		  )
 	{
 		use_terminal_stream();
 	}
 
 private:
+
 	/// Is m_cout enabled?
 	bool m_state_out;
 	/// Is m_cerr enabled?
@@ -244,12 +271,14 @@ private:
 };
 
 /// Shortcut to get the output stream of @ref logger.
-[[nodiscard]] inline stream& output() noexcept {
+[[nodiscard]] inline stream& output() noexcept
+{
 	return logger::get_instance().out();
 }
 /// Shortcut to get the error stream of @ref logger.
-[[nodiscard]] inline stream& error() noexcept {
+[[nodiscard]] inline stream& error() noexcept
+{
 	return logger::get_instance().err();
 }
 
-} // -- namespace ale
+} // namespace ale

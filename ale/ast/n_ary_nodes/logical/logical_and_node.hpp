@@ -56,31 +56,33 @@ namespace ast {
  */
 class logical_and_node : public logical_node {
 public:
+
 	/// Constructor.
-	logical_and_node() noexcept : logical_node() { }
+	logical_and_node() noexcept
+		: logical_node()
+	{ }
 	/// Default destructor.
 	virtual ~logical_and_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::logical_and;
 	}
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept {
+	[[nodiscard]] std::string_view get_operation_string() const noexcept
+	{
 		return "and";
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "And (and, &&)";
 	}
-
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

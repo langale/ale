@@ -49,6 +49,7 @@ namespace ast {
  */
 class node {
 public:
+
 	/// Default constructor.
 	node() noexcept = default;
 	/// Default destructor.
@@ -95,9 +96,8 @@ public:
 	 * @param os Stream to print to.
 	 * @param tab Indentation tabulator.
 	 */
-	virtual void print_tree
-	(stream& os, const std::string& tab = "")
-	const noexcept = 0;
+	virtual void
+	print_tree(stream& os, const std::string& tab = "") const noexcept = 0;
 
 	/**
 	 * @brief Prints this node's string code.
@@ -106,10 +106,8 @@ public:
 	 * for this node in the tree output.
 	 * @param os Stream to print to.
 	 */
-	virtual void print_tree_id
-	(stream& os)
-	const noexcept = 0;
+	virtual void print_tree_id(stream& os) const noexcept = 0;
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

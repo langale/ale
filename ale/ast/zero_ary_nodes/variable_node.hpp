@@ -45,8 +45,11 @@ namespace ast {
 /// Node containing the name of a variable.
 class variable_node : public zero_ary_node {
 public:
+
 	/// Constructor.
-	variable_node() noexcept : zero_ary_node() { }
+	variable_node() noexcept
+		: zero_ary_node()
+	{ }
 	/// Default destructor.
 	virtual ~variable_node() noexcept = default;
 
@@ -57,13 +60,9 @@ public:
 	/* SETTERS */
 
 	/// Sets the variable name to this node.
-	void set_name
-	(std::string&& v)
-	noexcept;
+	void set_name(std::string&& v) noexcept;
 	/// Sets the variable name to this node.
-	void set_name
-	(const std::string& v)
-	noexcept;
+	void set_name(const std::string& v) noexcept;
 
 	/* GETTERS */
 
@@ -72,7 +71,8 @@ public:
 	 * @returns A constant reference to the std::string that contains the name
 	 * of the variable.
 	 */
-	[[nodiscard]] const std::string& get_name() const noexcept {
+	[[nodiscard]] const std::string& get_name() const noexcept
+	{
 		return m_name;
 	}
 	/**
@@ -80,49 +80,46 @@ public:
 	 * @returns A non-constant reference to the std::string that contains the
 	 * name of the variable.
 	 */
-	[[nodiscard]] std::string& get_name() noexcept {
+	[[nodiscard]] std::string& get_name() noexcept
+	{
 		return m_name;
 	}
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::variable;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "(terminal node)\\nvalue:";
 		os << " variable: " << get_name();
 	}
 
 private:
+
 	/// The name of this variable.
 	std::string m_name;
 };
 
 /// Factory method to create a variable node.
-[[nodiscard]]
-inline std::unique_ptr<variable_node> make_variable_node
-(std::string&& v)
-noexcept
+[[nodiscard]] inline std::unique_ptr<variable_node>
+make_variable_node(std::string&& v) noexcept
 {
 	std::unique_ptr<variable_node> n = std::make_unique<variable_node>();
 	n->set_name(std::move(v));
 	return n;
 }
 /// Factory method to create a variable node.
-[[nodiscard]]
-inline std::unique_ptr<variable_node> make_variable_node
-(const std::string& v)
-noexcept
+[[nodiscard]] inline std::unique_ptr<variable_node>
+make_variable_node(const std::string& v) noexcept
 {
 	std::unique_ptr<variable_node> n = std::make_unique<variable_node>();
 	n->set_name(v);
 	return n;
 }
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

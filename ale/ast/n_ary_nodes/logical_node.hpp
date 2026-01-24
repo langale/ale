@@ -43,17 +43,19 @@ namespace ast {
 /// A logical node.
 class logical_node : public n_ary_node {
 public:
+
 	/// Constructor.
-	logical_node() noexcept : n_ary_node() { }
+	logical_node() noexcept
+		: n_ary_node()
+	{ }
 	/// Default destructor.
 	virtual ~logical_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]]
-	virtual std::string_view get_operation_string() const noexcept = 0;
-
+	[[nodiscard]] virtual std::string_view
+	get_operation_string() const noexcept = 0;
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

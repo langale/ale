@@ -57,9 +57,8 @@
 namespace ale {
 namespace parser {
 
-[[nodiscard]] result parse_boolean_expression_1
-(lexer::token_vector& tokens, std::size_t i)
-noexcept;
+[[nodiscard]] result
+parse_boolean_expression_1(lexer::token_vector& tokens, std::size_t i) noexcept;
 
 /* -------------------------------------------------------------------------- */
 
@@ -86,9 +85,8 @@ typedef ast::comparison_less_than_node comparison_less_than;
 
 /* -------------------------------------------------------------------------- */
 
-result parse_boolean_expression_4_1
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result parse_boolean_expression_4_1(lexer::token_vector& tokens, std::size_t i)
+	noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -97,8 +95,9 @@ noexcept
 
 	std::optional<result> res;
 
-	const auto check_operator =
-	[&]<typename T>(const lexer::token_type& tt) -> std::optional<result> {
+	const auto check_operator = [&]<typename T>(const lexer::token_type& tt
+								) -> std::optional<result>
+	{
 		result local_res = parse_variable_sequence(tokens, i, tt);
 		if (local_res.error) {
 			error() << ERROR_LOCATION << '\n';
@@ -108,43 +107,49 @@ noexcept
 		if (local_res.match) {
 			std::unique_ptr<comparison> op = std::make_unique<T>();
 			op->push_node(std::move(local_res.node), true);
-			return {{
-				.node = std::move(op),
-				.next = local_res.next,
-				.match = local_res.match,
-				.error = false,
-				.is_parenthesized = local_res.is_parenthesized
-			}};
+			return {
+				{.node = std::move(op),
+				 .next = local_res.next,
+				 .match = local_res.match,
+				 .error = false,
+				 .is_parenthesized = local_res.is_parenthesized}
+			};
 		}
 		return {};
 	};
 
-	res = check_operator.template operator()<comparison_equal>(lexer::token_type::op_equal);
+	res = check_operator.template operator(
+	)<comparison_equal>(lexer::token_type::op_equal);
 	if (res.has_value()) {
 		return std::move(*res);
 	}
 
-	res = check_operator.template operator()<comparison_not_equal>(lexer::token_type::op_not_equal);
+	res = check_operator.template operator(
+	)<comparison_not_equal>(lexer::token_type::op_not_equal);
 	if (res.has_value()) {
 		return std::move(*res);
 	}
 
-	res = check_operator.template operator()<comparison_greater_equal>(lexer::token_type::op_greater_equal);
+	res = check_operator.template operator(
+	)<comparison_greater_equal>(lexer::token_type::op_greater_equal);
 	if (res.has_value()) {
 		return std::move(*res);
 	}
 
-	res = check_operator.template operator()<comparison_greater_than>(lexer::token_type::op_greater_than);
+	res = check_operator.template operator(
+	)<comparison_greater_than>(lexer::token_type::op_greater_than);
 	if (res.has_value()) {
 		return std::move(*res);
 	}
 
-	res = check_operator.template operator()<comparison_less_equal>(lexer::token_type::op_less_equal);
+	res = check_operator.template operator(
+	)<comparison_less_equal>(lexer::token_type::op_less_equal);
 	if (res.has_value()) {
 		return std::move(*res);
 	}
 
-	res = check_operator.template operator()<comparison_less_than>(lexer::token_type::op_less_than);
+	res = check_operator.template operator(
+	)<comparison_less_than>(lexer::token_type::op_less_than);
 	if (res.has_value()) {
 		return std::move(*res);
 	}
@@ -152,9 +157,8 @@ noexcept
 	return parse_arithmetic_expression(tokens, i);
 }
 
-result parse_boolean_expression_4
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result
+parse_boolean_expression_4(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -174,13 +178,13 @@ noexcept
 
 	i = res_left.next;
 
-	const auto is_op = [](const lexer::token_type t) {
-		return
-			t == lexer::token_type::op_equal or
-			t == lexer::token_type::op_greater_equal or
-			t == lexer::token_type::op_greater_than or
-			t == lexer::token_type::op_less_equal or
-			t == lexer::token_type::op_less_than;
+	const auto is_op = [](const lexer::token_type t)
+	{
+		return t == lexer::token_type::op_equal or
+			   t == lexer::token_type::op_greater_equal or
+			   t == lexer::token_type::op_greater_than or
+			   t == lexer::token_type::op_less_equal or
+			   t == lexer::token_type::op_less_than;
 	};
 
 	std::unique_ptr<n_ary> parent;
@@ -196,12 +200,10 @@ noexcept
 		}
 
 		if (not res_right.match) {
-			error()
-				<< ERROR_LOCATION << '\n'
-				<< "    Expected more arithmetic expression at " << i
-				<< "-th operator '"
-				<< token_type_to_string(tokens[toktype{i}])
-				<< "'.\n";
+			error() << ERROR_LOCATION << '\n'
+					<< "    Expected more arithmetic expression at " << i
+					<< "-th operator '"
+					<< token_type_to_string(tokens[toktype{i}]) << "'.\n";
 			return result::make_match_error(start_i);
 		}
 
@@ -230,27 +232,32 @@ noexcept
 
 		if (parent == nullptr) {
 			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		else {
 			op->push_node(std::move(parent), false);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		parent = std::move(op);
 	}
 
 	return {
-		.node = (parent == nullptr ? std::move(res_left.node) : std::move(parent)),
+		.node =
+			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
 		.next = i,
 		.match = true,
 		.error = false,
-		.is_parenthesized = (parent == nullptr ? res_left.is_parenthesized : false)
+		.is_parenthesized =
+			(parent == nullptr ? res_left.is_parenthesized : false)
 	};
 }
 
-result parse_boolean_expression_3
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result
+parse_boolean_expression_3(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -270,9 +277,9 @@ noexcept
 
 	i = res_left.next;
 
-	const auto is_op = [](const lexer::token_type t) {
-		return
-			t == lexer::token_type::op_not_equal;
+	const auto is_op = [](const lexer::token_type t)
+	{
+		return t == lexer::token_type::op_not_equal;
 	};
 
 	std::unique_ptr<n_ary> parent;
@@ -288,12 +295,10 @@ noexcept
 		}
 
 		if (not res_right.match) {
-			error()
-				<< ERROR_LOCATION << '\n'
-				<< "    Expected more Boolean expression at " << i
-				<< "-th operator '"
-				<< token_type_to_string(tokens[toktype{i}])
-				<< "'.\n";
+			error() << ERROR_LOCATION << '\n'
+					<< "    Expected more Boolean expression at " << i
+					<< "-th operator '"
+					<< token_type_to_string(tokens[toktype{i}]) << "'.\n";
 			return result::make_match_error(start_i);
 		}
 
@@ -310,34 +315,40 @@ noexcept
 
 		if (parent == nullptr) {
 			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		else {
 			op->push_node(std::move(parent), false);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		parent = std::move(op);
 	}
 
 	return {
-		.node = (parent == nullptr ? std::move(res_left.node) : std::move(parent)),
+		.node =
+			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
 		.next = i,
 		.match = true,
 		.error = false,
-		.is_parenthesized = (parent == nullptr ? res_left.is_parenthesized : false)
+		.is_parenthesized =
+			(parent == nullptr ? res_left.is_parenthesized : false)
 	};
 }
 
-result parse_boolean_expression_2_1
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result parse_boolean_expression_2_1(lexer::token_vector& tokens, std::size_t i)
+	noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
 
-	result res = parse_variable_sequence(tokens, i, lexer::token_type::op_log_and);
+	result res =
+		parse_variable_sequence(tokens, i, lexer::token_type::op_log_and);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -358,9 +369,8 @@ noexcept
 	return parse_boolean_expression_3(tokens, i);
 }
 
-result parse_boolean_expression_2
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result
+parse_boolean_expression_2(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -380,7 +390,8 @@ noexcept
 
 	i = res_left.next;
 
-	const auto is_op = [](const lexer::token_type t) {
+	const auto is_op = [](const lexer::token_type t)
+	{
 		return t == lexer::token_type::op_log_and;
 	};
 
@@ -397,12 +408,10 @@ noexcept
 		}
 
 		if (not res_right.match) {
-			error()
-				<< ERROR_LOCATION << '\n'
-				<< "    Expected more Boolean expression at " << i
-				<< "-th operator '"
-				<< token_type_to_string(tokens[toktype{i}])
-				<< "'.\n";
+			error() << ERROR_LOCATION << '\n'
+					<< "    Expected more Boolean expression at " << i
+					<< "-th operator '"
+					<< token_type_to_string(tokens[toktype{i}]) << "'.\n";
 			return result::make_match_error(start_i);
 		}
 
@@ -419,34 +428,40 @@ noexcept
 
 		if (parent == nullptr) {
 			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		else {
 			op->push_node(std::move(parent), false);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		parent = std::move(op);
 	}
 
 	return {
-		.node = (parent == nullptr ? std::move(res_left.node) : std::move(parent)),
+		.node =
+			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
 		.next = i,
 		.match = true,
 		.error = false,
-		.is_parenthesized = (parent == nullptr ? res_left.is_parenthesized : false)
+		.is_parenthesized =
+			(parent == nullptr ? res_left.is_parenthesized : false)
 	};
 }
 
-result parse_boolean_expression_1_1
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result parse_boolean_expression_1_1(lexer::token_vector& tokens, std::size_t i)
+	noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
 
-	result res = parse_variable_sequence(tokens, i, lexer::token_type::op_log_or);
+	result res =
+		parse_variable_sequence(tokens, i, lexer::token_type::op_log_or);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -467,9 +482,8 @@ noexcept
 	return parse_boolean_expression_2(tokens, i);
 }
 
-result parse_boolean_expression_1
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result
+parse_boolean_expression_1(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -488,7 +502,8 @@ noexcept
 
 	i = res_left.next;
 
-	const auto is_op = [](const lexer::token_type t) {
+	const auto is_op = [](const lexer::token_type t)
+	{
 		return t == lexer::token_type::op_log_or;
 	};
 
@@ -505,12 +520,10 @@ noexcept
 		}
 
 		if (not res_right.match) {
-			error()
-				<< ERROR_LOCATION << '\n'
-				<< "    Expected more Boolean expression at " << i
-				<< "-th operator '"
-				<< token_type_to_string(tokens[toktype{i}])
-				<< "'.\n";
+			error() << ERROR_LOCATION << '\n'
+					<< "    Expected more Boolean expression at " << i
+					<< "-th operator '"
+					<< token_type_to_string(tokens[toktype{i}]) << "'.\n";
 			return result::make_match_error(start_i);
 		}
 
@@ -527,30 +540,35 @@ noexcept
 
 		if (parent == nullptr) {
 			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		else {
 			op->push_node(std::move(parent), false);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		parent = std::move(op);
 	}
 
 	return {
-		.node = (parent == nullptr ? std::move(res_left.node) : std::move(parent)),
+		.node =
+			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
 		.next = i,
 		.match = true,
 		.error = false,
-		.is_parenthesized = (parent == nullptr ? res_left.is_parenthesized : false)
+		.is_parenthesized =
+			(parent == nullptr ? res_left.is_parenthesized : false)
 	};
 }
 
-result parse_boolean_expression
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result
+parse_boolean_expression(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	return parse_boolean_expression_1(tokens, i);
 }
 
-} // -- namespace parser
-} // -- namespace ale
+} // namespace parser
+} // namespace ale

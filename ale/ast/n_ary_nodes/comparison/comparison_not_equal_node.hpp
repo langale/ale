@@ -52,31 +52,33 @@ namespace ast {
  */
 class comparison_not_equal_node : public comparison_node {
 public:
+
 	/// Constructor.
-	comparison_not_equal_node() noexcept : comparison_node() { }
+	comparison_not_equal_node() noexcept
+		: comparison_node()
+	{ }
 	/// Default destructor.
 	virtual ~comparison_not_equal_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::comparison_not_equal;
 	}
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept {
+	[[nodiscard]] std::string_view get_operation_string() const noexcept
+	{
 		return "!=";
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "Not-equal comparison (!=)";
 	}
-
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

@@ -49,37 +49,38 @@ namespace ast {
  */
 class declaration_node : public binary_node {
 public:
+
 	/// Constructor.
-	declaration_node() noexcept : binary_node() { }
+	declaration_node() noexcept
+		: binary_node()
+	{ }
 	/// Default destructor.
 	virtual ~declaration_node() noexcept = default;
 
 	/* SETTERS */
 
 	/// Sets whether or not this declares a constant variable.
-	void set_is_constant
-	(bool v)
-	noexcept
+	void set_is_constant(bool v) noexcept
 	{
 		m_is_constant = v;
 	}
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::declaration;
 	}
 
 	/// Returns whether this declaration node is constant or not.
-	[[nodiscard]] bool is_constant() const noexcept {
+	[[nodiscard]] bool is_constant() const noexcept
+	{
 		return m_is_constant;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		if (m_right == nullptr) {
 			os << "Non-initializer declaration (declare)";
@@ -95,9 +96,10 @@ public:
 	}
 
 private:
+
 	/// Does this declaration define a constant variable?
 	bool m_is_constant;
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

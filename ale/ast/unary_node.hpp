@@ -47,10 +47,11 @@ namespace ast {
  */
 class unary_node : public node {
 public:
+
 	/// Constructor.
-	unary_node() noexcept :
-		node(),
-		m_child(nullptr)
+	unary_node() noexcept
+		: node(),
+		  m_child(nullptr)
 	{ }
 
 	/// Default destructor.
@@ -65,35 +66,48 @@ public:
 	 * @param c Child node.
 	 * @post This node takes ownership of node @e c.
 	 */
-	void set_child
-	(std::unique_ptr<node> c)
-	noexcept
+	void set_child(std::unique_ptr<node> c) noexcept
 	{
 		m_child = std::move(c);
 	}
 
 	/* GETTERS */
 
-	[[nodiscard]] bool is_n_ary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_ternary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_binary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_unary_node() const noexcept { return true; }
-	[[nodiscard]] bool is_zero_ary_node() const noexcept { return false; }
+	[[nodiscard]] bool is_n_ary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_ternary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_binary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_unary_node() const noexcept
+	{
+		return true;
+	}
+	[[nodiscard]] bool is_zero_ary_node() const noexcept
+	{
+		return false;
+	}
 
-	[[nodiscard]] const std::unique_ptr<node>& get_child() const noexcept {
+	[[nodiscard]] const std::unique_ptr<node>& get_child() const noexcept
+	{
 		return m_child;
 	}
 
 	/* OTHERS */
 
-	void print_tree
-	(stream& os, const std::string& tab = "")
-	const noexcept;
+	void print_tree(stream& os, const std::string& tab = "") const noexcept;
 
 protected:
+
 	/// The only child of this node.
 	std::unique_ptr<node> m_child;
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

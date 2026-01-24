@@ -58,13 +58,9 @@ VAR_SEQUENCE(op) :
  * @returns Whether parsing starting at @e i resulted in a match for a variable
  * sequence.
  */
-[[nodiscard]] result parse_variable_sequence
-(
-	lexer::token_vector& tokens,
-	std::size_t i,
-	const lexer::token_type op
-)
-noexcept;
+[[nodiscard]] result parse_variable_sequence(
+	lexer::token_vector& tokens, std::size_t i, const lexer::token_type op
+) noexcept;
 
-} // -- namespace parser
-} // -- namespace ale
+} // namespace parser
+} // namespace ale

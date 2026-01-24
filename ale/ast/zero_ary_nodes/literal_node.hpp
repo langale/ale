@@ -46,8 +46,11 @@ namespace ast {
 /// Node containing a literal value.
 class literal_node : public zero_ary_node {
 public:
+
 	/// Constructor.
-	literal_node() noexcept : zero_ary_node() { }
+	literal_node() noexcept
+		: zero_ary_node()
+	{ }
 	/// Default destructor.
 	virtual ~literal_node() noexcept = default;
 
@@ -59,41 +62,41 @@ public:
 
 	/// Sets an integer value to this node.
 	template <typename T>
-	void set_value(T&& v) noexcept {
+	void set_value(T&& v) noexcept
+	{
 		m_value = std::move(v);
 	}
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::literal;
 	}
 
-	[[nodiscard]] std::optional<std::any> get_value() const noexcept {
+	[[nodiscard]] std::optional<std::any> get_value() const noexcept
+	{
 		return m_value;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept;
+	void print_tree_id(stream& os) const noexcept;
 
 private:
+
 	/// The value held in this node.
 	std::any m_value;
 };
 
 /// Factory method to create a literal node.
-[[nodiscard]]
-inline std::unique_ptr<literal_node> make_literal_node
-(std::any&& v)
-noexcept
+[[nodiscard]] inline std::unique_ptr<literal_node>
+make_literal_node(std::any&& v) noexcept
 {
 	std::unique_ptr<literal_node> n = std::make_unique<literal_node>();
 	n->set_value(std::move(v));
 	return n;
 }
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

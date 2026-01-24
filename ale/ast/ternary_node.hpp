@@ -47,8 +47,11 @@ namespace ast {
  */
 class ternary_node : public node {
 public:
+
 	/// Constructor.
-	ternary_node() noexcept : node() { }
+	ternary_node() noexcept
+		: node()
+	{ }
 	/// Default destructor.
 	virtual ~ternary_node() noexcept = default;
 
@@ -60,51 +63,65 @@ public:
 	 * @brief Sets the first child of this node.
 	 * @param v Input node.
 	 */
-	void set_first_child
-	(std::unique_ptr<node> v)
-	noexcept;
+	void set_first_child(std::unique_ptr<node> v) noexcept;
 	/**
 	 * @brief Sets the second child of this node.
 	 * @param v Input node.
 	 */
-	void set_second_child
-	(std::unique_ptr<node> v)
-	noexcept;
+	void set_second_child(std::unique_ptr<node> v) noexcept;
 	/**
 	 * @brief Sets the third child of this node.
 	 * @param v Input node.
 	 */
-	void set_third_child
-	(std::unique_ptr<node> v)
-	noexcept;
+	void set_third_child(std::unique_ptr<node> v) noexcept;
 
 	/* GETTERS */
 
-	[[nodiscard]] bool is_n_ary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_ternary_node() const noexcept { return true; }
-	[[nodiscard]] bool is_binary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_unary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_zero_ary_node() const noexcept { return false; }
+	[[nodiscard]] bool is_n_ary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_ternary_node() const noexcept
+	{
+		return true;
+	}
+	[[nodiscard]] bool is_binary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_unary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_zero_ary_node() const noexcept
+	{
+		return false;
+	}
 
 	/// Returns a constant reference to the first child.
 	[[nodiscard]] const std::unique_ptr<node>& get_first_child() const noexcept
-	{ return m_first; }
+	{
+		return m_first;
+	}
 
 	/// Returns a constant reference to the second child.
 	[[nodiscard]] const std::unique_ptr<node>& get_second_child() const noexcept
-	{ return m_second; }
+	{
+		return m_second;
+	}
 
 	/// Returns a constant reference to the third child.
 	[[nodiscard]] const std::unique_ptr<node>& get_third_child() const noexcept
-	{ return m_third; }
+	{
+		return m_third;
+	}
 
 	/* OTHERS */
 
-	void print_tree
-	(stream& os, const std::string& tab = "")
-	const noexcept;
+	void print_tree(stream& os, const std::string& tab = "") const noexcept;
 
 protected:
+
 	/// The first child of this node.
 	std::unique_ptr<node> m_first;
 	/// The second child of this node.
@@ -113,5 +130,5 @@ protected:
 	std::unique_ptr<node> m_third;
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

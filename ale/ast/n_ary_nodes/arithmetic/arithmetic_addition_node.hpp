@@ -56,31 +56,33 @@ namespace ast {
  */
 class arithmetic_addition_node : public arithmetic_node {
 public:
+
 	/// Constructor.
-	arithmetic_addition_node() noexcept : arithmetic_node() { }
+	arithmetic_addition_node() noexcept
+		: arithmetic_node()
+	{ }
 	/// Default destructor.
 	virtual ~arithmetic_addition_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::arithmetic_addition;
 	}
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept {
+	[[nodiscard]] std::string_view get_operation_string() const noexcept
+	{
 		return "+";
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "Addtition (+)";
 	}
-
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

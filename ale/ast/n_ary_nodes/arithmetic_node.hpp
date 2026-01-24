@@ -40,17 +40,19 @@ namespace ast {
 /// An arithmetic node.
 class arithmetic_node : public n_ary_node {
 public:
+
 	/// Constructor.
-	arithmetic_node() noexcept : n_ary_node() { }
+	arithmetic_node() noexcept
+		: n_ary_node()
+	{ }
 	/// Default destructor.
 	virtual ~arithmetic_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]]
-	virtual std::string_view get_operation_string() const noexcept = 0;
-
+	[[nodiscard]] virtual std::string_view
+	get_operation_string() const noexcept = 0;
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

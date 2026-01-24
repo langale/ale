@@ -67,16 +67,16 @@
 namespace ale {
 namespace parser {
 
-#define UNEXPECTED_END_OF_INPUT(msg)				\
-	if (i == tokens.size<token>()) {				\
-		error() << ERROR_LOCATION << '\n';			\
-		error() << "    " << msg << '\n';			\
-		return result::make_match_error(start_i);	\
+#define UNEXPECTED_END_OF_INPUT(msg)                                           \
+	if (i == tokens.size<token>()) {                                           \
+		error() << ERROR_LOCATION << '\n';                                     \
+		error() << "    " << msg << '\n';                                      \
+		return result::make_match_error(start_i);                              \
 	}
 
-[[nodiscard]] result parse_arithmetic_expression_1
-(lexer::token_vector& tokens, std::size_t i)
-noexcept;
+[[nodiscard]] result parse_arithmetic_expression_1(
+	lexer::token_vector& tokens, std::size_t i
+) noexcept;
 
 /* -------------------------------------------------------------------------- */
 
@@ -108,9 +108,7 @@ typedef ast::false_node False;
 /* -------------------------------------------------------------------------- */
 
 template <typename T>
-inline std::optional<T> parse_value
-(const std::string& s)
-noexcept
+inline std::optional<T> parse_value(const std::string& s) noexcept
 {
 	T value;
 	const auto result = std::from_chars(&s[0], (&s[s.size() - 1]) + 1, value);
@@ -122,30 +120,23 @@ noexcept
 	return {value};
 }
 
-inline std::unique_ptr<literal> parse_value
-(const std::string& s)
-noexcept
+inline std::unique_ptr<literal> parse_value(const std::string& s) noexcept
 {
 	if (s.find('.') == std::string::npos) {
 		// this is a natural number
 		auto r = parse_value<uint64_t>(s);
-		return
-			r.has_value() ?
-				ast::make_literal_node(std::move(*r)) :
-				ast::make_literal_node({});
+		return r.has_value() ? ast::make_literal_node(std::move(*r))
+							 : ast::make_literal_node({});
 	}
 	const auto r = parse_value<double>(s);
-	return
-		r.has_value() ?
-			ast::make_literal_node(std::move(*r)) :
-			ast::make_literal_node({});
+	return r.has_value() ? ast::make_literal_node(std::move(*r))
+						 : ast::make_literal_node({});
 }
 
 /* -------------------------------------------------------------------------- */
 
-result parse_arithmetic_expression_4
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result parse_arithmetic_expression_4(lexer::token_vector& tokens, std::size_t i)
+	noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -308,9 +299,8 @@ noexcept
 	return result::make_null(start_i);
 }
 
-result parse_arithmetic_expression_3
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result parse_arithmetic_expression_3(lexer::token_vector& tokens, std::size_t i)
+	noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -330,7 +320,8 @@ noexcept
 
 	i = res_left.next;
 
-	const auto is_op = [](const lexer::token_type t) {
+	const auto is_op = [](const lexer::token_type t)
+	{
 		return t == lexer::token_type::op_circumflex or
 			   t == lexer::token_type::op_percentage;
 	};
@@ -348,12 +339,10 @@ noexcept
 		}
 
 		if (not res_right.match) {
-			error()
-				<< ERROR_LOCATION << '\n'
-				<< "    Expected more arithmetic expression at " << i
-				<< "-th operator '"
-				<< token_type_to_string(tokens[toktype{i}])
-				<< "'.\n";
+			error() << ERROR_LOCATION << '\n'
+					<< "    Expected more arithmetic expression at " << i
+					<< "-th operator '"
+					<< token_type_to_string(tokens[toktype{i}]) << "'.\n";
 			return result::make_match_error(start_i);
 		}
 
@@ -373,29 +362,31 @@ noexcept
 
 		if (parent == nullptr) {
 			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		else {
 			op->push_node(std::move(parent), false);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		parent = std::move(op);
 	}
 
-	return parent == nullptr ?
-		std::move(res_left) :
-		result{
-			.node = std::move(parent),
-			.next = i,
-			.match = true,
-			.error = false,
-			.is_parenthesized = false
-		};
+	return parent == nullptr ? std::move(res_left)
+							 : result{
+								   .node = std::move(parent),
+								   .next = i,
+								   .match = true,
+								   .error = false,
+								   .is_parenthesized = false
+							   };
 }
 
-result parse_arithmetic_expression_2
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result parse_arithmetic_expression_2(lexer::token_vector& tokens, std::size_t i)
+	noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -415,7 +406,8 @@ noexcept
 
 	i = res_left.next;
 
-	const auto is_op = [](const lexer::token_type t) {
+	const auto is_op = [](const lexer::token_type t)
+	{
 		return t == lexer::token_type::op_asterisk or
 			   t == lexer::token_type::op_slash;
 	};
@@ -433,12 +425,10 @@ noexcept
 		}
 
 		if (not res_right.match) {
-			error()
-				<< ERROR_LOCATION << '\n'
-				<< "    Expected more arithmetic expression at " << i
-				<< "-th operator '"
-				<< token_type_to_string(tokens[toktype{i}])
-				<< "'.\n";
+			error() << ERROR_LOCATION << '\n'
+					<< "    Expected more arithmetic expression at " << i
+					<< "-th operator '"
+					<< token_type_to_string(tokens[toktype{i}]) << "'.\n";
 			return result::make_match_error(start_i);
 		}
 
@@ -458,29 +448,31 @@ noexcept
 
 		if (parent == nullptr) {
 			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		else {
 			op->push_node(std::move(parent), false);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		parent = std::move(op);
 	}
 
-	return parent == nullptr ?
-		std::move(res_left) :
-		result{
-			.node = std::move(parent),
-			.next = i,
-			.match = true,
-			.error = false,
-			.is_parenthesized = false
-		};
+	return parent == nullptr ? std::move(res_left)
+							 : result{
+								   .node = std::move(parent),
+								   .next = i,
+								   .match = true,
+								   .error = false,
+								   .is_parenthesized = false
+							   };
 }
 
-result parse_arithmetic_expression_1
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result parse_arithmetic_expression_1(lexer::token_vector& tokens, std::size_t i)
+	noexcept
 {
 	const std::size_t start_i = i;
 	if (i == tokens.size<token>()) {
@@ -500,7 +492,8 @@ noexcept
 
 	i = res_left.next;
 
-	const auto is_op = [](const lexer::token_type t) {
+	const auto is_op = [](const lexer::token_type t)
+	{
 		return t == lexer::token_type::op_plus or
 			   t == lexer::token_type::op_minus;
 	};
@@ -518,12 +511,10 @@ noexcept
 		}
 
 		if (not res_right.match) {
-			error()
-				<< ERROR_LOCATION << '\n'
-				<< "    Expected more arithmetic expression at " << i
-				<< "-th operator '"
-				<< token_type_to_string(tokens[toktype{i}])
-				<< "'.\n";
+			error() << ERROR_LOCATION << '\n'
+					<< "    Expected more arithmetic expression at " << i
+					<< "-th operator '"
+					<< token_type_to_string(tokens[toktype{i}]) << "'.\n";
 			return result::make_match_error(start_i);
 		}
 
@@ -543,30 +534,35 @@ noexcept
 
 		if (parent == nullptr) {
 			op->push_node(std::move(res_left.node), res_left.is_parenthesized);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		else {
 			op->push_node(std::move(parent), false);
-			op->push_node(std::move(res_right.node), res_right.is_parenthesized);
+			op->push_node(
+				std::move(res_right.node), res_right.is_parenthesized
+			);
 		}
 		parent = std::move(op);
 	}
 
 	return {
-		.node = (parent == nullptr ? std::move(res_left.node) : std::move(parent)),
+		.node =
+			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
 		.next = i,
 		.match = true,
 		.error = false,
-		.is_parenthesized = (parent == nullptr ? res_left.is_parenthesized : false)
+		.is_parenthesized =
+			(parent == nullptr ? res_left.is_parenthesized : false)
 	};
 }
 
-result parse_arithmetic_expression
-(lexer::token_vector& tokens, std::size_t i)
-noexcept
+result
+parse_arithmetic_expression(lexer::token_vector& tokens, std::size_t i) noexcept
 {
 	return parse_arithmetic_expression_1(tokens, i);
 }
 
-} // -- namespace parser
-} // -- namespace ale
+} // namespace parser
+} // namespace ale

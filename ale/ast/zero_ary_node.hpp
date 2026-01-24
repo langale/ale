@@ -45,25 +45,41 @@ namespace ast {
  */
 class zero_ary_node : public node {
 public:
+
 	/// Constructor.
-	zero_ary_node() noexcept : node() { }
+	zero_ary_node() noexcept
+		: node()
+	{ }
 	/// Default destructor.
 	virtual ~zero_ary_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] bool is_n_ary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_ternary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_binary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_unary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_zero_ary_node() const noexcept { return true; }
+	[[nodiscard]] bool is_n_ary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_ternary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_binary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_unary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_zero_ary_node() const noexcept
+	{
+		return true;
+	}
 
 	/* OTHERS */
 
-	void print_tree
-	(stream& os, const std::string& tab)
-	const noexcept;
+	void print_tree(stream& os, const std::string& tab) const noexcept;
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

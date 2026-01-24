@@ -46,7 +46,8 @@ namespace ast {
 
 /* MODIFIERS */
 
-void n_ary_node::clear() noexcept {
+void n_ary_node::clear() noexcept
+{
 	for (std::unique_ptr<node>& n : m_children) {
 #if defined DEBUG
 		assert(n != nullptr);
@@ -56,9 +57,8 @@ void n_ary_node::clear() noexcept {
 	m_children.clear();
 }
 
-void n_ary_node::push_node
-(std::unique_ptr<node> v, bool prevent_uproot)
-noexcept
+void n_ary_node::push_node(std::unique_ptr<node> v, bool prevent_uproot)
+	noexcept
 {
 #if defined DEBUG
 	assert(v != nullptr);
@@ -87,9 +87,7 @@ noexcept
 
 /* OTHERS */
 
-void n_ary_node::print_tree
-(stream& os, const std::string& tab)
-const noexcept
+void n_ary_node::print_tree(stream& os, const std::string& tab) const noexcept
 {
 	os << tab << "'n-ary node (" << m_children.size() << ")\\n";
 	print_tree_id(os);
@@ -110,14 +108,16 @@ const noexcept
 /* GETTERS */
 
 /// Did we reach the end of the iteration?
-bool n_ary_node_iterator::end() const noexcept {
+bool n_ary_node_iterator::end() const noexcept
+{
 	return m_current_child == m_node.get_num_children();
 }
 
 /// Returns the current child and moves the iteration forward.
-const std::unique_ptr<node>& n_ary_node_iterator::next_child() noexcept {
+const std::unique_ptr<node>& n_ary_node_iterator::next_child() noexcept
+{
 	return m_node.get_child(m_current_child++);
 }
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

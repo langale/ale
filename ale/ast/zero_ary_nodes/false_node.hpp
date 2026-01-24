@@ -41,8 +41,11 @@ namespace ast {
 /// Node containing the 'false' value.
 class false_node : public zero_ary_node {
 public:
+
 	/// Constructor.
-	false_node() noexcept : zero_ary_node() { }
+	false_node() noexcept
+		: zero_ary_node()
+	{ }
 	/// Default destructor.
 	virtual ~false_node() noexcept = default;
 
@@ -52,20 +55,19 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::literal_false;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "(terminal node)\\nvalue:";
 		os << " false node";
 	}
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

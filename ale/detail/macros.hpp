@@ -38,28 +38,22 @@ namespace ale {
 namespace detail {
 
 template <typename T>
-[[nodiscard]] double to_double
-(const T& x)
-noexcept
+[[nodiscard]] double to_double(const T& x) noexcept
 {
 	return static_cast<double>(x);
 }
 
 template <typename T>
-[[nodiscard]] uint64_t to_uint64
-(const T& x)
-noexcept
+[[nodiscard]] uint64_t to_uint64(const T& x) noexcept
 {
 	return static_cast<uint64_t>(x);
 }
 
 template <typename T>
-[[nodiscard]] int64_t to_int64
-(const T& x)
-noexcept
+[[nodiscard]] int64_t to_int64(const T& x) noexcept
 {
 	return static_cast<int64_t>(x);
 }
 
-} // -- namespace detail
-} // -- namespace ale
+} // namespace detail
+} // namespace ale

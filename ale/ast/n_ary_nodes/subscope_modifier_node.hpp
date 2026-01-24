@@ -46,27 +46,28 @@ namespace ast {
  */
 class subscope_modifier_node : public n_ary_node {
 public:
+
 	/// Constructor.
-	subscope_modifier_node() noexcept : n_ary_node() { }
+	subscope_modifier_node() noexcept
+		: n_ary_node()
+	{ }
 	/// Default destructor.
 	virtual ~subscope_modifier_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::subscope_modifier;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "Subscope modifier";
 	}
-
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

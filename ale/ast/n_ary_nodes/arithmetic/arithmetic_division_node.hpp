@@ -58,31 +58,33 @@ namespace ast {
  */
 class arithmetic_division_node : public arithmetic_node {
 public:
+
 	/// Constructor.
-	arithmetic_division_node() noexcept : arithmetic_node() { }
+	arithmetic_division_node() noexcept
+		: arithmetic_node()
+	{ }
 	/// Default destructor.
 	virtual ~arithmetic_division_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::arithmetic_division;
 	}
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept {
+	[[nodiscard]] std::string_view get_operation_string() const noexcept
+	{
 		return "/";
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "Division (/)";
 	}
-
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

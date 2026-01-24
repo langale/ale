@@ -48,17 +48,18 @@ namespace detail {
  * @param name Input name from type().name()
  * @returns A more human-readable string for the name of a std::any.
  */
-[[nodiscard]] inline std::string demangle_name_type(const char* name) noexcept {
+[[nodiscard]] inline std::string demangle_name_type(const char *name) noexcept
+{
 	int status = -4;
-	std::unique_ptr<char, void(*)(void*)> res {
-		abi::__cxa_demangle(name, nullptr, nullptr, &status),
-		std::free
+	std::unique_ptr<char, void (*)(void *)> res{
+		abi::__cxa_demangle(name, nullptr, nullptr, &status), std::free
 	};
 	return (status == 0) ? res.get() : name;
 }
 
 /// Returns a 'standardized' name for 'a'.
-[[nodiscard]] inline std::string get_name(const std::any& a) noexcept {
+[[nodiscard]] inline std::string get_name(const std::any& a) noexcept
+{
 	return demangle_name_type(a.type().name());
 }
 
@@ -70,7 +71,8 @@ namespace detail {
  * type @e T.
  */
 template <typename T>
-[[nodiscard]] inline bool is_type(const std::string& name) noexcept {
+[[nodiscard]] inline bool is_type(const std::string& name) noexcept
+{
 	if constexpr (std::is_same_v<T, bool>) {
 		return name == "bool";
 	}
@@ -84,7 +86,8 @@ template <typename T>
 		return name == "double";
 	}
 	else if constexpr (std::is_same_v<T, std::string>) {
-		return name == "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >";
+		return name == "std::__cxx11::basic_string<char, "
+					   "std::char_traits<char>, std::allocator<char> >";
 	}
 	else if constexpr (std::is_void_v<T>) {
 		return name == "void";
@@ -99,17 +102,15 @@ template <typename T>
  * of the given type @e T.
  */
 template <typename T>
-[[nodiscard]] inline bool is_type(const std::any& a) noexcept {
+[[nodiscard]] inline bool is_type(const std::any& a) noexcept
+{
 	const std::string name = demangle_name_type(a.type().name());
 	return is_type<T>(name);
 }
 
-#define UNHANDLED_ANY(os,a)		\
-os								\
-	<< ERROR_LOCATION			\
-	<< "Unhandled type '"		\
-	<< ale::detail::get_name(a)	\
-	<< "'.\n"
+#define UNHANDLED_ANY(os, a)                                                   \
+	os << ERROR_LOCATION << "Unhandled type '" << ale::detail::get_name(a)     \
+	   << "'.\n"
 
-} // -- namespace detail
-} // -- namespace ale
+} // namespace detail
+} // namespace ale

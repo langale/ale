@@ -43,7 +43,8 @@ namespace ast {
 
 /* MODIFIERS */
 
-void binary_node::clear() noexcept {
+void binary_node::clear() noexcept
+{
 	if (m_left != nullptr) {
 		m_left->clear();
 	}
@@ -52,31 +53,23 @@ void binary_node::clear() noexcept {
 	}
 }
 
-void binary_node::set_left_child
-(std::unique_ptr<node> v)
-noexcept
+void binary_node::set_left_child(std::unique_ptr<node> v) noexcept
 {
 	m_left = std::move(v);
 }
-void binary_node::set_right_child
-(std::unique_ptr<node> v)
-noexcept
+void binary_node::set_right_child(std::unique_ptr<node> v) noexcept
 {
 	m_right = std::move(v);
 }
 
 /* OTHERS */
 
-void binary_node::print_tree
-(stream& os, const std::string& tab)
-const noexcept
+void binary_node::print_tree(stream& os, const std::string& tab) const noexcept
 {
 	os << tab << "'binary node\\n";
 	print_tree_id(os);
-	os << " "
-	   << (m_left != nullptr ? "x" : "-")
-	   << (m_right != nullptr ? "y" : "-")
-	   << "'\n";
+	os << " " << (m_left != nullptr ? "x" : "-")
+	   << (m_right != nullptr ? "y" : "-") << "'\n";
 
 	const std::string new_tab = tab + " ";
 	if (m_left != nullptr) {
@@ -87,5 +80,5 @@ const noexcept
 	}
 }
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

@@ -40,27 +40,28 @@ namespace ast {
 /// Unary 'not'.
 class negation_node : public unary_node {
 public:
+
 	/// Constructor.
-	negation_node() noexcept : unary_node() {}
+	negation_node() noexcept
+		: unary_node()
+	{ }
 	/// Default destructor.
 	virtual ~negation_node() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::negation;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "Boolean negation (unary not)";
 	}
-
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

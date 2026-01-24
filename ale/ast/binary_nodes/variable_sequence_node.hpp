@@ -50,8 +50,11 @@ namespace ast {
  */
 class variable_sequence_node : public binary_node {
 public:
+
 	/// Constructor.
-	variable_sequence_node() noexcept : binary_node() { }
+	variable_sequence_node() noexcept
+		: binary_node()
+	{ }
 	/// Default destructor.
 	virtual ~variable_sequence_node() noexcept = default;
 
@@ -69,24 +72,20 @@ public:
 	 * @returns The name of the variable that corresponds to the indices passed
 	 * as parameter.
 	 */
-	[[nodiscard]]
-	std::string make_variable_name
-	(const std::vector<int64_t>& indices)
-	const noexcept;
+	[[nodiscard]] std::string
+	make_variable_name(const std::vector<int64_t>& indices) const noexcept;
 
-	[[nodiscard]] node_type get_node_type() const noexcept {
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
 		return node_type::variable_sequence;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id
-	(stream& os)
-	const noexcept
+	void print_tree_id(stream& os) const noexcept
 	{
 		os << "Variable sequence (...)";
 	}
-
 };
 
 /**
@@ -96,13 +95,12 @@ public:
  */
 class variable_sequence_node_iterator {
 public:
+
 	/// Constructor
-	variable_sequence_node_iterator
-	(
+	variable_sequence_node_iterator(
 		std::vector<int64_t>&& first_indices,
 		std::vector<int64_t>&& last_indices
-	)
-	noexcept;
+	) noexcept;
 
 	/// Default destructor.
 	~variable_sequence_node_iterator() noexcept = default;
@@ -113,21 +111,26 @@ public:
 	[[nodiscard]] std::size_t size() const noexcept;
 
 	/// Did we reach the end of the iteration?
-	[[nodiscard]] bool end() const noexcept {
+	[[nodiscard]] bool end() const noexcept
+	{
 		return m_reached_end;
 	}
 
 	/// Returns the indices of the first variable.
-	[[nodiscard]] const std::vector<int64_t>& get_first_indices() const noexcept {
+	[[nodiscard]] const std::vector<int64_t>& get_first_indices() const noexcept
+	{
 		return m_first_indices;
 	}
 	/// Returns the indices of the last variable.
-	[[nodiscard]] const std::vector<int64_t>& get_last_indices() const noexcept {
+	[[nodiscard]] const std::vector<int64_t>& get_last_indices() const noexcept
+	{
 		return m_last_indices;
 	}
 
 	/// Returns the indices of the current variable.
-	[[nodiscard]] const std::vector<int64_t>& get_current_indices() const noexcept {
+	[[nodiscard]] const std::vector<int64_t>&
+	get_current_indices() const noexcept
+	{
 		return m_current_indices;
 	}
 
@@ -135,6 +138,7 @@ public:
 	void next_indices() noexcept;
 
 private:
+
 	/// Did the iteration reach the end?
 	bool m_reached_end;
 	/// The original of the variable sequence in @ref m_node.
@@ -145,5 +149,5 @@ private:
 	std::vector<int64_t> m_last_indices;
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale

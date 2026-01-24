@@ -40,9 +40,7 @@ namespace ast {
 
 /* OTHERS */
 
-void literal_node::print_tree_id
-(stream& os)
-const noexcept
+void literal_node::print_tree_id(stream& os) const noexcept
 {
 	using detail::operator<<;
 
@@ -50,5 +48,5 @@ const noexcept
 	os << " literal: " << m_value;
 }
 
-} // -- AST
-} // -- namespace
+} // namespace ast
+} // namespace ale

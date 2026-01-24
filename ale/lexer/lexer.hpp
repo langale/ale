@@ -51,18 +51,15 @@ namespace lexer {
  * @param filename The name of the file.
  * @returns A string with the contents of all the file.
  */
-[[nodiscard]] std::optional<token_vector> read_file
-(const std::string& filename)
-noexcept;
+[[nodiscard]] std::optional<token_vector> read_file(const std::string& filename
+) noexcept;
 
 /**
  * @brief Tokenizes a stream of characters.
  * @param stream The complete list of characters. This may contain blank spaces
  * (' '), tabulator characters ('\\t') but never endlines.
  */
-[[nodiscard]] bool tokenize
-(token_vector& stream)
-noexcept;
+[[nodiscard]] bool tokenize(token_vector& stream) noexcept;
 
-} // -- namespace lexer
-} // -- namespace ale
+} // namespace lexer
+} // namespace ale

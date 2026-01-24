@@ -49,24 +49,26 @@ namespace lexer {
 
 typedef std::vector<std::size_t>::difference_type diff_t;
 
-std::optional<token_vector> read_file
-(const std::string& filename)
-noexcept
+std::optional<token_vector> read_file(const std::string& filename) noexcept
 {
-	if (not std::filesystem::exists(filename)) { return {}; }
+	if (not std::filesystem::exists(filename)) {
+		return {};
+	}
 
 	std::ifstream fin(filename);
-	if (not fin.is_open()) { return {}; }
+	if (not fin.is_open()) {
+		return {};
+	}
 
 	std::string s;
 	std::vector<std::size_t> line_numbers;
 
 	{
-	std::streamoff file_size = fin.tellg();
-	fin.seekg( 0, std::ios::end );
-	file_size = fin.tellg() - file_size;
-	s.reserve(static_cast<std::size_t>(file_size));
-	line_numbers.resize(static_cast<std::size_t>(file_size));
+		std::streamoff file_size = fin.tellg();
+		fin.seekg(0, std::ios::end);
+		file_size = fin.tellg() - file_size;
+		s.reserve(static_cast<std::size_t>(file_size));
+		line_numbers.resize(static_cast<std::size_t>(file_size));
 	}
 
 	fin.seekg(0);
@@ -93,8 +95,8 @@ noexcept
 	}
 
 	{
-	const diff_t s_size = static_cast<diff_t>(s.size());
-	line_numbers.erase(line_numbers.begin() + s_size, line_numbers.end());
+		const diff_t s_size = static_cast<diff_t>(s.size());
+		line_numbers.erase(line_numbers.begin() + s_size, line_numbers.end());
 	}
 
 	std::stack<std::size_t> open_ml_comment;
@@ -126,7 +128,9 @@ noexcept
 
 			const diff_t start = static_cast<diff_t>(previous_open);
 			const diff_t end = static_cast<diff_t>(current_close);
-			line_numbers.erase(line_numbers.begin() + start, line_numbers.begin() + end + 2);
+			line_numbers.erase(
+				line_numbers.begin() + start, line_numbers.begin() + end + 2
+			);
 
 			i = previous_open;
 		}
@@ -152,5 +156,5 @@ noexcept
 	return res;
 }
 
-} // -- namespace lexer
-} // -- namespace ale
+} // namespace lexer
+} // namespace ale

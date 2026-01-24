@@ -43,8 +43,11 @@ namespace ast {
 /// Node with many children.
 class binary_node : public node {
 public:
+
 	/// Constructor.
-	binary_node() noexcept : node() { }
+	binary_node() noexcept
+		: node()
+	{ }
 	/// Default destructor.
 	virtual ~binary_node() noexcept = default;
 
@@ -56,46 +59,58 @@ public:
 	 * @brief Sets the left child of this node.
 	 * @param v Input node.
 	 */
-	void set_left_child
-	(std::unique_ptr<node> v)
-	noexcept;
+	void set_left_child(std::unique_ptr<node> v) noexcept;
 	/**
 	 * @brief Sets the right child of this node.
 	 * @param v Input node.
 	 */
-	void set_right_child
-	(std::unique_ptr<node> v)
-	noexcept;
+	void set_right_child(std::unique_ptr<node> v) noexcept;
 
 	/* GETTERS */
 
-	[[nodiscard]] bool is_n_ary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_ternary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_binary_node() const noexcept { return true; }
-	[[nodiscard]] bool is_unary_node() const noexcept { return false; }
-	[[nodiscard]] bool is_zero_ary_node() const noexcept { return false; }
+	[[nodiscard]] bool is_n_ary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_ternary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_binary_node() const noexcept
+	{
+		return true;
+	}
+	[[nodiscard]] bool is_unary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_zero_ary_node() const noexcept
+	{
+		return false;
+	}
 
 	/// Returns a non-owning reference to the left child.
-	[[nodiscard]] const std::unique_ptr<node>& get_left_child() const noexcept {
+	[[nodiscard]] const std::unique_ptr<node>& get_left_child() const noexcept
+	{
 		return m_left;
 	}
 	/// Returns a non-owning reference to the right child.
-	[[nodiscard]] const std::unique_ptr<node>& get_right_child() const noexcept {
+	[[nodiscard]] const std::unique_ptr<node>& get_right_child() const noexcept
+	{
 		return m_right;
 	}
 
 	/* OTHERS */
 
-	void print_tree
-	(stream& os, const std::string& tab = "")
-	const noexcept;
+	void print_tree(stream& os, const std::string& tab = "") const noexcept;
 
 protected:
+
 	/// The left child of this node.
 	std::unique_ptr<node> m_left;
 	/// The left right of this node.
 	std::unique_ptr<node> m_right;
 };
 
-} // -- namespace ast
-} // -- namespace ale
+} // namespace ast
+} // namespace ale
