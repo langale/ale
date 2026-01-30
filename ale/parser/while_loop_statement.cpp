@@ -43,8 +43,8 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-typedef lexer::_token_type toktype;
-typedef lexer::_token token;
+typedef lexer::token_type_ toktype;
+typedef lexer::token_ token;
 
 /* -------------------------------------------------------------------------- */
 

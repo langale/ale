@@ -64,18 +64,18 @@ struct indexer {
 };
 
 /// Indexer for tokens (strings)
-struct _token : indexer { };
+struct token_ : indexer { };
 /// Indexer for token types (@ref ale::lexer::token_type)
-struct _token_type : indexer { };
+struct token_type_ : indexer { };
 /// Indexer for line numbers
-struct _line_num : indexer { };
+struct line_num_ : indexer { };
 
 /**
  * @brief Is type @e T an indexer type?
  * @tparam T Type.
  */
 template <typename T>
-concept is_indexer = std::is_base_of_v<indexer, T>;
+concept Indexer = std::is_base_of_v<indexer, T>;
 
 /**
  * @brief The token_vector class
@@ -115,22 +115,22 @@ public:
 	 * @tparam I Type of the indexer @e i.
 	 * @param i Index to an array of data.
 	 */
-	template <is_indexer I>
+	template <Indexer I>
 	[[nodiscard]] const auto& operator[] (const I& i) const noexcept
 	{
-		if constexpr (std::is_same_v<I, _token>) {
+		if constexpr (std::is_same_v<I, token_>) {
 #if defined DEBUG
 			assert(*i < m_tokens.size());
 #endif
 			return m_tokens[*i];
 		}
-		else if constexpr (std::is_same_v<I, _token_type>) {
+		else if constexpr (std::is_same_v<I, token_type_>) {
 #if defined DEBUG
 			assert(*i < m_token_types.size());
 #endif
 			return m_token_types[*i];
 		}
-		else if constexpr (std::is_same_v<I, _line_num>) {
+		else if constexpr (std::is_same_v<I, line_num_>) {
 #if defined DEBUG
 			assert(*i < m_line_numbers.size());
 #endif
@@ -143,22 +143,22 @@ public:
 	 * @tparam I Type of the indexer @e i.
 	 * @param i Index to an array of data.
 	 */
-	template <is_indexer I>
+	template <Indexer I>
 	[[nodiscard]] auto& operator[] (const I& i) noexcept
 	{
-		if constexpr (std::is_same_v<I, _token>) {
+		if constexpr (std::is_same_v<I, token_>) {
 #if defined DEBUG
 			assert(*i < m_tokens.size());
 #endif
 			return m_tokens[*i];
 		}
-		else if constexpr (std::is_same_v<I, _token_type>) {
+		else if constexpr (std::is_same_v<I, token_type_>) {
 #if defined DEBUG
 			assert(*i < m_token_types.size());
 #endif
 			return m_token_types[*i];
 		}
-		else if constexpr (std::is_same_v<I, _line_num>) {
+		else if constexpr (std::is_same_v<I, line_num_>) {
 #if defined DEBUG
 			assert(*i < m_line_numbers.size());
 #endif
@@ -173,16 +173,16 @@ public:
 	}
 
 	/// Returns the size of the elements referenced by @e I.
-	template <is_indexer I>
+	template <Indexer I>
 	[[nodiscard]] std::size_t size() const noexcept
 	{
-		if constexpr (std::is_same_v<I, _token>) {
+		if constexpr (std::is_same_v<I, token_>) {
 			return m_tokens.size();
 		}
-		else if constexpr (std::is_same_v<I, _token_type>) {
+		else if constexpr (std::is_same_v<I, token_type_>) {
 			return m_token_types.size();
 		}
-		else if constexpr (std::is_same_v<I, _line_num>) {
+		else if constexpr (std::is_same_v<I, line_num_>) {
 			return m_line_numbers.size();
 		}
 	}

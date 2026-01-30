@@ -62,8 +62,8 @@ parse_boolean_expression_1(lexer::token_vector& tokens, std::size_t i) noexcept;
 
 /* -------------------------------------------------------------------------- */
 
-typedef lexer::_token_type toktype;
-typedef lexer::_token token;
+typedef lexer::token_type_ toktype;
+typedef lexer::token_ token;
 
 /* -------------------------------------------------------------------------- */
 
