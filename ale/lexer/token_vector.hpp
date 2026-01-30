@@ -136,6 +136,9 @@ public:
 #endif
 			return m_line_numbers[*i];
 		}
+		else {
+			static_assert(false);
+		}
 	}
 
 	/**
@@ -163,6 +166,9 @@ public:
 			assert(*i < m_line_numbers.size());
 #endif
 			return m_line_numbers[*i];
+		}
+		else {
+			static_assert(false);
 		}
 	}
 
