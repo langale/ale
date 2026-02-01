@@ -69,7 +69,7 @@ public:
 	/* GETTERS */
 
 	/// Returns the number of children in this node.
-	[[nodiscard]] std::size_t get_num_children() const noexcept
+	[[nodiscard]] size_t get_num_children() const noexcept
 	{
 		return m_children.size();
 	}
@@ -115,7 +115,7 @@ public:
 	}
 
 	/// Returns the i-th child of this node.
-	[[nodiscard]] const std::unique_ptr<node>& get_child(std::size_t i
+	[[nodiscard]] const std::unique_ptr<node>& get_child(size_t i
 	) const noexcept
 	{
 #if defined DEBUG
@@ -160,7 +160,7 @@ private:
 	/// Constant reference to the node iterated on.
 	const n_ary_node& m_node;
 	/// Current index to the list of children of @ref m_node.
-	std::size_t m_current_child;
+	size_t m_current_child;
 };
 
 } // namespace ast

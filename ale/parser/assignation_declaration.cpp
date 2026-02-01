@@ -86,10 +86,10 @@ typedef ast::variable_node variable;
 
 [[nodiscard]] result
 parse_variable_sequence_or_subscripted_variable_or_variable(
-	lexer::token_vector& tokens, const std::size_t i
+	lexer::token_vector& tokens, const size_t i
 ) noexcept
 {
-	const std::size_t start_i = i;
+	const size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
@@ -137,9 +137,9 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 }
 
 [[nodiscard]] result
-parse_assignation(lexer::token_vector& tokens, std::size_t i) noexcept
+parse_assignation(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const std::size_t start_i = i;
+	const size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
@@ -261,9 +261,9 @@ parse_assignation(lexer::token_vector& tokens, std::size_t i) noexcept
 	};
 }
 
-result parse_declaration(lexer::token_vector& tokens, std::size_t i) noexcept
+result parse_declaration(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const std::size_t start_i = i;
+	const size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
@@ -423,10 +423,10 @@ result parse_declaration(lexer::token_vector& tokens, std::size_t i) noexcept
 	};
 }
 
-result parse_assignation_declaration(lexer::token_vector& tokens, std::size_t i)
-	noexcept
+result
+parse_assignation_declaration(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const std::size_t start_i = i;
+	const size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}

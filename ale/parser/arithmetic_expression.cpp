@@ -74,9 +74,8 @@ namespace parser {
 		return result::make_match_error(start_i);                              \
 	}
 
-[[nodiscard]] result parse_arithmetic_expression_1(
-	lexer::token_vector& tokens, std::size_t i
-) noexcept;
+[[nodiscard]] result
+parse_arithmetic_expression_1(lexer::token_vector& tokens, size_t i) noexcept;
 
 /* -------------------------------------------------------------------------- */
 
@@ -136,11 +135,10 @@ template <typename T>
 
 /* -------------------------------------------------------------------------- */
 
-[[nodiscard]] result parse_arithmetic_expression_4(
-	lexer::token_vector& tokens, std::size_t i
-) noexcept
+[[nodiscard]] result
+parse_arithmetic_expression_4(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const std::size_t start_i = i;
+	const size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
@@ -301,11 +299,10 @@ template <typename T>
 	return result::make_null(start_i);
 }
 
-[[nodiscard]] result parse_arithmetic_expression_3(
-	lexer::token_vector& tokens, std::size_t i
-) noexcept
+[[nodiscard]] result
+parse_arithmetic_expression_3(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const std::size_t start_i = i;
+	const size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
@@ -331,7 +328,7 @@ template <typename T>
 
 	std::unique_ptr<n_ary> parent;
 	while (i < tokens.size<token>() and is_op(tokens[toktype{i}])) {
-		const std::size_t op_i = i;
+		const size_t op_i = i;
 
 		++i;
 		result res_right = parse_arithmetic_expression_4(tokens, i);
@@ -388,11 +385,10 @@ template <typename T>
 							   };
 }
 
-[[nodiscard]] result parse_arithmetic_expression_2(
-	lexer::token_vector& tokens, std::size_t i
-) noexcept
+[[nodiscard]] result
+parse_arithmetic_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const std::size_t start_i = i;
+	const size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
@@ -418,7 +414,7 @@ template <typename T>
 
 	std::unique_ptr<n_ary> parent;
 	while (i < tokens.size<token>() and is_op(tokens[toktype{i}])) {
-		const std::size_t op_i = i;
+		const size_t op_i = i;
 
 		++i;
 		result res_right = parse_arithmetic_expression_3(tokens, i);
@@ -475,11 +471,10 @@ template <typename T>
 							   };
 }
 
-[[nodiscard]] result parse_arithmetic_expression_1(
-	lexer::token_vector& tokens, std::size_t i
-) noexcept
+[[nodiscard]] result
+parse_arithmetic_expression_1(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const std::size_t start_i = i;
+	const size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
@@ -505,7 +500,7 @@ template <typename T>
 
 	std::unique_ptr<n_ary> parent;
 	while (i < tokens.size<token>() and is_op(tokens[toktype{i}])) {
-		const std::size_t op_i = i;
+		const size_t op_i = i;
 
 		++i;
 		result res_right = parse_arithmetic_expression_2(tokens, i);
@@ -563,9 +558,8 @@ template <typename T>
 	};
 }
 
-result parse_arithmetic_expression(
-	lexer::token_vector& tokens, const std::size_t i
-) noexcept
+result parse_arithmetic_expression(lexer::token_vector& tokens, const size_t i)
+	noexcept
 {
 	return parse_arithmetic_expression_1(tokens, i);
 }

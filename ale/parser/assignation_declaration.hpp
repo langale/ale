@@ -62,7 +62,7 @@ VARIABLE_TERM : SUBSCRIPTED_VARIABLE (',' '...' ',' SUBSCRIPTED_VARIABLE)?
  * or a declaration.
  */
 [[nodiscard]] result parse_assignation_declaration(
-	lexer::token_vector& tokens, const std::size_t i
+	lexer::token_vector& tokens, const size_t i
 ) noexcept;
 
 } // namespace parser

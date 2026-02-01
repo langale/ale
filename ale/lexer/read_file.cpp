@@ -47,7 +47,7 @@
 namespace ale {
 namespace lexer {
 
-typedef std::vector<std::size_t>::difference_type diff_t;
+typedef std::vector<size_t>::difference_type diff_t;
 
 std::optional<token_vector> read_file(const std::string& filename) noexcept
 {
@@ -61,24 +61,24 @@ std::optional<token_vector> read_file(const std::string& filename) noexcept
 	}
 
 	std::string s;
-	std::vector<std::size_t> line_numbers;
+	std::vector<size_t> line_numbers;
 
 	{
 		std::streamoff file_size = fin.tellg();
 		fin.seekg(0, std::ios::end);
 		file_size = fin.tellg() - file_size;
-		s.reserve(static_cast<std::size_t>(file_size));
-		line_numbers.resize(static_cast<std::size_t>(file_size));
+		s.reserve(static_cast<size_t>(file_size));
+		line_numbers.resize(static_cast<size_t>(file_size));
 	}
 
 	fin.seekg(0);
 	std::string line;
 
-	std::size_t lineno = 0;
+	size_t lineno = 0;
 	while (std::getline(fin, line)) {
 		++lineno;
 
-		const std::size_t comment = line.find("//");
+		const size_t comment = line.find("//");
 		if (comment != std::string::npos) {
 			line = line.substr(0, comment);
 		}
@@ -99,8 +99,8 @@ std::optional<token_vector> read_file(const std::string& filename) noexcept
 		line_numbers.erase(line_numbers.begin() + s_size, line_numbers.end());
 	}
 
-	std::stack<std::size_t> open_ml_comment;
-	std::size_t i = 0;
+	std::stack<size_t> open_ml_comment;
+	size_t i = 0;
 	while (s.size() > 0 and i < s.size() - 1) {
 
 		if (s[i] == '/' and s[i + 1] == '*') {
@@ -113,15 +113,15 @@ std::optional<token_vector> read_file(const std::string& filename) noexcept
 				error() << "    Unmatched comment close '*/' at line "
 						<< line_numbers[i] << ".\n";
 
-				const std::size_t start = (i < 5 ? 0 : i - 5);
-				const std::size_t end = std::min(i + 5, s.size());
+				const size_t start = (i < 5 ? 0 : i - 5);
+				const size_t end = std::min(i + 5, s.size());
 				error() << s.substr(start, end) << '\n';
 				error() << std::string(i - start, ' ') << "^\n";
 				return {};
 			}
 
-			const std::size_t previous_open = open_ml_comment.top();
-			const std::size_t current_close = i;
+			const size_t previous_open = open_ml_comment.top();
+			const size_t current_close = i;
 			open_ml_comment.pop();
 
 			s = s.substr(0, previous_open) + s.substr(current_close + 2);
@@ -146,7 +146,7 @@ std::optional<token_vector> read_file(const std::string& filename) noexcept
 	assert(s.size() == line_numbers.size());
 #endif
 
-	for (std::size_t j = 0; j < s.size(); ++j) {
+	for (size_t j = 0; j < s.size(); ++j) {
 		output() << s[j] << " : " << line_numbers[j] << '\n';
 	}
 

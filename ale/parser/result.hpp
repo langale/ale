@@ -32,6 +32,7 @@
 #pragma once
 
 // C++ includes
+#include <variant>
 #include <memory>
 
 // ale includes
@@ -40,12 +41,11 @@
 namespace ale {
 namespace parser {
 
-/// Result of matching a certain rule in the grammar.
 struct result {
-	/// The node that was constructed while trying to match the grammar rule.
+
 	std::unique_ptr<ast::node> node;
 	/// Next token in the sequence.
-	std::size_t next;
+	size_t next;
 	/// Was the grammar rule actually matched?
 	bool match;
 	/// Was there an error when trying yo match?
@@ -55,7 +55,10 @@ struct result {
 
 	/// Make a result that does not contain an error
 	[[nodiscard]] static result make_null(
-		std::size_t i = 0, bool m = false, bool e = false, bool p = false
+		const size_t i = 0,
+		const bool m = false,
+		const bool e = false,
+		const bool p = false
 	) noexcept
 	{
 		return {
@@ -69,7 +72,7 @@ struct result {
 
 	/// make a result that does not contain an error
 	[[nodiscard]] static result
-	make_match_error(std::size_t i = 0, bool p = false) noexcept
+	make_match_error(const size_t i = 0, const bool p = false) noexcept
 	{
 		return {
 			.node = nullptr,

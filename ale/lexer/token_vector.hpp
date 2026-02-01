@@ -51,16 +51,16 @@ namespace lexer {
  */
 struct indexer {
 	/// Constructor.
-	indexer(const std::size_t v) noexcept
+	indexer(const size_t v) noexcept
 		: m_index(v)
 	{ }
 	/// Dereference operator.
-	[[nodiscard]] std::size_t operator* () const noexcept
+	[[nodiscard]] size_t operator* () const noexcept
 	{
 		return m_index;
 	}
 	/// Index.
-	std::size_t m_index;
+	size_t m_index;
 };
 
 /// Indexer for tokens (strings)
@@ -94,7 +94,7 @@ public:
 		m_all_chars = std::move(s);
 	}
 	/// Sets all the line numbers to this object.
-	void set_all_line_numbers(std::vector<std::size_t>&& ls) noexcept
+	void set_all_line_numbers(std::vector<size_t>&& ls) noexcept
 	{
 		m_line_numbers = std::move(ls);
 	}
@@ -173,14 +173,14 @@ public:
 	}
 
 	/// The number of tokens in this object.
-	[[nodiscard]] std::size_t get_num_tokens() const noexcept
+	[[nodiscard]] size_t get_num_tokens() const noexcept
 	{
 		return m_tokens.size();
 	}
 
 	/// Returns the size of the elements referenced by @e I.
 	template <Indexer I>
-	[[nodiscard]] std::size_t size() const noexcept
+	[[nodiscard]] size_t size() const noexcept
 	{
 		if constexpr (std::is_same_v<I, token_>) {
 			return m_tokens.size();
@@ -204,7 +204,7 @@ private:
 	/// All the characters in the file.
 	std::string m_all_chars;
 	/// The line number of each character in @ref m_all_chars.
-	std::vector<std::size_t> m_line_numbers;
+	std::vector<size_t> m_line_numbers;
 
 	/// All the tokens extracted from @ref m_all_chars.
 	std::vector<std::string> m_tokens;

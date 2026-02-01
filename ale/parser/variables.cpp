@@ -74,9 +74,9 @@ typedef ast::variable_node variable;
 /* -------------------------------------------------------------------------- */
 
 result
-parse_subscripted_variable(lexer::token_vector& tokens, std::size_t i) noexcept
+parse_subscripted_variable(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const std::size_t start_i = i;
+	const size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
@@ -157,7 +157,7 @@ parse_subscripted_variable(lexer::token_vector& tokens, std::size_t i) noexcept
 	};
 }
 
-result parse_variable(lexer::token_vector& tokens, std::size_t i) noexcept
+result parse_variable(lexer::token_vector& tokens, size_t i) noexcept
 {
 	if (i == tokens.size<token>()) {
 		return result::make_null(i);
@@ -179,13 +179,13 @@ result parse_variable(lexer::token_vector& tokens, std::size_t i) noexcept
 }
 
 result parse_subscripted_variable_or_variable(
-	lexer::token_vector& tokens, std::size_t i
+	lexer::token_vector& tokens, size_t i
 ) noexcept
 {
 	if (i == tokens.size<token>()) {
 		return result::make_null(i);
 	}
-	const std::size_t start_i = i;
+	const size_t start_i = i;
 
 #if defined DEBUG
 	assert(tokens[toktype{i}] == lexer::token_type::identifier);

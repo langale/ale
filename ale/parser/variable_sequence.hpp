@@ -59,7 +59,7 @@ VAR_SEQUENCE(op) :
  * sequence.
  */
 [[nodiscard]] result parse_variable_sequence(
-	lexer::token_vector& tokens, std::size_t i, const lexer::token_type op
+	lexer::token_vector& tokens, size_t i, const lexer::token_type op
 ) noexcept;
 
 } // namespace parser

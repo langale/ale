@@ -57,7 +57,7 @@ namespace parser {
  * Ale.
  */
 [[nodiscard]] result
-parse_program(lexer::token_vector& tokens, std::size_t i) noexcept;
+parse_program(lexer::token_vector& tokens, size_t i) noexcept;
 
 /**
  * @brief Parses a program written in Ale.

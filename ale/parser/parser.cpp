@@ -65,9 +65,9 @@ typedef ast::subscope_modifier_node subscope_modifier;
 /* -------------------------------------------------------------------------- */
 
 [[nodiscard]] result
-parse_elements(lexer::token_vector& tokens, std::size_t i) noexcept
+parse_elements(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const std::size_t start_i = i;
+	const size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
@@ -209,9 +209,9 @@ parse_elements(lexer::token_vector& tokens, std::size_t i) noexcept
 	return result::make_null(start_i);
 }
 
-result parse_program(lexer::token_vector& tokens, std::size_t i) noexcept
+result parse_program(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const std::size_t start_i = i;
+	const size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}

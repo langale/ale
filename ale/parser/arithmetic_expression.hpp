@@ -73,7 +73,7 @@ NUM : (integer or decimal number)
  * an arithmetic expression.
  */
 [[nodiscard]] result parse_arithmetic_expression(
-	lexer::token_vector& tokens, const std::size_t i
+	lexer::token_vector& tokens, const size_t i
 ) noexcept;
 
 } // namespace parser

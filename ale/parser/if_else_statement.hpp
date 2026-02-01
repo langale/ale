@@ -60,9 +60,8 @@ IF_STATEMENT :
  * @param i Where to start parsing tokens.
  * @returns Whether parsing starting at @e i resulted in a match for an if statement.
  */
-[[nodiscard]] result parse_if_else_statement(
-	lexer::token_vector& tokens, const std::size_t i
-) noexcept;
+[[nodiscard]] result
+parse_if_else_statement(lexer::token_vector& tokens, const size_t i) noexcept;
 
 } // namespace parser
 } // namespace ale

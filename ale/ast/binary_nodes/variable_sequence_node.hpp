@@ -108,7 +108,7 @@ public:
 	/* GETTERS */
 
 	/// Returns the size of the variable sequence.
-	[[nodiscard]] std::size_t size() const noexcept;
+	[[nodiscard]] size_t size() const noexcept;
 
 	/// Did we reach the end of the iteration?
 	[[nodiscard]] bool end() const noexcept

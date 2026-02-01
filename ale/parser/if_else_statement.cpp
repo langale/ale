@@ -69,9 +69,9 @@ typedef ast::if_else_node if_else;
 	}
 
 [[nodiscard]] result
-parse_if_else_statement(lexer::token_vector& tokens, std::size_t i) noexcept
+parse_if_else_statement(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const std::size_t start_i = i;
+	const size_t start_i = i;
 	if (i == tokens.size<token>()) {
 		return result::make_null(start_i);
 	}
