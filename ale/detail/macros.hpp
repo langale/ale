@@ -1,12 +1,12 @@
 /*********************************************************************
  *
  * ALE interpreter -- a command line utility to run programs written in ALE
- * Copyright (C) 2024 Lluís Alemany Puig
+ * Copyright (C) 2024 - 2026 Lluís Alemany Puig
  *
  * This file is part of the implementation of an interpreter for ALE.
  * The full code is available at:
  *
- *     https://github.com/lluisalemanypuig/alelang
+ *     https://github.com/langale/ale
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published
