@@ -36,11 +36,23 @@ namespace parser {
 
 /// The different types of parsing errors that are detected.
 enum class error_t {
-	/// The program ends here.
+	/// The program ends here
 	end_of_program,
 
-	/// Unmatched rule
-	rule_not_matched
+	/// Unmatched rules
+	expected_left_curly_bracket,
+	expected_right_curly_bracket,
+	expected_left_parenthesis,
+	expected_right_parenthesis,
+
+	expected_operator,
+	expected_dotdotdot,
+
+	expected_subscripted_variable,
+	expected_variable,
+
+	/// Errors in the construction of AST nodes
+	construction_node_variable_sequence
 };
 
 } // namespace parser

@@ -36,7 +36,9 @@ namespace parser {
 
 /// All the rules existing in this parser.
 enum class rule_t {
-	parse_subscripted_variable
+	parse_subscripted_variable,
+	parse_variable,
+	parse_variable_sequence,
 };
 
 } // namespace parser

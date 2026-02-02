@@ -34,6 +34,7 @@
 #include <variant>
 #include <memory>
 #include <format>
+#include <vector>
 
 #include <ale/ast/node.hpp>
 #include <ale/parser/utils/error_type.hpp>
@@ -42,11 +43,7 @@
 namespace ale {
 namespace parser {
 
-/**
- * @brief The type of action to perform after trying to match a rule.
- *
- * This comes in form of a result of a parsing rule.
- */
+/// The type of result after trying to match a rule.
 struct result_t { };
 
 /// A rule was matched successfully and a node is returned.
@@ -77,13 +74,11 @@ struct end_of_program_t : public result_t { };
  * '(' next; if that is not matched, we return a value of this type, an error.
  */
 struct match_error_t : public result_t {
-	error_t error;
-	rule_t rule;
-	std::string message;
-	// TODO: rename to 'program_line'
-	std::size_t line;
-	// TODO: rename to 'program_token_number'
-	std::size_t token_number;
+	std::vector<rule_t> rules;
+	std::vector<error_t> errors;
+	std::vector<std::string> messages;
+	std::vector<std::size_t> program_lines;
+	std::vector<std::size_t> program_token_numbers;
 };
 
 /// Result of trying to match a certain rule in the grammar.
@@ -93,15 +88,19 @@ typedef std::
 
 [[nodiscard]] match_error_t unexpected_end_of_program_error(
 	const rule_t rule,
+	const std::string_view diagnostic,
 	const size_t line,
-	const size_t token_number,
-	const std::string_view diagnostic
+	const size_t token_number
 );
 
-[[nodiscard]] match_error_t append_error_message()
-{
-
-}
+[[nodiscard]] match_error_t append_error(
+	match_error_t&& err,
+	const rule_t rule,
+	const error_t error,
+	std::string&& message,
+	const size_t line,
+	const size_t token_number
+);
 
 template <typename T>
 [[nodiscard]] static inline bool result_is(const result& res) noexcept
@@ -122,7 +121,7 @@ result_is_end_of_program(const result& res) noexcept
 }
 
 [[nodiscard]] static inline bool
-result_is_try_next_rule(const result& res) noexcept
+result_is_unmatched_rule(const result& res) noexcept
 {
 	return std::holds_alternative<unmatched_rule_t>(res);
 }
