@@ -31,13 +31,11 @@
 
 #pragma once
 
-#include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
 #include <ale/parser/utils/result.hpp>
 
 namespace ale {
 namespace parser {
-namespace detail {
 
 /**
  * @brief Parses a subscripted variable.
@@ -56,27 +54,25 @@ SUBSCRIPTED_VARIABLE : ID ('_' '{' expr1 '}' )*
  * @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
  */
 [[nodiscard]] result
-parse_subscripted_variable(lexer::token_vector& tokens, size_t i) noexcept;
+try_parse_subscripted_variable(lexer::token_vector& tokens, size_t i) noexcept;
 
 /**
-* @brief Parses a variable.
-* @param tokens List of tokens.
-* @param i Where to start parsing tokens.
-* @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
-*/
+ * @brief Parses a variable.
+ * @param tokens List of tokens.
+ * @param i Where to start parsing tokens.
+ * @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
+ */
 [[nodiscard]] result
-parse_variable(lexer::token_vector& tokens, size_t i) noexcept;
-
-} // namespace detail
+try_parse_variable(lexer::token_vector& tokens, size_t i) noexcept;
 
 /**
-* @brief Parses a subscripted variable or a variable.
-* @param tokens List of tokens.
-* @param i Where to start parsing tokens.
-* @returns Whether parsing starting at @e i resulted in a match for a subscripted
-* variable or a variable.
-*/
-[[nodiscard]] result try_subscripted_variable_or_variable(
+ * @brief Parses a subscripted variable or a variable.
+ * @param tokens List of tokens.
+ * @param i Where to start parsing tokens.
+ * @returns Whether parsing starting at @e i resulted in a match for a subscripted
+ * variable or a variable.
+ */
+[[nodiscard]] result try_parse_subscripted_variable_or_variable(
 	lexer::token_vector& tokens, size_t i
 ) noexcept;
 

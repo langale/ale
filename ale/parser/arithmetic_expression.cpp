@@ -161,7 +161,7 @@ parse_arithmetic_expression_4(lexer::token_vector& tokens, size_t i) noexcept
 	}
 
 	if (tokens[lexer::tokentype{i}] == lexer::token_type::identifier) {
-		result res = try_subscripted_variable_or_variable(tokens, i);
+		result res = try_parse_subscripted_variable_or_variable(tokens, i);
 		if (res.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";

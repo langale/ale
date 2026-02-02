@@ -85,7 +85,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 #endif
 
 	result res =
-		parse_variable_sequence(tokens, i, lexer::token_type::delimiter_comma);
+		try_variable_sequence(tokens, i, lexer::token_type::delimiter_comma);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";

@@ -87,7 +87,7 @@ typedef ast::comparison_less_than_node comparison_less_than;
 	const auto check_operator =
 		[&]<typename T>(const lexer::token_type& tt) -> std::optional<result>
 	{
-		result local_res = parse_variable_sequence(tokens, i, tt);
+		result local_res = try_variable_sequence(tokens, i, tt);
 		if (local_res.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong.\n";
@@ -352,7 +352,7 @@ parse_boolean_expression_2_1(lexer::token_vector& tokens, size_t i) noexcept
 	}
 
 	result res =
-		parse_variable_sequence(tokens, i, lexer::token_type::op_log_and);
+		try_variable_sequence(tokens, i, lexer::token_type::op_log_and);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
@@ -468,7 +468,7 @@ parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 	}
 
 	result res =
-		parse_variable_sequence(tokens, i, lexer::token_type::op_log_or);
+		try_variable_sequence(tokens, i, lexer::token_type::op_log_or);
 	if (res.error) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
