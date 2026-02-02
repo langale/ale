@@ -40,7 +40,7 @@
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
 
-#include <ale/parser/result.hpp>
+#include <ale/parser/utils/result.hpp>
 #include <ale/parser/parser.hpp>
 #include <ale/parser/boolean_expression.hpp>
 

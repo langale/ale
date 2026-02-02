@@ -32,7 +32,7 @@
 // ale includes
 #include <ale/logger.hpp>
 
-#include <ale/parser/result.hpp>
+#include <ale/parser/utils/result.hpp>
 #include <ale/parser/parser.hpp>
 #include <ale/parser/variables.hpp>
 
