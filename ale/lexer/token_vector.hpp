@@ -64,11 +64,11 @@ struct indexer {
 };
 
 /// Indexer for tokens (strings)
-struct token_ : indexer { };
+struct token : indexer { };
 /// Indexer for token types (@ref ale::lexer::token_type)
-struct token_type_ : indexer { };
+struct tokentype : indexer { };
 /// Indexer for line numbers
-struct line_num_ : indexer { };
+struct linenum : indexer { };
 
 /**
  * @brief Is type @e T an indexer type?
@@ -118,19 +118,19 @@ public:
 	template <Indexer I>
 	[[nodiscard]] const auto& operator[] (const I& i) const noexcept
 	{
-		if constexpr (std::is_same_v<I, token_>) {
+		if constexpr (std::is_same_v<I, token>) {
 #if defined DEBUG
 			assert(*i < m_tokens.size());
 #endif
 			return m_tokens[*i];
 		}
-		else if constexpr (std::is_same_v<I, token_type_>) {
+		else if constexpr (std::is_same_v<I, tokentype>) {
 #if defined DEBUG
 			assert(*i < m_token_types.size());
 #endif
 			return m_token_types[*i];
 		}
-		else if constexpr (std::is_same_v<I, line_num_>) {
+		else if constexpr (std::is_same_v<I, linenum>) {
 #if defined DEBUG
 			assert(*i < m_line_numbers.size());
 #endif
@@ -149,19 +149,19 @@ public:
 	template <Indexer I>
 	[[nodiscard]] auto& operator[] (const I& i) noexcept
 	{
-		if constexpr (std::is_same_v<I, token_>) {
+		if constexpr (std::is_same_v<I, token>) {
 #if defined DEBUG
 			assert(*i < m_tokens.size());
 #endif
 			return m_tokens[*i];
 		}
-		else if constexpr (std::is_same_v<I, token_type_>) {
+		else if constexpr (std::is_same_v<I, tokentype>) {
 #if defined DEBUG
 			assert(*i < m_token_types.size());
 #endif
 			return m_token_types[*i];
 		}
-		else if constexpr (std::is_same_v<I, line_num_>) {
+		else if constexpr (std::is_same_v<I, linenum>) {
 #if defined DEBUG
 			assert(*i < m_line_numbers.size());
 #endif
@@ -182,13 +182,13 @@ public:
 	template <Indexer I>
 	[[nodiscard]] size_t size() const noexcept
 	{
-		if constexpr (std::is_same_v<I, token_>) {
+		if constexpr (std::is_same_v<I, token>) {
 			return m_tokens.size();
 		}
-		else if constexpr (std::is_same_v<I, token_type_>) {
+		else if constexpr (std::is_same_v<I, tokentype>) {
 			return m_token_types.size();
 		}
-		else if constexpr (std::is_same_v<I, line_num_>) {
+		else if constexpr (std::is_same_v<I, linenum>) {
 			return m_line_numbers.size();
 		}
 		else {
