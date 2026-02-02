@@ -29,24 +29,14 @@
  *
  ********************************************************************/
 
-// ale includes
 #include <ale/logger.hpp>
-
 #include <ale/parser/utils/result.hpp>
-#include <ale/parser/parser.hpp>
 #include <ale/parser/variables.hpp>
-
 #include <ale/ast/n_ary_nodes/subscripted_variable_node.hpp>
-
 #include <ale/ast/binary_nodes/variable_sequence_node.hpp>
 
 namespace ale {
 namespace parser {
-
-/* -------------------------------------------------------------------------- */
-
-typedef lexer::token_type_ toktype;
-typedef lexer::token_ token;
 
 /* -------------------------------------------------------------------------- */
 
@@ -59,7 +49,7 @@ typedef ast::variable_sequence_node variable_sequence;
 /* -------------------------------------------------------------------------- */
 
 #define UNEXPECTED_END_OF_INPUT(msg)                                           \
-	if (i == tokens.size<token>()) {                                           \
+	if (i == tokens.size<lexer::token>()) {                                    \
 		error() << ERROR_LOCATION << '\n';                                     \
 		error() << "    " << msg << '\n';                                      \
 		return result::make_match_error(start_i);                              \
@@ -70,11 +60,11 @@ result parse_variable_sequence(
 ) noexcept
 {
 	const size_t start_i = i;
-	if (i == tokens.size<token>()) {
+	if (i == tokens.size<lexer::token>()) {
 		return result::make_null(start_i);
 	}
 
-	if (tokens[toktype{i}] != lexer::token_type::identifier) {
+	if (tokens[lexer::tokentype{i}] != lexer::token_type::identifier) {
 		// this is not a variable sequence
 		return result::make_null(start_i);
 	}
@@ -102,7 +92,7 @@ result parse_variable_sequence(
 	/* ---------------------------------------------------------------------- */
 	// parse:  op '...' op
 
-	if (tokens[toktype{i}] != op) {
+	if (tokens[lexer::tokentype{i}] != op) {
 		return result::make_null(start_i);
 	}
 	++i;
@@ -111,13 +101,13 @@ result parse_variable_sequence(
 											<< "'.\n"
 	);
 
-	if (tokens[toktype{i}] != lexer::token_type::sequence_dotdotdot) {
+	if (tokens[lexer::tokentype{i}] != lexer::token_type::sequence_dotdotdot) {
 		return result::make_null(start_i);
 	}
 	++i;
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program after '...'.\n");
 
-	if (tokens[toktype{i}] != op) {
+	if (tokens[lexer::tokentype{i}] != op) {
 		return result::make_null(start_i);
 	}
 	++i;
@@ -136,11 +126,12 @@ result parse_variable_sequence(
 	}
 	if (not second_variable.match) {
 		error() << ERROR_LOCATION << '\n';
-		error(
-		) << "    Expected another subscripted variable after\n"
-		  << "        "
-		  << lexer::token_type_to_string(lexer::token_type::sequence_dotdotdot)
-		  << "        " << lexer::token_type_to_string(op);
+		error() << "    Expected another subscripted variable after\n"
+				<< "        "
+				<< lexer::token_type_to_string(
+					   lexer::token_type::sequence_dotdotdot
+				   )
+				<< "        " << lexer::token_type_to_string(op);
 		return result::make_match_error(start_i);
 	}
 	i = second_variable.next;

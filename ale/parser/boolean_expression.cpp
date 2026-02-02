@@ -29,22 +29,17 @@
  *
  ********************************************************************/
 
-// C++ includes
 #if defined DEBUG
 #include <cassert>
 #endif
 #include <optional>
 
-// ale includes
 #include <ale/logger.hpp>
-
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
-
 #include <ale/parser/utils/result.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/variable_sequence.hpp>
-
 #include <ale/ast/n_ary_nodes/logical/logical_or_node.hpp>
 #include <ale/ast/n_ary_nodes/logical/logical_and_node.hpp>
 #include <ale/ast/n_ary_nodes/comparison/comparison_equal_node.hpp>
@@ -59,11 +54,6 @@ namespace parser {
 
 [[nodiscard]] result
 parse_boolean_expression_1(lexer::token_vector& tokens, size_t i) noexcept;
-
-/* -------------------------------------------------------------------------- */
-
-typedef lexer::token_type_ toktype;
-typedef lexer::token_ token;
 
 /* -------------------------------------------------------------------------- */
 
@@ -90,12 +80,12 @@ typedef ast::comparison_less_than_node comparison_less_than;
 ) noexcept
 {
 	const size_t start_i = i;
-	if (i == tokens.size<token>()) {
+	if (i == tokens.size<lexer::token>()) {
 		return result::make_null(start_i);
 	}
 
-	const auto check_operator = [&]<typename T>(const lexer::token_type& tt
-								) -> std::optional<result>
+	const auto check_operator =
+		[&]<typename T>(const lexer::token_type& tt) -> std::optional<result>
 	{
 		result local_res = parse_variable_sequence(tokens, i, tt);
 		if (local_res.error) {
@@ -117,38 +107,45 @@ typedef ast::comparison_less_than_node comparison_less_than;
 		return {};
 	};
 
-	std::optional<result> res = check_operator.template operator(
-	)<comparison_equal>(lexer::token_type::op_equal);
+	std::optional<result> res =
+		check_operator.template operator()<comparison_equal>(
+			lexer::token_type::op_equal
+		);
 	if (res.has_value()) {
 		return std::move(*res);
 	}
 
-	res = check_operator.template operator(
-	)<comparison_not_equal>(lexer::token_type::op_not_equal);
+	res = check_operator.template operator()<comparison_not_equal>(
+		lexer::token_type::op_not_equal
+	);
 	if (res.has_value()) {
 		return std::move(*res);
 	}
 
-	res = check_operator.template operator(
-	)<comparison_greater_equal>(lexer::token_type::op_greater_equal);
+	res = check_operator.template operator()<comparison_greater_equal>(
+		lexer::token_type::op_greater_equal
+	);
 	if (res.has_value()) {
 		return std::move(*res);
 	}
 
-	res = check_operator.template operator(
-	)<comparison_greater_than>(lexer::token_type::op_greater_than);
+	res = check_operator.template operator()<comparison_greater_than>(
+		lexer::token_type::op_greater_than
+	);
 	if (res.has_value()) {
 		return std::move(*res);
 	}
 
-	res = check_operator.template operator(
-	)<comparison_less_equal>(lexer::token_type::op_less_equal);
+	res = check_operator.template operator()<comparison_less_equal>(
+		lexer::token_type::op_less_equal
+	);
 	if (res.has_value()) {
 		return std::move(*res);
 	}
 
-	res = check_operator.template operator(
-	)<comparison_less_than>(lexer::token_type::op_less_than);
+	res = check_operator.template operator()<comparison_less_than>(
+		lexer::token_type::op_less_than
+	);
 	if (res.has_value()) {
 		return std::move(*res);
 	}
@@ -160,7 +157,7 @@ typedef ast::comparison_less_than_node comparison_less_than;
 parse_boolean_expression_4(lexer::token_vector& tokens, size_t i) noexcept
 {
 	const size_t start_i = i;
-	if (i == tokens.size<token>()) {
+	if (i == tokens.size<lexer::token>()) {
 		return result::make_null(start_i);
 	}
 
@@ -187,7 +184,8 @@ parse_boolean_expression_4(lexer::token_vector& tokens, size_t i) noexcept
 	};
 
 	std::unique_ptr<n_ary> parent;
-	while (i < tokens.size<token>() and is_op(tokens[toktype{i}])) {
+	while (i < tokens.size<lexer::token>() and
+		   is_op(tokens[lexer::tokentype{i}])) {
 		const size_t op_i = i;
 
 		++i;
@@ -202,26 +200,31 @@ parse_boolean_expression_4(lexer::token_vector& tokens, size_t i) noexcept
 			error() << ERROR_LOCATION << '\n'
 					<< "    Expected more arithmetic expression at " << i
 					<< "-th operator '"
-					<< token_type_to_string(tokens[toktype{i}]) << "'.\n";
+					<< token_type_to_string(tokens[lexer::tokentype{i}])
+					<< "'.\n";
 			return result::make_match_error(start_i);
 		}
 
 		i = res_right.next;
 
 		std::unique_ptr<n_ary> op;
-		if (tokens[toktype{op_i}] == lexer::token_type::op_equal) {
+		if (tokens[lexer::tokentype{op_i}] == lexer::token_type::op_equal) {
 			op = std::make_unique<comparison_equal>();
 		}
-		else if (tokens[toktype{op_i}] == lexer::token_type::op_greater_equal) {
+		else if (tokens[lexer::tokentype{op_i}] ==
+				 lexer::token_type::op_greater_equal) {
 			op = std::make_unique<comparison_greater_equal>();
 		}
-		else if (tokens[toktype{op_i}] == lexer::token_type::op_greater_than) {
+		else if (tokens[lexer::tokentype{op_i}] ==
+				 lexer::token_type::op_greater_than) {
 			op = std::make_unique<comparison_greater_than>();
 		}
-		else if (tokens[toktype{op_i}] == lexer::token_type::op_less_equal) {
+		else if (tokens[lexer::tokentype{op_i}] ==
+				 lexer::token_type::op_less_equal) {
 			op = std::make_unique<comparison_less_equal>();
 		}
-		else if (tokens[toktype{op_i}] == lexer::token_type::op_less_than) {
+		else if (tokens[lexer::tokentype{op_i}] ==
+				 lexer::token_type::op_less_than) {
 			op = std::make_unique<comparison_less_than>();
 		}
 
@@ -259,7 +262,7 @@ parse_boolean_expression_4(lexer::token_vector& tokens, size_t i) noexcept
 parse_boolean_expression_3(lexer::token_vector& tokens, size_t i) noexcept
 {
 	const size_t start_i = i;
-	if (i == tokens.size<token>()) {
+	if (i == tokens.size<lexer::token>()) {
 		return result::make_null(start_i);
 	}
 
@@ -282,7 +285,8 @@ parse_boolean_expression_3(lexer::token_vector& tokens, size_t i) noexcept
 	};
 
 	std::unique_ptr<n_ary> parent;
-	if (i < tokens.size<token>() and is_op(tokens[toktype{i}])) {
+	if (i < tokens.size<lexer::token>() and
+		is_op(tokens[lexer::tokentype{i}])) {
 		const size_t op_i = i;
 
 		++i;
@@ -297,14 +301,15 @@ parse_boolean_expression_3(lexer::token_vector& tokens, size_t i) noexcept
 			error() << ERROR_LOCATION << '\n'
 					<< "    Expected more Boolean expression at " << i
 					<< "-th operator '"
-					<< token_type_to_string(tokens[toktype{i}]) << "'.\n";
+					<< token_type_to_string(tokens[lexer::tokentype{i}])
+					<< "'.\n";
 			return result::make_match_error(start_i);
 		}
 
 		i = res_right.next;
 
 		std::unique_ptr<n_ary> op;
-		if (tokens[toktype{op_i}] == lexer::token_type::op_not_equal) {
+		if (tokens[lexer::tokentype{op_i}] == lexer::token_type::op_not_equal) {
 			op = std::make_unique<comparison_not_equal>();
 		}
 
@@ -342,7 +347,7 @@ parse_boolean_expression_3(lexer::token_vector& tokens, size_t i) noexcept
 parse_boolean_expression_2_1(lexer::token_vector& tokens, size_t i) noexcept
 {
 	const size_t start_i = i;
-	if (i == tokens.size<token>()) {
+	if (i == tokens.size<lexer::token>()) {
 		return result::make_null(start_i);
 	}
 
@@ -372,7 +377,7 @@ parse_boolean_expression_2_1(lexer::token_vector& tokens, size_t i) noexcept
 parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 {
 	const size_t start_i = i;
-	if (i == tokens.size<token>()) {
+	if (i == tokens.size<lexer::token>()) {
 		return result::make_null(start_i);
 	}
 
@@ -395,7 +400,8 @@ parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 	};
 
 	std::unique_ptr<n_ary> parent;
-	while (i < tokens.size<token>() and is_op(tokens[toktype{i}])) {
+	while (i < tokens.size<lexer::token>() and
+		   is_op(tokens[lexer::tokentype{i}])) {
 		const size_t op_i = i;
 
 		++i;
@@ -410,14 +416,15 @@ parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 			error() << ERROR_LOCATION << '\n'
 					<< "    Expected more Boolean expression at " << i
 					<< "-th operator '"
-					<< token_type_to_string(tokens[toktype{i}]) << "'.\n";
+					<< token_type_to_string(tokens[lexer::tokentype{i}])
+					<< "'.\n";
 			return result::make_match_error(start_i);
 		}
 
 		i = res_right.next;
 
 		std::unique_ptr<n_ary> op;
-		if (tokens[toktype{op_i}] == lexer::token_type::op_log_and) {
+		if (tokens[lexer::tokentype{op_i}] == lexer::token_type::op_log_and) {
 			op = std::make_unique<logical_and>();
 		}
 
@@ -456,7 +463,7 @@ parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 ) noexcept
 {
 	const size_t start_i = i;
-	if (i == tokens.size<token>()) {
+	if (i == tokens.size<lexer::token>()) {
 		return result::make_null(start_i);
 	}
 
@@ -486,7 +493,7 @@ parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 parse_boolean_expression_1(lexer::token_vector& tokens, size_t i) noexcept
 {
 	const size_t start_i = i;
-	if (i == tokens.size<token>()) {
+	if (i == tokens.size<lexer::token>()) {
 		return result::make_null(start_i);
 	}
 
@@ -508,7 +515,8 @@ parse_boolean_expression_1(lexer::token_vector& tokens, size_t i) noexcept
 	};
 
 	std::unique_ptr<logical> parent;
-	while (i < tokens.size<token>() and is_op(tokens[toktype{i}])) {
+	while (i < tokens.size<lexer::token>() and
+		   is_op(tokens[lexer::tokentype{i}])) {
 		const size_t op_i = i;
 
 		++i;
@@ -523,14 +531,15 @@ parse_boolean_expression_1(lexer::token_vector& tokens, size_t i) noexcept
 			error() << ERROR_LOCATION << '\n'
 					<< "    Expected more Boolean expression at " << i
 					<< "-th operator '"
-					<< token_type_to_string(tokens[toktype{i}]) << "'.\n";
+					<< token_type_to_string(tokens[lexer::tokentype{i}])
+					<< "'.\n";
 			return result::make_match_error(start_i);
 		}
 
 		i = res_right.next;
 
 		std::unique_ptr<logical> op;
-		if (tokens[toktype{op_i}] == lexer::token_type::op_log_or) {
+		if (tokens[lexer::tokentype{op_i}] == lexer::token_type::op_log_or) {
 			op = std::make_unique<logical_or>();
 		}
 

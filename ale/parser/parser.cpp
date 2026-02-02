@@ -29,33 +29,21 @@
  *
  ********************************************************************/
 
-// C++ includes
 #include <optional>
 
-// ale includes
 #include <ale/logger.hpp>
-
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
-
 #include <ale/parser/utils/result.hpp>
 #include <ale/parser/parser.hpp>
-
-#include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/assignation_declaration.hpp>
 #include <ale/parser/if_else_statement.hpp>
 #include <ale/parser/while_loop_statement.hpp>
-
 #include <ale/ast/n_ary_nodes/subscope_modifier_node.hpp>
 
 namespace ale {
 namespace parser {
-
-/* -------------------------------------------------------------------------- */
-
-typedef lexer::token_type_ toktype;
-typedef lexer::token_ token;
 
 /* -------------------------------------------------------------------------- */
 
@@ -68,16 +56,16 @@ typedef ast::subscope_modifier_node subscope_modifier;
 parse_elements(lexer::token_vector& tokens, size_t i) noexcept
 {
 	const size_t start_i = i;
-	if (i == tokens.size<token>()) {
+	if (i == tokens.size<lexer::token>()) {
 		return result::make_null(start_i);
 	}
 
 	// ignore semicolons
-	if (tokens[toktype{i}] == lexer::token_type::delimiter_semicolon) {
+	if (tokens[lexer::tokentype{i}] == lexer::token_type::delimiter_semicolon) {
 		return result::make_null(i + 1, true);
 	}
 
-	if (tokens[toktype{i}] == lexer::token_type::curly_bracket_left) {
+	if (tokens[lexer::tokentype{i}] == lexer::token_type::curly_bracket_left) {
 		++i;
 
 		result prog = parse_program(tokens, i);
@@ -94,7 +82,7 @@ parse_elements(lexer::token_vector& tokens, size_t i) noexcept
 		}
 
 		i = prog.next;
-		if (tokens[toktype{i}] != lexer::token_type::curly_bracket_right) {
+		if (tokens[lexer::tokentype{i}] != lexer::token_type::curly_bracket_right) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Unmatched left curly bracket '{'.\n";
 			return result::make_match_error(start_i);
@@ -120,7 +108,7 @@ parse_elements(lexer::token_vector& tokens, size_t i) noexcept
 		}
 		if (res.match) {
 			i = res.next;
-			if (tokens[toktype{i}] != lexer::token_type::delimiter_semicolon) {
+			if (tokens[lexer::tokentype{i}] != lexer::token_type::delimiter_semicolon) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Assignation/Declaration is not terminated with "
 						   "a ';'.\n";
@@ -148,7 +136,7 @@ parse_elements(lexer::token_vector& tokens, size_t i) noexcept
 		if (res.match) {
 
 			i = res.next;
-			if (tokens[toktype{i}] != lexer::token_type::delimiter_semicolon) {
+			if (tokens[lexer::tokentype{i}] != lexer::token_type::delimiter_semicolon) {
 				error() << ERROR_LOCATION << '\n';
 				error(
 				) << "    Boolean expression not terminated with a ';'.\n";
@@ -212,7 +200,7 @@ parse_elements(lexer::token_vector& tokens, size_t i) noexcept
 result parse_program(lexer::token_vector& tokens, size_t i) noexcept
 {
 	const size_t start_i = i;
-	if (i == tokens.size<token>()) {
+	if (i == tokens.size<lexer::token>()) {
 		return result::make_null(start_i);
 	}
 
@@ -236,7 +224,7 @@ result parse_program(lexer::token_vector& tokens, size_t i) noexcept
 		}
 		i = res.next;
 	}
-	while (i < tokens.size<token>());
+	while (i < tokens.size<lexer::token>());
 
 	if (n->get_num_children() == 0) {
 		return {

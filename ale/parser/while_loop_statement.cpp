@@ -29,22 +29,14 @@
  *
  ********************************************************************/
 
-// ale includes
 #include <ale/logger.hpp>
-
 #include <ale/parser/utils/result.hpp>
 #include <ale/parser/parser.hpp>
 #include <ale/parser/boolean_expression.hpp>
-
 #include <ale/ast/binary_nodes/while_loop_node.hpp>
 
 namespace ale {
 namespace parser {
-
-/* -------------------------------------------------------------------------- */
-
-typedef lexer::token_type_ toktype;
-typedef lexer::token_ token;
 
 /* -------------------------------------------------------------------------- */
 
@@ -54,7 +46,7 @@ typedef ast::while_loop_node while_loop;
 /* -------------------------------------------------------------------------- */
 
 #define UNEXPECTED_END_OF_INPUT(msg)                                           \
-	if (i == tokens.size<token>()) {                                           \
+	if (i == tokens.size<lexer::token>()) {                                    \
 		error() << ERROR_LOCATION << '\n';                                     \
 		error() << "    " << msg << '\n';                                      \
 		return result::make_match_error(start_i);                              \
@@ -64,18 +56,18 @@ result
 parse_while_loop_statement(lexer::token_vector& tokens, size_t i) noexcept
 {
 	const size_t start_i = i;
-	if (i == tokens.size<token>()) {
+	if (i == tokens.size<lexer::token>()) {
 		return result::make_null(start_i);
 	}
 
-	if (tokens[toktype{i}] != lexer::token_type::keyword_while) {
+	if (tokens[lexer::tokentype{i}] != lexer::token_type::keyword_while) {
 		return result::make_null(start_i);
 	}
 
 	++i;
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program at 'while' keyword.");
 
-	if (tokens[toktype{i}] != lexer::token_type::parenthesis_left) {
+	if (tokens[lexer::tokentype{i}] != lexer::token_type::parenthesis_left) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected '(' at while statement\n";
 		return result::make_match_error(start_i);
@@ -98,10 +90,12 @@ parse_while_loop_statement(lexer::token_vector& tokens, size_t i) noexcept
 	}
 
 	i = condition.next;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program when trying to match a "
-							"')' after 'while (...'.");
+	UNEXPECTED_END_OF_INPUT(
+		"Unexpected end of program when trying to match a "
+		"')' after 'while (...'."
+	);
 
-	if (tokens[toktype{i}] != lexer::token_type::parenthesis_right) {
+	if (tokens[lexer::tokentype{i}] != lexer::token_type::parenthesis_right) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected ')' at while statement\n";
 		return result::make_match_error(start_i);
@@ -110,7 +104,7 @@ parse_while_loop_statement(lexer::token_vector& tokens, size_t i) noexcept
 	++i;
 	UNEXPECTED_END_OF_INPUT("Unexpected end of program after 'while (...)'.");
 
-	if (tokens[toktype{i}] != lexer::token_type::curly_bracket_left) {
+	if (tokens[lexer::tokentype{i}] != lexer::token_type::curly_bracket_left) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected '{' at while statement\n";
 		return result::make_match_error(start_i);
@@ -130,14 +124,16 @@ parse_while_loop_statement(lexer::token_vector& tokens, size_t i) noexcept
 	}
 
 	i = first_body.next;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program when trying to match a "
-							"'}' after while (...) {...'.");
+	UNEXPECTED_END_OF_INPUT(
+		"Unexpected end of program when trying to match a "
+		"'}' after while (...) {...'."
+	);
 
-	if (tokens[toktype{i}] != lexer::token_type::curly_bracket_right) {
+	if (tokens[lexer::tokentype{i}] != lexer::token_type::curly_bracket_right) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Unmatched left curly bracket '{'.\n";
 		error() << "    Found '"
-				<< lexer::token_type_to_string(tokens[toktype{i}])
+				<< lexer::token_type_to_string(tokens[lexer::tokentype{i}])
 				<< "' instead.\n";
 		return result::make_match_error(start_i);
 	}
