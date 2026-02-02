@@ -56,17 +56,18 @@ struct matched_node_t : public result_t {
 	bool is_parenthesized;
 };
 
-struct end_of_program_t : public result_t { };
-
 /**
  * @brief A rule was not matched successfully.
  *
  * Example: Suppose we are trying to match an if-statement. Maybe the first
  * 'if' is never matched. We return a value of this type. However, if the 'if'
- * token is matched, we expect a '(' next; if that is not matched, we return
- * an error.
+ * token is matched, we would expect a '(' next: if that is not matched, we
+ * return an error.
  */
-struct try_next_rule_t : public result_t { };
+struct unmatched_rule_t : public result_t { };
+
+/// The end of the program was reached
+struct end_of_program_t : public result_t { };
 
 /**
  * @brief A rule was not matched unsuccessfully.
@@ -79,13 +80,15 @@ struct match_error_t : public result_t {
 	error_t error;
 	rule_t rule;
 	std::string message;
+	// TODO: rename to 'program_line'
 	std::size_t line;
+	// TODO: rename to 'program_token_number'
 	std::size_t token_number;
 };
 
 /// Result of trying to match a certain rule in the grammar.
 typedef std::
-	variant<matched_node_t, end_of_program_t, try_next_rule_t, match_error_t>
+	variant<matched_node_t, end_of_program_t, unmatched_rule_t, match_error_t>
 		result;
 
 [[nodiscard]] match_error_t unexpected_end_of_program_error(
@@ -94,6 +97,11 @@ typedef std::
 	const size_t token_number,
 	const std::string_view diagnostic
 );
+
+[[nodiscard]] match_error_t append_error_message()
+{
+
+}
 
 template <typename T>
 [[nodiscard]] static inline bool result_is(const result& res) noexcept
@@ -116,7 +124,7 @@ result_is_end_of_program(const result& res) noexcept
 [[nodiscard]] static inline bool
 result_is_try_next_rule(const result& res) noexcept
 {
-	return std::holds_alternative<try_next_rule_t>(res);
+	return std::holds_alternative<unmatched_rule_t>(res);
 }
 
 [[nodiscard]] static inline bool

@@ -82,7 +82,7 @@ parse_subscripted_variable(lexer::token_vector& tokens, std::size_t i) noexcept
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::underscore) {
 		// this is not a *subscripted* variable
-		return try_next_rule_t{};
+		return unmatched_rule_t{};
 	}
 
 	auto var = std::make_unique<subscripted_variable>();
@@ -98,6 +98,7 @@ parse_subscripted_variable(lexer::token_vector& tokens, std::size_t i) noexcept
 
 		if (tokens[lexer::tokentype{i}] !=
 			lexer::token_type::curly_bracket_left) {
+
 			return match_error_t{
 				.error = error_t::rule_not_matched,
 				.rule = rule_t::parse_subscripted_variable,
@@ -160,7 +161,6 @@ result parse_variable(lexer::token_vector& tokens, std::size_t i) noexcept
 #endif
 
 	auto var = ast::make_variable_node(tokens[lexer::token{i}]);
-
 	return matched_node_t{
 		.node = std::move(var), .next_token = i + 1, .is_parenthesized = false
 	};
@@ -168,7 +168,7 @@ result parse_variable(lexer::token_vector& tokens, std::size_t i) noexcept
 
 } // namespace detail
 
-result parse_subscripted_variable_or_variable(
+result try_subscripted_variable_or_variable(
 	lexer::token_vector& tokens, std::size_t i
 ) noexcept
 {
@@ -176,7 +176,7 @@ result parse_subscripted_variable_or_variable(
 		return end_of_program_t{};
 	}
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::identifier) {
-		return try_next_rule_t{};
+		return unmatched_rule_t{};
 	}
 
 	// Try parsing a subscripted variable first. If that fails, we have

@@ -76,7 +76,7 @@ parse_variable(lexer::token_vector& tokens, size_t i) noexcept;
 * @returns Whether parsing starting at @e i resulted in a match for a subscripted
 * variable or a variable.
 */
-[[nodiscard]] result parse_subscripted_variable_or_variable(
+[[nodiscard]] result try_subscripted_variable_or_variable(
 	lexer::token_vector& tokens, size_t i
 ) noexcept;
 
