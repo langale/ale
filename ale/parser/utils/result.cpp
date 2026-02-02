@@ -1,12 +1,12 @@
 /*********************************************************************
  *
  * ALE language -- an interpreted programming language
- * Copyright (C) 2024 - 2026 Lluís Alemany Puig
+ * Copyright (C) 2024 Lluís Alemany Puig
  *
  * This file is part of the implementation of ALE. The full code is
  * available at:
  *
- *     https://github.com/langale/ale
+ *     https://github.com/lluisalemanypuig/alelang
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published
@@ -29,60 +29,39 @@
  *
  ********************************************************************/
 
-#pragma once
+#if defined DEBUG
+#include <cassert>
+#endif
+#include <string>
 
-// C++ includes
-#include <variant>
-#include <memory>
-
-// ale includes
-#include <ale/ast/node.hpp>
+#include <ale/parser/utils/result.hpp>
 
 namespace ale {
 namespace parser {
 
-struct result {
-
-	std::unique_ptr<ast::node> node;
-	/// Next token in the sequence.
-	size_t next;
-	/// Was the grammar rule actually matched?
-	bool match;
-	/// Was there an error when trying yo match?
-	bool error;
-	/// Is the result contained within a parenthesized expression?
-	bool is_parenthesized;
-
-	/// Make a result that does not contain an error
-	[[nodiscard]] static result make_null(
-		const size_t i = 0,
-		const bool m = false,
-		const bool e = false,
-		const bool p = false
-	) noexcept
-	{
-		return {
-			.node = nullptr,
-			.next = i,
-			.match = m,
-			.error = e,
-			.is_parenthesized = p
-		};
-	}
-
-	/// make a result that does not contain an error
-	[[nodiscard]] static result
-	make_match_error(const size_t i = 0, const bool p = false) noexcept
-	{
-		return {
-			.node = nullptr,
-			.next = i,
-			.match = true,
-			.error = true,
-			.is_parenthesized = p
-		};
-	}
-};
+match_error_t unexpected_end_of_program_error(
+	const rule_t rule,
+	const size_t line,
+	const size_t token_number,
+	const std::string_view diagnostic
+)
+{
+	return match_error_t{
+		.error = error_t::end_of_program,
+		.rule = rule,
+		.message = std::format(
+			"Program ended unexpectedly before rule was completed.\n"
+			"    Line number: {}\n"
+			"    Token number: {}\n"
+			"    Message: '{}'",
+			line,
+			token_number,
+			diagnostic
+		),
+		.line = line,
+		.token_number = token_number
+	};
+}
 
 } // namespace parser
 } // namespace ale
