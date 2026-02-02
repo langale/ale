@@ -37,6 +37,7 @@
 #include <vector>
 
 #include <ale/ast/node.hpp>
+#include <ale/lexer/token_type.hpp>
 #include <ale/parser/utils/error_type.hpp>
 #include <ale/parser/utils/rule_type.hpp>
 
@@ -77,7 +78,6 @@ struct match_error_t : public result_t {
 	std::vector<rule_t> rules;
 	std::vector<error_t> errors;
 	std::vector<std::string> messages;
-	std::vector<std::size_t> program_lines;
 	std::vector<std::size_t> program_token_numbers;
 };
 
@@ -89,6 +89,7 @@ typedef std::
 [[nodiscard]] match_error_t unexpected_end_of_program_error(
 	const rule_t rule,
 	const std::string_view diagnostic,
+	const lexer::token_type token,
 	const size_t line,
 	const size_t token_number
 );
@@ -98,7 +99,6 @@ typedef std::
 	const rule_t rule,
 	const error_t error,
 	std::string&& message,
-	const size_t line,
 	const size_t token_number
 );
 

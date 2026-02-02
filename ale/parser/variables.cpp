@@ -47,7 +47,11 @@ namespace parser {
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
 	if (i == tokens.size<lexer::token>()) {                                    \
 		return unexpected_end_of_program_error(                                \
-			rule, message, tokens[lexer::linenum{i - 1}], i                    \
+			rule,                                                              \
+			message,                                                           \
+			tokens[lexer::tokentype{i - 1}],                                   \
+			tokens[lexer::linenum{i - 1}],                                     \
+			i                                                                  \
 		);                                                                     \
 	}
 
@@ -100,7 +104,6 @@ result try_parse_subscripted_variable(
 				.rules = {rule_t::parse_subscripted_variable},
 				.errors = {error_t::expected_left_curly_bracket},
 				.messages = {"Expected left curly bracket '{'."},
-				.program_lines = {tokens[lexer::linenum{i}]},
 				.program_token_numbers = {i}
 			};
 		}
@@ -138,7 +141,6 @@ result try_parse_subscripted_variable(
 					"Unmatched right curly bracket. Found '{}' instead.",
 					lexer::token_type_to_string(tokens[lexer::tokentype{i}])
 				)},
-				.program_lines = {tokens[lexer::linenum{i}]},
 				.program_token_numbers = {i}
 			};
 		}

@@ -31,6 +31,7 @@
 
 #include <string>
 
+#include <ale/lexer/token_type.hpp>
 #include <ale/parser/utils/result.hpp>
 
 namespace ale {
@@ -39,6 +40,7 @@ namespace parser {
 match_error_t unexpected_end_of_program_error(
 	const rule_t rule,
 	const std::string_view diagnostic,
+	const lexer::token_type token,
 	const size_t line,
 	const size_t token_number
 )
@@ -48,14 +50,15 @@ match_error_t unexpected_end_of_program_error(
 		.errors = {error_t::end_of_program},
 		.messages = {std::format(
 			"Program ended unexpectedly before rule was completed.\n"
+			"    Token:        {}\n"
 			"    Line number:  {}\n"
 			"    Token number: {}\n"
 			"    Message:      {}",
 			line,
 			token_number,
+			lexer::token_type_to_string(token),
 			diagnostic
 		)},
-		.program_lines = {line},
 		.program_token_numbers = {token_number}
 	};
 }
@@ -65,14 +68,12 @@ match_error_t unexpected_end_of_program_error(
 	const rule_t rule,
 	const error_t error,
 	std::string&& message,
-	const size_t line,
 	const size_t token_number
 )
 {
 	err.rules.push_back(rule);
 	err.errors.push_back(error);
 	err.messages.push_back(std::forward<std::string>(message));
-	err.program_lines.push_back(line);
 	err.program_token_numbers.push_back(token_number);
 	return err;
 }

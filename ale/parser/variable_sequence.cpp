@@ -51,7 +51,11 @@ typedef ast::variable_sequence_node variable_sequence;
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
 	if (i == tokens.size<lexer::token>()) {                                    \
 		return unexpected_end_of_program_error(                                \
-			rule, message, tokens[lexer::linenum{i - 1}], i                    \
+			rule,                                                              \
+			message,                                                           \
+			tokens[lexer::tokentype{i - 1}],                                   \
+			tokens[lexer::linenum{i - 1}],                                     \
+			i                                                                  \
 		);                                                                     \
 	}
 
@@ -77,7 +81,6 @@ result try_variable_sequence(
 			rule_t::parse_variable_sequence,
 			error_t::expected_subscripted_variable,
 			"Expected to find a subscripted variable.",
-			tokens[lexer::linenum{i}],
 			i
 		);
 	}
@@ -108,7 +111,6 @@ result try_variable_sequence(
 				lexer::token_type_to_string(op),
 				lexer::token_type_to_string(tokens[lexer::tokentype{i}])
 			)},
-			.program_lines = {tokens[lexer::linenum{i}]},
 			.program_token_numbers = {i}
 		};
 	}
@@ -129,7 +131,6 @@ result try_variable_sequence(
 				"Expected to find '...' sequence. Instead found '{}'.",
 				lexer::token_type_to_string(tokens[lexer::tokentype{i}])
 			)},
-			.program_lines = {tokens[lexer::linenum{i}]},
 			.program_token_numbers = {i}
 		};
 	}
@@ -148,7 +149,6 @@ result try_variable_sequence(
 				lexer::token_type_to_string(op),
 				lexer::token_type_to_string(tokens[lexer::tokentype{i}])
 			)},
-			.program_lines = {tokens[lexer::linenum{i}]},
 			.program_token_numbers = {i}
 		};
 	}
@@ -170,7 +170,6 @@ result try_variable_sequence(
 			rule_t::parse_variable_sequence,
 			error_t::expected_subscripted_variable,
 			"Expected to find a subscripted variable.",
-			tokens[lexer::linenum{i}],
 			i
 		);
 	}
@@ -179,7 +178,6 @@ result try_variable_sequence(
 			.rules = {rule_t::parse_variable_sequence},
 			.errors = {error_t::expected_subscripted_variable},
 			.messages = {"Expected to find a subscripted variable."},
-			.program_lines = {tokens[lexer::linenum{i}]},
 			.program_token_numbers = {i}
 		};
 	}
@@ -200,7 +198,6 @@ result try_variable_sequence(
 			.errors = {error_t::construction_node_variable_sequence},
 			.messages = {"The range from the first variable to the second "
 						 "variable is not Ok."},
-			.program_lines = {tokens[lexer::linenum{i}]},
 			.program_token_numbers = {i}
 		};
 	}
