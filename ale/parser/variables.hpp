@@ -31,13 +31,13 @@
 
 #pragma once
 
-// ale includes
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
-#include <ale/parser/result.hpp>
+#include <ale/parser/utils/result.hpp>
 
 namespace ale {
 namespace parser {
+namespace detail {
 
 /**
  * @brief Parses a subscripted variable.
@@ -48,13 +48,12 @@ SUBSCRIPTED_VARIABLE : ID ('_' '{' expr1 '}' )*
 @endverbatim
  * where
  * - 'expr1' is a @ref ale::parser::parse_arithmetic_expression,
- * - 'ID' is an alphanumeric identifier that has to end in '_'.
+ * - 'ID' is an alphanumeric identifier.
  *
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.
  * @param i Where to start parsing tokens.
- * @returns Whether parsing starting at @e i resulted in a match for a subscripted
- * variable.
+ * @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
  */
 [[nodiscard]] result
 parse_subscripted_variable(lexer::token_vector& tokens, size_t i) noexcept;
@@ -63,11 +62,12 @@ parse_subscripted_variable(lexer::token_vector& tokens, size_t i) noexcept;
 * @brief Parses a variable.
 * @param tokens List of tokens.
 * @param i Where to start parsing tokens.
-* @returns Whether parsing starting at @e i resulted in a match for a variable.
 * @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
 */
 [[nodiscard]] result
 parse_variable(lexer::token_vector& tokens, size_t i) noexcept;
+
+} // namespace detail
 
 /**
 * @brief Parses a subscripted variable or a variable.
@@ -75,7 +75,6 @@ parse_variable(lexer::token_vector& tokens, size_t i) noexcept;
 * @param i Where to start parsing tokens.
 * @returns Whether parsing starting at @e i resulted in a match for a subscripted
 * variable or a variable.
-* @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
 */
 [[nodiscard]] result parse_subscripted_variable_or_variable(
 	lexer::token_vector& tokens, size_t i
