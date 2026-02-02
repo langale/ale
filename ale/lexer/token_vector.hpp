@@ -191,6 +191,9 @@ public:
 		else if constexpr (std::is_same_v<I, line_num_>) {
 			return m_line_numbers.size();
 		}
+		else {
+			static_assert(false);
+		}
 	}
 
 	/// All the characters in the file.
