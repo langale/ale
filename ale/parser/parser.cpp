@@ -154,7 +154,7 @@ parse_elements(lexer::token_vector& tokens, size_t i) noexcept
 	}
 
 	{
-		result res = parse_if_else_statement(tokens, i);
+		result res = try_parse_if_else_statement(tokens, i);
 		if (res.error) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Something went wrong while parsing an if-else "

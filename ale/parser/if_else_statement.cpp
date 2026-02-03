@@ -29,10 +29,6 @@
  *
  ********************************************************************/
 
-#if defined DEBUG
-#include <cassert>
-#endif
-
 #include <ale/logger.hpp>
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
@@ -51,96 +47,144 @@ typedef ast::if_else_node if_else;
 
 /* -------------------------------------------------------------------------- */
 
-#define UNEXPECTED_END_OF_INPUT(msg)                                           \
+#define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
 	if (i == tokens.size<lexer::token>()) {                                    \
-		error() << ERROR_LOCATION << '\n';                                     \
-		error() << "    " << msg << '\n';                                      \
-		return result::make_match_error(start_i);                              \
+		return unexpected_end_of_program_error(                                \
+			rule,                                                              \
+			message,                                                           \
+			tokens[lexer::tokentype{i - 1}],                                   \
+			tokens[lexer::linenum{i - 1}],                                     \
+			i                                                                  \
+		);                                                                     \
 	}
 
-[[nodiscard]] result
-parse_if_else_statement(lexer::token_vector& tokens, size_t i) noexcept
+result
+try_parse_if_else_statement(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return end_of_program_t{};
 	}
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::keyword_if) {
-		return result::make_null(start_i);
+		return unmatched_rule_t{};
 	}
 
 	++i;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program at 'if' keyword.");
+	UNEXPECTED_END_OF_INPUT(
+		rule_t::parse_if_statement, "Unexpected end of program at 'if' keyword."
+	);
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::parenthesis_left) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Expected '(' at if statement\n";
-		return result::make_match_error(start_i);
+		return match_error_t{
+			.rules = {rule_t::parse_if_statement},
+			.errors = {error_t::expected_parenthesis_left},
+			.messages = {std::format(
+				"Expected right parenthesis '('. Instead found '{}'.",
+				lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+			)},
+			.program_token_numbers = {i}
+		};
 	}
 
 	++i;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program after 'if ('.");
-
-	result condition = parse_boolean_expression(tokens, i);
-	if (not condition.match) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Expected Boolean expression.\n";
-		return result::make_null(start_i, true);
-	}
-	if (condition.node == nullptr) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    A Boolean expression was matched but the node is not "
-				   "valid.\n";
-		return result::make_match_error(start_i);
-	}
-
-	i = condition.next;
 	UNEXPECTED_END_OF_INPUT(
+		rule_t::parse_if_statement, "Unexpected end of program after 'if ('."
+	);
+
+	result condition_ = parse_boolean_expression(tokens, i);
+	if (result_is_match_error(condition_)) {
+		return append_error(
+			std::move(std::get<match_error_t>(condition_)),
+			rule_t::parse_if_statement,
+			error_t::expected_expression_boolean,
+			"Expected Boolean expression.",
+			i
+		);
+	}
+	if (result_is_unmatched_rule(condition_)) {
+		return match_error_t{
+			.rules = {rule_t::parse_if_statement},
+			.errors = {error_t::expected_expression_boolean},
+			.messages = {"Expected Boolean expression."},
+			.program_token_numbers = {i}
+		};
+	}
+
+	auto condition = std::move(std::get<matched_node_t>(condition_));
+	i = condition.next_token;
+	UNEXPECTED_END_OF_INPUT(
+		rule_t::parse_if_statement,
 		"Unexpected end of program when trying to match a ')' after 'if (...'."
 	);
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::parenthesis_right) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Expected ')' at if statement\n";
-		return result::make_match_error(start_i);
+		return match_error_t{
+			.rules = {rule_t::parse_if_statement},
+			.errors = {error_t::expected_parenthesis_right},
+			.messages = {std::format(
+				"Expected right parenthesis ')'. Instead found '{}'.",
+				lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+			)},
+			.program_token_numbers = {i}
+		};
 	}
 
 	++i;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program after 'if (...)'.");
+	UNEXPECTED_END_OF_INPUT(
+		rule_t::parse_if_statement,
+		"Unexpected end of program after 'if (...)'."
+	);
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::curly_bracket_left) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Expected '{' at if statement\n";
-		return result::make_match_error(start_i);
+		return match_error_t{
+			.rules = {rule_t::parse_if_statement},
+			.errors = {error_t::expected_curly_bracket_left},
+			.messages = {std::format(
+				"Expected left curly bracket. Instead found '{}'.",
+				lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+			)},
+			.program_token_numbers = {i}
+		};
 	}
 
 	++i;
-	result first_body = parse_program(tokens, i);
-	if (first_body.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, first_body.match, true);
+	result first_body_ = parse_program(tokens, i);
+	if (result_is_match_error(first_body_)) {
+		return append_error(
+			std::move(std::get<match_error_t>(first_body_)),
+			rule_t::parse_if_statement,
+			error_t::expected_program,
+			"Expected to be able to parse a program a program after '{'.",
+			i
+		);
 	}
-	if (not first_body.match) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    We required another program in Ale within the block.\n";
-		return result::make_match_error(start_i);
+	if (result_is_unmatched_rule(first_body_)) {
+		return match_error_t{
+			.rules = {rule_t::parse_if_statement},
+			.errors = {error_t::expected_program},
+			.messages = {"Expected to be able to parse a program after '{'."},
+			.program_token_numbers = {i}
+		};
 	}
 
-	i = first_body.next;
+	auto first_body = std::move(std::get<matched_node_t>(first_body_));
+	i = first_body.next_token;
 	UNEXPECTED_END_OF_INPUT(
-		"Unexpected end of program when trying to match a "
-		"'}' after if (...) {...'."
+		rule_t::parse_if_statement,
+		"Unexpected end of program when trying to match a '}' after 'if (...) "
+		"{...'."
 	);
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::curly_bracket_right) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Unmatched left curly bracket '{'.\n";
-		error() << "    Found '"
-				<< lexer::token_type_to_string(tokens[lexer::tokentype{i}])
-				<< "' instead.\n";
-		return result::make_match_error(start_i);
+		return match_error_t{
+			.rules = {rule_t::parse_if_statement},
+			.errors = {error_t::expected_curly_bracket_right},
+			.messages = {std::format(
+				"Expected right curly bracket. Instead found '{}'.",
+				lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+			)},
+			.program_token_numbers = {i}
+		};
 	}
 
 	++i;
@@ -151,11 +195,9 @@ parse_if_else_statement(lexer::token_vector& tokens, size_t i) noexcept
 
 	// all input tokens were consumed
 	if (i == tokens.size<lexer::token>()) {
-		return {
+		return matched_node_t{
 			.node = std::move(conditional_if_else),
-			.next = i,
-			.match = true,
-			.error = false,
+			.next_token = i,
 			.is_parenthesized = false
 		};
 	}
@@ -163,69 +205,99 @@ parse_if_else_statement(lexer::token_vector& tokens, size_t i) noexcept
 	if (tokens[lexer::tokentype{i}] == lexer::token_type::keyword_else) {
 
 		++i;
-		UNEXPECTED_END_OF_INPUT("Unexpected end of program at 'else' keyword.");
+		UNEXPECTED_END_OF_INPUT(
+			rule_t::parse_if_statement,
+			"Unexpected end of program at 'else' keyword."
+		);
 
 		if (tokens[lexer::tokentype{i}] ==
 			lexer::token_type::curly_bracket_left) {
 
 			++i;
-			result second_body = parse_program(tokens, i);
-			if (second_body.error) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Something went wrong.\n";
-				return result::make_null(start_i, second_body.match, true);
+			result second_body_ = parse_program(tokens, i);
+			if (result_is_match_error(second_body_)) {
+				return append_error(
+					std::move(std::get<match_error_t>(second_body_)),
+					rule_t::parse_if_statement,
+					error_t::expected_program,
+					"Expected to be able to parse a program after else '{'.",
+					i
+				);
 			}
-			if (not second_body.match) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Another program in Ale is required within the "
-						   "block.\n";
-				return result::make_match_error(start_i);
+			if (result_is_unmatched_rule(second_body_)) {
+				return match_error_t{
+					.rules = {rule_t::parse_if_statement},
+					.errors = {error_t::expected_program},
+					.messages = {"Expected to be able to parse a program after "
+								 "else '{'."},
+					.program_token_numbers = {i}
+				};
 			}
+
+			auto second_body =
+				std::move(std::get<matched_node_t>(second_body_));
 			conditional_if_else->set_third_child(std::move(second_body.node));
 
-			i = second_body.next;
+			i = second_body.next_token;
 			UNEXPECTED_END_OF_INPUT(
+				rule_t::parse_if_statement,
 				"Unexpected end of program when trying to "
 				"match left curly bracket '{'."
 			);
 
 			if (tokens[lexer::tokentype{i}] !=
 				lexer::token_type::curly_bracket_right) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Unmatched left curly bracket '{'.\n";
-				return result::make_match_error(start_i);
+				return match_error_t{
+					.rules = {rule_t::parse_if_statement},
+					.errors = {error_t::expected_curly_bracket_right},
+					.messages = {std::format(
+						"Expected right curly bracket. Instead found '{}'.",
+						lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+					)},
+					.program_token_numbers = {i}
+				};
 			}
 
 			++i;
 		}
 		else if (tokens[lexer::tokentype{i}] == lexer::token_type::keyword_if) {
-			result second_body = parse_if_else_statement(tokens, i);
-			if (second_body.error) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Something went wrong.\n";
-				return result::make_null(start_i, second_body.match, true);
+			result second_body_ = try_parse_if_else_statement(tokens, i);
+			if (result_is_match_error(second_body_)) {
+				return append_error(
+					std::move(std::get<match_error_t>(second_body_)),
+					rule_t::parse_if_statement,
+					error_t::expected_program,
+					"Expected to be able to parse a program after else '{'.",
+					i
+				);
 			}
-			if (not second_body.match) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Another program in Ale is required within the "
-						   "block.\n";
-				return result::make_match_error(start_i);
+			if (result_is_unmatched_rule(second_body_)) {
+				return match_error_t{
+					.rules = {rule_t::parse_if_statement},
+					.errors = {error_t::expected_program},
+					.messages = {"Expected to be able to parse a program after "
+								 "else '{'."},
+					.program_token_numbers = {i}
+				};
 			}
+
+			auto second_body =
+				std::move(std::get<matched_node_t>(second_body_));
 			conditional_if_else->set_third_child(std::move(second_body.node));
-			i = second_body.next;
 		}
 		else {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Expected either 'if' or '{' after 'else'.\n";
-			return result::make_match_error(start_i);
+			return match_error_t{
+				.rules = {rule_t::parse_if_statement},
+				.errors = {error_t::expected_program},
+				.messages = {"Expected either 'if' or '{' after 'else'."},
+				.program_token_numbers = {i}
+			};
 		}
 	}
 
-	return {
+	return matched_node_t{
 		.node = std::move(conditional_if_else),
-		.next = i,
-		.match = true,
-		.error = false,
+		.next_token = i,
 		.is_parenthesized = false
 	};
 }
