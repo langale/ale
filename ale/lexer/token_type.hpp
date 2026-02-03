@@ -129,7 +129,8 @@ enum class token_type {
 	sequence_dotdotdot,
 };
 
-inline std::string_view token_type_to_string(const token_type& t) noexcept
+[[nodiscard]] constexpr inline std::string_view
+token_type_to_string(const token_type& t) noexcept
 {
 	switch (t) {
 	case token_type::literal_number:	  return "literal_number";
