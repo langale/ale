@@ -58,6 +58,11 @@ enum class error_t {
 	expected_expression_boolean,
 	expected_expression_arithmetic,
 
+	expected_declaration,
+	expected_assignation,
+
+	expected_identifier,
+
 	expected_program,
 
 	// Errors in the construction of AST nodes
