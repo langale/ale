@@ -102,7 +102,7 @@ result try_parse_subscripted_variable(
 
 			return match_error_t{
 				.rules = {rule_t::parse_subscripted_variable},
-				.errors = {error_t::expected_left_curly_bracket},
+				.errors = {error_t::expected_curly_bracket_left},
 				.messages = {"Expected left curly bracket '{'."},
 				.program_token_numbers = {i}
 			};
@@ -136,7 +136,7 @@ result try_parse_subscripted_variable(
 			lexer::token_type::curly_bracket_right) {
 			return match_error_t{
 				.rules = {rule_t::parse_subscripted_variable},
-				.errors = {error_t::expected_right_curly_bracket},
+				.errors = {error_t::expected_curly_bracket_right},
 				.messages = {std::format(
 					"Unmatched right curly bracket. Found '{}' instead.",
 					lexer::token_type_to_string(tokens[lexer::tokentype{i}])
