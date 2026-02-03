@@ -36,10 +36,10 @@ namespace parser {
 
 /// The different types of parsing errors that are detected.
 enum class error_t {
-	/// The program ends here
+	// The program ends here unexpectedly
 	end_of_program,
 
-	/// Unmatched rules
+	// Unmatched rules
 	expected_curly_bracket_left,
 	expected_curly_bracket_right,
 	expected_parenthesis_left,
@@ -49,6 +49,10 @@ enum class error_t {
 	expected_dotdotdot,
 
 	expected_variable_subscripted,
+	expected_variable_sequence,
+	expected_variable_sequence_operator_coma,
+	expected_variable_sequence_operator_or,
+	expected_variable_sequence_operator_and,
 	expected_variable,
 
 	expected_expression_boolean,
@@ -56,7 +60,7 @@ enum class error_t {
 
 	expected_program,
 
-	/// Errors in the construction of AST nodes
+	// Errors in the construction of AST nodes
 	construction_node_variable_sequence
 };
 

@@ -38,8 +38,14 @@ namespace parser {
 enum class rule_t {
 	parse_subscripted_variable,
 	parse_variable,
+	parse_subscripted_variable_or_variable,
+
 	parse_variable_sequence,
+
 	parse_if_statement,
+
+	parse_expression_arithmetic,
+	parse_expression_boolean,
 };
 
 } // namespace parser

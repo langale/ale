@@ -57,6 +57,8 @@ struct matched_node_t : public result_t {
 /**
  * @brief A rule was not matched successfully.
  *
+ * A rule was not matched before the point of ambiguity.
+ *
  * Example: Suppose we are trying to match an if-statement. Maybe the first
  * 'if' is never matched. We return a value of this type. However, if the 'if'
  * token is matched, we would expect a '(' next: if that is not matched, we
@@ -64,11 +66,15 @@ struct matched_node_t : public result_t {
  */
 struct unmatched_rule_t : public result_t { };
 
-/// The end of the program was reached
+/// The end of the set of tokens was reached.
 struct end_of_program_t : public result_t { };
 
 /**
  * @brief A rule was not matched unsuccessfully.
+ *
+ * A rule was matched until the point of ambiguity, but after that point something
+ * did not match properly. This kind of error includes unexpected termination
+ * of input.
  *
  * Example: Suppose we are trying to match an if-statement. Maybe the first
  * 'if' is never matched. However, if the 'if' token is matched, we expect a
