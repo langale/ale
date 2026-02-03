@@ -69,22 +69,23 @@ result try_parse_subscripted_variable(
 	lexer::token_vector& tokens, std::size_t i
 ) noexcept
 {
-	if (tokens[lexer::tokentype{i}] == lexer::token_type::identifier) {
+	if (tokens[lexer::tokentype{i}] != lexer::token_type::identifier) {
 		return unmatched_rule_t{};
 	}
 
 	const std::string& var_id = tokens[lexer::token{i}];
 
 	++i;
-	UNEXPECTED_END_OF_INPUT(
-		rule_t::parse_subscripted_variable,
-		std::format("Unexpected end of program after identifier '{}'.", var_id)
-	);
+	if (i == tokens.size<lexer::token>()) {
+		return unmatched_rule_t{};
+	}
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::underscore) {
 		// this is not a *subscripted* variable
 		return unmatched_rule_t{};
 	}
+
+	// past the point of ambiguity
 
 	auto var = std::make_unique<subscripted_variable>();
 	var->set_variable_name(var_id);
@@ -156,7 +157,7 @@ result try_parse_subscripted_variable(
 result
 try_parse_variable(lexer::token_vector& tokens, const std::size_t i) noexcept
 {
-	if (tokens[lexer::tokentype{i}] == lexer::token_type::identifier) {
+	if (tokens[lexer::tokentype{i}] != lexer::token_type::identifier) {
 		return unmatched_rule_t{};
 	}
 
@@ -179,12 +180,32 @@ result try_parse_subscripted_variable_or_variable(
 
 	// Try parsing a subscripted variable first.
 	result subscript = try_parse_subscripted_variable(tokens, i);
+	if (result_is_match_error(subscript)) {
+		return append_error(
+			std::move(std::get<match_error_t>(subscript)),
+			rule_t::parse_subscripted_variable_or_variable,
+			error_t::expected_variable_subscripted,
+			"Error forwarded from "
+			"'try_parse_subscripted_variable_or_variable'.",
+			i
+		);
+	}
 	if (result_is_matched_node(subscript)) {
 		return subscript;
 	}
 
 	// Try parsing a regular variable next.
 	result variable = try_parse_variable(tokens, i);
+	if (result_is_match_error(variable)) {
+		return append_error(
+			std::move(std::get<match_error_t>(variable)),
+			rule_t::parse_subscripted_variable_or_variable,
+			error_t::expected_variable,
+			"Error forwarded from "
+			"'try_parse_subscripted_variable_or_variable'.",
+			i
+		);
+	}
 	if (result_is_matched_node(variable)) {
 		return variable;
 	}

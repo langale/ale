@@ -32,9 +32,7 @@
 #if defined DEBUG
 #include <cassert>
 #endif
-#include <optional>
 
-#include <ale/logger.hpp>
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
 #include <ale/parser/utils/result.hpp>
@@ -51,6 +49,17 @@
 
 namespace ale {
 namespace parser {
+
+#define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
+	if (i == tokens.size<lexer::token>()) {                                    \
+		return unexpected_end_of_program_error(                                \
+			rule,                                                              \
+			message,                                                           \
+			tokens[lexer::tokentype{i - 1}],                                   \
+			tokens[lexer::linenum{i - 1}],                                     \
+			i                                                                  \
+		);                                                                     \
+	}
 
 [[nodiscard]] result
 parse_boolean_expression_1(lexer::token_vector& tokens, size_t i) noexcept;
@@ -79,75 +88,133 @@ typedef ast::comparison_less_than_node comparison_less_than;
 	lexer::token_vector& tokens, const size_t i
 ) noexcept
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return end_of_program_t{};
 	}
 
 	const auto check_operator =
-		[&]<typename T>(const lexer::token_type& tt) -> std::optional<result>
+		[&]<typename T>(const lexer::token_type& tt) -> result
 	{
-		result local_res = try_variable_sequence(tokens, i, tt);
-		if (local_res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, local_res.match, true);
+		result local_res_ = try_variable_sequence(tokens, i, tt);
+		if (result_is_match_error(local_res_)) {
+			return append_error(
+				std::move(std::get<match_error_t>(local_res_)),
+				rule_t::parse_expression_boolean,
+				error_t::expected_expression_boolean,
+				std::format(
+					"Expected variable sequence with operator '{}'.",
+					lexer::token_type_to_string(tt)
+				),
+				i
+			);
 		}
-		if (local_res.match) {
+		if (result_is_matched_node(local_res_)) {
+			auto local_res = std::move(std::get<matched_node_t>(local_res_));
 			std::unique_ptr<comparison> op = std::make_unique<T>();
 			op->push_node(std::move(local_res.node), true);
-			return {
-				{.node = std::move(op),
-				 .next = local_res.next,
-				 .match = local_res.match,
-				 .error = false,
-				 .is_parenthesized = local_res.is_parenthesized}
+			return matched_node_t{
+				.node = std::move(op),
+				.next_token = local_res.next_token,
+				.is_parenthesized = local_res.is_parenthesized
 			};
 		}
-		return {};
+		return unmatched_rule_t{};
 	};
 
-	std::optional<result> res =
-		check_operator.template operator()<comparison_equal>(
-			lexer::token_type::op_equal
+	result res = check_operator.operator()<comparison_equal>(
+		lexer::token_type::op_equal
+	);
+	if (result_is_match_error(res)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res)),
+			rule_t::parse_expression_boolean,
+			error_t::expected_expression_boolean,
+			"Expected boolean expression.",
+			i
 		);
-	if (res.has_value()) {
-		return std::move(*res);
+	}
+	if (result_is_matched_node(res)) {
+		return std::move(std::get<matched_node_t>(res));
 	}
 
-	res = check_operator.template operator()<comparison_not_equal>(
+	res = check_operator.operator()<comparison_not_equal>(
 		lexer::token_type::op_not_equal
 	);
-	if (res.has_value()) {
-		return std::move(*res);
+	if (result_is_match_error(res)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res)),
+			rule_t::parse_expression_boolean,
+			error_t::expected_expression_boolean,
+			"Expected boolean expression.",
+			i
+		);
+	}
+	if (result_is_matched_node(res)) {
+		return std::move(std::get<matched_node_t>(res));
 	}
 
-	res = check_operator.template operator()<comparison_greater_equal>(
+	res = check_operator.operator()<comparison_greater_equal>(
 		lexer::token_type::op_greater_equal
 	);
-	if (res.has_value()) {
-		return std::move(*res);
+	if (result_is_match_error(res)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res)),
+			rule_t::parse_expression_boolean,
+			error_t::expected_expression_boolean,
+			"Expected boolean expression.",
+			i
+		);
+	}
+	if (result_is_matched_node(res)) {
+		return std::move(std::get<matched_node_t>(res));
 	}
 
-	res = check_operator.template operator()<comparison_greater_than>(
+	res = check_operator.operator()<comparison_greater_than>(
 		lexer::token_type::op_greater_than
 	);
-	if (res.has_value()) {
-		return std::move(*res);
+	if (result_is_match_error(res)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res)),
+			rule_t::parse_expression_boolean,
+			error_t::expected_expression_boolean,
+			"Expected boolean expression.",
+			i
+		);
+	}
+	if (result_is_matched_node(res)) {
+		return std::move(std::get<matched_node_t>(res));
 	}
 
-	res = check_operator.template operator()<comparison_less_equal>(
+	res = check_operator.operator()<comparison_less_equal>(
 		lexer::token_type::op_less_equal
 	);
-	if (res.has_value()) {
-		return std::move(*res);
+	if (result_is_match_error(res)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res)),
+			rule_t::parse_expression_boolean,
+			error_t::expected_expression_boolean,
+			"Expected boolean expression.",
+			i
+		);
+	}
+	if (result_is_matched_node(res)) {
+		return std::move(std::get<matched_node_t>(res));
 	}
 
-	res = check_operator.template operator()<comparison_less_than>(
+	res = check_operator.operator()<comparison_less_than>(
 		lexer::token_type::op_less_than
 	);
-	if (res.has_value()) {
-		return std::move(*res);
+	if (result_is_match_error(res)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res)),
+			rule_t::parse_expression_boolean,
+			error_t::expected_expression_boolean,
+			"Expected boolean expression.",
+			i
+		);
+	}
+	if (result_is_matched_node(res)) {
+		return std::move(std::get<matched_node_t>(res));
 	}
 
 	return parse_arithmetic_expression(tokens, i);
@@ -156,23 +223,26 @@ typedef ast::comparison_less_than_node comparison_less_than;
 [[nodiscard]] result
 parse_boolean_expression_4(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return unmatched_rule_t{};
 	}
 
-	result res_left = parse_boolean_expression_4_1(tokens, i);
-	if (res_left.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, res_left.match, true);
+	result res_left_ = parse_boolean_expression_4_1(tokens, i);
+	if (result_is_match_error(res_left_)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res_left_)),
+			rule_t::parse_expression_boolean,
+			error_t::expected_expression_boolean,
+			"Expected boolean expression.",
+			i
+		);
+	}
+	if (result_is_unmatched_rule(res_left_)) {
+		return unmatched_rule_t{};
 	}
 
-	if (not res_left.match) {
-		return result::make_null(start_i);
-	}
-
-	i = res_left.next;
+	auto res_left = std::move(std::get<matched_node_t>(res_left_));
+	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type t)
 	{
@@ -189,23 +259,27 @@ parse_boolean_expression_4(lexer::token_vector& tokens, size_t i) noexcept
 		const size_t op_i = i;
 
 		++i;
-		result res_right = parse_boolean_expression_4_1(tokens, i);
-		if (res_right.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res_right.match, true);
+		result res_right_ = parse_boolean_expression_4_1(tokens, i);
+		if (result_is_match_error(res_right_)) {
+			return append_error(
+				std::move(std::get<match_error_t>(res_right_)),
+				rule_t::parse_expression_boolean,
+				error_t::expected_expression_boolean,
+				"Expected boolean expression (3).",
+				i
+			);
+		}
+		if (result_is_unmatched_rule(res_right_)) {
+			return match_error_t{
+				.rules = {rule_t::parse_expression_boolean},
+				.errors = {error_t::expected_expression_boolean},
+				.messages = {"Expected boolean expression (4)."},
+				.program_token_numbers = {i}
+			};
 		}
 
-		if (not res_right.match) {
-			error() << ERROR_LOCATION << '\n'
-					<< "    Expected more arithmetic expression at " << i
-					<< "-th operator '"
-					<< token_type_to_string(tokens[lexer::tokentype{i}])
-					<< "'.\n";
-			return result::make_match_error(start_i);
-		}
-
-		i = res_right.next;
+		auto res_right = std::move(std::get<matched_node_t>(res_right_));
+		i = res_right.next_token;
 
 		std::unique_ptr<n_ary> op;
 		if (tokens[lexer::tokentype{op_i}] == lexer::token_type::op_equal) {
@@ -247,12 +321,10 @@ parse_boolean_expression_4(lexer::token_vector& tokens, size_t i) noexcept
 		parent = std::move(op);
 	}
 
-	return {
+	return matched_node_t{
 		.node =
 			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
-		.next = i,
-		.match = true,
-		.error = false,
+		.next_token = i,
 		.is_parenthesized =
 			(parent == nullptr ? res_left.is_parenthesized : false)
 	};
@@ -261,23 +333,26 @@ parse_boolean_expression_4(lexer::token_vector& tokens, size_t i) noexcept
 [[nodiscard]] result
 parse_boolean_expression_3(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return unmatched_rule_t{};
 	}
 
-	result res_left = parse_boolean_expression_4(tokens, i);
-	if (res_left.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, res_left.match, true);
+	result res_left_ = parse_boolean_expression_4(tokens, i);
+	if (result_is_match_error(res_left_)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res_left_)),
+			rule_t::parse_expression_boolean,
+			error_t::expected_expression_boolean,
+			"Expeceted boolean expression (4).",
+			i
+		);
+	}
+	if (result_is_unmatched_rule(res_left_)) {
+		return unmatched_rule_t{};
 	}
 
-	if (not res_left.match) {
-		return result::make_null(start_i);
-	}
-
-	i = res_left.next;
+	auto res_left = std::move(std::get<matched_node_t>(res_left_));
+	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type t)
 	{
@@ -290,23 +365,27 @@ parse_boolean_expression_3(lexer::token_vector& tokens, size_t i) noexcept
 		const size_t op_i = i;
 
 		++i;
-		result res_right = parse_boolean_expression_4(tokens, i);
-		if (res_right.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res_right.match, true);
+		result res_right_ = parse_boolean_expression_4(tokens, i);
+		if (result_is_match_error(res_right_)) {
+			return append_error(
+				std::move(std::get<match_error_t>(res_right_)),
+				rule_t::parse_expression_boolean,
+				error_t::expected_expression_boolean,
+				"Expected boolean expression (4).",
+				i
+			);
+		}
+		if (result_is_unmatched_rule(res_right_)) {
+			return match_error_t{
+				.rules = {rule_t::parse_expression_boolean},
+				.errors = {error_t::expected_expression_boolean},
+				.messages = {"Expected boolean expression (4)."},
+				.program_token_numbers = {i}
+			};
 		}
 
-		if (not res_right.match) {
-			error() << ERROR_LOCATION << '\n'
-					<< "    Expected more Boolean expression at " << i
-					<< "-th operator '"
-					<< token_type_to_string(tokens[lexer::tokentype{i}])
-					<< "'.\n";
-			return result::make_match_error(start_i);
-		}
-
-		i = res_right.next;
+		auto res_right = std::move(std::get<matched_node_t>(res_right_));
+		i = res_right.next_token;
 
 		std::unique_ptr<n_ary> op;
 		if (tokens[lexer::tokentype{op_i}] == lexer::token_type::op_not_equal) {
@@ -332,40 +411,41 @@ parse_boolean_expression_3(lexer::token_vector& tokens, size_t i) noexcept
 		parent = std::move(op);
 	}
 
-	return {
+	return matched_node_t{
 		.node =
 			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
-		.next = i,
-		.match = true,
-		.error = false,
+		.next_token = i,
 		.is_parenthesized =
 			(parent == nullptr ? res_left.is_parenthesized : false)
 	};
 }
 
-[[nodiscard]] result
-parse_boolean_expression_2_1(lexer::token_vector& tokens, size_t i) noexcept
+[[nodiscard]] result parse_boolean_expression_2_1(
+	lexer::token_vector& tokens, const size_t i
+) noexcept
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return end_of_program_t{};
 	}
 
-	result res =
+	result res_ =
 		try_variable_sequence(tokens, i, lexer::token_type::op_log_and);
-	if (res.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, res.match, true);
+	if (result_is_match_error(res_)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res_)),
+			rule_t::parse_expression_boolean,
+			error_t::expected_variable_sequence_operator_and,
+			"Expected variable sequence.",
+			i
+		);
 	}
-	if (res.match) {
+	if (result_is_matched_node(res_)) {
+		matched_node_t res = std::move(std::get<matched_node_t>(res_));
 		std::unique_ptr<logical> op = std::make_unique<logical_and>();
 		op->push_node(std::move(res.node), true);
-		return {
+		return matched_node_t{
 			.node = std::move(op),
-			.next = res.next,
-			.match = res.match,
-			.error = false,
+			.next_token = res.next_token,
 			.is_parenthesized = res.is_parenthesized
 		};
 	}
@@ -376,23 +456,26 @@ parse_boolean_expression_2_1(lexer::token_vector& tokens, size_t i) noexcept
 [[nodiscard]] result
 parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return end_of_program_t{};
 	}
 
-	result res_left = parse_boolean_expression_2_1(tokens, i);
-	if (res_left.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, res_left.match, true);
+	result res_left_ = parse_boolean_expression_2_1(tokens, i);
+	if (result_is_match_error(res_left_)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res_left_)),
+			rule_t::parse_expression_boolean,
+			error_t::expected_expression_boolean,
+			"Expected boolean expression.",
+			i
+		);
+	}
+	if (result_is_unmatched_rule(res_left_)) {
+		return unmatched_rule_t{};
 	}
 
-	if (not res_left.match) {
-		return result::make_null(start_i);
-	}
-
-	i = res_left.next;
+	auto res_left = std::move(std::get<matched_node_t>(res_left_));
+	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type t)
 	{
@@ -405,23 +488,27 @@ parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 		const size_t op_i = i;
 
 		++i;
-		result res_right = parse_boolean_expression_2_1(tokens, i);
-		if (res_right.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res_right.match, true);
+		result res_right_ = parse_boolean_expression_2_1(tokens, i);
+		if (result_is_match_error(res_right_)) {
+			return append_error(
+				std::move(std::get<match_error_t>(res_right_)),
+				rule_t::parse_expression_boolean,
+				error_t::expected_expression_boolean,
+				"Expected boolean expression.",
+				i
+			);
+		}
+		if (result_is_unmatched_rule(res_right_)) {
+			return match_error_t{
+				.rules = {rule_t::parse_expression_boolean},
+				.errors = {error_t::expected_expression_boolean},
+				.messages = {"Expected boolean expression."},
+				.program_token_numbers = {i}
+			};
 		}
 
-		if (not res_right.match) {
-			error() << ERROR_LOCATION << '\n'
-					<< "    Expected more Boolean expression at " << i
-					<< "-th operator '"
-					<< token_type_to_string(tokens[lexer::tokentype{i}])
-					<< "'.\n";
-			return result::make_match_error(start_i);
-		}
-
-		i = res_right.next;
+		auto res_right = std::move(std::get<matched_node_t>(res_right_));
+		i = res_right.next_token;
 
 		std::unique_ptr<n_ary> op;
 		if (tokens[lexer::tokentype{op_i}] == lexer::token_type::op_log_and) {
@@ -447,12 +534,10 @@ parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 		parent = std::move(op);
 	}
 
-	return {
+	return matched_node_t{
 		.node =
 			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
-		.next = i,
-		.match = true,
-		.error = false,
+		.next_token = i,
 		.is_parenthesized =
 			(parent == nullptr ? res_left.is_parenthesized : false)
 	};
@@ -462,26 +547,28 @@ parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 	lexer::token_vector& tokens, const size_t i
 ) noexcept
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return end_of_program_t{};
 	}
 
-	result res =
+	result res_ =
 		try_variable_sequence(tokens, i, lexer::token_type::op_log_or);
-	if (res.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, res.match, true);
+	if (result_is_match_error(res_)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res_)),
+			rule_t::parse_expression_boolean,
+			error_t::expected_variable_sequence_operator_or,
+			"Expected variable sequence.",
+			i
+		);
 	}
-	if (res.match) {
+	if (result_is_matched_node(res_)) {
+		matched_node_t res = std::move(std::get<matched_node_t>(res_));
 		std::unique_ptr<logical> op = std::make_unique<logical_or>();
 		op->push_node(std::move(res.node), true);
-		return {
+		return matched_node_t{
 			.node = std::move(op),
-			.next = res.next,
-			.match = res.match,
-			.error = false,
+			.next_token = res.next_token,
 			.is_parenthesized = res.is_parenthesized
 		};
 	}
@@ -492,22 +579,26 @@ parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 [[nodiscard]] result
 parse_boolean_expression_1(lexer::token_vector& tokens, size_t i) noexcept
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return unmatched_rule_t{};
 	}
 
-	result res_left = parse_boolean_expression_1_1(tokens, i);
-	if (res_left.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, res_left.match, true);
+	result res_left_ = parse_boolean_expression_1_1(tokens, i);
+	if (result_is_match_error(res_left_)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res_left_)),
+			rule_t::parse_if_statement,
+			error_t::expected_expression_boolean,
+			"Expected boolean expression.",
+			i
+		);
 	}
-	if (not res_left.match) {
-		return result::make_null(start_i);
+	if (result_is_unmatched_rule(res_left_)) {
+		return unmatched_rule_t{};
 	}
 
-	i = res_left.next;
+	auto res_left = std::move(std::get<matched_node_t>(res_left_));
+	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type t)
 	{
@@ -520,23 +611,27 @@ parse_boolean_expression_1(lexer::token_vector& tokens, size_t i) noexcept
 		const size_t op_i = i;
 
 		++i;
-		result res_right = parse_boolean_expression_1_1(tokens, i);
-		if (res_right.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res_right.match, true);
+		result res_right_ = parse_boolean_expression_1_1(tokens, i);
+		if (result_is_match_error(res_right_)) {
+			return append_error(
+				std::move(std::get<match_error_t>(res_right_)),
+				rule_t::parse_expression_boolean,
+				error_t::expected_expression_boolean,
+				"Expected boolean expression.",
+				i
+			);
+		}
+		if (result_is_unmatched_rule(res_right_)) {
+			return match_error_t{
+				.rules = {rule_t::parse_expression_boolean},
+				.errors = {error_t::expected_expression_boolean},
+				.messages = {"Expected boolean expression."},
+				.program_token_numbers = {i}
+			};
 		}
 
-		if (not res_right.match) {
-			error() << ERROR_LOCATION << '\n'
-					<< "    Expected more Boolean expression at " << i
-					<< "-th operator '"
-					<< token_type_to_string(tokens[lexer::tokentype{i}])
-					<< "'.\n";
-			return result::make_match_error(start_i);
-		}
-
-		i = res_right.next;
+		auto res_right = std::move(std::get<matched_node_t>(res_right_));
+		i = res_right.next_token;
 
 		std::unique_ptr<logical> op;
 		if (tokens[lexer::tokentype{op_i}] == lexer::token_type::op_log_or) {
@@ -562,12 +657,10 @@ parse_boolean_expression_1(lexer::token_vector& tokens, size_t i) noexcept
 		parent = std::move(op);
 	}
 
-	return {
+	return matched_node_t{
 		.node =
 			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
-		.next = i,
-		.match = true,
-		.error = false,
+		.next_token = i,
 		.is_parenthesized =
 			(parent == nullptr ? res_left.is_parenthesized : false)
 	};

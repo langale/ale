@@ -64,7 +64,7 @@ typedef ast::variable_node variable;
 /* -------------------------------------------------------------------------- */
 
 #define UNEXPECTED_END_OF_INPUT(msg)                                           \
-	if (i == tokens.size<lexer::token>()) {                                           \
+	if (i == tokens.size<lexer::token>()) {                                    \
 		error() << ERROR_LOCATION << '\n';                                     \
 		error() << "    " << msg << '\n';                                      \
 		return result::make_match_error(start_i);                              \
@@ -87,6 +87,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	result res =
 		try_variable_sequence(tokens, i, lexer::token_type::delimiter_comma);
 	if (res.error) {
+		// return error: expected_variable_sequence_operator_coma
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Something went wrong.\n";
 		return result::make_match_error(start_i);
@@ -163,7 +164,8 @@ parse_assignation(lexer::token_vector& tokens, size_t i) noexcept
 		group->push_node(std::move(var.node), true);
 
 		while (i < tokens.size<lexer::token>() and
-			   tokens[lexer::tokentype{i}] == lexer::token_type::delimiter_comma) {
+			   tokens[lexer::tokentype{i}] ==
+				   lexer::token_type::delimiter_comma) {
 			++i;
 			UNEXPECTED_END_OF_INPUT(
 				"Unexpected end of program after comma delimiter."
@@ -172,7 +174,9 @@ parse_assignation(lexer::token_vector& tokens, size_t i) noexcept
 			if (tokens[lexer::tokentype{i}] != lexer::token_type::identifier) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Expected identifier. Found: "
-						<< lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+						<< lexer::token_type_to_string(
+							   tokens[lexer::tokentype{i}]
+						   )
 						<< ".\n";
 				return result::make_match_error(start_i);
 			}
@@ -279,7 +283,8 @@ result parse_declaration(lexer::token_vector& tokens, size_t i) noexcept
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::identifier) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Expected identifier. Found: "
-				<< lexer::token_type_to_string(tokens[lexer::tokentype{i}]) << ".\n";
+				<< lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+				<< ".\n";
 		return result::make_match_error(start_i);
 	}
 
@@ -292,8 +297,8 @@ result parse_declaration(lexer::token_vector& tokens, size_t i) noexcept
 	}
 	if (not varseq_or_var.match) {
 		error() << ERROR_LOCATION << '\n';
-		error(
-		) << "    Expected either a subscripted variable or a variable.\n";
+		error()
+			<< "    Expected either a subscripted variable or a variable.\n";
 		return result::make_null(start_i, true, true);
 	}
 	i = varseq_or_var.next;
@@ -307,7 +312,8 @@ result parse_declaration(lexer::token_vector& tokens, size_t i) noexcept
 		auto group = std::make_unique<comma_separated_group>();
 		group->push_node(std::move(varseq_or_var.node), true);
 
-		while (tokens[lexer::tokentype{i}] == lexer::token_type::delimiter_comma) {
+		while (tokens[lexer::tokentype{i}] ==
+			   lexer::token_type::delimiter_comma) {
 			++i;
 			UNEXPECTED_END_OF_INPUT(
 				"Unexpected end of program after comma delimiter."
@@ -316,7 +322,9 @@ result parse_declaration(lexer::token_vector& tokens, size_t i) noexcept
 			if (tokens[lexer::tokentype{i}] != lexer::token_type::identifier) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Expected identifier. Found: "
-						<< lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+						<< lexer::token_type_to_string(
+							   tokens[lexer::tokentype{i}]
+						   )
 						<< ".\n";
 				return result::make_match_error(start_i);
 			}
@@ -375,7 +383,8 @@ result parse_declaration(lexer::token_vector& tokens, size_t i) noexcept
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Declaration does not contain a '=' operator.\n";
 		error() << "    Found, instead, a: "
-				<< lexer::token_type_to_string(tokens[lexer::tokentype{i}]) << ".\n";
+				<< lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+				<< ".\n";
 		return result::make_match_error(start_i);
 	}
 
