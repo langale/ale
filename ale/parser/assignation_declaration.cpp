@@ -39,6 +39,7 @@
 #include <ale/parser/utils/result.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/variable_sequence.hpp>
+#include <ale/parser/variables.hpp>
 #include <ale/ast/n_ary_nodes/comma_separated_group_node.hpp>
 #include <ale/ast/n_ary_nodes/subscripted_variable_node.hpp>
 #include <ale/ast/binary_nodes/declaration_node.hpp>
@@ -63,68 +64,78 @@ typedef ast::variable_node variable;
 
 /* -------------------------------------------------------------------------- */
 
-#define UNEXPECTED_END_OF_INPUT(msg)                                           \
+#define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
 	if (i == tokens.size<lexer::token>()) {                                    \
-		error() << ERROR_LOCATION << '\n';                                     \
-		error() << "    " << msg << '\n';                                      \
-		return result::make_match_error(start_i);                              \
+		return unexpected_end_of_program_error(                                \
+			rule,                                                              \
+			message,                                                           \
+			tokens[lexer::tokentype{i - 1}],                                   \
+			tokens[lexer::linenum{i - 1}],                                     \
+			i                                                                  \
+		);                                                                     \
 	}
 
 [[nodiscard]] result
 parse_variable_sequence_or_subscripted_variable_or_variable(
 	lexer::token_vector& tokens, const size_t i
-) noexcept
+)
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return unmatched_rule_t{};
 	}
 
-#if defined DEBUG
-	assert(tokens[lexer::tokentype{i}] == lexer::token_type::identifier);
-#endif
-
-	result res =
-		try_variable_sequence(tokens, i, lexer::token_type::delimiter_comma);
-	if (res.error) {
-		// return error: expected_variable_sequence_operator_coma
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_match_error(start_i);
-	}
-	if (res.match) {
-		// a variable sequence was matched: Ok!
-		return {
-			.node = std::move(res.node),
-			.next = res.next,
-			.match = true,
-			.error = false,
-			.is_parenthesized = false
-		};
+	if (tokens[lexer::tokentype{i}] != lexer::token_type::identifier) {
+		return unmatched_rule_t{};
 	}
 
-	res = parse_subscripted_variable(tokens, i);
-	if (res.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_match_error(start_i);
+	result res_ = try_parse_variable_sequence(
+		tokens, i, lexer::token_type::delimiter_comma
+	);
+	if (result_is_match_error(res_)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res_)),
+			rule_t::parse_variable_sequence_or_subscripted_variable_or_variable,
+			error_t::expected_variable_sequence,
+			"Expected a variable sequence.",
+			i
+		);
 	}
-	if (res.match) {
-		// a subscripted variable was matched: Ok!
-		return {
-			.node = std::move(res.node),
-			.next = res.next,
-			.match = true,
-			.error = false,
-			.is_parenthesized = false
-		};
+	if (result_is_matched_node(res_)) {
+		return std::move(std::get<matched_node_t>(res_));
 	}
 
-	return parse_variable(tokens, i);
+	res_ = try_parse_subscripted_variable(tokens, i);
+	if (result_is_match_error(res_)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res_)),
+			rule_t::parse_variable_sequence_or_subscripted_variable_or_variable,
+			error_t::expected_variable_subscripted,
+			"Expected a subscripted variable.",
+			i
+		);
+	}
+	if (result_is_matched_node(res_)) {
+		return std::move(std::get<matched_node_t>(res_));
+	}
+
+	res_ = try_parse_variable(tokens, i);
+	if (result_is_match_error(res_)) {
+		return append_error(
+			std::move(std::get<match_error_t>(res_)),
+			rule_t::parse_variable_sequence_or_subscripted_variable_or_variable,
+			error_t::expected_variable,
+			"Expected a variable.",
+			i
+		);
+	}
+	if (result_is_matched_node(res_)) {
+		return std::move(std::get<matched_node_t>(res_));
+	}
+
+	return unmatched_rule_t{};
 }
 
-[[nodiscard]] result
-parse_assignation(lexer::token_vector& tokens, size_t i) noexcept
+[[nodiscard]] result parse_assignation(lexer::token_vector& tokens, size_t i)
 {
 	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
@@ -251,11 +262,10 @@ parse_assignation(lexer::token_vector& tokens, size_t i) noexcept
 	};
 }
 
-result parse_declaration(lexer::token_vector& tokens, size_t i) noexcept
+[[nodiscard]] result parse_declaration(lexer::token_vector& tokens, size_t i)
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return end_of_program_t{};
 	}
 
 	const bool is_declaration =
@@ -270,39 +280,57 @@ result parse_declaration(lexer::token_vector& tokens, size_t i) noexcept
 	const bool is_constant =
 		tokens[lexer::tokentype{i}] == lexer::token_type::keyword_const;
 
-	// this is not a declaration of a variable
+	// this is not a declaration
 	if (not is_declaration) {
-		return result::make_null(start_i);
+		return unmatched_rule_t{};
 	}
 
 	++i;
 	UNEXPECTED_END_OF_INPUT(
+		rule_t::parse_declaration,
 		"Unexpected end of program at 'const/let/declare' keyword."
 	);
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::identifier) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Expected identifier. Found: "
-				<< lexer::token_type_to_string(tokens[lexer::tokentype{i}])
-				<< ".\n";
-		return result::make_match_error(start_i);
+		return match_error_t{
+			.rules = {rule_t::parse_declaration},
+			.errors = {error_t::expected_identifier},
+			.messages = {std::format(
+				"Expected identifier. Instead found: '{}'.",
+				lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+			)},
+			.program_token_numbers = {i}
+		};
 	}
 
-	result varseq_or_var =
+	result varseq_or_var_ =
 		parse_variable_sequence_or_subscripted_variable_or_variable(tokens, i);
-	if (varseq_or_var.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_match_error(start_i);
+	if (result_is_match_error(varseq_or_var_)) {
+		return append_error(
+			std::move(std::get<match_error_t>(varseq_or_var_)),
+			rule_t::parse_declaration,
+			error_t::
+				expected_variable_sequence_or_subscripted_variable_or_variable,
+			"Expected a variable sequence, or a subscripted variable, or a "
+			"variable.",
+			i
+		);
 	}
-	if (not varseq_or_var.match) {
-		error() << ERROR_LOCATION << '\n';
-		error()
-			<< "    Expected either a subscripted variable or a variable.\n";
-		return result::make_null(start_i, true, true);
+	if (result_is_unmatched_rule(varseq_or_var_)) {
+		return match_error_t{
+			.rules = {rule_t::parse_declaration},
+			.errors = {error_t::expected_identifier},
+			.messages = {"Expected a variable sequence, or a subscripted "
+						 "variable, or a variable."},
+			.program_token_numbers = {i}
+		};
 	}
-	i = varseq_or_var.next;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program after identifier.");
+
+	auto varseq_or_var = std::move(std::get<matched_node_t>(varseq_or_var_));
+	i = varseq_or_var.next_token;
+	UNEXPECTED_END_OF_INPUT(
+		rule_t::parse_declaration, "Unexpected end of program after identifier."
+	);
 
 	// construct the node now
 	auto decl = std::make_unique<declaration>();
@@ -316,36 +344,51 @@ result parse_declaration(lexer::token_vector& tokens, size_t i) noexcept
 			   lexer::token_type::delimiter_comma) {
 			++i;
 			UNEXPECTED_END_OF_INPUT(
+				rule_t::parse_declaration,
 				"Unexpected end of program after comma delimiter."
 			);
 
 			if (tokens[lexer::tokentype{i}] != lexer::token_type::identifier) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Expected identifier. Found: "
-						<< lexer::token_type_to_string(
-							   tokens[lexer::tokentype{i}]
-						   )
-						<< ".\n";
-				return result::make_match_error(start_i);
+				return match_error_t{
+					.rules = {rule_t::parse_declaration},
+					.errors = {error_t::expected_identifier},
+					.messages = {std::format(
+						"Expected identifier. Instead found: '{}'.",
+						lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+					)},
+					.program_token_numbers = {i}
+				};
 			}
 
-			varseq_or_var =
+			varseq_or_var_ =
 				parse_variable_sequence_or_subscripted_variable_or_variable(
 					tokens, i
 				);
-			if (varseq_or_var.error) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Something went wrong.\n";
-				return result::make_match_error(start_i);
+			if (result_is_match_error(varseq_or_var_)) {
+				return append_error(
+					std::move(std::get<match_error_t>(varseq_or_var_)),
+					rule_t::parse_declaration,
+					error_t::
+						expected_variable_sequence_or_subscripted_variable_or_variable,
+					"Expected a variable sequence, or a subscripted variable, "
+					"or a variable.",
+					i
+				);
 			}
-			if (not varseq_or_var.match) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Expected either a subscripted variable or a "
-						   "variable.\n";
-				return result::make_null(start_i, true, true);
+			if (result_is_unmatched_rule(varseq_or_var_)) {
+				return match_error_t{
+					.rules = {rule_t::parse_declaration},
+					.errors = {error_t::expected_identifier},
+					.messages = {"Expected a variable sequence, or a "
+								 "subscripted variable, or a variable."},
+					.program_token_numbers = {i}
+				};
 			}
-			i = varseq_or_var.next;
+
+			varseq_or_var = std::move(std::get<matched_node_t>(varseq_or_var_));
+			i = varseq_or_var.next_token;
 			UNEXPECTED_END_OF_INPUT(
+				rule_t::parse_declaration,
 				"Unexpected end of program after identifier."
 			);
 
@@ -362,45 +405,57 @@ result parse_declaration(lexer::token_vector& tokens, size_t i) noexcept
 
 		// this is the case for 'declare'. Now we should not have a '='.
 		if (tokens[lexer::tokentype{i}] == lexer::token_type::op_assignation) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Declaration 'declare' should not contain a '=' "
-					   "operator.\n";
-			return result::make_match_error(start_i);
+			return match_error_t{
+				.rules = {rule_t::parse_declaration},
+				.errors = {error_t::expected_identifier},
+				.messages = {"Declaration 'declare' should not contain a '=' "
+							 "operator."},
+				.program_token_numbers = {i}
+			};
 		}
 
-		return {
-			.node = std::move(decl),
-			.next = i,
-			.match = true,
-			.error = false,
-			.is_parenthesized = false
+		return matched_node_t{
+			.node = std::move(decl), .next_token = i, .is_parenthesized = false
 		};
 	}
 
 	// ensure that next comes an '=' operator
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::op_assignation) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Declaration does not contain a '=' operator.\n";
-		error() << "    Found, instead, a: "
-				<< lexer::token_type_to_string(tokens[lexer::tokentype{i}])
-				<< ".\n";
-		return result::make_match_error(start_i);
+		return match_error_t{
+			.rules = {rule_t::parse_declaration},
+			.errors = {error_t::expected_identifier},
+			.messages = {std::format(
+				"Declaration does not contain a '=' operator. Instead found: "
+				"'{}'.",
+				lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+			)},
+			.program_token_numbers = {i}
+		};
 	}
 
 	++i;
-	result value_to_assign = parse_boolean_expression(tokens, i);
-	if (value_to_assign.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, value_to_assign.match, true);
+	result value_to_assign_ = parse_boolean_expression(tokens, i);
+	if (result_is_match_error(value_to_assign_)) {
+		return append_error(
+			std::move(std::get<match_error_t>(value_to_assign_)),
+			rule_t::parse_declaration,
+			error_t::expected_expression_boolean,
+			"Expected boolean expression.",
+			i
+		);
 	}
-	if (not value_to_assign.match) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    A Boolean expression could not be matched after "
-				   "operator '='.\n";
-		return result::make_match_error(start_i);
+	if (result_is_unmatched_rule(value_to_assign_)) {
+		return match_error_t{
+			.rules = {rule_t::parse_declaration},
+			.errors = {error_t::expected_expression_boolean},
+			.messages = {"Expected boolean expression."},
+			.program_token_numbers = {i}
+		};
 	}
+
+	auto value_to_assign =
+		std::move(std::get<matched_node_t>(value_to_assign_));
 
 #if defined DEBUG
 	assert(value_to_assign.node != nullptr);
@@ -408,49 +463,53 @@ result parse_declaration(lexer::token_vector& tokens, size_t i) noexcept
 
 	decl->set_right_child(std::move(value_to_assign.node));
 
-	i = value_to_assign.next;
-	return {
+	return matched_node_t{
 		.node = std::move(decl),
-		.next = i,
-		.match = true,
-		.error = false,
+		.next_token = value_to_assign.next_token,
 		.is_parenthesized = false
 	};
 }
 
 result
-parse_assignation_declaration(lexer::token_vector& tokens, size_t i) noexcept
+parse_assignation_declaration(lexer::token_vector& tokens, const size_t i)
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return end_of_program_t{};
 	}
 
 	{
 		result res = parse_declaration(tokens, i);
-		if (res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res.match, true);
+		if (result_is_match_error(res)) {
+			return append_error(
+				std::move(std::get<match_error_t>(res)),
+				rule_t::parse_declaration,
+				error_t::expected_declaration,
+				"Expected declaration.",
+				i
+			);
 		}
-		if (res.match) {
-			return res;
+		if (result_is_matched_node(res)) {
+			return std::move(std::get<matched_node_t>(res));
 		}
 	}
 
 	{
 		result res = parse_assignation(tokens, i);
-		if (res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res.match, true);
+		if (result_is_match_error(res)) {
+			return append_error(
+				std::move(std::get<match_error_t>(res)),
+				rule_t::parse_assignation,
+				error_t::expected_assignation,
+				"Expected declaration.",
+				i
+			);
 		}
-		if (res.match) {
-			return res;
+		if (result_is_matched_node(res)) {
+			return std::move(std::get<matched_node_t>(res));
 		}
 	}
 
-	return result::make_null(i);
+	return unmatched_rule_t{};
 }
 
 } // namespace parser
