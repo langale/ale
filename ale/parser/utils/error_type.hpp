@@ -40,16 +40,21 @@ enum class error_t {
 	end_of_program,
 
 	/// Unmatched rules
-	expected_left_curly_bracket,
-	expected_right_curly_bracket,
-	expected_left_parenthesis,
-	expected_right_parenthesis,
+	expected_curly_bracket_left,
+	expected_curly_bracket_right,
+	expected_parenthesis_left,
+	expected_parenthesis_right,
 
 	expected_operator,
 	expected_dotdotdot,
 
-	expected_subscripted_variable,
+	expected_variable_subscripted,
 	expected_variable,
+
+	expected_expression_boolean,
+	expected_expression_arithmetic,
+
+	expected_program,
 
 	/// Errors in the construction of AST nodes
 	construction_node_variable_sequence

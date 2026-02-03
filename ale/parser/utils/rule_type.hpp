@@ -39,6 +39,7 @@ enum class rule_t {
 	parse_subscripted_variable,
 	parse_variable,
 	parse_variable_sequence,
+	parse_if_statement,
 };
 
 } // namespace parser
