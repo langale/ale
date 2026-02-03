@@ -52,8 +52,7 @@ typedef ast::while_loop_node while_loop;
 		return result::make_match_error(start_i);                              \
 	}
 
-result
-parse_while_loop_statement(lexer::token_vector& tokens, size_t i) noexcept
+result parse_while_loop_statement(lexer::token_vector& tokens, size_t i)
 {
 	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {

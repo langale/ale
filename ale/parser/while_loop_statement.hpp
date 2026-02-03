@@ -57,7 +57,7 @@ WHILE_LOOP : 'while' '(' bool1 ')' '{' PROGRAM '}'
  * statement.
  */
 [[nodiscard]] result
-parse_while_loop_statement(lexer::token_vector& tokens, size_t i) noexcept;
+parse_while_loop_statement(lexer::token_vector& tokens, size_t i);
 
 } // namespace parser
 } // namespace ale

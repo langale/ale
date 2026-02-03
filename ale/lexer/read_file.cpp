@@ -49,7 +49,7 @@ namespace lexer {
 
 typedef std::vector<size_t>::difference_type diff_t;
 
-std::optional<token_vector> read_file(const std::string& filename) noexcept
+std::optional<token_vector> read_file(const std::string& filename)
 {
 	if (not std::filesystem::exists(filename)) {
 		return {};

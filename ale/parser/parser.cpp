@@ -52,8 +52,7 @@ typedef ast::subscope_modifier_node subscope_modifier;
 
 /* -------------------------------------------------------------------------- */
 
-[[nodiscard]] result
-parse_elements(lexer::token_vector& tokens, size_t i) noexcept
+[[nodiscard]] result parse_elements(lexer::token_vector& tokens, size_t i)
 {
 	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
@@ -76,13 +75,14 @@ parse_elements(lexer::token_vector& tokens, size_t i) noexcept
 		}
 		if (not prog.match) {
 			error() << ERROR_LOCATION << '\n';
-			error(
-			) << "    We required another program in Ale within the block.\n";
+			error()
+				<< "    We required another program in Ale within the block.\n";
 			return result::make_match_error(start_i);
 		}
 
 		i = prog.next;
-		if (tokens[lexer::tokentype{i}] != lexer::token_type::curly_bracket_right) {
+		if (tokens[lexer::tokentype{i}] !=
+			lexer::token_type::curly_bracket_right) {
 			error() << ERROR_LOCATION << '\n';
 			error() << "    Unmatched left curly bracket '{'.\n";
 			return result::make_match_error(start_i);
@@ -108,7 +108,8 @@ parse_elements(lexer::token_vector& tokens, size_t i) noexcept
 		}
 		if (res.match) {
 			i = res.next;
-			if (tokens[lexer::tokentype{i}] != lexer::token_type::delimiter_semicolon) {
+			if (tokens[lexer::tokentype{i}] !=
+				lexer::token_type::delimiter_semicolon) {
 				error() << ERROR_LOCATION << '\n';
 				error() << "    Assignation/Declaration is not terminated with "
 						   "a ';'.\n";
@@ -136,10 +137,11 @@ parse_elements(lexer::token_vector& tokens, size_t i) noexcept
 		if (res.match) {
 
 			i = res.next;
-			if (tokens[lexer::tokentype{i}] != lexer::token_type::delimiter_semicolon) {
+			if (tokens[lexer::tokentype{i}] !=
+				lexer::token_type::delimiter_semicolon) {
 				error() << ERROR_LOCATION << '\n';
-				error(
-				) << "    Boolean expression not terminated with a ';'.\n";
+				error()
+					<< "    Boolean expression not terminated with a ';'.\n";
 				return result::make_match_error(start_i);
 			}
 
@@ -197,7 +199,7 @@ parse_elements(lexer::token_vector& tokens, size_t i) noexcept
 	return result::make_null(start_i);
 }
 
-result parse_program(lexer::token_vector& tokens, size_t i) noexcept
+result parse_program(lexer::token_vector& tokens, size_t i)
 {
 	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
@@ -246,7 +248,7 @@ result parse_program(lexer::token_vector& tokens, size_t i) noexcept
 }
 
 std::optional<std::vector<std::unique_ptr<ast::node>>>
-parse_program(lexer::token_vector& tokens) noexcept
+parse_program(lexer::token_vector& tokens)
 {
 	std::vector<std::unique_ptr<ast::node>> instructions;
 

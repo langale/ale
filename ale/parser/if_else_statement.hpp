@@ -62,7 +62,7 @@ IF_STATEMENT :
  */
 [[nodiscard]] result try_parse_if_else_statement(
 	lexer::token_vector& tokens, const size_t i
-) noexcept;
+);
 
 } // namespace parser
 } // namespace ale

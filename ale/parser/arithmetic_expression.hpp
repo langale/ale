@@ -74,7 +74,7 @@ NUM : (integer or decimal number)
  */
 [[nodiscard]] result parse_arithmetic_expression(
 	lexer::token_vector& tokens, const size_t i
-) noexcept;
+);
 
 } // namespace parser
 } // namespace ale

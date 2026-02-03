@@ -63,7 +63,7 @@ VARIABLE_TERM : SUBSCRIPTED_VARIABLE (',' '...' ',' SUBSCRIPTED_VARIABLE)?
  */
 [[nodiscard]] result parse_assignation_declaration(
 	lexer::token_vector& tokens, const size_t i
-) noexcept;
+);
 
 } // namespace parser
 } // namespace ale

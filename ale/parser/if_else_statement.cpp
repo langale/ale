@@ -58,8 +58,7 @@ typedef ast::if_else_node if_else;
 		);                                                                     \
 	}
 
-result
-try_parse_if_else_statement(lexer::token_vector& tokens, size_t i) noexcept
+result try_parse_if_else_statement(lexer::token_vector& tokens, size_t i)
 {
 	if (i == tokens.size<lexer::token>()) {
 		return end_of_program_t{};

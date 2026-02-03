@@ -60,7 +60,7 @@ inline void skip_blank_spaces(const std::string& s, size_t& i) noexcept
 	const std::regex& start,
 	const std::regex& full_exp,
 	std::smatch& match
-) noexcept
+)
 {
 	return std::regex_search(begin, begin + 1, start)
 			   ? std::regex_search(begin, end, match, full_exp)
@@ -72,7 +72,7 @@ inline void skip_blank_spaces(const std::string& s, size_t& i) noexcept
 	const char start,
 	const size_t size,
 	const std::regex& full_exp
-) noexcept
+)
 {
 	const auto dsize = static_cast<std::string::difference_type>(size);
 	return *begin == start ? std::regex_search(begin, begin + dsize, full_exp)
@@ -85,7 +85,7 @@ inline void skip_blank_spaces(const std::string& s, size_t& i) noexcept
 	const size_t size,
 	const std::regex& full_exp,
 	const std::regex& forbidden_next_char
-) noexcept
+)
 {
 	const auto dsize = static_cast<std::string::difference_type>(size);
 	if (*begin != start) {
@@ -97,7 +97,7 @@ inline void skip_blank_spaces(const std::string& s, size_t& i) noexcept
 		   );
 }
 
-bool tokenize(token_vector& tokens) noexcept
+bool tokenize(token_vector& tokens)
 {
 	const std::string& stream = tokens.get_all_chars();
 

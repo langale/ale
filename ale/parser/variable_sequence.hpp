@@ -60,7 +60,7 @@ VAR_SEQUENCE(op) :
  */
 [[nodiscard]] result try_parse_variable_sequence(
 	lexer::token_vector& tokens, size_t i, const lexer::token_type op
-) noexcept;
+);
 
 } // namespace parser
 } // namespace ale

@@ -69,7 +69,7 @@ COMP : '==' | '<=' | '<' | '>' | '>='
  * a Boolean expression.
  */
 [[nodiscard]] result
-parse_boolean_expression(lexer::token_vector& tokens, const size_t i) noexcept;
+parse_boolean_expression(lexer::token_vector& tokens, const size_t i);
 
 } // namespace parser
 } // namespace ale

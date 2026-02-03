@@ -62,7 +62,7 @@ namespace parser {
 	}
 
 [[nodiscard]] result
-parse_boolean_expression_1(lexer::token_vector& tokens, size_t i) noexcept;
+parse_boolean_expression_1(lexer::token_vector& tokens, size_t i);
 
 /* -------------------------------------------------------------------------- */
 
@@ -84,9 +84,8 @@ typedef ast::comparison_less_than_node comparison_less_than;
 
 /* -------------------------------------------------------------------------- */
 
-[[nodiscard]] result parse_boolean_expression_4_1(
-	lexer::token_vector& tokens, const size_t i
-) noexcept
+[[nodiscard]] result
+parse_boolean_expression_4_1(lexer::token_vector& tokens, const size_t i)
 {
 	if (i == tokens.size<lexer::token>()) {
 		return end_of_program_t{};
@@ -221,7 +220,7 @@ typedef ast::comparison_less_than_node comparison_less_than;
 }
 
 [[nodiscard]] result
-parse_boolean_expression_4(lexer::token_vector& tokens, size_t i) noexcept
+parse_boolean_expression_4(lexer::token_vector& tokens, size_t i)
 {
 	if (i == tokens.size<lexer::token>()) {
 		return unmatched_rule_t{};
@@ -331,7 +330,7 @@ parse_boolean_expression_4(lexer::token_vector& tokens, size_t i) noexcept
 }
 
 [[nodiscard]] result
-parse_boolean_expression_3(lexer::token_vector& tokens, size_t i) noexcept
+parse_boolean_expression_3(lexer::token_vector& tokens, size_t i)
 {
 	if (i == tokens.size<lexer::token>()) {
 		return unmatched_rule_t{};
@@ -420,9 +419,8 @@ parse_boolean_expression_3(lexer::token_vector& tokens, size_t i) noexcept
 	};
 }
 
-[[nodiscard]] result parse_boolean_expression_2_1(
-	lexer::token_vector& tokens, const size_t i
-) noexcept
+[[nodiscard]] result
+parse_boolean_expression_2_1(lexer::token_vector& tokens, const size_t i)
 {
 	if (i == tokens.size<lexer::token>()) {
 		return end_of_program_t{};
@@ -454,7 +452,7 @@ parse_boolean_expression_3(lexer::token_vector& tokens, size_t i) noexcept
 }
 
 [[nodiscard]] result
-parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
+parse_boolean_expression_2(lexer::token_vector& tokens, size_t i)
 {
 	if (i == tokens.size<lexer::token>()) {
 		return end_of_program_t{};
@@ -543,9 +541,8 @@ parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 	};
 }
 
-[[nodiscard]] result parse_boolean_expression_1_1(
-	lexer::token_vector& tokens, const size_t i
-) noexcept
+[[nodiscard]] result
+parse_boolean_expression_1_1(lexer::token_vector& tokens, const size_t i)
 {
 	if (i == tokens.size<lexer::token>()) {
 		return end_of_program_t{};
@@ -577,7 +574,7 @@ parse_boolean_expression_2(lexer::token_vector& tokens, size_t i) noexcept
 }
 
 [[nodiscard]] result
-parse_boolean_expression_1(lexer::token_vector& tokens, size_t i) noexcept
+parse_boolean_expression_1(lexer::token_vector& tokens, size_t i)
 {
 	if (i == tokens.size<lexer::token>()) {
 		return unmatched_rule_t{};
@@ -666,8 +663,7 @@ parse_boolean_expression_1(lexer::token_vector& tokens, size_t i) noexcept
 	};
 }
 
-result
-parse_boolean_expression(lexer::token_vector& tokens, const size_t i) noexcept
+result parse_boolean_expression(lexer::token_vector& tokens, const size_t i)
 {
 	return parse_boolean_expression_1(tokens, i);
 }

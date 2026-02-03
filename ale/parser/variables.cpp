@@ -65,9 +65,8 @@ typedef ast::variable_node variable;
 
 /* -------------------------------------------------------------------------- */
 
-result try_parse_subscripted_variable(
-	lexer::token_vector& tokens, std::size_t i
-) noexcept
+result
+try_parse_subscripted_variable(lexer::token_vector& tokens, std::size_t i)
 {
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::identifier) {
 		return unmatched_rule_t{};
@@ -154,8 +153,7 @@ result try_parse_subscripted_variable(
 	};
 }
 
-result
-try_parse_variable(lexer::token_vector& tokens, const std::size_t i) noexcept
+result try_parse_variable(lexer::token_vector& tokens, const std::size_t i)
 {
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::identifier) {
 		return unmatched_rule_t{};
@@ -169,7 +167,7 @@ try_parse_variable(lexer::token_vector& tokens, const std::size_t i) noexcept
 
 result try_parse_subscripted_variable_or_variable(
 	lexer::token_vector& tokens, std::size_t i
-) noexcept
+)
 {
 	if (i == tokens.size<lexer::token>()) {
 		return end_of_program_t{};
