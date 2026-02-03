@@ -59,7 +59,7 @@ typedef ast::variable_sequence_node variable_sequence;
 		);                                                                     \
 	}
 
-result try_variable_sequence(
+result try_parse_variable_sequence(
 	lexer::token_vector& tokens, size_t i, const lexer::token_type op
 ) noexcept
 {
