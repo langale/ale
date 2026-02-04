@@ -51,11 +51,11 @@ public:
 		: NAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~SubscopeModifierNode() noexcept = default;
+	virtual ~SubscopeModifierNode() noexcept override = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept override
 	{
 		return node_type_t::Subscope_Modifier;
 	}

@@ -49,7 +49,7 @@ public:
 		: NAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~SubscriptedVariableNode() noexcept = default;
+	virtual ~SubscriptedVariableNode() noexcept override = default;
 
 	/* SETTERS */
 
@@ -66,7 +66,7 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept override
 	{
 		return node_type_t::Subscripted_Variable;
 	}
@@ -86,7 +86,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept override
 	{
 		os << "Subscripted variable (" << get_variable_name() << ')';
 	}

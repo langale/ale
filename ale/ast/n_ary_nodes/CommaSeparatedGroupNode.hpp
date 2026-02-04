@@ -52,24 +52,18 @@ public:
 		: NAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~CommaSeparatedGroupNode() noexcept = default;
+	virtual ~CommaSeparatedGroupNode() noexcept override = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept override
 	{
 		return node_type_t::Comma_Separated_Group;
 	}
 
-	[[nodiscard]] std::vector<std::unique_ptr<Node>>&&
-	retrieve_children() noexcept
-	{
-		return std::move(m_children);
-	}
-
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept override
 	{
 		os << "Comma separated group";
 	}

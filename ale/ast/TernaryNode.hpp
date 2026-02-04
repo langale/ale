@@ -51,11 +51,11 @@ public:
 		: Node()
 	{ }
 	/// Default destructor.
-	virtual ~TernaryNode() noexcept = default;
+	virtual ~TernaryNode() noexcept override = default;
 
 	/* MODIFIERS */
 
-	void clear() noexcept;
+	void clear() noexcept override;
 
 	/**
 	 * @brief Sets the first child of this node.
@@ -75,23 +75,23 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] bool is_n_ary_node() const noexcept
+	[[nodiscard]] bool is_n_ary_node() const noexcept override
 	{
 		return false;
 	}
-	[[nodiscard]] bool is_ternary_node() const noexcept
+	[[nodiscard]] bool is_ternary_node() const noexcept override
 	{
 		return true;
 	}
-	[[nodiscard]] bool is_binary_node() const noexcept
+	[[nodiscard]] bool is_binary_node() const noexcept override
 	{
 		return false;
 	}
-	[[nodiscard]] bool is_unary_node() const noexcept
+	[[nodiscard]] bool is_unary_node() const noexcept override
 	{
 		return false;
 	}
-	[[nodiscard]] bool is_zero_ary_node() const noexcept
+	[[nodiscard]] bool is_zero_ary_node() const noexcept override
 	{
 		return false;
 	}
@@ -116,7 +116,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree(Stream& os, const std::string& tab = "") const noexcept;
+	void print_tree(Stream& os, const std::string& tab = "") const noexcept override;
 
 protected:
 

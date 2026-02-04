@@ -66,23 +66,23 @@ public:
 		: ComparisonNode()
 	{ }
 	/// Default destructor.
-	virtual ~ComparisonLessEqualNode() noexcept = default;
+	virtual ~ComparisonLessEqualNode() noexcept override = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept override
 	{
 		return node_type_t::Comparison_Less_Equal;
 	}
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept
+	[[nodiscard]] std::string_view get_operation_string() const noexcept override
 	{
 		return "<=";
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept override
 	{
 		os << "Less equal comparison (<=)";
 	}

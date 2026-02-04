@@ -50,11 +50,11 @@ public:
 		: ZeroAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~LiteralNode() noexcept = default;
+	virtual ~LiteralNode() noexcept override = default;
 
 	/* MODIFIERS */
 
-	void clear() noexcept { }
+	void clear() noexcept override { }
 
 	/* SETTERS */
 
@@ -67,7 +67,7 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept override
 	{
 		return node_type_t::Literal;
 	}
@@ -79,7 +79,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept;
+	void print_tree_id(Stream& os) const noexcept override;
 
 private:
 
@@ -91,7 +91,7 @@ private:
 [[nodiscard]] inline std::unique_ptr<LiteralNode>
 make_literal_node(std::any&& v) noexcept
 {
-	std::unique_ptr<LiteralNode> n = std::make_unique<LiteralNode>();
+	auto n = std::make_unique<LiteralNode>();
 	n->set_value(std::move(v));
 	return n;
 }

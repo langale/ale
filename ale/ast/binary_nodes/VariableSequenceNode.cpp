@@ -95,7 +95,7 @@ VariableSequenceNode::make_variable_name(const std::vector<int64_t>& indices
 
 // -------------------------------------------------------------------------- //
 
-variable_sequence_node_iterator::variable_sequence_node_iterator(
+VariableSequenceNodeIterator::VariableSequenceNodeIterator(
 	std::vector<int64_t>&& first_indices, std::vector<int64_t>&& last_indices
 ) noexcept
 {
@@ -106,7 +106,7 @@ variable_sequence_node_iterator::variable_sequence_node_iterator(
 	m_reached_end = false;
 }
 
-size_t variable_sequence_node_iterator::size() const noexcept
+size_t VariableSequenceNodeIterator::size() const noexcept
 {
 	size_t s = 1;
 	for (size_t i = 0; i < m_first_indices.size(); ++i) {
@@ -119,7 +119,7 @@ size_t variable_sequence_node_iterator::size() const noexcept
 	return s;
 }
 
-void variable_sequence_node_iterator::next_indices() noexcept
+void VariableSequenceNodeIterator::next_indices() noexcept
 {
 	size_t i = 0;
 	if (m_current_indices[i] < m_last_indices[i]) {

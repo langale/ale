@@ -61,23 +61,24 @@ public:
 		: ArithmeticNode()
 	{ }
 	/// Default destructor.
-	virtual ~ArithmeticMultiplicationNode() noexcept = default;
+	virtual ~ArithmeticMultiplicationNode() noexcept override = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept override
 	{
 		return node_type_t::Arithmetic_Multiplication;
 	}
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept
+	[[nodiscard]] std::string_view
+	get_operation_string() const noexcept override
 	{
 		return "*";
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept override
 	{
 		os << "Multiplication (*)";
 	}

@@ -49,11 +49,11 @@ public:
 		: ZeroAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~VariableNode() noexcept = default;
+	virtual ~VariableNode() noexcept override = default;
 
 	/* MODIFIERS */
 
-	void clear() noexcept { }
+	void clear() noexcept override { }
 
 	/* SETTERS */
 
@@ -83,14 +83,14 @@ public:
 		return m_name;
 	}
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept override
 	{
 		return node_type_t::Variable;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept override
 	{
 		os << "(terminal node)\\nvalue:";
 		os << " variable: " << get_name();
@@ -106,7 +106,7 @@ private:
 [[nodiscard]] inline std::unique_ptr<VariableNode>
 make_variable_node(std::string&& v) noexcept
 {
-	std::unique_ptr<VariableNode> n = std::make_unique<VariableNode>();
+	auto n = std::make_unique<VariableNode>();
 	n->set_name(std::move(v));
 	return n;
 }
@@ -114,7 +114,7 @@ make_variable_node(std::string&& v) noexcept
 [[nodiscard]] inline std::unique_ptr<VariableNode>
 make_variable_node(const std::string& v) noexcept
 {
-	std::unique_ptr<VariableNode> n = std::make_unique<VariableNode>();
+	auto n = std::make_unique<VariableNode>();
 	n->set_name(v);
 	return n;
 }

@@ -61,23 +61,24 @@ public:
 		: LogicalNode()
 	{ }
 	/// Default destructor.
-	virtual ~LogicalAndNode() noexcept = default;
+	virtual ~LogicalAndNode() noexcept override = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept override
 	{
 		return node_type_t::Logical_And;
 	}
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept
+	[[nodiscard]] std::string_view
+	get_operation_string() const noexcept override
 	{
 		return "and";
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept override
 	{
 		os << "And (and, &&)";
 	}

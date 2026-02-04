@@ -47,7 +47,7 @@ public:
 		: NAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~LogicalNode() noexcept = default;
+	virtual ~LogicalNode() noexcept override = default;
 
 	/* GETTERS */
 

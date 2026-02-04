@@ -46,22 +46,22 @@ public:
 		: ZeroAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~FalseNode() noexcept = default;
+	virtual ~FalseNode() noexcept override = default;
 
 	/* MODIFIERS */
 
-	void clear() noexcept { }
+	void clear() noexcept override { }
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept override
 	{
 		return node_type_t::Literal_False;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept override
 	{
 		os << "(terminal node)\\nvalue:";
 		os << " false node";

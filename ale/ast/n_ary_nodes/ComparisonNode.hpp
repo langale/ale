@@ -45,7 +45,7 @@ public:
 		: NAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~ComparisonNode() noexcept = default;
+	virtual ~ComparisonNode() noexcept override = default;
 
 	/* GETTERS */
 

@@ -54,7 +54,7 @@ public:
 		: BinaryNode()
 	{ }
 	/// Default destructor.
-	virtual ~VariableSequenceNode() noexcept = default;
+	virtual ~VariableSequenceNode() noexcept override = default;
 
 	/* GETTERS */
 
@@ -73,14 +73,14 @@ public:
 	[[nodiscard]] std::string
 	make_variable_name(const std::vector<int64_t>& indices) const noexcept;
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept override
 	{
 		return node_type_t::Variable_Sequence;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept override
 	{
 		os << "Variable sequence (...)";
 	}
@@ -90,18 +90,20 @@ public:
  * @brief Iterator over a sequence of variables.
  *
  * Iterates over a sequence of variables encoded in a @ref ale::ast::variable_sequence_node.
+ *
+ * TODO: try to replace with C++23 std::generator
  */
-class variable_sequence_node_iterator {
+class VariableSequenceNodeIterator {
 public:
 
 	/// Constructor
-	variable_sequence_node_iterator(
+	VariableSequenceNodeIterator(
 		std::vector<int64_t>&& first_indices,
 		std::vector<int64_t>&& last_indices
 	) noexcept;
 
 	/// Default destructor.
-	~variable_sequence_node_iterator() noexcept = default;
+	~VariableSequenceNodeIterator() noexcept = default;
 
 	/* GETTERS */
 

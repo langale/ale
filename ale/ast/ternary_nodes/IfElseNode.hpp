@@ -49,18 +49,18 @@ public:
 		: TernaryNode()
 	{ }
 	/// Default destructor.
-	virtual ~IfElseNode() noexcept = default;
+	virtual ~IfElseNode() noexcept override = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept override
 	{
 		return node_type_t::If_Else_Statement;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept override
 	{
 		os << "if statement";
 	}

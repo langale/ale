@@ -51,11 +51,11 @@ public:
 		: Node()
 	{ }
 	/// Default destructor.
-	virtual ~NAryNode() noexcept = default;
+	virtual ~NAryNode() noexcept override = default;
 
 	/* MODIFIERS */
 
-	void clear() noexcept;
+	void clear() noexcept override;
 
 	/**
 	 * @brief Adds a node to the children of this summation.
@@ -72,29 +72,29 @@ public:
 		return m_children.size();
 	}
 
-	[[nodiscard]] bool is_n_ary_node() const noexcept
+	[[nodiscard]] bool is_n_ary_node() const noexcept override
 	{
 		return true;
 	}
-	[[nodiscard]] bool is_ternary_node() const noexcept
+	[[nodiscard]] bool is_ternary_node() const noexcept override
 	{
 		return false;
 	}
-	[[nodiscard]] bool is_binary_node() const noexcept
+	[[nodiscard]] bool is_binary_node() const noexcept override
 	{
 		return false;
 	}
-	[[nodiscard]] bool is_unary_node() const noexcept
+	[[nodiscard]] bool is_unary_node() const noexcept override
 	{
 		return false;
 	}
-	[[nodiscard]] bool is_zero_ary_node() const noexcept
+	[[nodiscard]] bool is_zero_ary_node() const noexcept override
 	{
 		return false;
 	}
 
 	/// Moves the vector of children @ref m_children out of this object.
-	[[nodiscard]] std::vector<std::unique_ptr<Node>>&&
+	[[nodiscard]] std::vector<std::unique_ptr<Node>>
 	retrieve_children() noexcept
 	{
 		return std::move(m_children);
@@ -113,8 +113,8 @@ public:
 	}
 
 	/// Returns the i-th child of this node.
-	[[nodiscard]] const std::unique_ptr<Node>& get_child(size_t i
-	) const noexcept
+	[[nodiscard]] const std::unique_ptr<Node>&
+	get_child(const size_t i) const noexcept
 	{
 #if defined DEBUG
 		assert(i < m_children.size());
@@ -124,7 +124,8 @@ public:
 
 	/* OTHERS */
 
-	void print_tree(Stream& os, const std::string& tab = "") const noexcept;
+	void
+	print_tree(Stream& os, const std::string& tab = "") const noexcept override;
 
 protected:
 

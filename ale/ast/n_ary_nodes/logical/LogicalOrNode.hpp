@@ -61,23 +61,24 @@ public:
 		: LogicalNode()
 	{ }
 	/// Default destructor.
-	virtual ~LogicalOrNode() noexcept = default;
+	virtual ~LogicalOrNode() noexcept override = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept override
 	{
 		return node_type_t::Logical_Or;
 	}
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept
+	[[nodiscard]] std::string_view
+	get_operation_string() const noexcept override
 	{
 		return "or";
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept override
 	{
 		os << "Or (or, ||)";
 	}

@@ -48,22 +48,23 @@ public:
 
 	/// Constructor.
 	DeclarationNode() noexcept
-		: BinaryNode()
+		: BinaryNode(),
+		  m_is_constant(false)
 	{ }
 	/// Default destructor.
-	virtual ~DeclarationNode() noexcept = default;
+	virtual ~DeclarationNode() noexcept override = default;
 
 	/* SETTERS */
 
 	/// Sets whether or not this declares a constant variable.
-	void set_is_constant(bool v) noexcept
+	void set_is_constant(const bool v) noexcept
 	{
 		m_is_constant = v;
 	}
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept override
 	{
 		return node_type_t::Declaration;
 	}
@@ -76,7 +77,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept override
 	{
 		if (m_right == nullptr) {
 			os << "Non-initializer declaration (declare)";
