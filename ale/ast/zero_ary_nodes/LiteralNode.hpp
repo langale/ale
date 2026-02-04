@@ -42,15 +42,15 @@ namespace ale {
 namespace ast {
 
 /// Node containing a literal value.
-class literal_node : public ZeroAryNode {
+class LiteralNode : public ZeroAryNode {
 public:
 
 	/// Constructor.
-	literal_node() noexcept
+	LiteralNode() noexcept
 		: ZeroAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~literal_node() noexcept = default;
+	virtual ~LiteralNode() noexcept = default;
 
 	/* MODIFIERS */
 
@@ -67,9 +67,9 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::literal;
+		return node_type_t::Literal;
 	}
 
 	[[nodiscard]] std::optional<std::any> get_value() const noexcept
@@ -79,7 +79,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept;
+	void print_tree_id(Stream& os) const noexcept;
 
 private:
 
@@ -88,10 +88,10 @@ private:
 };
 
 /// Factory method to create a literal node.
-[[nodiscard]] inline std::unique_ptr<literal_node>
+[[nodiscard]] inline std::unique_ptr<LiteralNode>
 make_literal_node(std::any&& v) noexcept
 {
-	std::unique_ptr<literal_node> n = std::make_unique<literal_node>();
+	std::unique_ptr<LiteralNode> n = std::make_unique<LiteralNode>();
 	n->set_value(std::move(v));
 	return n;
 }

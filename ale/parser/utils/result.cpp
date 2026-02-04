@@ -37,17 +37,17 @@
 namespace ale {
 namespace parser {
 
-match_error_t unexpected_end_of_program_error(
+MatchError unexpected_end_of_program_error(
 	const rule_t rule,
 	const std::string_view diagnostic,
-	const lexer::token_type token,
+	const lexer::token_type_t token,
 	const size_t line,
 	const size_t token_number
 )
 {
-	return match_error_t{
+	return MatchError{
 		.rules = {rule},
-		.errors = {error_t::end_of_program},
+		.errors = {error_t::End_Of_Program},
 		.messages = {std::format(
 			"Program ended unexpectedly before rule was completed.\n"
 			"    Token:        {}\n"
@@ -63,8 +63,8 @@ match_error_t unexpected_end_of_program_error(
 	};
 }
 
-match_error_t append_error(
-	match_error_t&& err,
+MatchError append_error(
+	MatchError&& err,
 	const rule_t rule,
 	const error_t error,
 	std::string&& message,
@@ -78,7 +78,7 @@ match_error_t append_error(
 	return err;
 }
 
-match_error_t append_error(
+MatchError append_error(
 	result&& err,
 	const rule_t rule,
 	const error_t error,
@@ -87,7 +87,7 @@ match_error_t append_error(
 )
 {
 	return append_error(
-		std::move(std::get<match_error_t>(err)),
+		std::move(std::get<MatchError>(err)),
 		rule,
 		error,
 		std::move(message),

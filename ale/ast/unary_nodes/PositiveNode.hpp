@@ -37,26 +37,26 @@ namespace ale {
 namespace ast {
 
 /// Unary '+'.
-class positive_node : public UnaryNode {
+class PositiveNode : public UnaryNode {
 public:
 
 	/// Constructor.
-	positive_node() noexcept
+	PositiveNode() noexcept
 		: UnaryNode()
 	{ }
 	/// Default destructor.
-	virtual ~positive_node() noexcept = default;
+	virtual ~PositiveNode() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::positive;
+		return node_type_t::Positive;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "Positive (unary +)";
 	}

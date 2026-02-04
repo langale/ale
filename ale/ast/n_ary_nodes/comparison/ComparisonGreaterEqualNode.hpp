@@ -58,21 +58,21 @@ namespace ast {
  *
  * \f$ Boolean \ge n_3 \ge \dots \ge n_k\f$.
  */
-class comparison_greater_equal_node : public ComparisonNode {
+class ComparisonGreaterEqualNode : public ComparisonNode {
 public:
 
 	/// Constructor.
-	comparison_greater_equal_node() noexcept
+	ComparisonGreaterEqualNode() noexcept
 		: ComparisonNode()
 	{ }
 	/// Default destructor.
-	virtual ~comparison_greater_equal_node() noexcept = default;
+	virtual ~ComparisonGreaterEqualNode() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::comparison_greater_equal;
+		return node_type_t::Comparison_Greater_Equal;
 	}
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
@@ -82,7 +82,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "Greater equal comparison (>=)";
 	}

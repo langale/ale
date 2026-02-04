@@ -53,21 +53,21 @@ namespace ast {
  *
  * where each \f$n_i\f$ is a node.
  */
-class arithmetic_exponentiation_node : public ArithmeticNode {
+class ArithmeticExponentiationNode : public ArithmeticNode {
 public:
 
 	/// Constructor.
-	arithmetic_exponentiation_node() noexcept
+	ArithmeticExponentiationNode() noexcept
 		: ArithmeticNode()
 	{ }
 	/// Default destructor.
-	virtual ~arithmetic_exponentiation_node() noexcept = default;
+	virtual ~ArithmeticExponentiationNode() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::arithmetic_exponentiation;
+		return node_type_t::Arithmetic_Exponentiation;
 	}
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
@@ -77,7 +77,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "Exponentiation (^)";
 	}

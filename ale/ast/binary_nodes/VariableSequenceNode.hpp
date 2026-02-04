@@ -46,15 +46,15 @@ namespace ast {
  * the first subscripted variable, and the right child is the last subscripted
  * variable in the range that the user wishes to refer to.
  */
-class variable_sequence_node : public BinaryNode {
+class VariableSequenceNode : public BinaryNode {
 public:
 
 	/// Constructor.
-	variable_sequence_node() noexcept
+	VariableSequenceNode() noexcept
 		: BinaryNode()
 	{ }
 	/// Default destructor.
-	virtual ~variable_sequence_node() noexcept = default;
+	virtual ~VariableSequenceNode() noexcept = default;
 
 	/* GETTERS */
 
@@ -73,14 +73,14 @@ public:
 	[[nodiscard]] std::string
 	make_variable_name(const std::vector<int64_t>& indices) const noexcept;
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::variable_sequence;
+		return node_type_t::Variable_Sequence;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "Variable sequence (...)";
 	}

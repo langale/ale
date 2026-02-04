@@ -31,9 +31,8 @@
 
 #pragma once
 
-// ale includes
 #include <ale/lexer/token_type.hpp>
-#include <ale/lexer/token_vector.hpp>
+#include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/result.hpp>
 
 namespace ale {
@@ -69,7 +68,7 @@ COMP : '==' | '<=' | '<' | '>' | '>='
  * a Boolean expression.
  */
 [[nodiscard]] result
-parse_boolean_expression(lexer::token_vector& tokens, const size_t i);
+parse_boolean_expression(lexer::TokenVector& tokens, const size_t i);
 
 } // namespace parser
 } // namespace ale

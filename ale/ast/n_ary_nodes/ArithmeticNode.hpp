@@ -37,15 +37,15 @@ namespace ale {
 namespace ast {
 
 /// An arithmetic node.
-class arithmetic_node : public NAryNode {
+class ArithmeticNode : public NAryNode {
 public:
 
 	/// Constructor.
-	arithmetic_node() noexcept
+	ArithmeticNode() noexcept
 		: NAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~arithmetic_node() noexcept = default;
+	virtual ~ArithmeticNode() noexcept = default;
 
 	/* GETTERS */
 

@@ -31,8 +31,7 @@
 
 #pragma once
 
-// ale includes
-#include <ale/logger.hpp>
+#include <ale/Logger.hpp>
 #include <ale/ast/node_type.hpp>
 
 namespace ale {
@@ -43,27 +42,27 @@ namespace ast {
  *
  * This class represents a node in the AST of the language. It can be of many
  * different types:
- * - @ref ale::ast::zero_ary_node
- * - @ref ale::ast::unary_node
- * - @ref ale::ast::n_ary_node
+ * - @ref ale::ast::ZeroAryNode
+ * - @ref ale::ast::NAryNode
+ * - @ref ale::ast::NAryNode
  */
-class node {
+class Node {
 public:
 
 	/// Default constructor.
-	node() noexcept = default;
+	Node() noexcept = default;
 	/// Default destructor.
-	virtual ~node() noexcept = default;
+	virtual ~Node() noexcept = default;
 
 	/// Deleted copy constructor.
-	node(node&) noexcept = delete;
+	Node(Node&) noexcept = delete;
 	/// Deleted move constructor.
-	node(node&&) noexcept = delete;
+	Node(Node&&) noexcept = delete;
 
 	/// Deleted copy assignment operator.
-	node& operator= (node&) noexcept = delete;
+	Node& operator= (Node&) noexcept = delete;
 	/// Deleted move assignment operator.
-	node& operator= (node&&) noexcept = delete;
+	Node& operator= (Node&&) noexcept = delete;
 
 	/* MODIFIERS */
 
@@ -73,7 +72,7 @@ public:
 	/* GETTERS */
 
 	/// Returns the type of this node.
-	[[nodiscard]] virtual node_type get_node_type() const noexcept = 0;
+	[[nodiscard]] virtual node_type_t get_node_type() const noexcept = 0;
 
 	/// Is this node an n-ary node?
 	[[nodiscard]] virtual bool is_n_ary_node() const noexcept = 0;
@@ -97,7 +96,7 @@ public:
 	 * @param tab Indentation tabulator.
 	 */
 	virtual void
-	print_tree(stream& os, const std::string& tab = "") const noexcept = 0;
+	print_tree(Stream& os, const std::string& tab = "") const noexcept = 0;
 
 	/**
 	 * @brief Prints this node's string code.
@@ -106,7 +105,7 @@ public:
 	 * for this node in the tree output.
 	 * @param os Stream to print to.
 	 */
-	virtual void print_tree_id(stream& os) const noexcept = 0;
+	virtual void print_tree_id(Stream& os) const noexcept = 0;
 };
 
 } // namespace ast

@@ -31,18 +31,16 @@
 
 #include <ale/lexer/lexer.hpp>
 
-// C++ includes
 #include <regex>
 
-// ale includes
-#include <ale/logger.hpp>
+#include <ale/Logger.hpp>
 
 namespace ale {
 namespace lexer {
 
 /* -------------------------------------------------------------------------- */
 
-typedef lexer::linenum linenum;
+typedef lexer::LineNum linenum;
 
 /* -------------------------------------------------------------------------- */
 
@@ -97,7 +95,7 @@ inline void skip_blank_spaces(const std::string& s, size_t& i) noexcept
 		   );
 }
 
-bool tokenize(token_vector& tokens)
+bool tokenize(TokenVector& tokens)
 {
 	const std::string& stream = tokens.get_all_chars();
 
@@ -172,32 +170,32 @@ bool tokenize(token_vector& tokens)
 
 		if (match_simple(stream.begin() + ii, '=', 2, compare_eq)) {
 			output() << "Matched operator ==.\n";
-			tokens.add_token({}, token_type::op_equal);
+			tokens.add_token({}, token_type_t::Op_Equal);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '!', 2, compare_ne)) {
 			output() << "Matched operator !=.\n";
-			tokens.add_token({}, token_type::op_not_equal);
+			tokens.add_token({}, token_type_t::Op_Not_Equal);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '<', 2, compare_le)) {
 			output() << "Matched operator <=.\n";
-			tokens.add_token({}, token_type::op_less_equal);
+			tokens.add_token({}, token_type_t::Op_Less_Equal);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '<', 1, compare_lt)) {
 			output() << "Matched operator <.\n";
-			tokens.add_token({}, token_type::op_less_than);
+			tokens.add_token({}, token_type_t::Op_Less_Than);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '>', 2, compare_ge)) {
 			output() << "Matched operator >=.\n";
-			tokens.add_token({}, token_type::op_greater_equal);
+			tokens.add_token({}, token_type_t::Op_Greater_Equal);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '>', 1, compare_gt)) {
 			output() << "Matched operator >.\n";
-			tokens.add_token({}, token_type::op_greater_than);
+			tokens.add_token({}, token_type_t::Op_Greater_Than);
 			i += 1;
 		}
 
@@ -205,34 +203,34 @@ bool tokenize(token_vector& tokens)
 
 		else if (match_simple(stream.begin() + ii, 'o', 2, l_or, _ln)) {
 			output() << "Matched logical or.\n";
-			tokens.add_token({}, token_type::op_log_or);
+			tokens.add_token({}, token_type_t::Op_Log_Or);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '|', 2, l_or_old, b_or)) {
 			output() << "Matched logical or.\n";
-			tokens.add_token({}, token_type::op_log_or);
+			tokens.add_token({}, token_type_t::Op_Log_Or);
 			i += 2;
 		}
 
 		else if (match_simple(stream.begin() + ii, 'a', 3, l_and, _ln)) {
 			output() << "Matched logical and.\n";
-			tokens.add_token({}, token_type::op_log_and);
+			tokens.add_token({}, token_type_t::Op_Log_And);
 			i += 3;
 		}
 		else if (match_simple(stream.begin() + ii, '&', 2, l_and_old)) {
 			output() << "Matched logical and.\n";
-			tokens.add_token({}, token_type::op_log_and);
+			tokens.add_token({}, token_type_t::Op_Log_And);
 			i += 2;
 		}
 
 		else if (match_simple(stream.begin() + ii, 'n', 3, l_not, _ln)) {
 			output() << "Matched logical not.\n";
-			tokens.add_token({}, token_type::op_log_not);
+			tokens.add_token({}, token_type_t::Op_Log_Not);
 			i += 3;
 		}
 		else if (match_simple(stream.begin() + ii, '!', 1, l_not_old)) {
 			output() << "Matched logical not.\n";
-			tokens.add_token({}, token_type::op_log_not);
+			tokens.add_token({}, token_type_t::Op_Log_Not);
 			i += 1;
 		}
 
@@ -240,32 +238,32 @@ bool tokenize(token_vector& tokens)
 
 		else if (match_simple(stream.begin() + ii, '+', 1, a_sum)) {
 			output() << "Matched operator +.\n";
-			tokens.add_token({}, token_type::op_plus);
+			tokens.add_token({}, token_type_t::Op_Plus);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '-', 1, a_sub)) {
 			output() << "Matched operator -.\n";
-			tokens.add_token({}, token_type::op_minus);
+			tokens.add_token({}, token_type_t::Op_Minus);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '*', 1, a_prod)) {
 			output() << "Matched operator *.\n";
-			tokens.add_token({}, token_type::op_asterisk);
+			tokens.add_token({}, token_type_t::Op_Asterisk);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '/', 1, a_div)) {
 			output() << "Matched operator /.\n";
-			tokens.add_token({}, token_type::op_slash);
+			tokens.add_token({}, token_type_t::Op_Slash);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '^', 1, a_pow)) {
 			output() << "Matched operator ^.\n";
-			tokens.add_token({}, token_type::op_circumflex);
+			tokens.add_token({}, token_type_t::Op_Circumflex);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '%', 1, a_mod)) {
 			output() << "Matched operator %.\n";
-			tokens.add_token({}, token_type::op_percentage);
+			tokens.add_token({}, token_type_t::Op_Percentage);
 			i += 1;
 		}
 
@@ -273,26 +271,26 @@ bool tokenize(token_vector& tokens)
 
 		else if (match_simple(stream.begin() + ii, '(', 1, paren_left)) {
 			output() << "Matched parenthesis (.\n";
-			tokens.add_token({}, token_type::parenthesis_left);
+			tokens.add_token({}, token_type_t::Parenthesis_Left);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, ')', 1, paren_right)) {
 			output() << "Matched parenthesis ).\n";
-			tokens.add_token({}, token_type::parenthesis_right);
+			tokens.add_token({}, token_type_t::Parenthesis_Right);
 			i += 1;
 		}
 		else if (match_simple(
 					 stream.begin() + ii, '{', 1, curly_bracket_left
 				 )) {
 			output() << "Matched curly bracket {.\n";
-			tokens.add_token({}, token_type::curly_bracket_left);
+			tokens.add_token({}, token_type_t::Curly_Bracket_Left);
 			i += 1;
 		}
 		else if (match_simple(
 					 stream.begin() + ii, '}', 1, curly_bracket_right
 				 )) {
 			output() << "Matched curly bracket }.\n";
-			tokens.add_token({}, token_type::curly_bracket_right);
+			tokens.add_token({}, token_type_t::Curly_Bracket_Right);
 			i += 1;
 		}
 
@@ -300,12 +298,12 @@ bool tokenize(token_vector& tokens)
 
 		else if (match_simple(stream.begin() + ii, '|', 1, b_or, b_or)) {
 			output() << "Matched bitwise or.\n";
-			tokens.add_token({}, token_type::op_bitwise_or);
+			tokens.add_token({}, token_type_t::Op_Bitwise_Or);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '&', 1, b_and, b_and)) {
 			output() << "Matched bitwise and.\n";
-			tokens.add_token({}, token_type::op_bitwise_and);
+			tokens.add_token({}, token_type_t::Op_Bitwise_And);
 			i += 1;
 		}
 
@@ -313,17 +311,17 @@ bool tokenize(token_vector& tokens)
 
 		else if (match_simple(stream.begin() + ii, ';', 1, semicolon)) {
 			output() << "Matched terminator ;.\n";
-			tokens.add_token({}, token_type::delimiter_semicolon);
+			tokens.add_token({}, token_type_t::Delimiter_Semicolon);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, ',', 1, comma)) {
 			output() << "Matched delimiter ,.\n";
-			tokens.add_token({}, token_type::delimiter_comma);
+			tokens.add_token({}, token_type_t::Delimiter_Comma);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '.', 3, dotdotdot)) {
 			output() << "Matched '...'.\n";
-			tokens.add_token({}, token_type::sequence_dotdotdot);
+			tokens.add_token({}, token_type_t::Sequence_Dotdotdot);
 			i += 3;
 		}
 
@@ -331,12 +329,12 @@ bool tokenize(token_vector& tokens)
 
 		else if (match_simple(stream.begin() + ii, 't', 4, l_true, _ln)) {
 			output() << "Matched literal true.\n";
-			tokens.add_token({}, token_type::True);
+			tokens.add_token({}, token_type_t::True);
 			i += 4;
 		}
 		else if (match_simple(stream.begin() + ii, 'f', 5, l_false, _ln)) {
 			output() << "Matched literal false.\n";
-			tokens.add_token({}, token_type::False);
+			tokens.add_token({}, token_type_t::False);
 			i += 5;
 		}
 
@@ -344,22 +342,22 @@ bool tokenize(token_vector& tokens)
 
 		else if (match_simple(stream.begin() + ii, 'l', 3, _let, _ln)) {
 			output() << "Matched 'let' declaration.\n";
-			tokens.add_token({}, token_type::keyword_let);
+			tokens.add_token({}, token_type_t::Keyword_Let);
 			i += 3;
 		}
 		else if (match_simple(stream.begin() + ii, 'c', 5, _const, _ln)) {
 			output() << "Matched 'const' declaration.\n";
-			tokens.add_token({}, token_type::keyword_const);
+			tokens.add_token({}, token_type_t::Keyword_Const);
 			i += 5;
 		}
 		else if (match_simple(stream.begin() + ii, 'd', 7, _declare, _ln)) {
 			output() << "Matched 'declare' declaration.\n";
-			tokens.add_token({}, token_type::keyword_declare);
+			tokens.add_token({}, token_type_t::Keyword_Declare);
 			i += 7;
 		}
 		else if (match_simple(stream.begin() + ii, '=', 1, assignation)) {
 			output() << "Matched operator assignation.\n";
-			tokens.add_token({}, token_type::op_assignation);
+			tokens.add_token({}, token_type_t::Op_Assignation);
 			i += 1;
 		}
 
@@ -367,17 +365,17 @@ bool tokenize(token_vector& tokens)
 
 		else if (match_simple(stream.begin() + ii, 'i', 2, _if, _ln)) {
 			output() << "Matched 'if' conditional.\n";
-			tokens.add_token({}, token_type::keyword_if);
+			tokens.add_token({}, token_type_t::Keyword_If);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, 'e', 4, _else, _ln)) {
 			output() << "Matched 'else' conditional.\n";
-			tokens.add_token({}, token_type::keyword_else);
+			tokens.add_token({}, token_type_t::Keyword_Else);
 			i += 4;
 		}
 		else if (match_simple(stream.begin() + ii, 'w', 5, _while, _ln)) {
 			output() << "Matched 'while' loop.\n";
-			tokens.add_token({}, token_type::keyword_while);
+			tokens.add_token({}, token_type_t::Keyword_While);
 			i += 5;
 		}
 
@@ -394,7 +392,7 @@ bool tokenize(token_vector& tokens)
 			std::string str = m.str();
 			output() << str << "'.\n";
 			i += str.length();
-			tokens.add_token(std::move(str), token_type::literal_number);
+			tokens.add_token(std::move(str), token_type_t::Literal_Number);
 		}
 		else if (match(
 					 stream.begin() + ii,
@@ -407,7 +405,7 @@ bool tokenize(token_vector& tokens)
 			std::string str = m.str();
 			output() << str << "'.\n";
 			i += str.length();
-			tokens.add_token(std::move(str), token_type::literal_string);
+			tokens.add_token(std::move(str), token_type_t::Literal_String);
 		}
 		else if (match(
 					 stream.begin() + ii,
@@ -420,7 +418,7 @@ bool tokenize(token_vector& tokens)
 			i += str.length();
 			if (str.length() == 1 and str == "_") {
 				output() << "Matched '_'.\n";
-				tokens.add_token({}, token_type::underscore);
+				tokens.add_token({}, token_type_t::Underscore);
 			}
 			else {
 				output() << "Matched identifier '" << str << "'.\n";
@@ -428,13 +426,14 @@ bool tokenize(token_vector& tokens)
 					output() << "    Add identifier '"
 							 << str.substr(0, str.length() - 1) << "'.\n";
 					tokens.add_token(
-						str.substr(0, str.length() - 1), token_type::identifier
+						str.substr(0, str.length() - 1),
+						token_type_t::Identifier
 					);
 					output() << "    Add an underscore '_' token.\n";
-					tokens.add_token({}, token_type::underscore);
+					tokens.add_token({}, token_type_t::Underscore);
 				}
 				else {
-					tokens.add_token(std::move(str), token_type::identifier);
+					tokens.add_token(std::move(str), token_type_t::Identifier);
 				}
 			}
 		}

@@ -38,15 +38,15 @@ namespace ale {
 namespace ast {
 
 /// Node containing the 'true' value.
-class true_node : public ZeroAryNode {
+class TrueNode : public ZeroAryNode {
 public:
 
 	/// Constructor.
-	true_node() noexcept
+	TrueNode() noexcept
 		: ZeroAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~true_node() noexcept = default;
+	virtual ~TrueNode() noexcept = default;
 
 	/* MODIFIERS */
 
@@ -54,14 +54,14 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::literal_true;
+		return node_type_t::Literal_True;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "(terminal node)\\nvalue:";
 		os << " true node";

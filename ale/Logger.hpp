@@ -114,18 +114,18 @@ private:
  *
  * A singleton class to log messages to output and error streams.
  */
-class logger {
+class Logger {
 public:
 
 	/// Returns the only instance that can exist for this class.
-	static logger& get_instance() noexcept
+	static Logger& get_instance() noexcept
 	{
-		static logger instance;
+		static Logger instance;
 		return instance;
 	}
 
-	logger(const logger&) = delete;
-	logger& operator= (const logger&) = delete;
+	Logger(const Logger&) = delete;
+	Logger& operator= (const Logger&) = delete;
 
 	/// Returns a reference to @ref m_cout.
 	Stream& out() noexcept
@@ -230,7 +230,7 @@ public:
 private:
 
 	/// Constructor
-	logger() noexcept
+	Logger() noexcept
 		: m_cout(
 			  m_state_out, m_state_fout, m_use_terminal_out, std::cout, m_fout
 		  ),
@@ -272,12 +272,12 @@ private:
 /// Shortcut to get the output stream of @ref logger.
 [[nodiscard]] inline Stream& output() noexcept
 {
-	return logger::get_instance().out();
+	return Logger::get_instance().out();
 }
 /// Shortcut to get the error stream of @ref logger.
 [[nodiscard]] inline Stream& error() noexcept
 {
-	return logger::get_instance().err();
+	return Logger::get_instance().err();
 }
 
 } // namespace ale

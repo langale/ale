@@ -31,9 +31,8 @@
 
 #pragma once
 
-// ale includes
 #include <ale/lexer/token_type.hpp>
-#include <ale/lexer/token_vector.hpp>
+#include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/result.hpp>
 
 namespace ale {
@@ -59,7 +58,7 @@ VAR_SEQUENCE(op) :
  * sequence.
  */
 [[nodiscard]] result try_parse_variable_sequence(
-	lexer::token_vector& tokens, size_t i, const lexer::token_type op
+	lexer::TokenVector& tokens, size_t i, const lexer::token_type_t op
 );
 
 } // namespace parser

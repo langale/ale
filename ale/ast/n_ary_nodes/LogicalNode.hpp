@@ -39,15 +39,15 @@ namespace ale {
 namespace ast {
 
 /// A logical node.
-class logical_node : public NAryNode {
+class LogicalNode : public NAryNode {
 public:
 
 	/// Constructor.
-	logical_node() noexcept
+	LogicalNode() noexcept
 		: NAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~logical_node() noexcept = default;
+	virtual ~LogicalNode() noexcept = default;
 
 	/* GETTERS */
 

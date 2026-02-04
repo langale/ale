@@ -32,6 +32,7 @@
 #pragma once
 
 #include <string_view>
+#include <cstdint>
 
 namespace ale {
 namespace ast {

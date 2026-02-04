@@ -31,60 +31,60 @@
 
 #include <optional>
 
-#include <ale/logger.hpp>
+#include <ale/Logger.hpp>
 #include <ale/lexer/token_type.hpp>
-#include <ale/lexer/token_vector.hpp>
+#include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/result.hpp>
 #include <ale/parser/parser.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/assignation_declaration.hpp>
 #include <ale/parser/if_else_statement.hpp>
 #include <ale/parser/while_loop_statement.hpp>
-#include <ale/ast/n_ary_nodes/subscope_modifier_node.hpp>
+#include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
 
 namespace ale {
 namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-typedef ast::n_ary_node n_ary;
-typedef ast::subscope_modifier_node subscope_modifier;
+typedef ast::NAryNode n_ary;
+typedef ast::SubscopeModifierNode subscope_modifier;
 
 /* -------------------------------------------------------------------------- */
 
-[[nodiscard]] result parse_elements(lexer::token_vector& tokens, size_t i)
+[[nodiscard]] result parse_elements(lexer::TokenVector& tokens, size_t i)
 {
 	const size_t start_i = i;
-	if (i == tokens.size<lexer::token>()) {
+	if (i == tokens.size<lexer::Token>()) {
 		return result::make_null(start_i);
 	}
 
 	// ignore semicolons
-	if (tokens[lexer::tokentype{i}] == lexer::token_type::delimiter_semicolon) {
+	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::Delimiter_Semicolon) {
 		return result::make_null(i + 1, true);
 	}
 
-	if (tokens[lexer::tokentype{i}] == lexer::token_type::curly_bracket_left) {
+	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::Curly_Bracket_Left) {
 		++i;
 
 		result prog = parse_program(tokens, i);
 		if (prog.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
+			error_t() << ERROR_LOCATION << '\n';
+			error_t() << "    Something went wrong.\n";
 			return result::make_null(start_i, prog.match, true);
 		}
 		if (not prog.match) {
-			error() << ERROR_LOCATION << '\n';
-			error()
+			error_t() << ERROR_LOCATION << '\n';
+			error_t()
 				<< "    We required another program in Ale within the block.\n";
 			return result::make_match_error(start_i);
 		}
 
 		i = prog.next;
-		if (tokens[lexer::tokentype{i}] !=
-			lexer::token_type::curly_bracket_right) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Unmatched left curly bracket '{'.\n";
+		if (tokens[lexer::TokenType{i}] !=
+			lexer::token_type_t::Curly_Bracket_Right) {
+			error_t() << ERROR_LOCATION << '\n';
+			error_t() << "    Unmatched left curly bracket '{'.\n";
 			return result::make_match_error(start_i);
 		}
 
@@ -101,17 +101,17 @@ typedef ast::subscope_modifier_node subscope_modifier;
 	{
 		result res = parse_assignation_declaration(tokens, i);
 		if (res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong while parsing a variable "
+			error_t() << ERROR_LOCATION << '\n';
+			error_t() << "    Something went wrong while parsing a variable "
 					   "declaration/assignation.\n";
 			return result::make_null(start_i, res.match, true);
 		}
 		if (res.match) {
 			i = res.next;
-			if (tokens[lexer::tokentype{i}] !=
-				lexer::token_type::delimiter_semicolon) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Assignation/Declaration is not terminated with "
+			if (tokens[lexer::TokenType{i}] !=
+				lexer::token_type_t::Delimiter_Semicolon) {
+				error_t() << ERROR_LOCATION << '\n';
+				error_t() << "    Assignation/Declaration is not terminated with "
 						   "a ';'.\n";
 				return result::make_match_error(start_i);
 			}
@@ -129,18 +129,18 @@ typedef ast::subscope_modifier_node subscope_modifier;
 	{
 		result res = parse_boolean_expression(tokens, i);
 		if (res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong while parsing a boolean "
+			error_t() << ERROR_LOCATION << '\n';
+			error_t() << "    Something went wrong while parsing a boolean "
 					   "expression.\n";
 			return result::make_null(start_i, res.match, true);
 		}
 		if (res.match) {
 
 			i = res.next;
-			if (tokens[lexer::tokentype{i}] !=
-				lexer::token_type::delimiter_semicolon) {
-				error() << ERROR_LOCATION << '\n';
-				error()
+			if (tokens[lexer::TokenType{i}] !=
+				lexer::token_type_t::Delimiter_Semicolon) {
+				error_t() << ERROR_LOCATION << '\n';
+				error_t()
 					<< "    Boolean expression not terminated with a ';'.\n";
 				return result::make_match_error(start_i);
 			}
@@ -158,8 +158,8 @@ typedef ast::subscope_modifier_node subscope_modifier;
 	{
 		result res = try_parse_if_else_statement(tokens, i);
 		if (res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong while parsing an if-else "
+			error_t() << ERROR_LOCATION << '\n';
+			error_t() << "    Something went wrong while parsing an if-else "
 					   "statement.\n";
 			return result::make_null(start_i, res.match, true);
 		}
@@ -179,8 +179,8 @@ typedef ast::subscope_modifier_node subscope_modifier;
 	{
 		result res = parse_while_loop_statement(tokens, i);
 		if (res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong while parsing a while loop.\n";
+			error_t() << ERROR_LOCATION << '\n';
+			error_t() << "    Something went wrong while parsing a while loop.\n";
 			return result::make_null(start_i, res.match, true);
 		}
 		if (res.match) {
@@ -199,10 +199,10 @@ typedef ast::subscope_modifier_node subscope_modifier;
 	return result::make_null(start_i);
 }
 
-result parse_program(lexer::token_vector& tokens, size_t i)
+result parse_program(lexer::TokenVector& tokens, size_t i)
 {
 	const size_t start_i = i;
-	if (i == tokens.size<lexer::token>()) {
+	if (i == tokens.size<lexer::Token>()) {
 		return result::make_null(start_i);
 	}
 
@@ -226,7 +226,7 @@ result parse_program(lexer::token_vector& tokens, size_t i)
 		}
 		i = res.next;
 	}
-	while (i < tokens.size<lexer::token>());
+	while (i < tokens.size<lexer::Token>());
 
 	if (n->get_num_children() == 0) {
 		return {
@@ -247,15 +247,15 @@ result parse_program(lexer::token_vector& tokens, size_t i)
 	};
 }
 
-std::optional<std::vector<std::unique_ptr<ast::node>>>
-parse_program(lexer::token_vector& tokens)
+std::optional<std::vector<std::unique_ptr<ast::Node>>>
+parse_program(lexer::TokenVector& tokens)
 {
-	std::vector<std::unique_ptr<ast::node>> instructions;
+	std::vector<std::unique_ptr<ast::Node>> instructions;
 
 	const result res = parse_program(tokens, 0);
 	if (res.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    The program could not be parsed.\n";
+		error_t() << ERROR_LOCATION << '\n';
+		error_t() << "    The program could not be parsed.\n";
 		return {};
 	}
 
@@ -264,11 +264,11 @@ parse_program(lexer::token_vector& tokens)
 		// still be returned. For example, when parsing an empty file.
 
 		auto * const n =
-			dynamic_cast<ast::subscope_modifier_node *>(res.node.get());
+			dynamic_cast<ast::SubscopeModifierNode *>(res.node.get());
 
-		std::vector<std::unique_ptr<ast::node>>&& children =
+		std::vector<std::unique_ptr<ast::Node>>&& children =
 			n->retrieve_children();
-		for (std::unique_ptr<ast::node>& v : children) {
+		for (std::unique_ptr<ast::Node>& v : children) {
 			instructions.push_back(std::move(v));
 		}
 	}

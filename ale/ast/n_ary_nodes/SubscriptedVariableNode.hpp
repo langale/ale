@@ -41,15 +41,15 @@ namespace ast {
  *
  * This implements the operation of subcripting a variable such as 'x_{1}'.
  */
-class subscripted_variable_node : public NAryNode {
+class SubscriptedVariableNode : public NAryNode {
 public:
 
 	/// Constructor.
-	subscripted_variable_node() noexcept
+	SubscriptedVariableNode() noexcept
 		: NAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~subscripted_variable_node() noexcept = default;
+	virtual ~SubscriptedVariableNode() noexcept = default;
 
 	/* SETTERS */
 
@@ -66,9 +66,9 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::subscripted_variable;
+		return node_type_t::Subscripted_Variable;
 	}
 
 	/// Returns a constant reference to the name of the variable of this
@@ -86,7 +86,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "Subscripted variable (" << get_variable_name() << ')';
 	}

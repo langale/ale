@@ -41,15 +41,15 @@ namespace ale {
 namespace ast {
 
 /// Node containing the name of a variable.
-class variable_node : public ZeroAryNode {
+class VariableNode : public ZeroAryNode {
 public:
 
 	/// Constructor.
-	variable_node() noexcept
+	VariableNode() noexcept
 		: ZeroAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~variable_node() noexcept = default;
+	virtual ~VariableNode() noexcept = default;
 
 	/* MODIFIERS */
 
@@ -83,14 +83,14 @@ public:
 		return m_name;
 	}
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::variable;
+		return node_type_t::Variable;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "(terminal node)\\nvalue:";
 		os << " variable: " << get_name();
@@ -103,18 +103,18 @@ private:
 };
 
 /// Factory method to create a variable node.
-[[nodiscard]] inline std::unique_ptr<variable_node>
+[[nodiscard]] inline std::unique_ptr<VariableNode>
 make_variable_node(std::string&& v) noexcept
 {
-	std::unique_ptr<variable_node> n = std::make_unique<variable_node>();
+	std::unique_ptr<VariableNode> n = std::make_unique<VariableNode>();
 	n->set_name(std::move(v));
 	return n;
 }
 /// Factory method to create a variable node.
-[[nodiscard]] inline std::unique_ptr<variable_node>
+[[nodiscard]] inline std::unique_ptr<VariableNode>
 make_variable_node(const std::string& v) noexcept
 {
-	std::unique_ptr<variable_node> n = std::make_unique<variable_node>();
+	std::unique_ptr<VariableNode> n = std::make_unique<VariableNode>();
 	n->set_name(v);
 	return n;
 }

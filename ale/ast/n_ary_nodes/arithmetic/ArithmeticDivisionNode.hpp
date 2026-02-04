@@ -55,21 +55,21 @@ namespace ast {
  *
  * Notice that \f$a/b/c/(d/e/f) \neq a/b/c/d/e/f\f$.
  */
-class arithmetic_division_node : public ArithmeticNode {
+class ArithmeticDivisionNode : public ArithmeticNode {
 public:
 
 	/// Constructor.
-	arithmetic_division_node() noexcept
+	ArithmeticDivisionNode() noexcept
 		: ArithmeticNode()
 	{ }
 	/// Default destructor.
-	virtual ~arithmetic_division_node() noexcept = default;
+	virtual ~ArithmeticDivisionNode() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::arithmetic_division;
+		return node_type_t::Arithmetic_Division;
 	}
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
@@ -79,7 +79,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "Division (/)";
 	}

@@ -42,15 +42,15 @@ namespace ast {
  *
  * Node with no children. This is a terminal node.
  */
-class zero_ary_node : public Node {
+class ZeroAryNode : public Node {
 public:
 
 	/// Constructor.
-	zero_ary_node() noexcept
+	ZeroAryNode() noexcept
 		: Node()
 	{ }
 	/// Default destructor.
-	virtual ~zero_ary_node() noexcept = default;
+	virtual ~ZeroAryNode() noexcept = default;
 
 	/* GETTERS */
 
@@ -77,7 +77,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree(stream& os, const std::string& tab) const noexcept;
+	void print_tree(Stream& os, const std::string& tab) const noexcept;
 };
 
 } // namespace ast

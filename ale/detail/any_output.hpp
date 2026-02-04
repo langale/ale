@@ -31,16 +31,12 @@
 
 #pragma once
 
-// C++ includes
 #include <cxxabi.h>
-#include <cstdint>
 #include <string>
 #include <any>
 
-// ale includes
-#include <ale/logger.hpp>
+#include <ale/Logger.hpp>
 
-// interpreter includes
 #include <ale/detail/any_type.hpp>
 
 namespace ale {
@@ -52,7 +48,7 @@ namespace detail {
  * @param a std::any value.
  * @returns A reference to an output stream @e os.
  */
-inline ale::stream& operator<< (ale::stream& os, const std::any& a) noexcept
+inline ale::Stream& operator<< (ale::Stream& os, const std::any& a) noexcept
 {
 	const std::string name = demangle_name_type(a.type().name());
 	if (is_type<bool>(name)) {

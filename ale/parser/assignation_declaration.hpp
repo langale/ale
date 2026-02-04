@@ -31,9 +31,8 @@
 
 #pragma once
 
-// ale includes
 #include <ale/lexer/token_type.hpp>
-#include <ale/lexer/token_vector.hpp>
+#include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/result.hpp>
 
 namespace ale {
@@ -62,7 +61,7 @@ VARIABLE_TERM : SUBSCRIPTED_VARIABLE (',' '...' ',' SUBSCRIPTED_VARIABLE)?
  * or a declaration.
  */
 [[nodiscard]] result parse_assignation_declaration(
-	lexer::token_vector& tokens, const size_t i
+	lexer::TokenVector& tokens, const size_t i
 );
 
 } // namespace parser

@@ -31,42 +31,44 @@
 
 #pragma once
 
+#include <cstdint>
+
 namespace ale {
 namespace parser {
 
 /// The different types of parsing errors that are detected.
-enum class error_t {
+enum class error_t : std::uint8_t {
 	// The program ends here unexpectedly
-	end_of_program,
+	End_Of_Program,
 
 	// Unmatched rules
-	expected_curly_bracket_left,
-	expected_curly_bracket_right,
-	expected_parenthesis_left,
-	expected_parenthesis_right,
+	Expected_Curly_Bracket_Left,
+	Expected_Curly_Bracket_Right,
+	Expected_Parenthesis_Left,
+	Expected_Parenthesis_Right,
 
-	expected_operator,
-	expected_dotdotdot,
+	Expected_Operator,
+	Expected_Dotdotdot,
 
-	expected_variable_subscripted,
-	expected_variable_sequence,
-	expected_variable_sequence_operator_coma,
-	expected_variable_sequence_operator_or,
-	expected_variable_sequence_operator_and,
-	expected_variable,
+	Expected_Variable_Subscripted,
+	Expected_Variable_Sequence,
+	Expected_Variable_Sequence_Operator_Comma,
+	Expected_Variable_Sequence_Operator_Or,
+	Expected_Variable_Sequence_Operator_And,
+	Expected_Variable,
 
-	expected_expression_boolean,
-	expected_expression_arithmetic,
+	Expected_Expression_Boolean,
+	Expected_Expression_Arithmetic,
 
-	expected_declaration,
-	expected_assignation,
+	Expected_Declaration,
+	Expected_Assignation,
 
-	expected_identifier,
+	Expected_Identifier,
 
-	expected_program,
+	Expected_Program,
 
 	// Errors in the construction of AST nodes
-	construction_node_variable_sequence
+	Construction_Node_Variable_Sequence
 };
 
 } // namespace parser

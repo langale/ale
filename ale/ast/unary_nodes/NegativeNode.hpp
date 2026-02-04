@@ -31,33 +31,32 @@
 
 #pragma once
 
-// ale includes
 #include <ale/ast/UnaryNode.hpp>
 
 namespace ale {
 namespace ast {
 
 /// Unary '-'.
-class negative_node : public UnaryNode {
+class NegativeNode : public UnaryNode {
 public:
 
 	/// Constructor.
-	negative_node() noexcept
+	NegativeNode() noexcept
 		: UnaryNode()
 	{ }
 	/// Default destructor.
-	virtual ~negative_node() noexcept = default;
+	virtual ~NegativeNode() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::negative;
+		return node_type_t::Negative;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "Negative (unary -)";
 	}

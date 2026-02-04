@@ -29,18 +29,16 @@
  *
  ********************************************************************/
 
-#include <ale/ast/unary_node.hpp>
+#include <ale/ast/UnaryNode.hpp>
 
-// C++ includes
 #include <string>
 
-// ale includes
-#include <ale/logger.hpp>
+#include <ale/Logger.hpp>
 
 namespace ale {
 namespace ast {
 
-void unary_node::clear() noexcept
+void UnaryNode::clear() noexcept
 {
 	if (m_child != nullptr) {
 		m_child->clear();
@@ -49,7 +47,7 @@ void unary_node::clear() noexcept
 
 /* OTHERS */
 
-void unary_node::print_tree(stream& os, const std::string& tab) const noexcept
+void UnaryNode::print_tree(Stream& os, const std::string& tab) const noexcept
 {
 	os << tab << '\'';
 	print_tree_id(os);

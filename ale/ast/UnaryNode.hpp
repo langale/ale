@@ -43,17 +43,17 @@ namespace ast {
  *
  * Node with only one child.
  */
-class unary_node : public Node {
+class UnaryNode : public Node {
 public:
 
 	/// Constructor.
-	unary_node() noexcept
+	UnaryNode() noexcept
 		: Node(),
 		  m_child(nullptr)
 	{ }
 
 	/// Default destructor.
-	virtual ~unary_node() noexcept = default;
+	virtual ~UnaryNode() noexcept = default;
 
 	/* MODIFIERS */
 
@@ -99,7 +99,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree(stream& os, const std::string& tab = "") const noexcept;
+	void print_tree(Stream& os, const std::string& tab = "") const noexcept;
 
 protected:
 

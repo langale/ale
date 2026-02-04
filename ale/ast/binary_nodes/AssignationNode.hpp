@@ -39,30 +39,30 @@ namespace ast {
 /**
  * @brief Assignation node.
  *
- * This node represents an assignation of a value to a variable. The left child
- * is the left handside of the assignation, and the right child is the right hand
- * side of the assignation.
+ * This node represents an Assignation of a value to a variable. The left child
+ * is the left handside of the Assignation, and the right child is the right hand
+ * side of the Assignation.
  */
-class assignation_node : public BinaryNode {
+class AssignationNode : public BinaryNode {
 public:
 
 	/// Constructor.
-	assignation_node() noexcept
+	AssignationNode() noexcept
 		: BinaryNode()
 	{ }
 	/// Default destructor.
-	virtual ~assignation_node() noexcept = default;
+	virtual ~AssignationNode() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::assignation;
+		return node_type_t::Assignation;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "Assignation (=)";
 	}

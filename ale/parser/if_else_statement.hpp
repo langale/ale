@@ -31,9 +31,8 @@
 
 #pragma once
 
-// ale includes
 #include <ale/lexer/token_type.hpp>
-#include <ale/lexer/token_vector.hpp>
+#include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/result.hpp>
 
 namespace ale {
@@ -61,7 +60,7 @@ IF_STATEMENT :
  * @returns Whether parsing starting at @e i resulted in a match for an if statement.
  */
 [[nodiscard]] result try_parse_if_else_statement(
-	lexer::token_vector& tokens, const size_t i
+	lexer::TokenVector& tokens, const size_t i
 );
 
 } // namespace parser

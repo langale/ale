@@ -31,7 +31,6 @@
 
 #pragma once
 
-// ale includes
 #include <ale/ast/node_type.hpp>
 #include <ale/ast/NAryNode.hpp>
 
@@ -44,26 +43,26 @@ namespace ast {
  * This node implements the pushing and popping of subscopes into the current
  * scope, and the execution of all the nodes between the push and pop operations.
  */
-class subscope_modifier_node : public NAryNode {
+class SubscopeModifierNode : public NAryNode {
 public:
 
 	/// Constructor.
-	subscope_modifier_node() noexcept
+	SubscopeModifierNode() noexcept
 		: NAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~subscope_modifier_node() noexcept = default;
+	virtual ~SubscopeModifierNode() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::subscope_modifier;
+		return node_type_t::Subscope_Modifier;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "Subscope modifier";
 	}

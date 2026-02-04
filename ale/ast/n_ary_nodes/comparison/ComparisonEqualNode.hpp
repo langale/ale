@@ -58,21 +58,21 @@ namespace ast {
  *
  * \f$ Boolean == n_3 == \dots == n_k\f$.
  */
-class comparison_equal_node : public ComparisonNode {
+class ComparisonEqualNode : public ComparisonNode {
 public:
 
 	/// Constructor.
-	comparison_equal_node() noexcept
+	ComparisonEqualNode() noexcept
 		: ComparisonNode()
 	{ }
 	/// Default destructor.
-	virtual ~comparison_equal_node() noexcept = default;
+	virtual ~ComparisonEqualNode() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::comparison_equal;
+		return node_type_t::Comparison_Equal;
 	}
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
@@ -82,7 +82,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "Equal comparison (==)";
 	}

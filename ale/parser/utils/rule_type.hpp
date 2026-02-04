@@ -31,28 +31,30 @@
 
 #pragma once
 
+#include <cstdint>
+
 namespace ale {
 namespace parser {
 
 /// All the rules existing in this parser.
-enum class rule_t {
-	parse_subscripted_variable,
-	parse_variable,
-	parse_subscripted_variable_or_variable,
+enum class rule_t : std::uint8_t {
+	Parse_Subscripted_Variable,
+	Parse_Variable,
+	Parse_Subscripted_Variable_Or_Variable,
 
-	parse_variable_sequence,
-	parse_variable_sequence_or_subscripted_variable_or_variable,
+	Parse_Variable_Sequence,
+	Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 
-	parse_if_statement,
+	Parse_If_Statement,
 
-	parse_expression_arithmetic,
-	parse_expression_boolean,
+	Parse_Expression_Arithmetic,
+	Parse_Expression_Boolean,
 
-	parse_while_statement,
+	Parse_While_Statement,
 
-	parse_assignation_declaration,
-	parse_declaration,
-	parse_assignation,
+	Parse_Assignation_Declaration,
+	Parse_Declaration,
+	Parse_Assignation,
 };
 
 } // namespace parser

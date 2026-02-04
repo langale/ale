@@ -29,10 +29,9 @@
  *
  ********************************************************************/
 
-#include <ale/ast/zero_ary_nodes/literal_node.hpp>
+#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 
-// ale includes
-#include <ale/logger.hpp>
+#include <ale/Logger.hpp>
 #include <ale/detail/any_output.hpp>
 
 namespace ale {
@@ -40,7 +39,7 @@ namespace ast {
 
 /* OTHERS */
 
-void literal_node::print_tree_id(stream& os) const noexcept
+void LiteralNode::print_tree_id(Stream& os) const noexcept
 {
 	using detail::operator<<;
 

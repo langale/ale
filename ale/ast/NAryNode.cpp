@@ -29,24 +29,22 @@
  *
  ********************************************************************/
 
-#include <ale/ast/n_ary_node.hpp>
+#include <ale/ast/NAryNode.hpp>
 
-// C++ includes
 #if defined DEBUG
 #include <cassert>
 #endif
 #include <memory>
 #include <string>
 
-// ale includes
-#include <ale/logger.hpp>
+#include <ale/Logger.hpp>
 
 namespace ale {
 namespace ast {
 
 /* MODIFIERS */
 
-void n_ary_node::clear() noexcept
+void NAryNode::clear() noexcept
 {
 	for (std::unique_ptr<Node>& n : m_children) {
 #if defined DEBUG
@@ -57,7 +55,7 @@ void n_ary_node::clear() noexcept
 	m_children.clear();
 }
 
-void n_ary_node::push_node(std::unique_ptr<Node> v, bool prevent_uproot)
+void NAryNode::push_node(std::unique_ptr<Node> v, bool prevent_uproot)
 	noexcept
 {
 #if defined DEBUG
@@ -70,11 +68,11 @@ void n_ary_node::push_node(std::unique_ptr<Node> v, bool prevent_uproot)
 	}
 
 	const bool is_ok_pair =
-		get_node_type() == node_type::arithmetic_addition or
-		get_node_type() == node_type::arithmetic_multiplication or
-		get_node_type() == node_type::logical_and;
+		get_node_type() == node_type_t::Arithmetic_Addition or
+		get_node_type() == node_type_t::Arithmetic_Multiplication or
+		get_node_type() == node_type_t::Logical_And;
 
-	n_ary_node * const vv = dynamic_cast<n_ary_node *>(v.get());
+	NAryNode * const vv = dynamic_cast<NAryNode *>(v.get());
 	if (not prevent_uproot or is_ok_pair) {
 		for (std::unique_ptr<Node>& n : vv->m_children) {
 			m_children.push_back(std::move(n));
@@ -87,7 +85,7 @@ void n_ary_node::push_node(std::unique_ptr<Node> v, bool prevent_uproot)
 
 /* OTHERS */
 
-void n_ary_node::print_tree(stream& os, const std::string& tab) const noexcept
+void NAryNode::print_tree(Stream& os, const std::string& tab) const noexcept
 {
 	os << tab << "'n-ary node (" << m_children.size() << ")\\n";
 	print_tree_id(os);

@@ -31,25 +31,23 @@
 
 #pragma once
 
-// C++ includes
 #include <memory>
 
-// ale includes
 #include <ale/ast/Node.hpp>
 
 namespace ale {
 namespace ast {
 
 /// Node with many children.
-class binary_node : public Node {
+class BinaryNode : public Node {
 public:
 
 	/// Constructor.
-	binary_node() noexcept
+	BinaryNode() noexcept
 		: Node()
 	{ }
 	/// Default destructor.
-	virtual ~binary_node() noexcept = default;
+	virtual ~BinaryNode() noexcept = default;
 
 	/* MODIFIERS */
 
@@ -102,7 +100,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree(stream& os, const std::string& tab = "") const noexcept;
+	void print_tree(Stream& os, const std::string& tab = "") const noexcept;
 
 protected:
 

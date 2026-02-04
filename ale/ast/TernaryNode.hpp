@@ -31,10 +31,8 @@
 
 #pragma once
 
-// C++ includes
 #include <memory>
 
-// ale includes
 #include <ale/ast/Node.hpp>
 
 namespace ale {
@@ -45,15 +43,15 @@ namespace ast {
  *
  * A node with only three children.
  */
-class ternary_node : public Node {
+class TernaryNode : public Node {
 public:
 
 	/// Constructor.
-	ternary_node() noexcept
+	TernaryNode() noexcept
 		: Node()
 	{ }
 	/// Default destructor.
-	virtual ~ternary_node() noexcept = default;
+	virtual ~TernaryNode() noexcept = default;
 
 	/* MODIFIERS */
 
@@ -118,7 +116,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree(stream& os, const std::string& tab = "") const noexcept;
+	void print_tree(Stream& os, const std::string& tab = "") const noexcept;
 
 protected:
 

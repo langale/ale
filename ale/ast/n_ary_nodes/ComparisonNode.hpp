@@ -37,15 +37,15 @@ namespace ale {
 namespace ast {
 
 /// A comparison node.
-class comparison_node : public NAryNode {
+class ComparisonNode : public NAryNode {
 public:
 
 	/// Constructor.
-	comparison_node() noexcept
+	ComparisonNode() noexcept
 		: NAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~comparison_node() noexcept = default;
+	virtual ~ComparisonNode() noexcept = default;
 
 	/* GETTERS */
 

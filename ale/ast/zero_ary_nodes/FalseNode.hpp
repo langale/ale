@@ -31,7 +31,6 @@
 
 #pragma once
 
-// ale includes
 #include <ale/ast/node_type.hpp>
 #include <ale/ast/ZeroAryNode.hpp>
 
@@ -39,15 +38,15 @@ namespace ale {
 namespace ast {
 
 /// Node containing the 'false' value.
-class false_node : public ZeroAryNode {
+class FalseNode : public ZeroAryNode {
 public:
 
 	/// Constructor.
-	false_node() noexcept
+	FalseNode() noexcept
 		: ZeroAryNode()
 	{ }
 	/// Default destructor.
-	virtual ~false_node() noexcept = default;
+	virtual ~FalseNode() noexcept = default;
 
 	/* MODIFIERS */
 
@@ -55,14 +54,14 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::literal_false;
+		return node_type_t::Literal_False;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "(terminal node)\\nvalue:";
 		os << " false node";

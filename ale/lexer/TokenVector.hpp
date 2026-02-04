@@ -31,14 +31,12 @@
 
 #pragma once
 
-// C++ includes
 #if defined DEBUG
 #include <cassert>
 #endif
 #include <vector>
 #include <string>
 
-// ale includes
 #include <ale/lexer/token_type.hpp>
 
 namespace ale {
@@ -80,7 +78,7 @@ concept Indexer_c = std::is_base_of_v<Indexer, T>;
 /**
  * @brief The token_vector class
  */
-class token_vector {
+class TokenVector {
 public:
 
 	/* SETTERS */
@@ -102,7 +100,7 @@ public:
 	/* MODIFIERS */
 
 	/// Adds a token and its type.
-	void add_token(std::string&& s, const token_type& tt) noexcept
+	void add_token(std::string&& s, const token_type_t& tt) noexcept
 	{
 		m_tokens.push_back(std::move(s));
 		m_token_types.push_back(tt);
@@ -212,7 +210,7 @@ private:
 	/// All the tokens extracted from @ref m_all_chars.
 	std::vector<std::string> m_tokens;
 	/// The token type of each token in @ref m_tokens.
-	std::vector<token_type> m_token_types;
+	std::vector<token_type_t> m_token_types;
 };
 
 } // namespace lexer

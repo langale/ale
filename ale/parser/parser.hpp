@@ -31,13 +31,11 @@
 
 #pragma once
 
-// C++ includes
 #include <optional>
 #include <vector>
 
-// ale includes
 #include <ale/lexer/token_type.hpp>
-#include <ale/lexer/token_vector.hpp>
+#include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/result.hpp>
 
 namespace ale {
@@ -57,7 +55,7 @@ namespace parser {
  * Ale.
  */
 [[nodiscard]] result
-parse_program(lexer::token_vector& tokens, size_t i);
+parse_program(lexer::TokenVector& tokens, size_t i);
 
 /**
  * @brief Parses a program written in Ale.
@@ -84,8 +82,8 @@ PROGRAM :
  * @param tokens The tokens of the program.
  * @returns An executable program.
  */
-[[nodiscard]] std::optional<std::vector<std::unique_ptr<ast::node>>>
-parse_program(lexer::token_vector& tokens);
+[[nodiscard]] std::optional<std::vector<std::unique_ptr<ast::Node>>>
+parse_program(lexer::TokenVector& tokens);
 
 } // namespace parser
 } // namespace ale

@@ -29,20 +29,18 @@
  *
  ********************************************************************/
 
-#include <ale/ast/zero_ary_node.hpp>
+#include <ale/ast/ZeroAryNode.hpp>
 
-// C++ includes
 #include <string>
 
-// ale includes
-#include <ale/logger.hpp>
+#include <ale/Logger.hpp>
 
 namespace ale {
 namespace ast {
 
 /* OTHERS */
 
-void zero_ary_node::print_tree(stream& os, const std::string& tab)
+void ZeroAryNode::print_tree(Stream& os, const std::string& tab)
 	const noexcept
 {
 	os << tab << '\'';

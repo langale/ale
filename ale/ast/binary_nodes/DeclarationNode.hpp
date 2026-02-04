@@ -43,15 +43,15 @@ namespace ast {
  * left handside of the declaration, and the right child is the right hand
  * side of the declaration.
  */
-class declaration_node : public BinaryNode {
+class DeclarationNode : public BinaryNode {
 public:
 
 	/// Constructor.
-	declaration_node() noexcept
+	DeclarationNode() noexcept
 		: BinaryNode()
 	{ }
 	/// Default destructor.
-	virtual ~declaration_node() noexcept = default;
+	virtual ~DeclarationNode() noexcept = default;
 
 	/* SETTERS */
 
@@ -63,9 +63,9 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::declaration;
+		return node_type_t::Declaration;
 	}
 
 	/// Returns whether this declaration node is constant or not.
@@ -76,7 +76,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		if (m_right == nullptr) {
 			os << "Non-initializer declaration (declare)";

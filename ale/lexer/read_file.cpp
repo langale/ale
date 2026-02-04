@@ -29,7 +29,6 @@
  *
  ********************************************************************/
 
-// C++ includes
 #if defined DEBUG
 #include <cassert>
 #endif
@@ -39,17 +38,16 @@
 #include <fstream>
 #include <stack>
 
-// ale includes
-#include <ale/logger.hpp>
+#include <ale/Logger.hpp>
 #include <ale/lexer/token_type.hpp>
-#include <ale/lexer/token_vector.hpp>
+#include <ale/lexer/TokenVector.hpp>
 
 namespace ale {
 namespace lexer {
 
 typedef std::vector<size_t>::difference_type diff_t;
 
-std::optional<token_vector> read_file(const std::string& filename)
+std::optional<TokenVector> read_file(const std::string& filename)
 {
 	if (not std::filesystem::exists(filename)) {
 		return {};
@@ -150,7 +148,7 @@ std::optional<token_vector> read_file(const std::string& filename)
 		output() << s[j] << " : " << line_numbers[j] << '\n';
 	}
 
-	token_vector res;
+	TokenVector res;
 	res.set_all_chars(std::move(s));
 	res.set_all_line_numbers(std::move(line_numbers));
 	return res;

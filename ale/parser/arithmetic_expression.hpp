@@ -31,9 +31,8 @@
 
 #pragma once
 
-// ale includes
 #include <ale/lexer/token_type.hpp>
-#include <ale/lexer/token_vector.hpp>
+#include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/result.hpp>
 
 namespace ale {
@@ -73,7 +72,7 @@ NUM : (integer or decimal number)
  * an arithmetic expression.
  */
 [[nodiscard]] result parse_arithmetic_expression(
-	lexer::token_vector& tokens, const size_t i
+	lexer::TokenVector& tokens, const size_t i
 );
 
 } // namespace parser

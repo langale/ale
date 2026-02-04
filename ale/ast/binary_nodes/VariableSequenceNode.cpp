@@ -34,23 +34,23 @@
 #include <vector>
 #include <string>
 
-#include <ale/logger.hpp>
-#include <ale/ast/binary_nodes/variable_sequence_node.hpp>
+#include <ale/Logger.hpp>
+#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/detail/macros.hpp>
 
 namespace ale {
 namespace ast {
 
-bool variable_sequence_node::check_range_is_Ok() const noexcept
+bool VariableSequenceNode::check_range_is_Ok() const noexcept
 {
-	if (m_left->get_node_type() != ast::node_type::subscripted_variable) {
+	if (m_left->get_node_type() != ast::node_type_t::Subscripted_Variable) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Left child of variable sequence node is not a "
 				   "subscripted variable.\n";
 		return false;
 	}
-	if (m_right->get_node_type() != ast::node_type::subscripted_variable) {
+	if (m_right->get_node_type() != ast::node_type_t::Subscripted_Variable) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Right child of variable sequence node is not a "
 				   "subscripted variable.\n";
@@ -77,11 +77,11 @@ bool variable_sequence_node::check_range_is_Ok() const noexcept
 }
 
 std::string
-variable_sequence_node::make_variable_name(const std::vector<int64_t>& indices
+VariableSequenceNode::make_variable_name(const std::vector<int64_t>& indices
 ) const noexcept
 {
 #if defined DEBUG
-	assert(m_left->get_node_type() == ast::node_type::subscripted_variable);
+	assert(m_left->get_node_type() == ast::node_type_t::Subscripted_Variable);
 #endif
 
 	std::string var_name =

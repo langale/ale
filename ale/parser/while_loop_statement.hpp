@@ -31,9 +31,8 @@
 
 #pragma once
 
-// ale includes
 #include <ale/lexer/token_type.hpp>
-#include <ale/lexer/token_vector.hpp>
+#include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/result.hpp>
 
 namespace ale {
@@ -57,7 +56,7 @@ WHILE_LOOP : 'while' '(' bool1 ')' '{' PROGRAM '}'
  * statement.
  */
 [[nodiscard]] result
-parse_while_loop_statement(lexer::token_vector& tokens, size_t i);
+parse_while_loop_statement(lexer::TokenVector& tokens, size_t i);
 
 } // namespace parser
 } // namespace ale

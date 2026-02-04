@@ -36,7 +36,7 @@
 #include <format>
 #include <vector>
 
-#include <ale/ast/node.hpp>
+#include <ale/ast/Node.hpp>
 #include <ale/lexer/token_type.hpp>
 #include <ale/parser/utils/error_type.hpp>
 #include <ale/parser/utils/rule_type.hpp>
@@ -45,11 +45,11 @@ namespace ale {
 namespace parser {
 
 /// The type of result after trying to match a rule.
-struct result_t { };
+struct Result { };
 
 /// A rule was matched successfully and a node is returned.
-struct matched_node_t : public result_t {
-	std::unique_ptr<ast::node> node;
+struct MatchedNode : public Result {
+	std::unique_ptr<ast::Node> node;
 	std::size_t next_token;
 	bool is_parenthesized;
 };
@@ -64,10 +64,10 @@ struct matched_node_t : public result_t {
  * token is matched, we would expect a '(' next: if that is not matched, we
  * return an error.
  */
-struct unmatched_rule_t : public result_t { };
+struct UnmatchedRule : public Result { };
 
 /// The end of the set of tokens was reached.
-struct end_of_program_t : public result_t { };
+struct EndOfProgram : public Result { };
 
 /**
  * @brief A rule was not matched unsuccessfully.
@@ -80,7 +80,7 @@ struct end_of_program_t : public result_t { };
  * 'if' is never matched. However, if the 'if' token is matched, we expect a
  * '(' next; if that is not matched, we return a value of this type, an error.
  */
-struct match_error_t : public result_t {
+struct MatchError : public Result {
 	std::vector<rule_t> rules;
 	std::vector<error_t> errors;
 	std::vector<std::string> messages;
@@ -88,27 +88,25 @@ struct match_error_t : public result_t {
 };
 
 /// Result of trying to match a certain rule in the grammar.
-typedef std::
-	variant<matched_node_t, end_of_program_t, unmatched_rule_t, match_error_t>
-		result;
+using result = std::variant<MatchedNode, EndOfProgram, UnmatchedRule, MatchError>;
 
-[[nodiscard]] match_error_t unexpected_end_of_program_error(
+[[nodiscard]] MatchError unexpected_end_of_program_error(
 	const rule_t rule,
 	const std::string_view diagnostic,
-	const lexer::token_type token,
+	const lexer::token_type_t token,
 	const size_t line,
 	const size_t token_number
 );
 
-[[nodiscard]] match_error_t append_error(
-	match_error_t&& err,
+[[nodiscard]] MatchError append_error(
+	MatchError&& err,
 	const rule_t rule,
 	const error_t error,
 	std::string&& message,
 	const size_t token_number
 );
 
-[[nodiscard]] match_error_t append_error(
+[[nodiscard]] MatchError append_error(
 	result&& err,
 	const rule_t rule,
 	const error_t error,
@@ -125,25 +123,25 @@ template <typename T>
 [[nodiscard]] static inline bool
 result_is_matched_node(const result& res) noexcept
 {
-	return std::holds_alternative<matched_node_t>(res);
+	return std::holds_alternative<MatchedNode>(res);
 }
 
 [[nodiscard]] static inline bool
 result_is_end_of_program(const result& res) noexcept
 {
-	return std::holds_alternative<end_of_program_t>(res);
+	return std::holds_alternative<EndOfProgram>(res);
 }
 
 [[nodiscard]] static inline bool
 result_is_unmatched_rule(const result& res) noexcept
 {
-	return std::holds_alternative<unmatched_rule_t>(res);
+	return std::holds_alternative<UnmatchedRule>(res);
 }
 
 [[nodiscard]] static inline bool
 result_is_match_error(const result& res) noexcept
 {
-	return std::holds_alternative<match_error_t>(res);
+	return std::holds_alternative<MatchError>(res);
 }
 
 } // namespace parser

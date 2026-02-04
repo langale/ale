@@ -31,9 +31,6 @@
 
 #pragma once
 
-// C++ includes
-#include <cstdint>
-
 namespace ale {
 namespace detail {
 

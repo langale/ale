@@ -31,33 +31,32 @@
 
 #pragma once
 
-// ale includes
 #include <ale/ast/UnaryNode.hpp>
 
 namespace ale {
 namespace ast {
 
 /// Unary 'not'.
-class negation_node : public UnaryNode {
+class NegationNode : public UnaryNode {
 public:
 
 	/// Constructor.
-	negation_node() noexcept
+	NegationNode() noexcept
 		: UnaryNode()
 	{ }
 	/// Default destructor.
-	virtual ~negation_node() noexcept = default;
+	virtual ~NegationNode() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::negation;
+		return node_type_t::Negation;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "Boolean negation (unary not)";
 	}

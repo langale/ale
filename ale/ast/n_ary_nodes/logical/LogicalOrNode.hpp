@@ -53,21 +53,21 @@ namespace ast {
  *
  * where each \f$n_i\f$ is a node.
  */
-class logical_or_node : public LogicalNode {
+class LogicalOrNode : public LogicalNode {
 public:
 
 	/// Constructor.
-	logical_or_node() noexcept
+	LogicalOrNode() noexcept
 		: LogicalNode()
 	{ }
 	/// Default destructor.
-	virtual ~logical_or_node() noexcept = default;
+	virtual ~LogicalOrNode() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::logical_or;
+		return node_type_t::Logical_Or;
 	}
 
 	[[nodiscard]] std::string_view get_operation_string() const noexcept
@@ -77,7 +77,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "Or (or, ||)";
 	}

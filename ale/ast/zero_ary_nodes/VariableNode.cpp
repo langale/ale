@@ -29,20 +29,14 @@
  *
  ********************************************************************/
 
-#include <ale/ast/zero_ary_nodes/variable_node.hpp>
+#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 
-// C++ includes
-#if defined DEBUG
-#include <cassert>
-#endif
-
-// ale includes
-#include <ale/logger.hpp>
+#include <ale/Logger.hpp>
 
 namespace ale {
 namespace ast {
 
-void variable_node::set_name(std::string&& v) noexcept
+void VariableNode::set_name(std::string&& v) noexcept
 {
 	m_name = std::move(v);
 	if (m_name.size() == 0) {
@@ -51,7 +45,7 @@ void variable_node::set_name(std::string&& v) noexcept
 	}
 }
 
-void variable_node::set_name(const std::string& v) noexcept
+void VariableNode::set_name(const std::string& v) noexcept
 {
 	m_name = v;
 	if (m_name.size() == 0) {

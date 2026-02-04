@@ -31,7 +31,6 @@
 
 #pragma once
 
-// ale includes
 #include <ale/ast/TernaryNode.hpp>
 
 namespace ale {
@@ -42,26 +41,26 @@ namespace ast {
  *
  * This node implements the tree structure of an if-else statement.
  */
-class if_else_node : public TernaryNode {
+class IfElseNode : public TernaryNode {
 public:
 
 	/// Constructor.
-	if_else_node() noexcept
+	IfElseNode() noexcept
 		: TernaryNode()
 	{ }
 	/// Default destructor.
-	virtual ~if_else_node() noexcept = default;
+	virtual ~IfElseNode() noexcept = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type get_node_type() const noexcept
+	[[nodiscard]] node_type_t get_node_type() const noexcept
 	{
-		return node_type::if_else_statement;
+		return node_type_t::If_Else_Statement;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept
 	{
 		os << "if statement";
 	}
