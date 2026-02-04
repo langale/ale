@@ -34,13 +34,13 @@
 #include <ale/Logger.hpp>
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/TokenVector.hpp>
+#include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
 #include <ale/parser/utils/result.hpp>
 #include <ale/parser/parser.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/assignation_declaration.hpp>
 #include <ale/parser/if_else_statement.hpp>
 #include <ale/parser/while_loop_statement.hpp>
-#include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
 
 namespace ale {
 namespace parser {
@@ -56,44 +56,53 @@ typedef ast::SubscopeModifierNode subscope_modifier;
 {
 	const size_t start_i = i;
 	if (i == tokens.size<lexer::Token>()) {
-		return result::make_null(start_i);
+		return EndOfProgram{};
 	}
 
-	// ignore semicolons
-	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::Delimiter_Semicolon) {
-		return result::make_null(i + 1, true);
+	while (tokens[lexer::TokenType{i}] ==
+		   lexer::token_type_t::Delimiter_Semicolon) {
+		++i;
 	}
 
-	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::Curly_Bracket_Left) {
+	if (tokens[lexer::TokenType{i}] ==
+		lexer::token_type_t::Curly_Bracket_Left) {
 		++i;
 
-		result prog = parse_program(tokens, i);
-		if (prog.error) {
+		result prog_ = parse_program(tokens, i);
+		if (result_is_match_error(prog_)) {
 			error_t() << ERROR_LOCATION << '\n';
 			error_t() << "    Something went wrong.\n";
-			return result::make_null(start_i, prog.match, true);
-		}
-		if (not prog.match) {
-			error_t() << ERROR_LOCATION << '\n';
-			error_t()
-				<< "    We required another program in Ale within the block.\n";
-			return result::make_match_error(start_i);
+			return result::make_null(start_i, prog_.match, true);
+
+			return append_error(
+				std::move(prog_),
+				rule_t::Parse_Program,
+				error_t::Expected_Program,
+				"Expected a program within a subscope.",
+				i
+			);
 		}
 
-		i = prog.next;
+		auto prog = std::move(std::get<MatchedNode>(prog_));
+		i = prog.next_token;
 		if (tokens[lexer::TokenType{i}] !=
 			lexer::token_type_t::Curly_Bracket_Right) {
-			error_t() << ERROR_LOCATION << '\n';
-			error_t() << "    Unmatched left curly bracket '{'.\n";
-			return result::make_match_error(start_i);
+
+			return MatchError{
+				.rules = {rule_t::Parse_Program},
+				.errors = {error_t::Expected_Curly_Bracket_Right},
+				.messages = {std::format(
+					"Expected left curly bracket. Instead found: '{}'.",
+					lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+				)},
+				.program_token_numbers = {i}
+			};
 		}
 
 		++i;
-		return {
+		return MatchedNode{
 			.node = std::move(prog.node),
-			.next = i,
-			.match = true,
-			.error = false,
+			.next_token = i,
 			.is_parenthesized = false
 		};
 	}
@@ -103,7 +112,7 @@ typedef ast::SubscopeModifierNode subscope_modifier;
 		if (res.error) {
 			error_t() << ERROR_LOCATION << '\n';
 			error_t() << "    Something went wrong while parsing a variable "
-					   "declaration/assignation.\n";
+						 "declaration/assignation.\n";
 			return result::make_null(start_i, res.match, true);
 		}
 		if (res.match) {
@@ -111,8 +120,9 @@ typedef ast::SubscopeModifierNode subscope_modifier;
 			if (tokens[lexer::TokenType{i}] !=
 				lexer::token_type_t::Delimiter_Semicolon) {
 				error_t() << ERROR_LOCATION << '\n';
-				error_t() << "    Assignation/Declaration is not terminated with "
-						   "a ';'.\n";
+				error_t()
+					<< "    Assignation/Declaration is not terminated with "
+					   "a ';'.\n";
 				return result::make_match_error(start_i);
 			}
 
@@ -131,7 +141,7 @@ typedef ast::SubscopeModifierNode subscope_modifier;
 		if (res.error) {
 			error_t() << ERROR_LOCATION << '\n';
 			error_t() << "    Something went wrong while parsing a boolean "
-					   "expression.\n";
+						 "expression.\n";
 			return result::make_null(start_i, res.match, true);
 		}
 		if (res.match) {
@@ -160,7 +170,7 @@ typedef ast::SubscopeModifierNode subscope_modifier;
 		if (res.error) {
 			error_t() << ERROR_LOCATION << '\n';
 			error_t() << "    Something went wrong while parsing an if-else "
-					   "statement.\n";
+						 "statement.\n";
 			return result::make_null(start_i, res.match, true);
 		}
 		if (res.match) {
@@ -180,7 +190,8 @@ typedef ast::SubscopeModifierNode subscope_modifier;
 		result res = parse_while_loop_statement(tokens, i);
 		if (res.error) {
 			error_t() << ERROR_LOCATION << '\n';
-			error_t() << "    Something went wrong while parsing a while loop.\n";
+			error_t()
+				<< "    Something went wrong while parsing a while loop.\n";
 			return result::make_null(start_i, res.match, true);
 		}
 		if (res.match) {
@@ -201,79 +212,71 @@ typedef ast::SubscopeModifierNode subscope_modifier;
 
 result parse_program(lexer::TokenVector& tokens, size_t i)
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::Token>()) {
-		return result::make_null(start_i);
+		return EndOfProgram{};
 	}
 
 	auto n = std::make_unique<subscope_modifier>();
-	bool matched = false;
-	do {
+	while (i < tokens.size<lexer::Token>()) {
 		result res = parse_elements(tokens, i);
 
-		if (res.error) {
-			return result::make_null(start_i, matched, true);
+		if (result_is_match_error(res)) {
+			return append_error(
+				std::move(res),
+				rule_t::Parse_Program,
+				error_t::End_Of_Program,
+				"Could not parse program.",
+				i
+			);
 		}
-		if (not res.match) {
-			break;
+		if (result_is_unmatched_rule(res)) {
+			return MatchError{
+				.rules = {rule_t::Parse_Program},
+				.errors = {error_t::Expected_Program},
+				.messages = {"Some was not matched after commitment point."},
+				.program_token_numbers = {i}
+			};
 		}
 
-		if (res.node != nullptr) {
-			// Even though there was no error, and there was a match, the node
-			// returned can still be null. This can happen:
-			// - when matching an empty scope.
-			n->push_node(std::move(res.node), true);
-		}
-		i = res.next;
+		auto r = std::move(std::get<MatchedNode>(res));
+		n->push_node(std::move(r.node), true);
+		i = r.next_token;
 	}
-	while (i < tokens.size<lexer::Token>());
 
 	if (n->get_num_children() == 0) {
-		return {
-			.node = nullptr,
-			.next = i,
-			.match = true,
-			.error = false,
-			.is_parenthesized = false
-		};
+		return UnmatchedRule{};
 	}
 
-	return {
-		.node = std::move(n),
-		.next = i,
-		.match = true,
-		.error = false,
-		.is_parenthesized = false
+	return MatchedNode{
+		.node = std::move(n), .next_token = i, .is_parenthesized = false
 	};
 }
 
-std::optional<std::vector<std::unique_ptr<ast::Node>>>
-parse_program(lexer::TokenVector& tokens)
+result parse_program(lexer::TokenVector& tokens)
 {
 	std::vector<std::unique_ptr<ast::Node>> instructions;
 
-	const result res = parse_program(tokens, 0);
-	if (res.error) {
-		error_t() << ERROR_LOCATION << '\n';
-		error_t() << "    The program could not be parsed.\n";
-		return {};
+	result res = parse_program(tokens, 0);
+	if (result_is_match_error(res)) {
+		return append_error(
+			std::move(res),
+			rule_t::Parse_Program,
+			error_t::Expected_Program,
+			"Program could not be parsed.",
+			0
+		);
 	}
 
-	if (res.match and res.node != nullptr) {
-		// Even though there is a match for an Ale program, a null node can
-		// still be returned. For example, when parsing an empty file.
-
-		auto * const n =
-			dynamic_cast<ast::SubscopeModifierNode *>(res.node.get());
-
-		std::vector<std::unique_ptr<ast::Node>>&& children =
-			n->retrieve_children();
-		for (std::unique_ptr<ast::Node>& v : children) {
-			instructions.push_back(std::move(v));
-		}
+	if (result_is_matched_node(res)) {
+		return std::move(std::get<MatchedNode>(res));
 	}
 
-	return {std::move(instructions)};
+	return MatchError{
+		.rules = {rule_t::Parse_Program},
+		.errors = {error_t::Expected_Program},
+		.messages = {"Expected ALE program."},
+		.program_token_numbers = {0}
+	};
 }
 
 } // namespace parser

@@ -54,8 +54,7 @@ namespace parser {
  * @returns Whether parsing starting at @e i resulted in a match for a program in
  * Ale.
  */
-[[nodiscard]] result
-parse_program(lexer::TokenVector& tokens, size_t i);
+[[nodiscard]] result parse_program(lexer::TokenVector& tokens, size_t i);
 
 /**
  * @brief Parses a program written in Ale.
@@ -82,8 +81,7 @@ PROGRAM :
  * @param tokens The tokens of the program.
  * @returns An executable program.
  */
-[[nodiscard]] std::optional<std::vector<std::unique_ptr<ast::Node>>>
-parse_program(lexer::TokenVector& tokens);
+[[nodiscard]] result parse_program(lexer::TokenVector& tokens);
 
 } // namespace parser
 } // namespace ale
