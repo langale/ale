@@ -36,7 +36,6 @@
 #include <optional>
 #include <string>
 
-#include <ale/logger.hpp>
 #include <ale/lexer/token_type.hpp>
 #include <ale/lexer/token_vector.hpp>
 #include <ale/parser/utils/result.hpp>
@@ -60,11 +59,15 @@
 namespace ale {
 namespace parser {
 
-#define UNEXPECTED_END_OF_INPUT(msg)                                           \
+#define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
 	if (i == tokens.size<lexer::token>()) {                                    \
-		error() << ERROR_LOCATION << '\n';                                     \
-		error() << "    " << msg << '\n';                                      \
-		return result::make_match_error(start_i);                              \
+		return unexpected_end_of_program_error(                                \
+			rule,                                                              \
+			message,                                                           \
+			tokens[lexer::tokentype{i - 1}],                                   \
+			tokens[lexer::linenum{i - 1}],                                     \
+			i                                                                  \
+		);                                                                     \
 	}
 
 [[nodiscard]] result
@@ -100,24 +103,27 @@ template <typename T>
 	T value;
 	const auto result = std::from_chars(&s[0], (&s[s.size() - 1]) + 1, value);
 	if (result.ec == std::errc::invalid_argument) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Invalid integer value '" << s << "'.\n";
 		return {};
 	}
 	return {value};
 }
 
-[[nodiscard]] inline std::unique_ptr<literal> parse_value(const std::string& s)
+[[nodiscard]] inline std::optional<std::unique_ptr<literal>>
+parse_value(const std::string& s)
 {
 	if (s.find('.') == std::string::npos) {
 		// this is a natural number
-		auto r = parse_value<uint64_t>(s);
-		return r.has_value() ? ast::make_literal_node(*r)
-							 : ast::make_literal_node({});
+		const auto r = parse_value<uint64_t>(s);
+		if (r.has_value()) {
+			return ast::make_literal_node(*r);
+		}
+		return {};
 	}
 	const auto r = parse_value<double>(s);
-	return r.has_value() ? ast::make_literal_node(*r)
-						 : ast::make_literal_node({});
+	if (r.has_value()) {
+		return ast::make_literal_node(*r);
+	}
+	return {};
 }
 
 /* -------------------------------------------------------------------------- */
@@ -125,53 +131,49 @@ template <typename T>
 [[nodiscard]] result
 parse_arithmetic_expression_4(lexer::token_vector& tokens, size_t i)
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return end_of_program_t{};
 	}
 
 	if (tokens[lexer::tokentype{i}] == lexer::token_type::literal_number) {
-		return {
-			.node = parse_value(tokens[lexer::token{i}]),
-			.next = i + 1,
-			.match = true,
-			.error = false,
+		return matched_node_t{
+			.node = *parse_value(tokens[lexer::token{i}]),
+			.next_token = i + 1,
 			.is_parenthesized = false
 		};
 	}
 
 	if (tokens[lexer::tokentype{i}] == lexer::token_type::True) {
-		return {
+		return matched_node_t{
 			.node = std::make_unique<True>(),
-			.next = i + 1,
-			.match = true,
-			.error = false,
+			.next_token = i + 1,
 			.is_parenthesized = false
 		};
 	}
 	if (tokens[lexer::tokentype{i}] == lexer::token_type::False) {
-		return {
+		return matched_node_t{
 			.node = std::make_unique<False>(),
-			.next = i + 1,
-			.match = true,
-			.error = false,
+			.next_token = i + 1,
 			.is_parenthesized = false
 		};
 	}
 
 	if (tokens[lexer::tokentype{i}] == lexer::token_type::identifier) {
-		result res = try_parse_subscripted_variable_or_variable(tokens, i);
-		if (res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_match_error(start_i);
+		result res_ = try_parse_subscripted_variable_or_variable(tokens, i);
+		if (result_is_match_error(res_)) {
+			return append_error(
+				std::move(res_),
+				rule_t::parse_expression_arithmetic,
+				error_t::expected_variable,
+				"Expected subscripted variable or a variable.",
+				i
+			);
 		}
-		if (res.match) {
-			return {
+		if (result_is_matched_node(res_)) {
+			auto res = std::move(std::get<matched_node_t>(res_));
+			return matched_node_t{
 				.node = std::move(res.node),
-				.next = res.next,
-				.match = true,
-				.error = false,
+				.next_token = res.next_token,
 				.is_parenthesized = false
 			};
 		}
@@ -179,134 +181,170 @@ parse_arithmetic_expression_4(lexer::token_vector& tokens, size_t i)
 
 	if (tokens[lexer::tokentype{i}] == lexer::token_type::parenthesis_left) {
 		++i;
-		result res = parse_boolean_expression(tokens, i);
-		if (res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res.match, true);
+		result res_ = parse_boolean_expression(tokens, i);
+		if (result_is_match_error(res_)) {
+			return append_error(
+				std::move(res_),
+				rule_t::parse_expression_arithmetic,
+				error_t::expected_expression_boolean,
+				"Expected boolean expression.",
+				i
+			);
+		}
+		if (result_is_unmatched_rule(res_)) {
+			return match_error_t{
+				.rules = {rule_t::parse_expression_arithmetic},
+				.errors = {error_t::expected_expression_boolean},
+				.messages = {"Expected boolean expression."},
+				.program_token_numbers = {i}
+			};
 		}
 
-		if (not res.match) {
-			return result::make_null(start_i);
-		}
-
-		i = res.next;
+		auto res = std::move(std::get<matched_node_t>(res_));
+		i = res.next_token;
 		if (tokens[lexer::tokentype{i}] !=
 			lexer::token_type::parenthesis_right) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Unmatched left parenthesis.\n";
-			return result::make_match_error(start_i);
+			return match_error_t{
+				.rules = {rule_t::parse_expression_arithmetic},
+				.errors = {error_t::expected_parenthesis_right},
+				.messages = {std::format(
+					"Expected parenthesis right ')'. Instead found: '{}'.",
+					lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+				)},
+				.program_token_numbers = {i}
+			};
 		}
 
 		++i;
-		return {
+		return matched_node_t{
 			.node = std::move(res.node),
-			.next = i,
-			.match = true,
-			.error = false,
+			.next_token = i,
 			.is_parenthesized = true
 		};
 	}
 
 	if (tokens[lexer::tokentype{i}] == lexer::token_type::op_minus) {
 		++i;
-		result res = parse_arithmetic_expression_4(tokens, i);
-		if (res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res.match, true);
+		result res_ = parse_arithmetic_expression_4(tokens, i);
+		if (result_is_match_error(res_)) {
+			return append_error(
+				std::move(res_),
+				rule_t::parse_expression_arithmetic,
+				error_t::expected_expression_arithmetic,
+				"Expected arithmetic expression after unary '-'.",
+				i
+			);
+		}
+		if (result_is_unmatched_rule(res_)) {
+			return match_error_t{
+				.rules = {rule_t::parse_expression_arithmetic},
+				.errors = {error_t::expected_expression_arithmetic},
+				.messages = {"Expected arithmetic expression after unary '-'."},
+				.program_token_numbers = {i}
+			};
 		}
 
-		if (not res.match) {
-			return result::make_null(start_i);
-		}
-
-		i = res.next;
+		auto res = std::move(std::get<matched_node_t>(res_));
 
 		auto neg = std::make_unique<negative>();
 		neg->set_child(std::move(res.node));
-		return {
+		return matched_node_t{
 			.node = std::move(neg),
-			.next = i,
-			.match = true,
-			.error = false,
+			.next_token = res.next_token,
 			.is_parenthesized = false
 		};
 	}
 
 	if (tokens[lexer::tokentype{i}] == lexer::token_type::op_plus) {
 		++i;
-		result res = parse_arithmetic_expression_4(tokens, i);
-		if (res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res.match, true);
+		result res_ = parse_arithmetic_expression_4(tokens, i);
+		if (result_is_match_error(res_)) {
+			return append_error(
+				std::move(res_),
+				rule_t::parse_expression_arithmetic,
+				error_t::expected_expression_arithmetic,
+				"Expected arithmetic expression after '+'.",
+				i
+			);
+		}
+		if (result_is_unmatched_rule(res_)) {
+			return match_error_t{
+				.rules = {rule_t::parse_expression_arithmetic},
+				.errors = {error_t::expected_expression_arithmetic},
+				.messages = {"Expected arithmetic expression after '+'."},
+				.program_token_numbers = {i}
+			};
 		}
 
-		if (not res.match) {
-			return result::make_null(start_i);
-		}
-
-		i = res.next;
+		auto res = std::move(std::get<matched_node_t>(res_));
 
 		auto pos = std::make_unique<positive>();
 		pos->set_child(std::move(res.node));
-		return {
+		return matched_node_t{
 			.node = std::move(pos),
-			.next = i,
-			.match = true,
-			.error = false,
+			.next_token = res.next_token,
 			.is_parenthesized = false
 		};
 	}
 
 	if (tokens[lexer::tokentype{i}] == lexer::token_type::op_log_not) {
 		++i;
-		result res = parse_arithmetic_expression_4(tokens, i);
-		if (res.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res.match, true);
+		result res_ = parse_arithmetic_expression_4(tokens, i);
+		if (result_is_match_error(res_)) {
+			return append_error(
+				std::move(res_),
+				rule_t::parse_expression_arithmetic,
+				error_t::expected_expression_arithmetic,
+				"Expected arithmetic expression after 'not'.",
+				i
+			);
+		}
+		if (result_is_unmatched_rule(res_)) {
+			return match_error_t{
+				.rules = {rule_t::parse_expression_arithmetic},
+				.errors = {error_t::expected_expression_arithmetic},
+				.messages = {"Expected arithmetic expression after 'not'."},
+				.program_token_numbers = {i}
+			};
 		}
 
-		if (not res.match) {
-			return result::make_null(start_i);
-		}
+		auto res = std::move(std::get<matched_node_t>(res_));
 
 		auto op = std::make_unique<negation>();
 		op->set_child(std::move(res.node));
-		return {
+		return matched_node_t{
 			.node = std::move(op),
-			.next = res.next,
-			.match = true,
-			.error = false,
+			.next_token = res.next_token,
 			.is_parenthesized = false
 		};
 	}
 
-	return result::make_null(start_i);
+	return unmatched_rule_t{};
 }
 
 [[nodiscard]] result
 parse_arithmetic_expression_3(lexer::token_vector& tokens, size_t i)
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return end_of_program_t{};
 	}
 
-	result res_left = parse_arithmetic_expression_4(tokens, i);
-	if (res_left.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, res_left.match, true);
+	result res_left_ = parse_arithmetic_expression_4(tokens, i);
+	if (result_is_match_error(res_left_)) {
+		return append_error(
+			std::move(res_left_),
+			rule_t::parse_expression_arithmetic,
+			error_t::expected_expression_arithmetic,
+			"Expected arithmetic expression.",
+			i
+		);
+	}
+	if (result_is_unmatched_rule(res_left_)) {
+		return end_of_program_t{};
 	}
 
-	if (not res_left.match) {
-		return result::make_null(start_i);
-	}
-
-	i = res_left.next;
+	auto res_left = std::move(std::get<matched_node_t>(res_left_));
+	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type t)
 	{
@@ -320,23 +358,30 @@ parse_arithmetic_expression_3(lexer::token_vector& tokens, size_t i)
 		const size_t op_i = i;
 
 		++i;
-		result res_right = parse_arithmetic_expression_4(tokens, i);
-		if (res_right.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res_right.match, true);
+		result res_right_ = parse_arithmetic_expression_4(tokens, i);
+		if (result_is_match_error(res_right_)) {
+			return append_error(
+				std::move(res_right_),
+				rule_t::parse_expression_arithmetic,
+				error_t::expected_expression_arithmetic,
+				"Expected arithmetic expression.",
+				i
+			);
+		}
+		if (result_is_unmatched_rule(res_right_)) {
+			return match_error_t{
+				.rules = {rule_t::parse_expression_arithmetic},
+				.errors = {error_t::expected_expression_arithmetic},
+				.messages = {std::format(
+					"Expected more arithmetic expression after token '{}'.",
+					token_type_to_string(tokens[lexer::tokentype{i}])
+				)},
+				.program_token_numbers = {i}
+			};
 		}
 
-		if (not res_right.match) {
-			error() << ERROR_LOCATION << '\n'
-					<< "    Expected more arithmetic expression at " << i
-					<< "-th operator '"
-					<< token_type_to_string(tokens[lexer::tokentype{i}])
-					<< "'.\n";
-			return result::make_match_error(start_i);
-		}
-
-		i = res_right.next;
+		auto res_right = std::move(std::get<matched_node_t>(res_right_));
+		i = res_right.next_token;
 
 		std::unique_ptr<n_ary> op;
 		if (tokens[lexer::tokentype{op_i}] ==
@@ -368,11 +413,9 @@ parse_arithmetic_expression_3(lexer::token_vector& tokens, size_t i)
 	}
 
 	return parent == nullptr ? std::move(res_left)
-							 : result{
+							 : matched_node_t{
 								   .node = std::move(parent),
-								   .next = i,
-								   .match = true,
-								   .error = false,
+								   .next_token = i,
 								   .is_parenthesized = false
 							   };
 }
@@ -380,23 +423,26 @@ parse_arithmetic_expression_3(lexer::token_vector& tokens, size_t i)
 [[nodiscard]] result
 parse_arithmetic_expression_2(lexer::token_vector& tokens, size_t i)
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return end_of_program_t{};
 	}
 
-	result res_left = parse_arithmetic_expression_3(tokens, i);
-	if (res_left.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, res_left.match, true);
+	result res_left_ = parse_arithmetic_expression_3(tokens, i);
+	if (result_is_match_error(res_left_)) {
+		return append_error(
+			std::move(res_left_),
+			rule_t::parse_expression_arithmetic,
+			error_t::expected_expression_arithmetic,
+			"Expected arithmetic expression.",
+			i
+		);
+	}
+	if (result_is_unmatched_rule(res_left_)) {
+		return end_of_program_t{};
 	}
 
-	if (not res_left.match) {
-		return result::make_null(start_i);
-	}
-
-	i = res_left.next;
+	auto res_left = std::move(std::get<matched_node_t>(res_left_));
+	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type t)
 	{
@@ -410,23 +456,30 @@ parse_arithmetic_expression_2(lexer::token_vector& tokens, size_t i)
 		const size_t op_i = i;
 
 		++i;
-		result res_right = parse_arithmetic_expression_3(tokens, i);
-		if (res_right.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res_right.match, true);
+		result res_right_ = parse_arithmetic_expression_3(tokens, i);
+		if (result_is_match_error(res_right_)) {
+			return append_error(
+				std::move(res_right_),
+				rule_t::parse_expression_arithmetic,
+				error_t::expected_expression_arithmetic,
+				"Expected arithmetic expression.",
+				i
+			);
+		}
+		if (result_is_unmatched_rule(res_right_)) {
+			return match_error_t{
+				.rules = {rule_t::parse_expression_arithmetic},
+				.errors = {error_t::expected_expression_arithmetic},
+				.messages = {std::format(
+					"Expected more arithmetic expression after token '{}'.",
+					token_type_to_string(tokens[lexer::tokentype{i}])
+				)},
+				.program_token_numbers = {i}
+			};
 		}
 
-		if (not res_right.match) {
-			error() << ERROR_LOCATION << '\n'
-					<< "    Expected more arithmetic expression at " << i
-					<< "-th operator '"
-					<< token_type_to_string(tokens[lexer::tokentype{i}])
-					<< "'.\n";
-			return result::make_match_error(start_i);
-		}
-
-		i = res_right.next;
+		auto res_right = std::move(std::get<matched_node_t>(res_right_));
+		i = res_right.next_token;
 
 		std::unique_ptr<n_ary> op;
 		if (tokens[lexer::tokentype{op_i}] == lexer::token_type::op_asterisk) {
@@ -457,11 +510,9 @@ parse_arithmetic_expression_2(lexer::token_vector& tokens, size_t i)
 	}
 
 	return parent == nullptr ? std::move(res_left)
-							 : result{
+							 : matched_node_t{
 								   .node = std::move(parent),
-								   .next = i,
-								   .match = true,
-								   .error = false,
+								   .next_token = i,
 								   .is_parenthesized = false
 							   };
 }
@@ -469,23 +520,26 @@ parse_arithmetic_expression_2(lexer::token_vector& tokens, size_t i)
 [[nodiscard]] result
 parse_arithmetic_expression_1(lexer::token_vector& tokens, size_t i)
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return end_of_program_t{};
 	}
 
-	result res_left = parse_arithmetic_expression_2(tokens, i);
-	if (res_left.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, res_left.match, true);
+	result res_left_ = parse_arithmetic_expression_2(tokens, i);
+	if (result_is_match_error(res_left_)) {
+		return append_error(
+			std::move(res_left_),
+			rule_t::parse_expression_arithmetic,
+			error_t::expected_expression_arithmetic,
+			"Expected arithmetic expression.",
+			i
+		);
+	}
+	if (result_is_unmatched_rule(res_left_)) {
+		return end_of_program_t{};
 	}
 
-	if (not res_left.match) {
-		return result::make_null(start_i);
-	}
-
-	i = res_left.next;
+	auto res_left = std::move(std::get<matched_node_t>(res_left_));
+	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type t)
 	{
@@ -499,23 +553,30 @@ parse_arithmetic_expression_1(lexer::token_vector& tokens, size_t i)
 		const size_t op_i = i;
 
 		++i;
-		result res_right = parse_arithmetic_expression_2(tokens, i);
-		if (res_right.error) {
-			error() << ERROR_LOCATION << '\n';
-			error() << "    Something went wrong.\n";
-			return result::make_null(start_i, res_right.match, true);
+		result res_right_ = parse_arithmetic_expression_2(tokens, i);
+		if (result_is_match_error(res_right_)) {
+			return append_error(
+				std::move(res_right_),
+				rule_t::parse_expression_arithmetic,
+				error_t::expected_expression_arithmetic,
+				"Expected arithmetic expression.",
+				i
+			);
+		}
+		if (result_is_unmatched_rule(res_right_)) {
+			return match_error_t{
+				.rules = {rule_t::parse_expression_arithmetic},
+				.errors = {error_t::expected_expression_arithmetic},
+				.messages = {std::format(
+					"Expected more arithmetic expression after token '{}'.",
+					token_type_to_string(tokens[lexer::tokentype{i}])
+				)},
+				.program_token_numbers = {i}
+			};
 		}
 
-		if (not res_right.match) {
-			error() << ERROR_LOCATION << '\n'
-					<< "    Expected more arithmetic expression at " << i
-					<< "-th operator '"
-					<< token_type_to_string(tokens[lexer::tokentype{i}])
-					<< "'.\n";
-			return result::make_match_error(start_i);
-		}
-
-		i = res_right.next;
+		auto res_right = std::move(std::get<matched_node_t>(res_right_));
+		i = res_right.next_token;
 
 		std::unique_ptr<n_ary> op;
 		if (tokens[lexer::tokentype{op_i}] == lexer::token_type::op_plus) {
@@ -545,15 +606,12 @@ parse_arithmetic_expression_1(lexer::token_vector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return {
-		.node =
-			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
-		.next = i,
-		.match = true,
-		.error = false,
-		.is_parenthesized =
-			(parent == nullptr ? res_left.is_parenthesized : false)
-	};
+	return parent == nullptr ? std::move(res_left)
+							 : matched_node_t{
+								   .node = std::move(parent),
+								   .next_token = i,
+								   .is_parenthesized = false
+							   };
 }
 
 result parse_arithmetic_expression(lexer::token_vector& tokens, const size_t i)
