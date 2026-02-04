@@ -77,7 +77,7 @@ result try_parse_variable_sequence(
 	result first_var_ = try_parse_subscripted_variable(tokens, i);
 	if (result_is_match_error(first_var_)) {
 		return append_error(
-			std::move(std::get<match_error_t>(first_var_)),
+			std::move(first_var_),
 			rule_t::parse_variable_sequence,
 			error_t::expected_variable_subscripted,
 			"Expected to find a subscripted variable.",
@@ -166,7 +166,7 @@ result try_parse_variable_sequence(
 	result second_var_ = try_parse_subscripted_variable(tokens, i);
 	if (result_is_match_error(second_var_)) {
 		return append_error(
-			std::move(std::get<match_error_t>(second_var_)),
+			std::move(second_var_),
 			rule_t::parse_variable_sequence,
 			error_t::expected_variable_subscripted,
 			"Expected to find a subscripted variable.",

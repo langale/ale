@@ -229,7 +229,7 @@ parse_boolean_expression_4(lexer::token_vector& tokens, size_t i)
 	result res_left_ = parse_boolean_expression_4_1(tokens, i);
 	if (result_is_match_error(res_left_)) {
 		return append_error(
-			std::move(std::get<match_error_t>(res_left_)),
+			std::move(res_left_),
 			rule_t::parse_expression_boolean,
 			error_t::expected_expression_boolean,
 			"Expected boolean expression.",
@@ -261,7 +261,7 @@ parse_boolean_expression_4(lexer::token_vector& tokens, size_t i)
 		result res_right_ = parse_boolean_expression_4_1(tokens, i);
 		if (result_is_match_error(res_right_)) {
 			return append_error(
-				std::move(std::get<match_error_t>(res_right_)),
+				std::move(res_right_),
 				rule_t::parse_expression_boolean,
 				error_t::expected_expression_boolean,
 				"Expected boolean expression (3).",
@@ -339,7 +339,7 @@ parse_boolean_expression_3(lexer::token_vector& tokens, size_t i)
 	result res_left_ = parse_boolean_expression_4(tokens, i);
 	if (result_is_match_error(res_left_)) {
 		return append_error(
-			std::move(std::get<match_error_t>(res_left_)),
+			std::move(res_left_),
 			rule_t::parse_expression_boolean,
 			error_t::expected_expression_boolean,
 			"Expeceted boolean expression (4).",
@@ -367,7 +367,7 @@ parse_boolean_expression_3(lexer::token_vector& tokens, size_t i)
 		result res_right_ = parse_boolean_expression_4(tokens, i);
 		if (result_is_match_error(res_right_)) {
 			return append_error(
-				std::move(std::get<match_error_t>(res_right_)),
+				std::move(res_right_),
 				rule_t::parse_expression_boolean,
 				error_t::expected_expression_boolean,
 				"Expected boolean expression (4).",
@@ -461,7 +461,7 @@ parse_boolean_expression_2(lexer::token_vector& tokens, size_t i)
 	result res_left_ = parse_boolean_expression_2_1(tokens, i);
 	if (result_is_match_error(res_left_)) {
 		return append_error(
-			std::move(std::get<match_error_t>(res_left_)),
+			std::move(res_left_),
 			rule_t::parse_expression_boolean,
 			error_t::expected_expression_boolean,
 			"Expected boolean expression.",
@@ -489,7 +489,7 @@ parse_boolean_expression_2(lexer::token_vector& tokens, size_t i)
 		result res_right_ = parse_boolean_expression_2_1(tokens, i);
 		if (result_is_match_error(res_right_)) {
 			return append_error(
-				std::move(std::get<match_error_t>(res_right_)),
+				std::move(res_right_),
 				rule_t::parse_expression_boolean,
 				error_t::expected_expression_boolean,
 				"Expected boolean expression.",
@@ -583,7 +583,7 @@ parse_boolean_expression_1(lexer::token_vector& tokens, size_t i)
 	result res_left_ = parse_boolean_expression_1_1(tokens, i);
 	if (result_is_match_error(res_left_)) {
 		return append_error(
-			std::move(std::get<match_error_t>(res_left_)),
+			std::move(res_left_),
 			rule_t::parse_if_statement,
 			error_t::expected_expression_boolean,
 			"Expected boolean expression.",
@@ -611,7 +611,7 @@ parse_boolean_expression_1(lexer::token_vector& tokens, size_t i)
 		result res_right_ = parse_boolean_expression_1_1(tokens, i);
 		if (result_is_match_error(res_right_)) {
 			return append_error(
-				std::move(std::get<match_error_t>(res_right_)),
+				std::move(res_right_),
 				rule_t::parse_expression_boolean,
 				error_t::expected_expression_boolean,
 				"Expected boolean expression.",

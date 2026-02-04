@@ -180,7 +180,7 @@ result try_parse_subscripted_variable_or_variable(
 	result subscript = try_parse_subscripted_variable(tokens, i);
 	if (result_is_match_error(subscript)) {
 		return append_error(
-			std::move(std::get<match_error_t>(subscript)),
+			std::move(subscript),
 			rule_t::parse_subscripted_variable_or_variable,
 			error_t::expected_variable_subscripted,
 			"Error forwarded from "
@@ -196,7 +196,7 @@ result try_parse_subscripted_variable_or_variable(
 	result variable = try_parse_variable(tokens, i);
 	if (result_is_match_error(variable)) {
 		return append_error(
-			std::move(std::get<match_error_t>(variable)),
+			std::move(variable),
 			rule_t::parse_subscripted_variable_or_variable,
 			error_t::expected_variable,
 			"Error forwarded from "

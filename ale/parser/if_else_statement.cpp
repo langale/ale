@@ -93,7 +93,7 @@ result try_parse_if_else_statement(lexer::token_vector& tokens, size_t i)
 	result condition_ = parse_boolean_expression(tokens, i);
 	if (result_is_match_error(condition_)) {
 		return append_error(
-			std::move(std::get<match_error_t>(condition_)),
+			std::move(condition_),
 			rule_t::parse_if_statement,
 			error_t::expected_expression_boolean,
 			"Expected Boolean expression.",
@@ -150,7 +150,7 @@ result try_parse_if_else_statement(lexer::token_vector& tokens, size_t i)
 	result first_body_ = parse_program(tokens, i);
 	if (result_is_match_error(first_body_)) {
 		return append_error(
-			std::move(std::get<match_error_t>(first_body_)),
+			std::move(first_body_),
 			rule_t::parse_if_statement,
 			error_t::expected_program,
 			"Expected to be able to parse a program a program after '{'.",
@@ -216,7 +216,7 @@ result try_parse_if_else_statement(lexer::token_vector& tokens, size_t i)
 			result second_body_ = parse_program(tokens, i);
 			if (result_is_match_error(second_body_)) {
 				return append_error(
-					std::move(std::get<match_error_t>(second_body_)),
+					std::move(second_body_),
 					rule_t::parse_if_statement,
 					error_t::expected_program,
 					"Expected to be able to parse a program after else '{'.",
@@ -263,7 +263,7 @@ result try_parse_if_else_statement(lexer::token_vector& tokens, size_t i)
 			result second_body_ = try_parse_if_else_statement(tokens, i);
 			if (result_is_match_error(second_body_)) {
 				return append_error(
-					std::move(std::get<match_error_t>(second_body_)),
+					std::move(second_body_),
 					rule_t::parse_if_statement,
 					error_t::expected_program,
 					"Expected to be able to parse a program after else '{'.",
