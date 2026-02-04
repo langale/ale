@@ -108,6 +108,14 @@ typedef std::
 	const size_t token_number
 );
 
+[[nodiscard]] match_error_t append_error(
+	result&& err,
+	const rule_t rule,
+	const error_t error,
+	std::string&& message,
+	const size_t token_number
+);
+
 template <typename T>
 [[nodiscard]] static inline bool result_is(const result& res) noexcept
 {

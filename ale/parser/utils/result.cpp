@@ -63,7 +63,7 @@ match_error_t unexpected_end_of_program_error(
 	};
 }
 
-[[nodiscard]] match_error_t append_error(
+match_error_t append_error(
 	match_error_t&& err,
 	const rule_t rule,
 	const error_t error,
@@ -76,6 +76,23 @@ match_error_t unexpected_end_of_program_error(
 	err.messages.push_back(std::forward<std::string>(message));
 	err.program_token_numbers.push_back(token_number);
 	return err;
+}
+
+match_error_t append_error(
+	result&& err,
+	const rule_t rule,
+	const error_t error,
+	std::string&& message,
+	const size_t token_number
+)
+{
+	return append_error(
+		std::move(std::get<match_error_t>(err)),
+		rule,
+		error,
+		std::move(message),
+		token_number
+	);
 }
 
 } // namespace parser
