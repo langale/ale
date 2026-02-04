@@ -48,6 +48,8 @@ enum class rule_t {
 	parse_expression_arithmetic,
 	parse_expression_boolean,
 
+	parse_while_statement,
+
 	parse_assignation_declaration,
 	parse_declaration,
 	parse_assignation,
