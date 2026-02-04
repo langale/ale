@@ -31,7 +31,7 @@
 
 #pragma once
 
-// C++ includes
+#include <cstdint>
 #include <string_view>
 
 namespace ale {
@@ -44,13 +44,13 @@ namespace lexer {
  * build the AST. Each element in the enumeration is documented with the regular
  * expression used to detect each token type.
  */
-enum class token_type {
+enum class token_type_t : std::uint8_t {
 	/// @verbatim \d+(\.\d+)? @endverbatim
-	literal_number,
+	Literal_Number,
 	/// @verbatim "[^"]*" @endverbatim
-	literal_string,
+	Literal_String,
 	/// @verbatim [_a-zA-Z]+[_a-zA-Z0-9]* @endverbatim
-	identifier,
+	Identifier,
 
 	/// @verbatim true @endverbatim
 	True,
@@ -58,118 +58,118 @@ enum class token_type {
 	False,
 
 	/// @verbatim + @endverbatim
-	op_plus,
+	Op_Plus,
 	/// @verbatim - @endverbatim
-	op_minus,
+	Op_Minus,
 	/// @verbatim * @endverbatim
-	op_asterisk,
+	Op_Asterisk,
 	/// @verbatim / @endverbatim
-	op_slash,
+	Op_Slash,
 	/// @verbatim ^ @endverbatim
-	op_circumflex,
+	Op_Circumflex,
 	/// @verbatim % @endverbatim
-	op_percentage,
+	Op_Percentage,
 
 	/// @verbatim !, not @endverbatim
-	op_log_not,
+	Op_Log_Not,
 	/// @verbatim || , or @endverbatim
-	op_log_or,
+	Op_Log_Or,
 	/// @verbatim && , and @endverbatim
-	op_log_and,
+	Op_Log_And,
 	/// @verbatim | @endverbatim
-	op_bitwise_or,
+	Op_Bitwise_Or,
 	/// @verbatim & @endverbatim
-	op_bitwise_and,
+	Op_Bitwise_And,
 
 	/// @verbatim == @endverbatim
-	op_equal,
+	Op_Equal,
 	/// @verbatim != @endverbatim
-	op_not_equal,
+	Op_Not_Equal,
 	/// @verbatim <= @endverbatim
-	op_less_equal,
+	Op_Less_Equal,
 	/// @verbatim < @endverbatim
-	op_less_than,
+	Op_Less_Than,
 	/// @verbatim >= @endverbatim
-	op_greater_equal,
+	Op_Greater_Equal,
 	/// @verbatim > @endverbatim
-	op_greater_than,
+	Op_Greater_Than,
 
 	/// @verbatim = @endverbatim
-	op_assignation,
+	Op_Assignation,
 	/// @verbatim _ @endverbatim
-	underscore,
+	Underscore,
 
 	/// @verbatim ( @endverbatim
-	parenthesis_left,
+	Parenthesis_Left,
 	/// @verbatim ) @endverbatim
-	parenthesis_right,
+	Parenthesis_Right,
 	/// @verbatim { @endverbatim
-	curly_bracket_left,
+	Curly_Bracket_Left,
 	/// @verbatim } @endverbatim
-	curly_bracket_right,
+	Curly_Bracket_Right,
 
 	/// @verbatim let @endverbatim
-	keyword_let,
+	Keyword_Let,
 	/// @verbatim const @endverbatim
-	keyword_const,
+	Keyword_Const,
 	/// @verbatim declare @endverbatim
-	keyword_declare,
+	Keyword_Declare,
 	/// @verbatim if @endverbatim
-	keyword_if,
+	Keyword_If,
 	/// @verbatim else @endverbatim
-	keyword_else,
+	Keyword_Else,
 	/// @verbatim while @endverbatim
-	keyword_while,
+	Keyword_While,
 
 	/// @verbatim ; @endverbatim
-	delimiter_semicolon,
+	Delimiter_Semicolon,
 	/// @verbatim , @endverbatim
-	delimiter_comma,
+	Delimiter_Comma,
 	/// @verbatim ... @endverbatim
-	sequence_dotdotdot,
+	Sequence_Dotdotdot,
 };
 
 [[nodiscard]] constexpr inline std::string_view
-token_type_to_string(const token_type& t) noexcept
+token_type_to_string(const token_type_t& t) noexcept
 {
 	switch (t) {
-	case token_type::literal_number:	  return "literal_number";
-	case token_type::literal_string:	  return "literal_string";
-	case token_type::identifier:		  return "identifier";
-	case token_type::True:				  return "True";
-	case token_type::False:				  return "False";
-	case token_type::op_plus:			  return "op plus (+)";
-	case token_type::op_minus:			  return "op minus (-)";
-	case token_type::op_asterisk:		  return "op asterisk (*)";
-	case token_type::op_slash:			  return "op slash (/)";
-	case token_type::op_circumflex:		  return "op circumflex (^)";
-	case token_type::op_percentage:		  return "op percentage (%)";
-	case token_type::op_log_not:		  return "op not (!)";
-	case token_type::op_log_and:		  return "op and (&&)";
-	case token_type::op_log_or:			  return "op or (||)";
-	case token_type::op_bitwise_and:	  return "op and (&)";
-	case token_type::op_bitwise_or:		  return "op or (|)";
-	case token_type::op_equal:			  return "op  equal (==)";
-	case token_type::op_not_equal:		  return "op not equal (!=)";
-	case token_type::op_less_equal:		  return "op less equal (<=)";
-	case token_type::op_less_than:		  return "op less than (<)";
-	case token_type::op_greater_equal:	  return "op greater equal (>=)";
-	case token_type::op_greater_than:	  return "op greater than (>)";
-	case token_type::op_assignation:	  return "op assignation (=)";
-	case token_type::parenthesis_left:	  return "parenthesis (";
-	case token_type::parenthesis_right:	  return "parenthesis )";
-	case token_type::curly_bracket_left:  return "curly bracket {";
-	case token_type::curly_bracket_right: return "curly bracket }";
-	case token_type::keyword_let:		  return "declaration (let)";
-	case token_type::keyword_const:		  return "declaration (const)";
-	case token_type::keyword_declare:	  return "declaration (declare)";
-	case token_type::keyword_if:		  return "conditional (if)";
-	case token_type::keyword_else:		  return "conditional (else)";
-	case token_type::keyword_while:		  return "loop (while)";
-	case token_type::delimiter_semicolon: return "delimiter ;";
-	case token_type::delimiter_comma:	  return "delimiter ,";
-	case token_type::sequence_dotdotdot:  return "sequence (...)";
-	case token_type::underscore:		  return "underscore (_)";
+	case token_type_t::Literal_Number:		return "literal number";
+	case token_type_t::Literal_String:		return "literal string";
+	case token_type_t::Identifier:			return "identifier";
+	case token_type_t::True:				return "True";
+	case token_type_t::False:				return "False";
+	case token_type_t::Op_Plus:				return "op plus (+)";
+	case token_type_t::Op_Minus:			return "op minus (-)";
+	case token_type_t::Op_Asterisk:			return "op asterisk (*)";
+	case token_type_t::Op_Slash:			return "op slash (/)";
+	case token_type_t::Op_Circumflex:		return "op circumflex (^)";
+	case token_type_t::Op_Percentage:		return "op percentage (%)";
+	case token_type_t::Op_Log_Not:			return "op not (!)";
+	case token_type_t::Op_Log_And:			return "op and (&&)";
+	case token_type_t::Op_Log_Or:			return "op or (||)";
+	case token_type_t::Op_Bitwise_And:		return "op and (&)";
+	case token_type_t::Op_Bitwise_Or:		return "op or (|)";
+	case token_type_t::Op_Equal:			return "op  equal (==)";
+	case token_type_t::Op_Not_Equal:		return "op not equal (!=)";
+	case token_type_t::Op_Less_Equal:		return "op less equal (<=)";
+	case token_type_t::Op_Less_Than:		return "op less than (<)";
+	case token_type_t::Op_Greater_Equal:	return "op greater equal (>=)";
+	case token_type_t::Op_Greater_Than:		return "op greater than (>)";
+	case token_type_t::Op_Assignation:		return "op assignation (=)";
+	case token_type_t::Parenthesis_Left:	return "parenthesis (";
+	case token_type_t::Parenthesis_Right:	return "parenthesis )";
+	case token_type_t::Curly_Bracket_Left:	return "curly bracket {";
+	case token_type_t::Curly_Bracket_Right: return "curly bracket }";
+	case token_type_t::Keyword_Let:			return "declaration (let)";
+	case token_type_t::Keyword_Const:		return "declaration (const)";
+	case token_type_t::Keyword_Declare:		return "declaration (declare)";
+	case token_type_t::Keyword_If:			return "conditional (if)";
+	case token_type_t::Keyword_Else:		return "conditional (else)";
+	case token_type_t::Keyword_While:		return "loop (while)";
+	case token_type_t::Delimiter_Semicolon: return "delimiter ;";
+	case token_type_t::Delimiter_Comma:		return "delimiter ,";
+	case token_type_t::Sequence_Dotdotdot:	return "sequence (...)";
+	case token_type_t::Underscore:			return "underscore (_)";
 	}
 	return "Error: unhandled token type";
 }

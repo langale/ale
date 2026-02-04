@@ -1,0 +1,89 @@
+/*********************************************************************
+ *
+ * ALE language -- an interpreted programming language
+ * Copyright (C) 2024 - 2026 Lluís Alemany Puig
+ *
+ * This file is part of the implementation of ALE. The full code is
+ * available at:
+ *
+ *     https://github.com/langale/ale
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Contact:
+ *
+ *     Lluís Alemany Puig
+ *     lluis.alemany.puig@gmail.com
+ *     https://github.com/lluisalemanypuig
+ *
+ ********************************************************************/
+
+#pragma once
+
+#include <ale/ast/n_ary_nodes/ArithmeticNode.hpp>
+
+namespace ale {
+namespace ast {
+
+/**
+ * @brief Arithmetic division node.
+ *
+ * This is the usual division operation '/'.
+ *
+ * This is a specialized class for binary nodes \f$/\f$ the application of which
+ * can be simplified from a (nested) binary tree of arbitrary depth to an n-ary
+ * tree of height 2. That is, the expression
+ *
+ * \f$(((n_1 / n_2) / n_3) / \dots) / n_k = n_1 / n_2 / n_3 / \dots / n_k\f$
+ *
+ * can be reduced to
+ *
+ * \f$/(n_1, n_2, n_3, \dots, n_k)\f$
+ *
+ * where each \f$n_i\f$ is a node.
+ *
+ * Notice that \f$a/b/c/(d/e/f) \neq a/b/c/d/e/f\f$.
+ */
+class arithmetic_division_node : public ArithmeticNode {
+public:
+
+	/// Constructor.
+	arithmetic_division_node() noexcept
+		: ArithmeticNode()
+	{ }
+	/// Default destructor.
+	virtual ~arithmetic_division_node() noexcept = default;
+
+	/* GETTERS */
+
+	[[nodiscard]] node_type get_node_type() const noexcept
+	{
+		return node_type::arithmetic_division;
+	}
+
+	[[nodiscard]] std::string_view get_operation_string() const noexcept
+	{
+		return "/";
+	}
+
+	/* OTHERS */
+
+	void print_tree_id(stream& os) const noexcept
+	{
+		os << "Division (/)";
+	}
+};
+
+} // namespace ast
+} // namespace ale

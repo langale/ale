@@ -1,0 +1,167 @@
+/*********************************************************************
+ *
+ * ALE language -- an interpreted programming language
+ * Copyright (C) 2024 - 2026 Lluís Alemany Puig
+ *
+ * This file is part of the implementation of ALE. The full code is
+ * available at:
+ *
+ *     https://github.com/langale/ale
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Contact:
+ *
+ *     Lluís Alemany Puig
+ *     lluis.alemany.puig@gmail.com
+ *     https://github.com/lluisalemanypuig
+ *
+ ********************************************************************/
+
+#pragma once
+
+// C++ includes
+#if defined DEBUG
+#include <cassert>
+#endif
+#include <memory>
+#include <vector>
+
+// ale includes
+#include <ale/ast/Node.hpp>
+
+namespace ale {
+namespace ast {
+
+/// Node with many children.
+class n_ary_node : public Node {
+public:
+
+	/// Constructor.
+	n_ary_node() noexcept
+		: Node()
+	{ }
+	/// Default destructor.
+	virtual ~n_ary_node() noexcept = default;
+
+	/* MODIFIERS */
+
+	void clear() noexcept;
+
+	/**
+	 * @brief Adds a node to the children of this summation.
+	 * @param v Input node.
+	 * @param prevent_uproot Prevent moving the children of @e v into this node.
+	 */
+	void push_node(std::unique_ptr<Node> v, bool prevent_uproot) noexcept;
+
+	/* GETTERS */
+
+	/// Returns the number of children in this node.
+	[[nodiscard]] size_t get_num_children() const noexcept
+	{
+		return m_children.size();
+	}
+
+	[[nodiscard]] bool is_n_ary_node() const noexcept
+	{
+		return true;
+	}
+	[[nodiscard]] bool is_ternary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_binary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_unary_node() const noexcept
+	{
+		return false;
+	}
+	[[nodiscard]] bool is_zero_ary_node() const noexcept
+	{
+		return false;
+	}
+
+	/// Moves the vector of children @ref m_children out of this object.
+	[[nodiscard]] std::vector<std::unique_ptr<Node>>&&
+	retrieve_children() noexcept
+	{
+		return std::move(m_children);
+	}
+
+	/// Returns a constant reference to the children @ref m_children of this object.
+	[[nodiscard]] const std::vector<std::unique_ptr<Node>>&
+	get_children() const noexcept
+	{
+		return m_children;
+	}
+	/// Returns a non-constant reference to the children @ref m_children of this object.
+	[[nodiscard]] std::vector<std::unique_ptr<Node>>& get_children() noexcept
+	{
+		return m_children;
+	}
+
+	/// Returns the i-th child of this node.
+	[[nodiscard]] const std::unique_ptr<Node>& get_child(size_t i
+	) const noexcept
+	{
+#if defined DEBUG
+		assert(i < m_children.size());
+#endif
+		return m_children[i];
+	}
+
+	/* OTHERS */
+
+	void print_tree(stream& os, const std::string& tab = "") const noexcept;
+
+protected:
+
+	/// The children of this node.
+	std::vector<std::unique_ptr<Node>> m_children;
+};
+
+class n_ary_node_iterator {
+public:
+
+	/// Constructor
+	n_ary_node_iterator(const n_ary_node& node) noexcept
+		: m_node(node)
+	{
+		m_current_child = 0;
+	}
+
+	/// Default destructor.
+	~n_ary_node_iterator() noexcept = default;
+
+	/* GETTERS */
+
+	/// Did we reach the end of the iteration?
+	[[nodiscard]] bool end() const noexcept;
+
+	/// Returns the current child and moves the iteration forward.
+	[[nodiscard]] const std::unique_ptr<Node>& next_child() noexcept;
+
+private:
+
+	/// Constant reference to the node iterated on.
+	const n_ary_node& m_node;
+	/// Current index to the list of children of @ref m_node.
+	size_t m_current_child;
+};
+
+} // namespace ast
+} // namespace ale
