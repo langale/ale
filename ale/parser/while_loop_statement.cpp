@@ -45,106 +45,155 @@ typedef ast::while_loop_node while_loop;
 
 /* -------------------------------------------------------------------------- */
 
-#define UNEXPECTED_END_OF_INPUT(msg)                                           \
+#define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
 	if (i == tokens.size<lexer::token>()) {                                    \
-		error() << ERROR_LOCATION << '\n';                                     \
-		error() << "    " << msg << '\n';                                      \
-		return result::make_match_error(start_i);                              \
+		return unexpected_end_of_program_error(                                \
+			rule,                                                              \
+			message,                                                           \
+			tokens[lexer::tokentype{i - 1}],                                   \
+			tokens[lexer::linenum{i - 1}],                                     \
+			i                                                                  \
+		);                                                                     \
 	}
 
 result parse_while_loop_statement(lexer::token_vector& tokens, size_t i)
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::token>()) {
-		return result::make_null(start_i);
+		return end_of_program_t{};
 	}
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::keyword_while) {
-		return result::make_null(start_i);
+		return unmatched_rule_t{};
 	}
 
 	++i;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program at 'while' keyword.");
+	UNEXPECTED_END_OF_INPUT(
+		rule_t::parse_while_statement,
+		"Unexpected end of program at 'while' keyword."
+	);
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::parenthesis_left) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Expected '(' at while statement\n";
-		return result::make_match_error(start_i);
+		return match_error_t{
+			.rules = {rule_t::parse_while_statement},
+			.errors = {error_t::expected_parenthesis_left},
+			.messages = {std::format(
+				"Expected left parenthesis '(' after while token. "
+				"Instead found: '{}'.",
+				lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+			)},
+			.program_token_numbers = {i}
+		};
 	}
 
 	++i;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program after 'while ('.");
-
-	result condition = parse_boolean_expression(tokens, i);
-	if (not condition.match) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Expected Boolean expression.\n";
-		return result::make_match_error(start_i);
-	}
-	if (condition.node == nullptr) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    A Boolean expression was matched but the node is not "
-				   "valid.\n";
-		return result::make_match_error(start_i);
-	}
-
-	i = condition.next;
 	UNEXPECTED_END_OF_INPUT(
-		"Unexpected end of program when trying to match a "
-		"')' after 'while (...'."
+		rule_t::parse_while_statement,
+		"Unexpected end of program after 'while ('."
+	);
+
+	result condition_ = parse_boolean_expression(tokens, i);
+	if (result_is_match_error(condition_)) {
+		return append_error(
+			std::move(condition_),
+			rule_t::parse_while_statement,
+			error_t::expected_expression_boolean,
+			"Expected boolean expression in the condition of a while loop.",
+			i
+		);
+	}
+	if (result_is_unmatched_rule(condition_)) {
+		return match_error_t{
+			.rules = {rule_t::parse_expression_boolean},
+			.errors = {error_t::expected_expression_boolean},
+			.messages = {"Expected boolean expression."},
+			.program_token_numbers = {i}
+		};
+	}
+
+	auto condition = std::move(std::get<matched_node_t>(condition_));
+	i = condition.next_token;
+	UNEXPECTED_END_OF_INPUT(
+		rule_t::parse_while_statement,
+		"Unexpected end of program when trying to match a ')' after 'while "
+		"(...'."
 	);
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::parenthesis_right) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Expected ')' at while statement\n";
-		return result::make_match_error(start_i);
+		return match_error_t{
+			.rules = {rule_t::parse_while_statement},
+			.errors = {error_t::expected_parenthesis_right},
+			.messages = {std::format(
+				"Expected right parenthesis ')'. Instead found: '{}'.",
+				lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+			)},
+			.program_token_numbers = {i}
+		};
 	}
 
 	++i;
-	UNEXPECTED_END_OF_INPUT("Unexpected end of program after 'while (...)'.");
+	UNEXPECTED_END_OF_INPUT(
+		rule_t::parse_while_statement,
+		"Unexpected end of program after 'while (...)'."
+	);
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::curly_bracket_left) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Expected '{' at while statement\n";
-		return result::make_match_error(start_i);
+		return match_error_t{
+			.rules = {rule_t::parse_while_statement},
+			.errors = {error_t::expected_curly_bracket_left},
+			.messages = {std::format(
+				"Expected left curly bracket. Instead found: '{}'.",
+				lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+			)},
+			.program_token_numbers = {i}
+		};
 	}
 
 	++i;
-	result first_body = parse_program(tokens, i);
-	if (first_body.error) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Something went wrong.\n";
-		return result::make_null(start_i, first_body.match, true);
+	result body_ = parse_program(tokens, i);
+	if (result_is_match_error(body_)) {
+		return append_error(
+			std::move(body_),
+			rule_t::parse_while_statement,
+			error_t::expected_program,
+			"Expected program within while loop.",
+			i
+		);
 	}
-	if (not first_body.match) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    We required another program in Ale within the block.\n";
-		return result::make_match_error(start_i);
+	if (result_is_unmatched_rule(body_)) {
+		return match_error_t{
+			.rules = {rule_t::parse_while_statement},
+			.errors = {error_t::expected_program},
+			.messages = {"Expected program within while loop."},
+			.program_token_numbers = {i}
+		};
 	}
 
-	i = first_body.next;
+	auto body = std::move(std::get<matched_node_t>(body_));
+	i = body.next_token;
 	UNEXPECTED_END_OF_INPUT(
-		"Unexpected end of program when trying to match a "
-		"'}' after while (...) {...'."
+		rule_t::parse_while_statement,
+		"Unexpected end of program when trying to match a '}' after while "
+		"(...) {...'."
 	);
 
 	if (tokens[lexer::tokentype{i}] != lexer::token_type::curly_bracket_right) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Unmatched left curly bracket '{'.\n";
-		error() << "    Found '"
-				<< lexer::token_type_to_string(tokens[lexer::tokentype{i}])
-				<< "' instead.\n";
-		return result::make_match_error(start_i);
+		return match_error_t{
+			.rules = {rule_t::parse_while_statement},
+			.errors = {error_t::expected_curly_bracket_right},
+			.messages = {std::format(
+				"Expected right curly bracket. Instead found: '{}'.",
+				lexer::token_type_to_string(tokens[lexer::tokentype{i}])
+			)},
+			.program_token_numbers = {i}
+		};
 	}
 
 	auto n = std::make_unique<while_loop>();
 	n->set_left_child(std::move(condition.node));
-	n->set_right_child(std::move(first_body.node));
-	return {
+	n->set_right_child(std::move(body.node));
+	return matched_node_t{
 		.node = std::move(n),
-		.next = i + 1,
-		.match = true,
-		.error = false,
+		.next_token = i + 1,
 		.is_parenthesized = false
 	};
 }
