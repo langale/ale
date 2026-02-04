@@ -46,7 +46,8 @@ namespace detail {
  * @param name Input name from type().name()
  * @returns A more human-readable string for the name of a std::any.
  */
-[[nodiscard]] inline std::string demangle_name_type(const char *name) noexcept
+[[nodiscard]] static inline std::string
+demangle_name_type(const char *name) noexcept
 {
 	int status = -4;
 	std::unique_ptr<char, void (*)(void *)> res{
@@ -56,7 +57,7 @@ namespace detail {
 }
 
 /// Returns a 'standardized' name for 'a'.
-[[nodiscard]] inline std::string get_name(const std::any& a) noexcept
+[[nodiscard]] static inline std::string get_name(const std::any& a) noexcept
 {
 	return demangle_name_type(a.type().name());
 }
@@ -69,7 +70,7 @@ namespace detail {
  * type @e T.
  */
 template <typename T>
-[[nodiscard]] inline bool is_type(const std::string& name) noexcept
+[[nodiscard]] static inline bool is_type(const std::string& name) noexcept
 {
 	if constexpr (std::is_same_v<T, bool>) {
 		return name == "bool";
@@ -90,6 +91,9 @@ template <typename T>
 	else if constexpr (std::is_void_v<T>) {
 		return name == "void";
 	}
+	else {
+		static_assert(false);
+	}
 }
 
 /**
@@ -100,7 +104,7 @@ template <typename T>
  * of the given type @e T.
  */
 template <typename T>
-[[nodiscard]] inline bool is_type(const std::any& a) noexcept
+[[nodiscard]] static inline bool is_type(const std::any& a) noexcept
 {
 	const std::string name = demangle_name_type(a.type().name());
 	return is_type<T>(name);
