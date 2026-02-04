@@ -41,47 +41,50 @@ namespace ast {
 enum class node_type_t : std::uint8_t {
 	/* n-ary nodes */
 
-	/// Arithmetic addition. Subtype of @ref ale::ast::ArithmeticAdditionNode.
+	/// Arithmetic addition node @ref ale::ast::ArithmeticAdditionNode.
 	Arithmetic_Addition,
-	/// Arithmetic substraction. Subtype of @ref ale::ast::ArithmeticSubtractionNode.
+	/// Arithmetic substraction node @ref ale::ast::ArithmeticSubtractionNode.
 	Arithmetic_Subtraction,
-	/// Arithmetic multiplication. Subtype of @ref ale::ast::ArithmeticMultiplicationNode.
+	/// Arithmetic multiplication node @ref ale::ast::ArithmeticMultiplicationNode.
 	Arithmetic_Multiplication,
-	/// Arithmetic division. Subtype of @ref ale::ast::ArithmeticDivisionNode.
+	/// Arithmetic division node @ref ale::ast::ArithmeticDivisionNode.
 	Arithmetic_Division,
-	/// Arithmetic exponentiation. Subtype of @ref ale::ast::ArithmeticExponentiationNode.
+	/// Arithmetic exponentiation node @ref ale::ast::ArithmeticExponentiationNode.
 	Arithmetic_Exponentiation,
-	/// Arithmetic modulus. Subtype of @ref ale::ast::ArithmeticModulusNode.
+	/// Arithmetic modulus node @ref ale::ast::ArithmeticModulusNode.
 	Arithmetic_Modulus,
 
-	/// Equal comparison. Subtype of @ref ale::ast::ComparisonEqualNode.
+	/// Equal comparison node @ref ale::ast::ComparisonEqualNode.
 	Comparison_Equal,
-	/// Not-equal comparison. Subtype of @ref ale::ast::ComparisonNotEqualNode.
+	/// Not-equal comparison node @ref ale::ast::ComparisonNotEqualNode.
 	Comparison_Not_Equal,
-	/// Less than or equal to (<=) comparison. Subtype of @ref ale::ast::ComparisonLessEqualNode.
+	/// Less than or equal to (<=) comparison node @ref ale::ast::ComparisonLessEqualNode.
 	Comparison_Less_Equal,
-	/// Less than (<) comparison. Subtype of @ref ale::ast::ComparisonLessThanNode.
+	/// Less than (<) comparison node @ref ale::ast::ComparisonLessThanNode.
 	Comparison_Less_Than,
-	/// Greater than or equal to (>=) comparison. Subtype of @ref ale::ast::ComparisonGreaterEqualNode.
+	/// Greater than or equal to (>=) comparison node @ref ale::ast::ComparisonGreaterEqualNode.
 	Comparison_Greater_Equal,
-	/// Greater than (>) comparison. Subtype of @ref ale::ast::ComparisonGreaterThanNode.
+	/// Greater than (>) comparison node @ref ale::ast::ComparisonGreaterThanNode.
 	Comparison_Greater_Than,
 
-	/// Logical And. Subtype of @ref ale::ast::LogicalAndNode.
+	/// Logical And node @ref ale::ast::LogicalAndNode.
 	Logical_And,
-	/// Logical Or. Subtype of @ref ale::ast::LogicalOrNode.
+	/// Logical Or node @ref ale::ast::LogicalOrNode.
 	Logical_Or,
 
-	/// Subscope modifier. Subtype of @ref ale::ast::SubscopeModifierNode.
+	/// Subscope modifier node @ref ale::ast::SubscopeModifierNode.
 	Subscope_Modifier,
-	/// Variable group. Subtype of @ref ale::ast::CommaSeparatedGroupNode.
+	/// Variable group node @ref ale::ast::CommaSeparatedGroupNode.
 	Comma_Separated_Group,
-	/// Subscripted variable. Subtype of @ref ale::ast::SubscriptedVariableNode.
+	/// Subscripted variable node @ref ale::ast::SubscriptedVariableNode.
 	Subscripted_Variable,
+
+	/// Program node @ref ale::ast::Program.
+	Program,
 
 	/* ternary nodes */
 
-	/// If-else statement. Subtype of @ref ale::ast::TernaryNode.
+	/// If-else statement node @ref ale::ast::TernaryNode.
 	If_Else_Statement,
 
 	/* binary nodes */
@@ -151,8 +154,10 @@ node_type_to_string(node_type_t t) noexcept
 
 	case node_type_t::Comma_Separated_Group: return "comma separated group";
 	case node_type_t::Subscope_Modifier:	 return "subscope modifier";
-	case node_type_t::Subscripted_Variable:
-		return "subscripted variable";
+	case node_type_t::Subscripted_Variable:	 return "subscripted variable";
+
+	case node_type_t::Program:
+		return "program";
 
 		/* ternary nodes */
 
