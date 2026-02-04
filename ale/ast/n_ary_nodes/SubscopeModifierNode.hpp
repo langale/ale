@@ -62,7 +62,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept
+	void print_tree_id(Stream& os) const noexcept override
 	{
 		os << "Subscope modifier";
 	}
