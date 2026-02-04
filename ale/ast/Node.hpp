@@ -51,18 +51,16 @@ public:
 
 	/// Default constructor.
 	Node() noexcept = default;
-	/// Default destructor.
-	virtual ~Node() noexcept = default;
-
 	/// Deleted copy constructor.
-	Node(Node&) noexcept = delete;
+	Node(const Node&) noexcept = delete;
 	/// Deleted move constructor.
 	Node(Node&&) noexcept = delete;
-
 	/// Deleted copy assignment operator.
-	Node& operator= (Node&) noexcept = delete;
+	Node& operator= (const Node&) noexcept = delete;
 	/// Deleted move assignment operator.
 	Node& operator= (Node&&) noexcept = delete;
+	/// Default destructor.
+	virtual ~Node() noexcept = default;
 
 	/* MODIFIERS */
 
