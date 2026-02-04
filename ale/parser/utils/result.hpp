@@ -48,6 +48,7 @@ namespace parser {
 struct Result { };
 
 /// A rule was matched successfully and a node is returned.
+// TODO: Rename this class to 'MatchedRule'
 struct MatchedNode : public Result {
 	std::unique_ptr<ast::Node> node;
 	std::size_t next_token;
