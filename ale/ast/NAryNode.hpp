@@ -133,18 +133,16 @@ protected:
 	std::vector<std::unique_ptr<Node>> m_children;
 };
 
-class n_ary_node_iterator {
+class NAryNodeIterator {
 public:
 
 	/// Constructor
-	n_ary_node_iterator(const NAryNode& node) noexcept
+	NAryNodeIterator(const NAryNode& node) noexcept
 		: m_node(node)
-	{
-		m_current_child = 0;
-	}
+	{ }
 
 	/// Default destructor.
-	~n_ary_node_iterator() noexcept = default;
+	~NAryNodeIterator() noexcept = default;
 
 	/* GETTERS */
 
@@ -159,7 +157,7 @@ private:
 	/// Constant reference to the node iterated on.
 	const NAryNode& m_node;
 	/// Current index to the list of children of @ref m_node.
-	size_t m_current_child;
+	size_t m_current_child = 0;
 };
 
 } // namespace ast

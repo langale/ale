@@ -106,13 +106,13 @@ void NAryNode::print_tree(Stream& os, const std::string& tab) const noexcept
 /* GETTERS */
 
 /// Did we reach the end of the iteration?
-bool n_ary_node_iterator::end() const noexcept
+bool NAryNodeIterator::end() const noexcept
 {
 	return m_current_child == m_node.get_num_children();
 }
 
 /// Returns the current child and moves the iteration forward.
-const std::unique_ptr<Node>& n_ary_node_iterator::next_child() noexcept
+const std::unique_ptr<Node>& NAryNodeIterator::next_child() noexcept
 {
 	return m_node.get_child(m_current_child++);
 }
