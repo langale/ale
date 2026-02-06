@@ -101,8 +101,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 				rule_t::Parse_Expression_Boolean,
 				error_t::Expected_Expression_Boolean,
 				std::format(
-					"Expected variable sequence with operator '{}'.",
-					lexer::token_type_to_string(tt)
+					"Expected variable sequence with operator '{}'.", tt
 				),
 				i
 			);

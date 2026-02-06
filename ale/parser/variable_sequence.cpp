@@ -108,8 +108,8 @@ result try_parse_variable_sequence(
 			.errors = {error_t::Expected_Operator},
 			.messages = {std::format(
 				"Expected to find operator '{}'. Instead found '{}'.",
-				lexer::token_type_to_string(op),
-				lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+				op,
+				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -117,10 +117,7 @@ result try_parse_variable_sequence(
 	++i;
 	UNEXPECTED_END_OF_INPUT(
 		rule_t::Parse_Variable_Sequence,
-		std::format(
-			"Unexpected end of program after '{}'.",
-			lexer::token_type_to_string(op)
-		)
+		std::format("Unexpected end of program after '{}'.", op)
 	);
 
 	if (tokens[lexer::TokenType{i}] !=
@@ -130,7 +127,7 @@ result try_parse_variable_sequence(
 			.errors = {error_t::Expected_Dotdotdot},
 			.messages = {std::format(
 				"Expected to find '...' sequence. Instead found '{}'.",
-				lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -147,8 +144,8 @@ result try_parse_variable_sequence(
 			.errors = {error_t::Expected_Operator},
 			.messages = {std::format(
 				"Expected to find operator '{}'. Instead found '{}'.",
-				lexer::token_type_to_string(op),
-				lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+				op,
+				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -156,10 +153,7 @@ result try_parse_variable_sequence(
 	++i;
 	UNEXPECTED_END_OF_INPUT(
 		rule_t::Parse_Variable_Sequence,
-		std::format(
-			"Unexpected end of program after '{}'.",
-			lexer::token_type_to_string(op)
-		)
+		std::format("Unexpected end of program after '{}'.", op)
 	);
 
 	/* ---------------------------------------------------------------------- */

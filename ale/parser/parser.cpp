@@ -89,7 +89,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 				.errors = {error_t::Expected_Curly_Bracket_Right},
 				.messages = {std::format(
 					"Expected left curly bracket. Instead found: '{}'.",
-					lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+					tokens[lexer::TokenType{i}]
 				)},
 				.program_token_numbers = {i}
 			};

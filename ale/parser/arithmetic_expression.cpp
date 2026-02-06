@@ -101,7 +101,8 @@ template <typename T>
 [[nodiscard]] inline std::optional<T> parse_value(const std::string& s)
 {
 	T value;
-	const auto parse_result = std::from_chars(&s[0], (&s[s.size() - 1]) + 1, value);
+	const auto parse_result =
+		std::from_chars(&s[0], (&s[s.size() - 1]) + 1, value);
 	if (parse_result.ec == std::errc::invalid_argument) {
 		return {};
 	}
@@ -209,7 +210,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 				.errors = {error_t::Expected_Parenthesis_Right},
 				.messages = {std::format(
 					"Expected parenthesis right ')'. Instead found: '{}'.",
-					lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+					tokens[lexer::TokenType{i}]
 				)},
 				.program_token_numbers = {i}
 			};
@@ -374,7 +375,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 				.errors = {error_t::Expected_Expression_Arithmetic},
 				.messages = {std::format(
 					"Expected more arithmetic expression after token '{}'.",
-					token_type_to_string(tokens[lexer::TokenType{i}])
+					tokens[lexer::TokenType{i}]
 				)},
 				.program_token_numbers = {i}
 			};
@@ -472,7 +473,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 				.errors = {error_t::Expected_Expression_Arithmetic},
 				.messages = {std::format(
 					"Expected more arithmetic expression after token '{}'.",
-					token_type_to_string(tokens[lexer::TokenType{i}])
+					tokens[lexer::TokenType{i}]
 				)},
 				.program_token_numbers = {i}
 			};
@@ -570,7 +571,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 				.errors = {error_t::Expected_Expression_Arithmetic},
 				.messages = {std::format(
 					"Expected more arithmetic expression after token '{}'.",
-					token_type_to_string(tokens[lexer::TokenType{i}])
+					tokens[lexer::TokenType{i}]
 				)},
 				.program_token_numbers = {i}
 			};

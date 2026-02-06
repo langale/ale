@@ -163,9 +163,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return MatchError{
 			.rules = {rule_t::Parse_Assignation},
 			.errors =
-				{
-					error_t::
-						Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
+				{error_t::
+					 Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
 				},
 			.messages = {"Expected a variable sequence, or a subscripted "
 						 "variable, or a variable."},
@@ -187,13 +186,9 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			.errors = {error_t::Expected_Assignation},
 			.messages = {std::format(
 				"Expected either '{}' or '{}'. Instead found '{}'.",
-				lexer::token_type_to_string(
-					lexer::token_type_t::Delimiter_Comma
-				),
-				lexer::token_type_to_string(
-					lexer::token_type_t::Op_Assignation
-				),
-				lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+				lexer::token_type_t::Delimiter_Comma,
+				lexer::token_type_t::Op_Assignation,
+				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -224,7 +219,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 					.errors = {error_t::Expected_Identifier},
 					.messages = {std::format(
 						"Expected either identifier. Instead found '{}'.",
-						lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+						tokens[lexer::TokenType{i}]
 					)},
 					.program_token_numbers = {i}
 				};
@@ -248,9 +243,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				return MatchError{
 					.rules = {rule_t::Parse_Assignation},
 					.errors =
-						{
-							error_t::
-								Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
+						{error_t::
+							 Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
 						},
 					.messages =
 						{"Expected a variable sequence, or a subscripted "
@@ -285,10 +279,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			.errors = {error_t::Expected_Assignation_Operator},
 			.messages = {std::format(
 				"Expected assignation operator '{}'. Instead found '{}'.",
-				lexer::token_type_to_string(
-					lexer::token_type_t::Op_Assignation
-				),
-				lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+				lexer::token_type_t::Op_Assignation,
+				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -316,7 +308,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			.errors = {error_t::Expected_Expression_Boolean},
 			.messages = {std::format(
 				"Expected boolean expression after assignation operator '{}'.",
-				lexer::token_type_to_string(lexer::token_type_t::Op_Assignation)
+				lexer::token_type_t::Op_Assignation
 			)},
 			.program_token_numbers = {i}
 		};
@@ -371,7 +363,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			.errors = {error_t::Expected_Identifier},
 			.messages = {std::format(
 				"Expected identifier. Instead found: '{}'.",
-				lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -429,7 +421,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 					.errors = {error_t::Expected_Identifier},
 					.messages = {std::format(
 						"Expected identifier. Instead found: '{}'.",
-						lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+						tokens[lexer::TokenType{i}]
 					)},
 					.program_token_numbers = {i}
 				};
@@ -504,7 +496,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			.messages = {std::format(
 				"Declaration does not contain a '=' operator. Instead found: "
 				"'{}'.",
-				lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};

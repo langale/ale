@@ -56,7 +56,7 @@ MatchError unexpected_end_of_program_error(
 			"    Message:      {}",
 			line,
 			token_number,
-			lexer::token_type_to_string(token),
+			token,
 			diagnostic
 		)},
 		.program_token_numbers = {token_number}

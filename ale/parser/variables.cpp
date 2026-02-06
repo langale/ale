@@ -138,7 +138,7 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 				.errors = {error_t::Expected_Curly_Bracket_Right},
 				.messages = {std::format(
 					"Unmatched right curly bracket. Found '{}' instead.",
-					lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+					tokens[lexer::TokenType{i}]
 				)},
 				.program_token_numbers = {i}
 			};

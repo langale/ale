@@ -79,7 +79,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			.errors = {error_t::Expected_Parenthesis_Left},
 			.messages = {std::format(
 				"Expected right parenthesis '('. Instead found '{}'.",
-				lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -122,7 +122,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			.errors = {error_t::Expected_Parenthesis_Right},
 			.messages = {std::format(
 				"Expected right parenthesis ')'. Instead found '{}'.",
-				lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -141,7 +141,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			.errors = {error_t::Expected_Curly_Bracket_Left},
 			.messages = {std::format(
 				"Expected left curly bracket. Instead found '{}'.",
-				lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -182,7 +182,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			.errors = {error_t::Expected_Curly_Bracket_Right},
 			.messages = {std::format(
 				"Expected right curly bracket. Instead found '{}'.",
-				lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -252,7 +252,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 					.errors = {error_t::Expected_Curly_Bracket_Right},
 					.messages = {std::format(
 						"Expected right curly bracket. Instead found '{}'.",
-						lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+						tokens[lexer::TokenType{i}]
 					)},
 					.program_token_numbers = {i}
 				};
