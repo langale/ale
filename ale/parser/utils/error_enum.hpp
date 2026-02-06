@@ -38,25 +38,32 @@ namespace parser {
 
 /// The different types of parsing errors that are detected.
 enum class error_e : std::uint8_t {
-	// The program ends here unexpectedly
-	End_Of_Program,
+	Unexpected_End_Of_Program,
 
-	// Unmatched rules
 	Expected_Curly_Bracket_Left,
 	Expected_Curly_Bracket_Right,
 	Expected_Parenthesis_Left,
 	Expected_Parenthesis_Right,
 
 	Expected_Operator,
+	Expected_Operator_Assignation,
+	Unexpected_Operator_Assignation,
 	Expected_Dotdotdot,
 
 	Expected_Variable,
 	Expected_Variable_Subscripted,
+	Expected_Variable_Subscripted_Or_Variable,
 	Expected_Variable_Sequence,
+	Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 	Expected_Variable_Sequence_Operator_Comma,
 	Expected_Variable_Sequence_Operator_Or,
 	Expected_Variable_Sequence_Operator_And,
-	Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
+	Expected_Variable_Sequence_Operator_Equal,
+	Expected_Variable_Sequence_Operator_Not_Equal,
+	Expected_Variable_Sequence_Operator_Less_Than,
+	Expected_Variable_Sequence_Operator_Less_Equal,
+	Expected_Variable_Sequence_Operator_Greater_Than,
+	Expected_Variable_Sequence_Operator_Greater_Equal,
 
 	Expected_Expression_Boolean,
 	Expected_Expression_Arithmetic,
@@ -66,7 +73,6 @@ enum class error_e : std::uint8_t {
 
 	Expected_Declaration,
 	Expected_Assignation,
-	Expected_Assignation_Operator,
 
 	Expected_Identifier,
 
@@ -75,7 +81,9 @@ enum class error_e : std::uint8_t {
 	Expected_Semicolon,
 
 	// Errors in the construction of AST nodes
-	Construction_Node_Variable_Sequence
+	Construction_Node_Variable_Sequence,
+
+	Unknown_Error
 };
 
 } // namespace parser

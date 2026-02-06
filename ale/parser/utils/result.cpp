@@ -47,7 +47,7 @@ MatchError unexpected_end_of_program_error(
 {
 	return MatchError{
 		.rules = {rule},
-		.errors = {error_e::End_Of_Program},
+		.errors = {error_e::Unexpected_End_Of_Program},
 		.messages = {std::format(
 			"Program ended unexpectedly before rule was completed.\n"
 			"    Token:        {}\n"
