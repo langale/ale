@@ -50,12 +50,13 @@ enum class error_t : std::uint8_t {
 	Expected_Operator,
 	Expected_Dotdotdot,
 
+	Expected_Variable,
 	Expected_Variable_Subscripted,
 	Expected_Variable_Sequence,
 	Expected_Variable_Sequence_Operator_Comma,
 	Expected_Variable_Sequence_Operator_Or,
 	Expected_Variable_Sequence_Operator_And,
-	Expected_Variable,
+	Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 
 	Expected_Expression_Boolean,
 	Expected_Expression_Arithmetic,
@@ -65,6 +66,7 @@ enum class error_t : std::uint8_t {
 
 	Expected_Declaration,
 	Expected_Assignation,
+	Expected_Assignation_Operator,
 
 	Expected_Identifier,
 
