@@ -47,7 +47,7 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-using n_ary = ast::NAryNode;
+using NAry = ast::NAryNode;
 using subscope_modifier = ast::SubscopeModifierNode;
 
 /* -------------------------------------------------------------------------- */
