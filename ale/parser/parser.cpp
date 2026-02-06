@@ -32,7 +32,7 @@
 #include <optional>
 
 #include <ale/Logger.hpp>
-#include <ale/lexer/token_type.hpp>
+#include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
 #include <ale/parser/utils/result.hpp>
@@ -60,20 +60,20 @@ using subscope_modifier = ast::SubscopeModifierNode;
 
 	// ignore semicolons that separate nothing
 	while (tokens[lexer::TokenType{i}] ==
-		   lexer::token_type_t::Delimiter_Semicolon) {
+		   lexer::token_type_e::Delimiter_Semicolon) {
 		++i;
 	}
 
 	if (tokens[lexer::TokenType{i}] ==
-		lexer::token_type_t::Curly_Bracket_Left) {
+		lexer::token_type_e::Curly_Bracket_Left) {
 		++i;
 
 		result prog_ = parse_program(tokens, i);
 		if (result_is_match_error(prog_)) {
 			return append_error(
 				std::move(prog_),
-				rule_t::Parse_Program,
-				error_t::Expected_Program,
+				rule_e::Parse_Program,
+				error_e::Expected_Program,
 				"Expected a program within a subscope.",
 				i
 			);
@@ -82,11 +82,11 @@ using subscope_modifier = ast::SubscopeModifierNode;
 		auto prog = std::move(std::get<MatchedRule>(prog_));
 		i = prog.next_token;
 		if (tokens[lexer::TokenType{i}] !=
-			lexer::token_type_t::Curly_Bracket_Right) {
+			lexer::token_type_e::Curly_Bracket_Right) {
 
 			return MatchError{
-				.rules = {rule_t::Parse_Program},
-				.errors = {error_t::Expected_Curly_Bracket_Right},
+				.rules = {rule_e::Parse_Program},
+				.errors = {error_e::Expected_Curly_Bracket_Right},
 				.messages = {std::format(
 					"Expected left curly bracket. Instead found: '{}'.",
 					tokens[lexer::TokenType{i}]
@@ -108,8 +108,8 @@ using subscope_modifier = ast::SubscopeModifierNode;
 		if (result_is_match_error(res_)) {
 			return append_error(
 				std::move(res_),
-				rule_t::Parse_Program,
-				error_t::Expected_Assignation,
+				rule_e::Parse_Program,
+				error_e::Expected_Assignation,
 				"Expected an assignation or a declaration.",
 				i
 			);
@@ -119,10 +119,10 @@ using subscope_modifier = ast::SubscopeModifierNode;
 
 			i = res.next_token;
 			if (tokens[lexer::TokenType{i}] !=
-				lexer::token_type_t::Delimiter_Semicolon) {
+				lexer::token_type_e::Delimiter_Semicolon) {
 				return MatchError{
-					.rules = {rule_t::Parse_Program},
-					.errors = {error_t::Expected_Semicolon},
+					.rules = {rule_e::Parse_Program},
+					.errors = {error_e::Expected_Semicolon},
 					.messages = {"Expected semicolon."},
 					.program_token_numbers = {i}
 				};
@@ -141,8 +141,8 @@ using subscope_modifier = ast::SubscopeModifierNode;
 		if (result_is_match_error(res_)) {
 			return append_error(
 				std::move(res_),
-				rule_t::Parse_Program,
-				error_t::Expected_Expression_Boolean,
+				rule_e::Parse_Program,
+				error_e::Expected_Expression_Boolean,
 				"Expected a boolean expression.",
 				i
 			);
@@ -152,10 +152,10 @@ using subscope_modifier = ast::SubscopeModifierNode;
 
 			i = res.next_token;
 			if (tokens[lexer::TokenType{i}] !=
-				lexer::token_type_t::Delimiter_Semicolon) {
+				lexer::token_type_e::Delimiter_Semicolon) {
 				return MatchError{
-					.rules = {rule_t::Parse_Program},
-					.errors = {error_t::Expected_Semicolon},
+					.rules = {rule_e::Parse_Program},
+					.errors = {error_e::Expected_Semicolon},
 					.messages = {"Expected semicolon."},
 					.program_token_numbers = {i}
 				};
@@ -174,8 +174,8 @@ using subscope_modifier = ast::SubscopeModifierNode;
 		if (result_is_match_error(res_)) {
 			return append_error(
 				std::move(res_),
-				rule_t::Parse_Program,
-				error_t::Expected_If_Statement,
+				rule_e::Parse_Program,
+				error_e::Expected_If_Statement,
 				"Expected an if statement.",
 				i
 			);
@@ -195,8 +195,8 @@ using subscope_modifier = ast::SubscopeModifierNode;
 		if (result_is_match_error(res_)) {
 			return append_error(
 				std::move(res_),
-				rule_t::Parse_Program,
-				error_t::Expected_While_Loop,
+				rule_e::Parse_Program,
+				error_e::Expected_While_Loop,
 				"Expected a while loop.",
 				i
 			);
@@ -227,16 +227,16 @@ result parse_program(lexer::TokenVector& tokens, size_t i)
 		if (result_is_match_error(res)) {
 			return append_error(
 				std::move(res),
-				rule_t::Parse_Program,
-				error_t::End_Of_Program,
+				rule_e::Parse_Program,
+				error_e::End_Of_Program,
 				"Could not parse program.",
 				i
 			);
 		}
 		if (result_is_unmatched_rule(res)) {
 			return MatchError{
-				.rules = {rule_t::Parse_Program},
-				.errors = {error_t::Expected_Program},
+				.rules = {rule_e::Parse_Program},
+				.errors = {error_e::Expected_Program},
 				.messages = {"Some was not matched after commitment point."},
 				.program_token_numbers = {i}
 			};
@@ -262,8 +262,8 @@ result parse_program(lexer::TokenVector& tokens)
 	if (result_is_match_error(res)) {
 		return append_error(
 			std::move(res),
-			rule_t::Parse_Program,
-			error_t::Expected_Program,
+			rule_e::Parse_Program,
+			error_e::Expected_Program,
 			"Program could not be parsed.",
 			0
 		);
@@ -274,8 +274,8 @@ result parse_program(lexer::TokenVector& tokens)
 	}
 
 	return MatchError{
-		.rules = {rule_t::Parse_Program},
-		.errors = {error_t::Expected_Program},
+		.rules = {rule_e::Parse_Program},
+		.errors = {error_e::Expected_Program},
 		.messages = {"Expected ALE program."},
 		.program_token_numbers = {0}
 	};

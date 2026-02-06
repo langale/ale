@@ -34,7 +34,7 @@
 #endif
 #include <string>
 
-#include <ale/lexer/token_type.hpp>
+#include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
@@ -67,7 +67,7 @@ using Variable = ast::VariableNode;
 
 result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 {
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_t::Identifier) {
+	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
 		return UnmatchedRule{};
 	}
 
@@ -78,7 +78,7 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		return UnmatchedRule{};
 	}
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_t::Underscore) {
+	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Underscore) {
 		// this is not a *subscripted* variable
 		return UnmatchedRule{};
 	}
@@ -89,19 +89,19 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 	var->set_variable_name(var_id);
 
 	while (i < tokens.size<lexer::Token>() and
-		   tokens[lexer::TokenType{i}] == lexer::token_type_t::Underscore) {
+		   tokens[lexer::TokenType{i}] == lexer::token_type_e::Underscore) {
 		++i;
 		UNEXPECTED_END_OF_INPUT(
-			rule_t::Parse_Subscripted_Variable,
+			rule_e::Parse_Subscripted_Variable,
 			"Unexpected end of program after underscore '_'."
 		);
 
 		if (tokens[lexer::TokenType{i}] !=
-			lexer::token_type_t::Curly_Bracket_Left) {
+			lexer::token_type_e::Curly_Bracket_Left) {
 
 			return MatchError{
-				.rules = {rule_t::Parse_Subscripted_Variable},
-				.errors = {error_t::Expected_Curly_Bracket_Left},
+				.rules = {rule_e::Parse_Subscripted_Variable},
+				.errors = {error_e::Expected_Curly_Bracket_Left},
 				.messages = {"Expected left curly bracket '{'."},
 				.program_token_numbers = {i}
 			};
@@ -109,7 +109,7 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 		++i;
 		UNEXPECTED_END_OF_INPUT(
-			rule_t::Parse_Subscripted_Variable,
+			rule_e::Parse_Subscripted_Variable,
 			"Unexpected end of program after '{'."
 		);
 
@@ -125,17 +125,17 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		MatchedRule expr_res = std::move(std::get<MatchedRule>(expr));
 		i = expr_res.next_token;
 		UNEXPECTED_END_OF_INPUT(
-			rule_t::Parse_Subscripted_Variable,
+			rule_e::Parse_Subscripted_Variable,
 			"Unexpected end of program after arithmetic expression."
 		);
 
 		var->push_node(std::move(expr_res.node), true);
 
 		if (tokens[lexer::TokenType{i}] !=
-			lexer::token_type_t::Curly_Bracket_Right) {
+			lexer::token_type_e::Curly_Bracket_Right) {
 			return MatchError{
-				.rules = {rule_t::Parse_Subscripted_Variable},
-				.errors = {error_t::Expected_Curly_Bracket_Right},
+				.rules = {rule_e::Parse_Subscripted_Variable},
+				.errors = {error_e::Expected_Curly_Bracket_Right},
 				.messages = {std::format(
 					"Unmatched right curly bracket. Found '{}' instead.",
 					tokens[lexer::TokenType{i}]
@@ -154,7 +154,7 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 result try_parse_variable(lexer::TokenVector& tokens, const std::size_t i)
 {
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_t::Identifier) {
+	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
 		return UnmatchedRule{};
 	}
 
@@ -171,7 +171,7 @@ result try_parse_subscripted_variable_or_variable(
 	if (i == tokens.size<lexer::Token>()) {
 		return EndOfProgram{};
 	}
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_t::Identifier) {
+	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
 		return UnmatchedRule{};
 	}
 
@@ -180,8 +180,8 @@ result try_parse_subscripted_variable_or_variable(
 	if (result_is_match_error(subscript)) {
 		return append_error(
 			std::move(subscript),
-			rule_t::Parse_Subscripted_Variable_Or_Variable,
-			error_t::Expected_Variable_Subscripted,
+			rule_e::Parse_Subscripted_Variable_Or_Variable,
+			error_e::Expected_Variable_Subscripted,
 			"Error forwarded from "
 			"'try_parse_subscripted_variable_or_variable'.",
 			i
@@ -196,8 +196,8 @@ result try_parse_subscripted_variable_or_variable(
 	if (result_is_match_error(variable)) {
 		return append_error(
 			std::move(variable),
-			rule_t::Parse_Subscripted_Variable_Or_Variable,
-			error_t::Expected_Variable,
+			rule_e::Parse_Subscripted_Variable_Or_Variable,
+			error_e::Expected_Variable,
 			"Error forwarded from "
 			"'try_parse_subscripted_variable_or_variable'.",
 			i

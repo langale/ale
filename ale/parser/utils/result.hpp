@@ -37,9 +37,9 @@
 #include <vector>
 
 #include <ale/ast/Node.hpp>
-#include <ale/lexer/token_type.hpp>
-#include <ale/parser/utils/error_type.hpp>
-#include <ale/parser/utils/rule_type.hpp>
+#include <ale/lexer/token_type_enum.hpp>
+#include <ale/parser/utils/error_enum.hpp>
+#include <ale/parser/utils/rule_enum.hpp>
 
 namespace ale {
 namespace parser {
@@ -81,8 +81,8 @@ struct EndOfProgram : public Result { };
  * '(' next; if that is not matched, we return a value of this type, an error.
  */
 struct MatchError : public Result {
-	std::vector<rule_t> rules;
-	std::vector<error_t> errors;
+	std::vector<rule_e> rules;
+	std::vector<error_e> errors;
 	std::vector<std::string> messages;
 	std::vector<std::size_t> program_token_numbers;
 };
@@ -92,25 +92,25 @@ using result =
 	std::variant<MatchedRule, EndOfProgram, UnmatchedRule, MatchError>;
 
 [[nodiscard]] MatchError unexpected_end_of_program_error(
-	const rule_t rule,
+	const rule_e rule,
 	const std::string_view diagnostic,
-	const lexer::token_type_t token,
+	const lexer::token_type_e token,
 	const size_t line,
 	const size_t token_number
 );
 
 [[nodiscard]] MatchError append_error(
 	MatchError&& err,
-	const rule_t rule,
-	const error_t error,
+	const rule_e rule,
+	const error_e error,
 	std::string&& message,
 	const size_t token_number
 );
 
 [[nodiscard]] MatchError append_error(
 	result&& err,
-	const rule_t rule,
-	const error_t error,
+	const rule_e rule,
+	const error_e error,
 	std::string&& message,
 	const size_t token_number
 );

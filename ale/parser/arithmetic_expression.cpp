@@ -36,7 +36,7 @@
 #include <optional>
 #include <string>
 
-#include <ale/lexer/token_type.hpp>
+#include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/result.hpp>
 #include <ale/parser/boolean_expression.hpp>
@@ -102,7 +102,8 @@ template <typename T>
 {
 	T value;
 	const auto parse_result =
-		std::from_chars(&s[0], (&s[s.size() - 1]) + 1, value);
+		std::from_chars(s.data(), s.data() + s.size(), value);
+
 	if (parse_result.ec == std::errc::invalid_argument) {
 		return {};
 	}
@@ -136,7 +137,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{};
 	}
 
-	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::Literal_Number) {
+	if (tokens[lexer::TokenType{i}] == lexer::token_type_e::Literal_Number) {
 		return MatchedRule{
 			.node = *parse_value(tokens[lexer::Token{i}]),
 			.next_token = i + 1,
@@ -144,14 +145,14 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::True) {
+	if (tokens[lexer::TokenType{i}] == lexer::token_type_e::True) {
 		return MatchedRule{
 			.node = std::make_unique<True>(),
 			.next_token = i + 1,
 			.is_parenthesized = false
 		};
 	}
-	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::False) {
+	if (tokens[lexer::TokenType{i}] == lexer::token_type_e::False) {
 		return MatchedRule{
 			.node = std::make_unique<False>(),
 			.next_token = i + 1,
@@ -159,13 +160,13 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::Identifier) {
+	if (tokens[lexer::TokenType{i}] == lexer::token_type_e::Identifier) {
 		result res_ = try_parse_subscripted_variable_or_variable(tokens, i);
 		if (result_is_match_error(res_)) {
 			return append_error(
 				std::move(res_),
-				rule_t::Parse_Expression_Arithmetic,
-				error_t::Expected_Variable,
+				rule_e::Parse_Expression_Arithmetic,
+				error_e::Expected_Variable,
 				"Expected subscripted variable or a variable.",
 				i
 			);
@@ -180,22 +181,22 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		}
 	}
 
-	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::Parenthesis_Left) {
+	if (tokens[lexer::TokenType{i}] == lexer::token_type_e::Parenthesis_Left) {
 		++i;
 		result res_ = parse_boolean_expression(tokens, i);
 		if (result_is_match_error(res_)) {
 			return append_error(
 				std::move(res_),
-				rule_t::Parse_Expression_Arithmetic,
-				error_t::Expected_Expression_Boolean,
+				rule_e::Parse_Expression_Arithmetic,
+				error_e::Expected_Expression_Boolean,
 				"Expected boolean expression.",
 				i
 			);
 		}
 		if (result_is_unmatched_rule(res_)) {
 			return MatchError{
-				.rules = {rule_t::Parse_Expression_Arithmetic},
-				.errors = {error_t::Expected_Expression_Boolean},
+				.rules = {rule_e::Parse_Expression_Arithmetic},
+				.errors = {error_e::Expected_Expression_Boolean},
 				.messages = {"Expected boolean expression."},
 				.program_token_numbers = {i}
 			};
@@ -204,10 +205,10 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		auto res = std::move(std::get<MatchedRule>(res_));
 		i = res.next_token;
 		if (tokens[lexer::TokenType{i}] !=
-			lexer::token_type_t::Parenthesis_Right) {
+			lexer::token_type_e::Parenthesis_Right) {
 			return MatchError{
-				.rules = {rule_t::Parse_Expression_Arithmetic},
-				.errors = {error_t::Expected_Parenthesis_Right},
+				.rules = {rule_e::Parse_Expression_Arithmetic},
+				.errors = {error_e::Expected_Parenthesis_Right},
 				.messages = {std::format(
 					"Expected parenthesis right ')'. Instead found: '{}'.",
 					tokens[lexer::TokenType{i}]
@@ -224,22 +225,22 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::Op_Minus) {
+	if (tokens[lexer::TokenType{i}] == lexer::token_type_e::Op_Minus) {
 		++i;
 		result res_ = parse_arithmetic_expression_4(tokens, i);
 		if (result_is_match_error(res_)) {
 			return append_error(
 				std::move(res_),
-				rule_t::Parse_Expression_Arithmetic,
-				error_t::Expected_Expression_Arithmetic,
+				rule_e::Parse_Expression_Arithmetic,
+				error_e::Expected_Expression_Arithmetic,
 				"Expected arithmetic expression after unary '-'.",
 				i
 			);
 		}
 		if (result_is_unmatched_rule(res_)) {
 			return MatchError{
-				.rules = {rule_t::Parse_Expression_Arithmetic},
-				.errors = {error_t::Expected_Expression_Arithmetic},
+				.rules = {rule_e::Parse_Expression_Arithmetic},
+				.errors = {error_e::Expected_Expression_Arithmetic},
 				.messages = {"Expected arithmetic expression after unary '-'."},
 				.program_token_numbers = {i}
 			};
@@ -256,22 +257,22 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::Op_Plus) {
+	if (tokens[lexer::TokenType{i}] == lexer::token_type_e::Op_Plus) {
 		++i;
 		result res_ = parse_arithmetic_expression_4(tokens, i);
 		if (result_is_match_error(res_)) {
 			return append_error(
 				std::move(res_),
-				rule_t::Parse_Expression_Arithmetic,
-				error_t::Expected_Expression_Arithmetic,
+				rule_e::Parse_Expression_Arithmetic,
+				error_e::Expected_Expression_Arithmetic,
 				"Expected arithmetic expression after '+'.",
 				i
 			);
 		}
 		if (result_is_unmatched_rule(res_)) {
 			return MatchError{
-				.rules = {rule_t::Parse_Expression_Arithmetic},
-				.errors = {error_t::Expected_Expression_Arithmetic},
+				.rules = {rule_e::Parse_Expression_Arithmetic},
+				.errors = {error_e::Expected_Expression_Arithmetic},
 				.messages = {"Expected arithmetic expression after '+'."},
 				.program_token_numbers = {i}
 			};
@@ -288,22 +289,22 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::Op_Log_Not) {
+	if (tokens[lexer::TokenType{i}] == lexer::token_type_e::Op_Log_Not) {
 		++i;
 		result res_ = parse_arithmetic_expression_4(tokens, i);
 		if (result_is_match_error(res_)) {
 			return append_error(
 				std::move(res_),
-				rule_t::Parse_Expression_Arithmetic,
-				error_t::Expected_Expression_Arithmetic,
+				rule_e::Parse_Expression_Arithmetic,
+				error_e::Expected_Expression_Arithmetic,
 				"Expected arithmetic expression after 'not'.",
 				i
 			);
 		}
 		if (result_is_unmatched_rule(res_)) {
 			return MatchError{
-				.rules = {rule_t::Parse_Expression_Arithmetic},
-				.errors = {error_t::Expected_Expression_Arithmetic},
+				.rules = {rule_e::Parse_Expression_Arithmetic},
+				.errors = {error_e::Expected_Expression_Arithmetic},
 				.messages = {"Expected arithmetic expression after 'not'."},
 				.program_token_numbers = {i}
 			};
@@ -334,8 +335,8 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 	if (result_is_match_error(res_left_)) {
 		return append_error(
 			std::move(res_left_),
-			rule_t::Parse_Expression_Arithmetic,
-			error_t::Expected_Expression_Arithmetic,
+			rule_e::Parse_Expression_Arithmetic,
+			error_e::Expected_Expression_Arithmetic,
 			"Expected arithmetic expression.",
 			i
 		);
@@ -347,10 +348,10 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 	auto res_left = std::move(std::get<MatchedRule>(res_left_));
 	i = res_left.next_token;
 
-	const auto is_op = [](const lexer::token_type_t t)
+	const auto is_op = [](const lexer::token_type_e t)
 	{
-		return t == lexer::token_type_t::Op_Circumflex or
-			   t == lexer::token_type_t::Op_Percentage;
+		return t == lexer::token_type_e::Op_Circumflex or
+			   t == lexer::token_type_e::Op_Percentage;
 	};
 
 	std::unique_ptr<NAry> parent;
@@ -363,16 +364,16 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 		if (result_is_match_error(res_right_)) {
 			return append_error(
 				std::move(res_right_),
-				rule_t::Parse_Expression_Arithmetic,
-				error_t::Expected_Expression_Arithmetic,
+				rule_e::Parse_Expression_Arithmetic,
+				error_e::Expected_Expression_Arithmetic,
 				"Expected arithmetic expression.",
 				i
 			);
 		}
 		if (result_is_unmatched_rule(res_right_)) {
 			return MatchError{
-				.rules = {rule_t::Parse_Expression_Arithmetic},
-				.errors = {error_t::Expected_Expression_Arithmetic},
+				.rules = {rule_e::Parse_Expression_Arithmetic},
+				.errors = {error_e::Expected_Expression_Arithmetic},
 				.messages = {std::format(
 					"Expected more arithmetic expression after token '{}'.",
 					tokens[lexer::TokenType{i}]
@@ -386,11 +387,11 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 
 		std::unique_ptr<NAry> op;
 		if (tokens[lexer::TokenType{op_i}] ==
-			lexer::token_type_t::Op_Circumflex) {
+			lexer::token_type_e::Op_Circumflex) {
 			op = std::make_unique<Exponentiation>();
 		}
 		else if (tokens[lexer::TokenType{op_i}] ==
-				 lexer::token_type_t::Op_Percentage) {
+				 lexer::token_type_e::Op_Percentage) {
 			op = std::make_unique<Modulus>();
 		}
 
@@ -432,8 +433,8 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 	if (result_is_match_error(res_left_)) {
 		return append_error(
 			std::move(res_left_),
-			rule_t::Parse_Expression_Arithmetic,
-			error_t::Expected_Expression_Arithmetic,
+			rule_e::Parse_Expression_Arithmetic,
+			error_e::Expected_Expression_Arithmetic,
 			"Expected arithmetic expression.",
 			i
 		);
@@ -445,10 +446,10 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 	auto res_left = std::move(std::get<MatchedRule>(res_left_));
 	i = res_left.next_token;
 
-	const auto is_op = [](const lexer::token_type_t t)
+	const auto is_op = [](const lexer::token_type_e t)
 	{
-		return t == lexer::token_type_t::Op_Asterisk or
-			   t == lexer::token_type_t::Op_Slash;
+		return t == lexer::token_type_e::Op_Asterisk or
+			   t == lexer::token_type_e::Op_Slash;
 	};
 
 	std::unique_ptr<NAry> parent;
@@ -461,16 +462,16 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		if (result_is_match_error(res_right_)) {
 			return append_error(
 				std::move(res_right_),
-				rule_t::Parse_Expression_Arithmetic,
-				error_t::Expected_Expression_Arithmetic,
+				rule_e::Parse_Expression_Arithmetic,
+				error_e::Expected_Expression_Arithmetic,
 				"Expected arithmetic expression.",
 				i
 			);
 		}
 		if (result_is_unmatched_rule(res_right_)) {
 			return MatchError{
-				.rules = {rule_t::Parse_Expression_Arithmetic},
-				.errors = {error_t::Expected_Expression_Arithmetic},
+				.rules = {rule_e::Parse_Expression_Arithmetic},
+				.errors = {error_e::Expected_Expression_Arithmetic},
 				.messages = {std::format(
 					"Expected more arithmetic expression after token '{}'.",
 					tokens[lexer::TokenType{i}]
@@ -484,11 +485,11 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 
 		std::unique_ptr<NAry> op;
 		if (tokens[lexer::TokenType{op_i}] ==
-			lexer::token_type_t::Op_Asterisk) {
+			lexer::token_type_e::Op_Asterisk) {
 			op = std::make_unique<Multiplication>();
 		}
 		else if (tokens[lexer::TokenType{op_i}] ==
-				 lexer::token_type_t::Op_Slash) {
+				 lexer::token_type_e::Op_Slash) {
 			op = std::make_unique<Division>();
 		}
 
@@ -530,8 +531,8 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 	if (result_is_match_error(res_left_)) {
 		return append_error(
 			std::move(res_left_),
-			rule_t::Parse_Expression_Arithmetic,
-			error_t::Expected_Expression_Arithmetic,
+			rule_e::Parse_Expression_Arithmetic,
+			error_e::Expected_Expression_Arithmetic,
 			"Expected arithmetic expression.",
 			i
 		);
@@ -543,10 +544,10 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 	auto res_left = std::move(std::get<MatchedRule>(res_left_));
 	i = res_left.next_token;
 
-	const auto is_op = [](const lexer::token_type_t t)
+	const auto is_op = [](const lexer::token_type_e t)
 	{
-		return t == lexer::token_type_t::Op_Plus or
-			   t == lexer::token_type_t::Op_Minus;
+		return t == lexer::token_type_e::Op_Plus or
+			   t == lexer::token_type_e::Op_Minus;
 	};
 
 	std::unique_ptr<NAry> parent;
@@ -559,16 +560,16 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		if (result_is_match_error(res_right_)) {
 			return append_error(
 				std::move(res_right_),
-				rule_t::Parse_Expression_Arithmetic,
-				error_t::Expected_Expression_Arithmetic,
+				rule_e::Parse_Expression_Arithmetic,
+				error_e::Expected_Expression_Arithmetic,
 				"Expected arithmetic expression.",
 				i
 			);
 		}
 		if (result_is_unmatched_rule(res_right_)) {
 			return MatchError{
-				.rules = {rule_t::Parse_Expression_Arithmetic},
-				.errors = {error_t::Expected_Expression_Arithmetic},
+				.rules = {rule_e::Parse_Expression_Arithmetic},
+				.errors = {error_e::Expected_Expression_Arithmetic},
 				.messages = {std::format(
 					"Expected more arithmetic expression after token '{}'.",
 					tokens[lexer::TokenType{i}]
@@ -581,11 +582,11 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		i = res_right.next_token;
 
 		std::unique_ptr<NAry> op;
-		if (tokens[lexer::TokenType{op_i}] == lexer::token_type_t::Op_Plus) {
+		if (tokens[lexer::TokenType{op_i}] == lexer::token_type_e::Op_Plus) {
 			op = std::make_unique<Addition>();
 		}
 		else if (tokens[lexer::TokenType{op_i}] ==
-				 lexer::token_type_t::Op_Minus) {
+				 lexer::token_type_e::Op_Minus) {
 			op = std::make_unique<Subtraction>();
 		}
 

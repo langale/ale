@@ -36,46 +36,27 @@
 namespace ale {
 namespace parser {
 
-/// The different types of parsing errors that are detected.
-enum class error_t : std::uint8_t {
-	// The program ends here unexpectedly
-	End_Of_Program,
+/// All the rules existing in this parser.
+enum class rule_e : std::uint8_t {
+	Parse_Subscripted_Variable,
+	Parse_Variable,
+	Parse_Subscripted_Variable_Or_Variable,
 
-	// Unmatched rules
-	Expected_Curly_Bracket_Left,
-	Expected_Curly_Bracket_Right,
-	Expected_Parenthesis_Left,
-	Expected_Parenthesis_Right,
+	Parse_Variable_Sequence,
+	Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 
-	Expected_Operator,
-	Expected_Dotdotdot,
+	Parse_If_Statement,
 
-	Expected_Variable,
-	Expected_Variable_Subscripted,
-	Expected_Variable_Sequence,
-	Expected_Variable_Sequence_Operator_Comma,
-	Expected_Variable_Sequence_Operator_Or,
-	Expected_Variable_Sequence_Operator_And,
-	Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
+	Parse_Expression_Arithmetic,
+	Parse_Expression_Boolean,
 
-	Expected_Expression_Boolean,
-	Expected_Expression_Arithmetic,
+	Parse_While_Statement,
 
-	Expected_If_Statement,
-	Expected_While_Loop,
+	Parse_Assignation_Declaration,
+	Parse_Declaration,
+	Parse_Assignation,
 
-	Expected_Declaration,
-	Expected_Assignation,
-	Expected_Assignation_Operator,
-
-	Expected_Identifier,
-
-	Expected_Program,
-
-	Expected_Semicolon,
-
-	// Errors in the construction of AST nodes
-	Construction_Node_Variable_Sequence
+	Parse_Program
 };
 
 } // namespace parser

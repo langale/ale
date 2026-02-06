@@ -37,7 +37,7 @@
 #include <vector>
 #include <string>
 
-#include <ale/lexer/token_type.hpp>
+#include <ale/lexer/token_type_enum.hpp>
 
 namespace ale {
 namespace lexer {
@@ -100,7 +100,7 @@ public:
 	/* MODIFIERS */
 
 	/// Adds a token and its type.
-	void add_token(std::string&& s, const token_type_t& tt) noexcept
+	void add_token(std::string&& s, const token_type_e& tt) noexcept
 	{
 		m_tokens.push_back(std::move(s));
 		m_token_types.push_back(tt);
@@ -210,7 +210,7 @@ private:
 	/// All the tokens extracted from @ref m_all_chars.
 	std::vector<std::string> m_tokens;
 	/// The token type of each token in @ref m_tokens.
-	std::vector<token_type_t> m_token_types;
+	std::vector<token_type_e> m_token_types;
 };
 
 } // namespace lexer

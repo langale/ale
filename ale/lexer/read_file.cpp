@@ -39,7 +39,7 @@
 #include <stack>
 
 #include <ale/Logger.hpp>
-#include <ale/lexer/token_type.hpp>
+#include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 
 namespace ale {

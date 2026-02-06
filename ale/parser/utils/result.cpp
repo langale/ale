@@ -31,23 +31,23 @@
 
 #include <string>
 
-#include <ale/lexer/token_type.hpp>
+#include <ale/lexer/token_type_enum.hpp>
 #include <ale/parser/utils/result.hpp>
 
 namespace ale {
 namespace parser {
 
 MatchError unexpected_end_of_program_error(
-	const rule_t rule,
+	const rule_e rule,
 	const std::string_view diagnostic,
-	const lexer::token_type_t token,
+	const lexer::token_type_e token,
 	const size_t line,
 	const size_t token_number
 )
 {
 	return MatchError{
 		.rules = {rule},
-		.errors = {error_t::End_Of_Program},
+		.errors = {error_e::End_Of_Program},
 		.messages = {std::format(
 			"Program ended unexpectedly before rule was completed.\n"
 			"    Token:        {}\n"
@@ -65,8 +65,8 @@ MatchError unexpected_end_of_program_error(
 
 MatchError append_error(
 	MatchError&& err,
-	const rule_t rule,
-	const error_t error,
+	const rule_e rule,
+	const error_e error,
 	std::string&& message,
 	const size_t token_number
 )
@@ -80,8 +80,8 @@ MatchError append_error(
 
 MatchError append_error(
 	result&& err,
-	const rule_t rule,
-	const error_t error,
+	const rule_e rule,
+	const error_e error,
 	std::string&& message,
 	const size_t token_number
 )
