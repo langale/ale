@@ -48,8 +48,7 @@ namespace parser {
 struct Result { };
 
 /// A rule was matched successfully and a node is returned.
-// TODO: Rename this class to 'MatchedRule'
-struct MatchedNode : public Result {
+struct MatchedRule : public Result {
 	std::unique_ptr<ast::Node> node;
 	std::size_t next_token;
 	bool is_parenthesized;
@@ -90,7 +89,7 @@ struct MatchError : public Result {
 
 /// Result of trying to match a certain rule in the grammar.
 using result =
-	std::variant<MatchedNode, EndOfProgram, UnmatchedRule, MatchError>;
+	std::variant<MatchedRule, EndOfProgram, UnmatchedRule, MatchError>;
 
 [[nodiscard]] MatchError unexpected_end_of_program_error(
 	const rule_t rule,
@@ -125,7 +124,7 @@ template <typename T>
 [[nodiscard]] static inline bool result_is_matched_node(const result& res
 ) noexcept
 {
-	return std::holds_alternative<MatchedNode>(res);
+	return std::holds_alternative<MatchedRule>(res);
 }
 
 [[nodiscard]] static inline bool result_is_end_of_program(const result& res

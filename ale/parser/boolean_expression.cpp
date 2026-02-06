@@ -108,10 +108,10 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 			);
 		}
 		if (result_is_matched_node(local_res_)) {
-			auto local_res = std::move(std::get<MatchedNode>(local_res_));
+			auto local_res = std::move(std::get<MatchedRule>(local_res_));
 			std::unique_ptr<comparison> op = std::make_unique<T>();
 			op->push_node(std::move(local_res.node), true);
-			return MatchedNode{
+			return MatchedRule{
 				.node = std::move(op),
 				.next_token = local_res.next_token,
 				.is_parenthesized = local_res.is_parenthesized
@@ -132,7 +132,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		);
 	}
 	if (result_is_matched_node(res)) {
-		return std::move(std::get<MatchedNode>(res));
+		return std::move(std::get<MatchedRule>(res));
 	}
 
 	res = check_operator.operator(
@@ -147,7 +147,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		);
 	}
 	if (result_is_matched_node(res)) {
-		return std::move(std::get<MatchedNode>(res));
+		return std::move(std::get<MatchedRule>(res));
 	}
 
 	res = check_operator.operator(
@@ -162,7 +162,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		);
 	}
 	if (result_is_matched_node(res)) {
-		return std::move(std::get<MatchedNode>(res));
+		return std::move(std::get<MatchedRule>(res));
 	}
 
 	res = check_operator.operator(
@@ -177,7 +177,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		);
 	}
 	if (result_is_matched_node(res)) {
-		return std::move(std::get<MatchedNode>(res));
+		return std::move(std::get<MatchedRule>(res));
 	}
 
 	res = check_operator.operator(
@@ -192,7 +192,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		);
 	}
 	if (result_is_matched_node(res)) {
-		return std::move(std::get<MatchedNode>(res));
+		return std::move(std::get<MatchedRule>(res));
 	}
 
 	res = check_operator.operator(
@@ -207,7 +207,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		);
 	}
 	if (result_is_matched_node(res)) {
-		return std::move(std::get<MatchedNode>(res));
+		return std::move(std::get<MatchedRule>(res));
 	}
 
 	return parse_arithmetic_expression(tokens, i);
@@ -234,7 +234,7 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 		return UnmatchedRule{};
 	}
 
-	auto res_left = std::move(std::get<MatchedNode>(res_left_));
+	auto res_left = std::move(std::get<MatchedRule>(res_left_));
 	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type_t t)
@@ -271,7 +271,7 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res_right = std::move(std::get<MatchedNode>(res_right_));
+		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
 		std::unique_ptr<n_ary> op;
@@ -314,7 +314,7 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return MatchedNode{
+	return MatchedRule{
 		.node =
 			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
 		.next_token = i,
@@ -344,7 +344,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		return UnmatchedRule{};
 	}
 
-	auto res_left = std::move(std::get<MatchedNode>(res_left_));
+	auto res_left = std::move(std::get<MatchedRule>(res_left_));
 	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type_t t)
@@ -377,7 +377,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res_right = std::move(std::get<MatchedNode>(res_right_));
+		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
 		std::unique_ptr<n_ary> op;
@@ -405,7 +405,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return MatchedNode{
+	return MatchedRule{
 		.node =
 			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
 		.next_token = i,
@@ -433,10 +433,10 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 		);
 	}
 	if (result_is_matched_node(res_)) {
-		MatchedNode res = std::move(std::get<MatchedNode>(res_));
+		MatchedRule res = std::move(std::get<MatchedRule>(res_));
 		std::unique_ptr<logical> op = std::make_unique<logical_and>();
 		op->push_node(std::move(res.node), true);
-		return MatchedNode{
+		return MatchedRule{
 			.node = std::move(op),
 			.next_token = res.next_token,
 			.is_parenthesized = res.is_parenthesized
@@ -467,7 +467,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		return UnmatchedRule{};
 	}
 
-	auto res_left = std::move(std::get<MatchedNode>(res_left_));
+	auto res_left = std::move(std::get<MatchedRule>(res_left_));
 	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type_t t)
@@ -500,7 +500,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res_right = std::move(std::get<MatchedNode>(res_right_));
+		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
 		std::unique_ptr<n_ary> op;
@@ -527,7 +527,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return MatchedNode{
+	return MatchedRule{
 		.node =
 			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
 		.next_token = i,
@@ -555,10 +555,10 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 		);
 	}
 	if (result_is_matched_node(res_)) {
-		MatchedNode res = std::move(std::get<MatchedNode>(res_));
+		MatchedRule res = std::move(std::get<MatchedRule>(res_));
 		std::unique_ptr<logical> op = std::make_unique<logical_or>();
 		op->push_node(std::move(res.node), true);
-		return MatchedNode{
+		return MatchedRule{
 			.node = std::move(op),
 			.next_token = res.next_token,
 			.is_parenthesized = res.is_parenthesized
@@ -589,7 +589,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		return UnmatchedRule{};
 	}
 
-	auto res_left = std::move(std::get<MatchedNode>(res_left_));
+	auto res_left = std::move(std::get<MatchedRule>(res_left_));
 	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type_t t)
@@ -622,7 +622,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res_right = std::move(std::get<MatchedNode>(res_right_));
+		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
 		std::unique_ptr<logical> op;
@@ -649,7 +649,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return MatchedNode{
+	return MatchedRule{
 		.node =
 			(parent == nullptr ? std::move(res_left.node) : std::move(parent)),
 		.next_token = i,

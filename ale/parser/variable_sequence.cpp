@@ -92,7 +92,7 @@ result try_parse_variable_sequence(
 	assert(result_is_matched_node(first_var_));
 #endif
 
-	auto first_var = std::move(std::get<MatchedNode>(first_var_));
+	auto first_var = std::move(std::get<MatchedRule>(first_var_));
 	i = first_var.next_token;
 	UNEXPECTED_END_OF_INPUT(
 		rule_t::Parse_Variable_Sequence,
@@ -187,7 +187,7 @@ result try_parse_variable_sequence(
 	assert(result_is_matched_node(second_var_));
 #endif
 
-	auto second_var = std::move(std::get<MatchedNode>(second_var_));
+	auto second_var = std::move(std::get<MatchedRule>(second_var_));
 	i = second_var.next_token;
 
 	auto var_seq = std::make_unique<variable_sequence>();
@@ -203,7 +203,7 @@ result try_parse_variable_sequence(
 		};
 	}
 
-	return MatchedNode{
+	return MatchedRule{
 		.node = std::move(var_seq), .next_token = i, .is_parenthesized = false
 	};
 }

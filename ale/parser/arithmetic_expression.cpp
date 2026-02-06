@@ -136,7 +136,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::Literal_Number) {
-		return MatchedNode{
+		return MatchedRule{
 			.node = *parse_value(tokens[lexer::Token{i}]),
 			.next_token = i + 1,
 			.is_parenthesized = false
@@ -144,14 +144,14 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::True) {
-		return MatchedNode{
+		return MatchedRule{
 			.node = std::make_unique<True>(),
 			.next_token = i + 1,
 			.is_parenthesized = false
 		};
 	}
 	if (tokens[lexer::TokenType{i}] == lexer::token_type_t::False) {
-		return MatchedNode{
+		return MatchedRule{
 			.node = std::make_unique<False>(),
 			.next_token = i + 1,
 			.is_parenthesized = false
@@ -170,8 +170,8 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			);
 		}
 		if (result_is_matched_node(res_)) {
-			auto res = std::move(std::get<MatchedNode>(res_));
-			return MatchedNode{
+			auto res = std::move(std::get<MatchedRule>(res_));
+			return MatchedRule{
 				.node = std::move(res.node),
 				.next_token = res.next_token,
 				.is_parenthesized = false
@@ -200,7 +200,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res = std::move(std::get<MatchedNode>(res_));
+		auto res = std::move(std::get<MatchedRule>(res_));
 		i = res.next_token;
 		if (tokens[lexer::TokenType{i}] !=
 			lexer::token_type_t::Parenthesis_Right) {
@@ -216,7 +216,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		}
 
 		++i;
-		return MatchedNode{
+		return MatchedRule{
 			.node = std::move(res.node),
 			.next_token = i,
 			.is_parenthesized = true
@@ -244,11 +244,11 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res = std::move(std::get<MatchedNode>(res_));
+		auto res = std::move(std::get<MatchedRule>(res_));
 
 		auto neg = std::make_unique<negative>();
 		neg->set_child(std::move(res.node));
-		return MatchedNode{
+		return MatchedRule{
 			.node = std::move(neg),
 			.next_token = res.next_token,
 			.is_parenthesized = false
@@ -276,11 +276,11 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res = std::move(std::get<MatchedNode>(res_));
+		auto res = std::move(std::get<MatchedRule>(res_));
 
 		auto pos = std::make_unique<positive>();
 		pos->set_child(std::move(res.node));
-		return MatchedNode{
+		return MatchedRule{
 			.node = std::move(pos),
 			.next_token = res.next_token,
 			.is_parenthesized = false
@@ -308,11 +308,11 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res = std::move(std::get<MatchedNode>(res_));
+		auto res = std::move(std::get<MatchedRule>(res_));
 
 		auto op = std::make_unique<negation>();
 		op->set_child(std::move(res.node));
-		return MatchedNode{
+		return MatchedRule{
 			.node = std::move(op),
 			.next_token = res.next_token,
 			.is_parenthesized = false
@@ -343,7 +343,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{};
 	}
 
-	auto res_left = std::move(std::get<MatchedNode>(res_left_));
+	auto res_left = std::move(std::get<MatchedRule>(res_left_));
 	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type_t t)
@@ -380,7 +380,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res_right = std::move(std::get<MatchedNode>(res_right_));
+		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
 		std::unique_ptr<n_ary> op;
@@ -413,7 +413,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 	}
 
 	return parent == nullptr ? std::move(res_left)
-							 : MatchedNode{
+							 : MatchedRule{
 								   .node = std::move(parent),
 								   .next_token = i,
 								   .is_parenthesized = false
@@ -441,7 +441,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{};
 	}
 
-	auto res_left = std::move(std::get<MatchedNode>(res_left_));
+	auto res_left = std::move(std::get<MatchedRule>(res_left_));
 	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type_t t)
@@ -478,7 +478,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res_right = std::move(std::get<MatchedNode>(res_right_));
+		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
 		std::unique_ptr<n_ary> op;
@@ -511,7 +511,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 	}
 
 	return parent == nullptr ? std::move(res_left)
-							 : MatchedNode{
+							 : MatchedRule{
 								   .node = std::move(parent),
 								   .next_token = i,
 								   .is_parenthesized = false
@@ -539,7 +539,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{};
 	}
 
-	auto res_left = std::move(std::get<MatchedNode>(res_left_));
+	auto res_left = std::move(std::get<MatchedRule>(res_left_));
 	i = res_left.next_token;
 
 	const auto is_op = [](const lexer::token_type_t t)
@@ -576,7 +576,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res_right = std::move(std::get<MatchedNode>(res_right_));
+		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
 		std::unique_ptr<n_ary> op;
@@ -608,7 +608,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 	}
 
 	return parent == nullptr ? std::move(res_left)
-							 : MatchedNode{
+							 : MatchedRule{
 								   .node = std::move(parent),
 								   .next_token = i,
 								   .is_parenthesized = false

@@ -110,7 +110,7 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	auto condition = std::move(std::get<MatchedNode>(condition_));
+	auto condition = std::move(std::get<MatchedRule>(condition_));
 	i = condition.next_token;
 	UNEXPECTED_END_OF_INPUT(
 		rule_t::Parse_While_Statement,
@@ -169,7 +169,7 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	auto body = std::move(std::get<MatchedNode>(body_));
+	auto body = std::move(std::get<MatchedRule>(body_));
 	i = body.next_token;
 	UNEXPECTED_END_OF_INPUT(
 		rule_t::Parse_While_Statement,
@@ -193,7 +193,7 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	auto n = std::make_unique<while_loop>();
 	n->set_left_child(std::move(condition.node));
 	n->set_right_child(std::move(body.node));
-	return MatchedNode{
+	return MatchedRule{
 		.node = std::move(n), .next_token = i + 1, .is_parenthesized = false
 	};
 }

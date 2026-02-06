@@ -122,7 +122,7 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		assert(result_is_matched_node(expr));
 #endif
 
-		MatchedNode expr_res = std::move(std::get<MatchedNode>(expr));
+		MatchedRule expr_res = std::move(std::get<MatchedRule>(expr));
 		i = expr_res.next_token;
 		UNEXPECTED_END_OF_INPUT(
 			rule_t::Parse_Subscripted_Variable,
@@ -147,7 +147,7 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		++i;
 	}
 
-	return MatchedNode{
+	return MatchedRule{
 		.node = std::move(var), .next_token = i, .is_parenthesized = false
 	};
 }
@@ -159,7 +159,7 @@ result try_parse_variable(lexer::TokenVector& tokens, const std::size_t i)
 	}
 
 	auto var = ast::make_variable_node(tokens[lexer::Token{i}]);
-	return MatchedNode{
+	return MatchedRule{
 		.node = std::move(var), .next_token = i + 1, .is_parenthesized = false
 	};
 }

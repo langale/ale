@@ -101,7 +101,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		);
 	}
 	if (result_is_matched_node(res_)) {
-		return std::move(std::get<MatchedNode>(res_));
+		return std::move(std::get<MatchedRule>(res_));
 	}
 
 	res_ = try_parse_subscripted_variable(tokens, i);
@@ -115,7 +115,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		);
 	}
 	if (result_is_matched_node(res_)) {
-		return std::move(std::get<MatchedNode>(res_));
+		return std::move(std::get<MatchedRule>(res_));
 	}
 
 	res_ = try_parse_variable(tokens, i);
@@ -129,7 +129,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		);
 	}
 	if (result_is_matched_node(res_)) {
-		return std::move(std::get<MatchedNode>(res_));
+		return std::move(std::get<MatchedRule>(res_));
 	}
 
 	return UnmatchedRule{};
@@ -326,7 +326,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		};
 	}
 
-	auto varseq_or_var = std::move(std::get<MatchedNode>(varseq_or_var_));
+	auto varseq_or_var = std::move(std::get<MatchedRule>(varseq_or_var_));
 	i = varseq_or_var.next_token;
 	UNEXPECTED_END_OF_INPUT(
 		rule_t::Parse_Declaration, "Unexpected end of program after identifier."
@@ -386,7 +386,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				};
 			}
 
-			varseq_or_var = std::move(std::get<MatchedNode>(varseq_or_var_));
+			varseq_or_var = std::move(std::get<MatchedRule>(varseq_or_var_));
 			i = varseq_or_var.next_token;
 			UNEXPECTED_END_OF_INPUT(
 				rule_t::Parse_Declaration,
@@ -416,7 +416,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			};
 		}
 
-		return MatchedNode{
+		return MatchedRule{
 			.node = std::move(decl), .next_token = i, .is_parenthesized = false
 		};
 	}
@@ -456,7 +456,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		};
 	}
 
-	auto value_to_assign = std::move(std::get<MatchedNode>(value_to_assign_));
+	auto value_to_assign = std::move(std::get<MatchedRule>(value_to_assign_));
 
 #if defined DEBUG
 	assert(value_to_assign.node != nullptr);
@@ -464,7 +464,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 	decl->set_right_child(std::move(value_to_assign.node));
 
-	return MatchedNode{
+	return MatchedRule{
 		.node = std::move(decl),
 		.next_token = value_to_assign.next_token,
 		.is_parenthesized = false
@@ -489,7 +489,7 @@ result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 			);
 		}
 		if (result_is_matched_node(res)) {
-			return std::move(std::get<MatchedNode>(res));
+			return std::move(std::get<MatchedRule>(res));
 		}
 	}
 
@@ -505,7 +505,7 @@ result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 			);
 		}
 		if (result_is_matched_node(res)) {
-			return std::move(std::get<MatchedNode>(res));
+			return std::move(std::get<MatchedRule>(res));
 		}
 	}
 

@@ -109,7 +109,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	auto condition = std::move(std::get<MatchedNode>(condition_));
+	auto condition = std::move(std::get<MatchedRule>(condition_));
 	i = condition.next_token;
 	UNEXPECTED_END_OF_INPUT(
 		rule_t::Parse_If_Statement,
@@ -167,7 +167,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	auto first_body = std::move(std::get<MatchedNode>(first_body_));
+	auto first_body = std::move(std::get<MatchedRule>(first_body_));
 	i = first_body.next_token;
 	UNEXPECTED_END_OF_INPUT(
 		rule_t::Parse_If_Statement,
@@ -196,7 +196,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 	// all input tokens were consumed
 	if (i == tokens.size<lexer::Token>()) {
-		return MatchedNode{
+		return MatchedRule{
 			.node = std::move(conditional_if_else),
 			.next_token = i,
 			.is_parenthesized = false
@@ -235,7 +235,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				};
 			}
 
-			auto second_body = std::move(std::get<MatchedNode>(second_body_));
+			auto second_body = std::move(std::get<MatchedRule>(second_body_));
 			conditional_if_else->set_third_child(std::move(second_body.node));
 
 			i = second_body.next_token;
@@ -282,7 +282,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				};
 			}
 
-			auto second_body = std::move(std::get<MatchedNode>(second_body_));
+			auto second_body = std::move(std::get<MatchedRule>(second_body_));
 			conditional_if_else->set_third_child(std::move(second_body.node));
 		}
 		else {
@@ -295,7 +295,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		}
 	}
 
-	return MatchedNode{
+	return MatchedRule{
 		.node = std::move(conditional_if_else),
 		.next_token = i,
 		.is_parenthesized = false
