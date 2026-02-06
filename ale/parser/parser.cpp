@@ -52,13 +52,13 @@ using subscope_modifier = ast::SubscopeModifierNode;
 
 /* -------------------------------------------------------------------------- */
 
-[[nodiscard]] result parse_elements(lexer::TokenVector& tokens, size_t i)
+[[nodiscard]] result parse_element(lexer::TokenVector& tokens, size_t i)
 {
-	const size_t start_i = i;
 	if (i == tokens.size<lexer::Token>()) {
 		return EndOfProgram{};
 	}
 
+	// ignore semicolons that separate nothing
 	while (tokens[lexer::TokenType{i}] ==
 		   lexer::token_type_t::Delimiter_Semicolon) {
 		++i;
@@ -70,10 +70,6 @@ using subscope_modifier = ast::SubscopeModifierNode;
 
 		result prog_ = parse_program(tokens, i);
 		if (result_is_match_error(prog_)) {
-			error_t() << ERROR_LOCATION << '\n';
-			error_t() << "    Something went wrong.\n";
-			return result::make_null(start_i, prog_.match, true);
-
 			return append_error(
 				std::move(prog_),
 				rule_t::Parse_Program,
@@ -108,106 +104,114 @@ using subscope_modifier = ast::SubscopeModifierNode;
 	}
 
 	{
-		result res = parse_assignation_declaration(tokens, i);
-		if (res.error) {
-			error_t() << ERROR_LOCATION << '\n';
-			error_t() << "    Something went wrong while parsing a variable "
-						 "declaration/assignation.\n";
-			return result::make_null(start_i, res.match, true);
+		result res_ = parse_assignation_declaration(tokens, i);
+		if (result_is_match_error(res_)) {
+			return append_error(
+				std::move(res_),
+				rule_t::Parse_Program,
+				error_t::Expected_Assignation,
+				"Expected an assignation or a declaration.",
+				i
+			);
 		}
-		if (res.match) {
-			i = res.next;
+		if (result_is_matched_node(res_)) {
+			auto res = std::move(std::get<MatchedNode>(res_));
+
+			i = res.next_token;
 			if (tokens[lexer::TokenType{i}] !=
 				lexer::token_type_t::Delimiter_Semicolon) {
-				error_t() << ERROR_LOCATION << '\n';
-				error_t(
-				) << "    Assignation/Declaration is not terminated with "
-					 "a ';'.\n";
-				return result::make_match_error(start_i);
+				return MatchError{
+					.rules = {rule_t::Parse_Program},
+					.errors = {error_t::Expected_Semicolon},
+					.messages = {"Expected semicolon."},
+					.program_token_numbers = {i}
+				};
 			}
 
-			return {
+			return MatchedNode{
 				.node = std::move(res.node),
-				.next = i + 1,
-				.match = true,
-				.error = false,
+				.next_token = i + 1,
 				.is_parenthesized = false
 			};
 		}
 	}
 
 	{
-		result res = parse_boolean_expression(tokens, i);
-		if (res.error) {
-			error_t() << ERROR_LOCATION << '\n';
-			error_t() << "    Something went wrong while parsing a boolean "
-						 "expression.\n";
-			return result::make_null(start_i, res.match, true);
+		result res_ = parse_boolean_expression(tokens, i);
+		if (result_is_match_error(res_)) {
+			return append_error(
+				std::move(res_),
+				rule_t::Parse_Program,
+				error_t::Expected_Expression_Boolean,
+				"Expected a boolean expression.",
+				i
+			);
 		}
-		if (res.match) {
+		if (result_is_matched_node(res_)) {
+			auto res = std::move(std::get<MatchedNode>(res_));
 
-			i = res.next;
+			i = res.next_token;
 			if (tokens[lexer::TokenType{i}] !=
 				lexer::token_type_t::Delimiter_Semicolon) {
-				error_t() << ERROR_LOCATION << '\n';
-				error_t(
-				) << "    Boolean expression not terminated with a ';'.\n";
-				return result::make_match_error(start_i);
+				return MatchError{
+					.rules = {rule_t::Parse_Program},
+					.errors = {error_t::Expected_Semicolon},
+					.messages = {"Expected semicolon."},
+					.program_token_numbers = {i}
+				};
 			}
 
-			return {
+			return MatchedNode{
 				.node = std::move(res.node),
-				.next = i + 1,
-				.match = true,
-				.error = false,
+				.next_token = i + 1,
 				.is_parenthesized = false
 			};
 		}
 	}
 
 	{
-		result res = try_parse_if_else_statement(tokens, i);
-		if (res.error) {
-			error_t() << ERROR_LOCATION << '\n';
-			error_t() << "    Something went wrong while parsing an if-else "
-						 "statement.\n";
-			return result::make_null(start_i, res.match, true);
+		result res_ = try_parse_if_else_statement(tokens, i);
+		if (result_is_match_error(res_)) {
+			return append_error(
+				std::move(res_),
+				rule_t::Parse_Program,
+				error_t::Expected_If_Statement,
+				"Expected an if statement.",
+				i
+			);
 		}
-		if (res.match) {
-
-			i = res.next;
-			return {
+		if (result_is_matched_node(res_)) {
+			auto res = std::move(std::get<MatchedNode>(res_));
+			return MatchedNode{
 				.node = std::move(res.node),
-				.next = i,
-				.match = true,
-				.error = false,
+				.next_token = res.next_token,
 				.is_parenthesized = false
 			};
 		}
 	}
 
 	{
-		result res = parse_while_loop_statement(tokens, i);
-		if (res.error) {
-			error_t() << ERROR_LOCATION << '\n';
-			error_t(
-			) << "    Something went wrong while parsing a while loop.\n";
-			return result::make_null(start_i, res.match, true);
+		result res_ = parse_while_loop_statement(tokens, i);
+		if (result_is_match_error(res_)) {
+			return append_error(
+				std::move(res_),
+				rule_t::Parse_Program,
+				error_t::Expected_While_Loop,
+				"Expected a while loop.",
+				i
+			);
 		}
-		if (res.match) {
-
-			i = res.next;
-			return {
+		if (result_is_matched_node(res_)) {
+			auto res = std::move(std::get<MatchedNode>(res_));
+			return MatchedNode{
 				.node = std::move(res.node),
-				.next = i,
-				.match = true,
-				.error = false,
+				.next_token = res.next_token,
 				.is_parenthesized = false
 			};
 		}
 	}
 
-	return result::make_null(start_i);
+	return UnmatchedRule{};
 }
 
 result parse_program(lexer::TokenVector& tokens, size_t i)
@@ -218,7 +222,7 @@ result parse_program(lexer::TokenVector& tokens, size_t i)
 
 	auto n = std::make_unique<subscope_modifier>();
 	while (i < tokens.size<lexer::Token>()) {
-		result res = parse_elements(tokens, i);
+		result res = parse_element(tokens, i);
 
 		if (result_is_match_error(res)) {
 			return append_error(
@@ -254,8 +258,6 @@ result parse_program(lexer::TokenVector& tokens, size_t i)
 
 result parse_program(lexer::TokenVector& tokens)
 {
-	std::vector<std::unique_ptr<ast::Node>> instructions;
-
 	result res = parse_program(tokens, 0);
 	if (result_is_match_error(res)) {
 		return append_error(

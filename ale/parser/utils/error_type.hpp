@@ -60,12 +60,17 @@ enum class error_t : std::uint8_t {
 	Expected_Expression_Boolean,
 	Expected_Expression_Arithmetic,
 
+	Expected_If_Statement,
+	Expected_While_Loop,
+
 	Expected_Declaration,
 	Expected_Assignation,
 
 	Expected_Identifier,
 
 	Expected_Program,
+
+	Expected_Semicolon,
 
 	// Errors in the construction of AST nodes
 	Construction_Node_Variable_Sequence
