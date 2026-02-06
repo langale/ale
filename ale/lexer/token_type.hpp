@@ -31,6 +31,7 @@
 
 #pragma once
 
+#include <format>
 #include <cstdint>
 #include <string_view>
 
@@ -176,3 +177,21 @@ token_type_to_string(const token_type_t& t) noexcept
 
 } // namespace lexer
 } // namespace ale
+
+template <>
+struct std::formatter<ale::lexer::token_type_t> : std::formatter<std::string> {
+	auto
+	format(const ale::lexer::token_type_t t, std::format_context& ctx) const
+	{
+		return std::format_to(
+			ctx.out(), "{}", ale::lexer::token_type_to_string(t)
+		);
+	}
+};
+
+template <typename stream_t>
+stream_t& operator<< (stream_t& os, const ale::lexer::token_type_t t)
+{
+	os << ale::lexer::token_type_to_string(t);
+	return os;
+}
