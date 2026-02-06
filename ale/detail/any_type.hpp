@@ -46,8 +46,8 @@ namespace detail {
  * @param name Input name from type().name()
  * @returns A more human-readable string for the name of a std::any.
  */
-[[nodiscard]] static inline std::string
-demangle_name_type(const char *name) noexcept
+[[nodiscard]] static inline std::string demangle_name_type(const char *name
+) noexcept
 {
 	int status = -4;
 	std::unique_ptr<char, void (*)(void *)> res{
