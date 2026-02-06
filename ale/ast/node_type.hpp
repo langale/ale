@@ -125,8 +125,8 @@ enum class node_type_t : std::uint8_t {
 };
 
 /// Converts a node type to a string.
-[[nodiscard]] inline std::string_view
-node_type_to_string(node_type_t t) noexcept
+[[nodiscard]] inline std::string_view node_type_to_string(node_type_t t
+) noexcept
 {
 	switch (t) {
 	/* n-ary nodes */

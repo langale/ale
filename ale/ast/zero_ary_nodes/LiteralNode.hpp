@@ -88,8 +88,8 @@ private:
 };
 
 /// Factory method to create a literal node.
-[[nodiscard]] inline std::unique_ptr<LiteralNode>
-make_literal_node(std::any&& v) noexcept
+[[nodiscard]] inline std::unique_ptr<LiteralNode> make_literal_node(std::any&& v
+) noexcept
 {
 	auto n = std::make_unique<LiteralNode>();
 	n->set_value(std::move(v));

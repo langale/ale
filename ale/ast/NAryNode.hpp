@@ -113,8 +113,8 @@ public:
 	}
 
 	/// Returns the i-th child of this node.
-	[[nodiscard]] const std::unique_ptr<Node>&
-	get_child(const size_t i) const noexcept
+	[[nodiscard]] const std::unique_ptr<Node>& get_child(const size_t i
+	) const noexcept
 	{
 #if defined DEBUG
 		assert(i < m_children.size());

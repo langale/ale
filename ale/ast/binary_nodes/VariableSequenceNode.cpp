@@ -84,9 +84,8 @@ VariableSequenceNode::make_variable_name(const std::vector<int64_t>& indices
 	assert(m_left->get_node_type() == ast::node_type_t::Subscripted_Variable);
 #endif
 
-	std::string var_name =
-		dynamic_cast<SubscriptedVariableNode *>(m_left.get())
-			->get_variable_name();
+	std::string var_name = dynamic_cast<SubscriptedVariableNode *>(m_left.get())
+							   ->get_variable_name();
 	for (int64_t v : indices) {
 		var_name += "_" + std::to_string(v);
 	}

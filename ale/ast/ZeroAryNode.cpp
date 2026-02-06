@@ -40,8 +40,7 @@ namespace ast {
 
 /* OTHERS */
 
-void ZeroAryNode::print_tree(Stream& os, const std::string& tab)
-	const noexcept
+void ZeroAryNode::print_tree(Stream& os, const std::string& tab) const noexcept
 {
 	os << tab << '\'';
 	print_tree_id(os);

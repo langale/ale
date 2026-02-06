@@ -55,8 +55,7 @@ void NAryNode::clear() noexcept
 	m_children.clear();
 }
 
-void NAryNode::push_node(std::unique_ptr<Node> v, bool prevent_uproot)
-	noexcept
+void NAryNode::push_node(std::unique_ptr<Node> v, bool prevent_uproot) noexcept
 {
 #if defined DEBUG
 	assert(v != nullptr);

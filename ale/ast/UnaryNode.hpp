@@ -99,7 +99,8 @@ public:
 
 	/* OTHERS */
 
-	void print_tree(Stream& os, const std::string& tab = "") const noexcept override;
+	void
+	print_tree(Stream& os, const std::string& tab = "") const noexcept override;
 
 protected:
 

@@ -75,7 +75,8 @@ public:
 		return node_type_t::Comparison_Less_Equal;
 	}
 
-	[[nodiscard]] std::string_view get_operation_string() const noexcept override
+	[[nodiscard]] std::string_view
+	get_operation_string() const noexcept override
 	{
 		return "<=";
 	}
