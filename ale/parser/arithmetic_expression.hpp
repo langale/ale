@@ -71,9 +71,8 @@ NUM : (integer or decimal number)
  * @returns Whether parsing starting at @e i resulted in a match for
  * an arithmetic expression.
  */
-[[nodiscard]] result parse_arithmetic_expression(
-	lexer::TokenVector& tokens, const size_t i
-);
+[[nodiscard]] result
+parse_arithmetic_expression(lexer::TokenVector& tokens, const size_t i);
 
 } // namespace parser
 } // namespace ale

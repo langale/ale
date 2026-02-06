@@ -40,8 +40,8 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-typedef ast::BinaryNode binary;
-typedef ast::WhileLoopNode while_loop;
+using binary = ast::BinaryNode;
+using while_loop = ast::WhileLoopNode;
 
 /* -------------------------------------------------------------------------- */
 
@@ -136,7 +136,8 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program after 'while (...)'."
 	);
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_t::Curly_Bracket_Left) {
+	if (tokens[lexer::TokenType{i}] !=
+		lexer::token_type_t::Curly_Bracket_Left) {
 		return MatchError{
 			.rules = {rule_t::Parse_While_Statement},
 			.errors = {error_t::Expected_Curly_Bracket_Left},
@@ -176,7 +177,8 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"(...) {...'."
 	);
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_t::Curly_Bracket_Right) {
+	if (tokens[lexer::TokenType{i}] !=
+		lexer::token_type_t::Curly_Bracket_Right) {
 		return MatchError{
 			.rules = {rule_t::Parse_While_Statement},
 			.errors = {error_t::Expected_Curly_Bracket_Right},
@@ -192,9 +194,7 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	n->set_left_child(std::move(condition.node));
 	n->set_right_child(std::move(body.node));
 	return MatchedNode{
-		.node = std::move(n),
-		.next_token = i + 1,
-		.is_parenthesized = false
+		.node = std::move(n), .next_token = i + 1, .is_parenthesized = false
 	};
 }
 

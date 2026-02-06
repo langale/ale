@@ -60,9 +60,8 @@ VARIABLE_TERM : SUBSCRIPTED_VARIABLE (',' '...' ',' SUBSCRIPTED_VARIABLE)?
  * @returns Whether parsing starting at @e i resulted in a match for an assignation
  * or a declaration.
  */
-[[nodiscard]] result parse_assignation_declaration(
-	lexer::TokenVector& tokens, const size_t i
-);
+[[nodiscard]] result
+parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i);
 
 } // namespace parser
 } // namespace ale

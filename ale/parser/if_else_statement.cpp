@@ -42,8 +42,8 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-typedef ast::TernaryNode ternary;
-typedef ast::IfElseNode if_else;
+using ternary = ast::TernaryNode;
+using if_else = ast::IfElseNode;
 
 /* -------------------------------------------------------------------------- */
 
@@ -134,7 +134,8 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program after 'if (...)'."
 	);
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_t::Curly_Bracket_Left) {
+	if (tokens[lexer::TokenType{i}] !=
+		lexer::token_type_t::Curly_Bracket_Left) {
 		return MatchError{
 			.rules = {rule_t::Parse_If_Statement},
 			.errors = {error_t::Expected_Curly_Bracket_Left},
@@ -174,7 +175,8 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		"{...'."
 	);
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_t::Curly_Bracket_Right) {
+	if (tokens[lexer::TokenType{i}] !=
+		lexer::token_type_t::Curly_Bracket_Right) {
 		return MatchError{
 			.rules = {rule_t::Parse_If_Statement},
 			.errors = {error_t::Expected_Curly_Bracket_Right},
@@ -233,8 +235,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				};
 			}
 
-			auto second_body =
-				std::move(std::get<MatchedNode>(second_body_));
+			auto second_body = std::move(std::get<MatchedNode>(second_body_));
 			conditional_if_else->set_third_child(std::move(second_body.node));
 
 			i = second_body.next_token;
@@ -259,7 +260,8 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 			++i;
 		}
-		else if (tokens[lexer::TokenType{i}] == lexer::token_type_t::Keyword_If) {
+		else if (tokens[lexer::TokenType{i}] ==
+				 lexer::token_type_t::Keyword_If) {
 			result second_body_ = try_parse_if_else_statement(tokens, i);
 			if (result_is_match_error(second_body_)) {
 				return append_error(
@@ -280,8 +282,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				};
 			}
 
-			auto second_body =
-				std::move(std::get<MatchedNode>(second_body_));
+			auto second_body = std::move(std::get<MatchedNode>(second_body_));
 			conditional_if_else->set_third_child(std::move(second_body.node));
 		}
 		else {

@@ -59,9 +59,8 @@ IF_STATEMENT :
  * @param i Where to start parsing tokens.
  * @returns Whether parsing starting at @e i resulted in a match for an if statement.
  */
-[[nodiscard]] result try_parse_if_else_statement(
-	lexer::TokenVector& tokens, const size_t i
-);
+[[nodiscard]] result
+try_parse_if_else_statement(lexer::TokenVector& tokens, const size_t i);
 
 } // namespace parser
 } // namespace ale

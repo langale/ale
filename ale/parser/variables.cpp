@@ -57,16 +57,15 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-typedef ast::NAryNode n_ary;
-typedef ast::SubscriptedVariableNode subscripted_variable;
+using n_ary = ast::NAryNode;
+using subscripted_variable = ast::SubscriptedVariableNode;
 
-typedef ast::ZeroAryNode zero_ary;
-typedef ast::VariableNode variable;
+using zero_ary = ast::ZeroAryNode;
+using variable = ast::VariableNode;
 
 /* -------------------------------------------------------------------------- */
 
-result
-try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
+result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 {
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_t::Identifier) {
 		return UnmatchedRule{};

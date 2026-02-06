@@ -47,8 +47,8 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-typedef ast::NAryNode n_ary;
-typedef ast::SubscopeModifierNode subscope_modifier;
+using n_ary = ast::NAryNode;
+using subscope_modifier = ast::SubscopeModifierNode;
 
 /* -------------------------------------------------------------------------- */
 
@@ -120,9 +120,9 @@ typedef ast::SubscopeModifierNode subscope_modifier;
 			if (tokens[lexer::TokenType{i}] !=
 				lexer::token_type_t::Delimiter_Semicolon) {
 				error_t() << ERROR_LOCATION << '\n';
-				error_t()
-					<< "    Assignation/Declaration is not terminated with "
-					   "a ';'.\n";
+				error_t(
+				) << "    Assignation/Declaration is not terminated with "
+					 "a ';'.\n";
 				return result::make_match_error(start_i);
 			}
 
@@ -150,8 +150,8 @@ typedef ast::SubscopeModifierNode subscope_modifier;
 			if (tokens[lexer::TokenType{i}] !=
 				lexer::token_type_t::Delimiter_Semicolon) {
 				error_t() << ERROR_LOCATION << '\n';
-				error_t()
-					<< "    Boolean expression not terminated with a ';'.\n";
+				error_t(
+				) << "    Boolean expression not terminated with a ';'.\n";
 				return result::make_match_error(start_i);
 			}
 
@@ -190,8 +190,8 @@ typedef ast::SubscopeModifierNode subscope_modifier;
 		result res = parse_while_loop_statement(tokens, i);
 		if (res.error) {
 			error_t() << ERROR_LOCATION << '\n';
-			error_t()
-				<< "    Something went wrong while parsing a while loop.\n";
+			error_t(
+			) << "    Something went wrong while parsing a while loop.\n";
 			return result::make_null(start_i, res.match, true);
 		}
 		if (res.match) {

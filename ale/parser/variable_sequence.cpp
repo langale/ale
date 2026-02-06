@@ -40,11 +40,11 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-typedef ast::NAryNode n_ary;
-typedef ast::SubscriptedVariableNode subscripted_variable;
+using n_ary = ast::NAryNode;
+using subscripted_variable = ast::SubscriptedVariableNode;
 
-typedef ast::BinaryNode binary;
-typedef ast::VariableSequenceNode variable_sequence;
+using binary = ast::BinaryNode;
+using variable_sequence = ast::VariableSequenceNode;
 
 /* -------------------------------------------------------------------------- */
 
@@ -123,7 +123,8 @@ result try_parse_variable_sequence(
 		)
 	);
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_t::Sequence_Dotdotdot) {
+	if (tokens[lexer::TokenType{i}] !=
+		lexer::token_type_t::Sequence_Dotdotdot) {
 		return MatchError{
 			.rules = {rule_t::Parse_Variable_Sequence},
 			.errors = {error_t::Expected_Dotdotdot},

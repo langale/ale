@@ -75,25 +75,25 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i);
 
 /* -------------------------------------------------------------------------- */
 
-typedef ast::NAryNode n_ary;
-typedef ast::ArithmeticAdditionNode addition;
-typedef ast::ArithmeticSubtractionNode subtraction;
-typedef ast::ArithmeticMultiplicationNode multiplication;
-typedef ast::ArithmeticDivisionNode division;
-typedef ast::ArithmeticExponentiationNode exponentiation;
-typedef ast::ArithmeticModulusNode modulus;
-typedef ast::SubscriptedVariableNode subscripted_variable;
+using n_ary = ast::NAryNode;
+using addition = ast::ArithmeticAdditionNode;
+using subtraction = ast::ArithmeticSubtractionNode;
+using multiplication = ast::ArithmeticMultiplicationNode;
+using division = ast::ArithmeticDivisionNode;
+using exponentiation = ast::ArithmeticExponentiationNode;
+using modulus = ast::ArithmeticModulusNode;
+using subscripted_variable = ast::SubscriptedVariableNode;
 
-typedef ast::UnaryNode unary;
-typedef ast::NegationNode negation;
-typedef ast::NegativeNode negative;
-typedef ast::PositiveNode positive;
+using unary = ast::UnaryNode;
+using negation = ast::NegationNode;
+using negative = ast::NegativeNode;
+using positive = ast::PositiveNode;
 
-typedef ast::ZeroAryNode zero_ary;
-typedef ast::LiteralNode literal;
-typedef ast::VariableNode variable;
-typedef ast::TrueNode True;
-typedef ast::FalseNode False;
+using zero_ary = ast::ZeroAryNode;
+using literal = ast::LiteralNode;
+using variable = ast::VariableNode;
+using True = ast::TrueNode;
+using False = ast::FalseNode;
 
 /* -------------------------------------------------------------------------- */
 
@@ -482,7 +482,8 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		i = res_right.next_token;
 
 		std::unique_ptr<n_ary> op;
-		if (tokens[lexer::TokenType{op_i}] == lexer::token_type_t::Op_Asterisk) {
+		if (tokens[lexer::TokenType{op_i}] ==
+			lexer::token_type_t::Op_Asterisk) {
 			op = std::make_unique<multiplication>();
 		}
 		else if (tokens[lexer::TokenType{op_i}] ==

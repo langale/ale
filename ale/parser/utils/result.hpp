@@ -89,7 +89,8 @@ struct MatchError : public Result {
 };
 
 /// Result of trying to match a certain rule in the grammar.
-using result = std::variant<MatchedNode, EndOfProgram, UnmatchedRule, MatchError>;
+using result =
+	std::variant<MatchedNode, EndOfProgram, UnmatchedRule, MatchError>;
 
 [[nodiscard]] MatchError unexpected_end_of_program_error(
 	const rule_t rule,
@@ -121,26 +122,26 @@ template <typename T>
 	return std::holds_alternative<T>(res);
 }
 
-[[nodiscard]] static inline bool
-result_is_matched_node(const result& res) noexcept
+[[nodiscard]] static inline bool result_is_matched_node(const result& res
+) noexcept
 {
 	return std::holds_alternative<MatchedNode>(res);
 }
 
-[[nodiscard]] static inline bool
-result_is_end_of_program(const result& res) noexcept
+[[nodiscard]] static inline bool result_is_end_of_program(const result& res
+) noexcept
 {
 	return std::holds_alternative<EndOfProgram>(res);
 }
 
-[[nodiscard]] static inline bool
-result_is_unmatched_rule(const result& res) noexcept
+[[nodiscard]] static inline bool result_is_unmatched_rule(const result& res
+) noexcept
 {
 	return std::holds_alternative<UnmatchedRule>(res);
 }
 
-[[nodiscard]] static inline bool
-result_is_match_error(const result& res) noexcept
+[[nodiscard]] static inline bool result_is_match_error(const result& res
+) noexcept
 {
 	return std::holds_alternative<MatchError>(res);
 }

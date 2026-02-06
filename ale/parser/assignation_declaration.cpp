@@ -51,16 +51,16 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-typedef ast::NAryNode n_ary;
-typedef ast::CommaSeparatedGroupNode comma_separated_group;
-typedef ast::SubscriptedVariableNode subscripted_variable;
+using n_ary = ast::NAryNode;
+using comma_separated_group = ast::CommaSeparatedGroupNode;
+using subscripted_variable = ast::SubscriptedVariableNode;
 
-typedef ast::BinaryNode binary;
-typedef ast::DeclarationNode declaration;
-typedef ast::AssignationNode assignation;
+using binary = ast::BinaryNode;
+using declaration = ast::DeclarationNode;
+using assignation = ast::AssignationNode;
 
-typedef ast::ZeroAryNode zero_ary;
-typedef ast::VariableNode variable;
+using zero_ary = ast::ZeroAryNode;
+using variable = ast::VariableNode;
 
 /* -------------------------------------------------------------------------- */
 
@@ -182,13 +182,13 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				"Unexpected end of program after comma delimiter."
 			);
 
-			if (tokens[lexer::TokenType{i}] != lexer::token_type_t::Identifier) {
+			if (tokens[lexer::TokenType{i}] !=
+				lexer::token_type_t::Identifier) {
 				error_t() << ERROR_LOCATION << '\n';
-				error_t() << "    Expected identifier. Found: "
-						<< lexer::token_type_to_string(
-							   tokens[lexer::TokenType{i}]
-						   )
-						<< ".\n";
+				error_t(
+				) << "    Expected identifier. Found: "
+				  << lexer::token_type_to_string(tokens[lexer::TokenType{i}])
+				  << ".\n";
 				return result::make_match_error(start_i);
 			}
 
@@ -203,7 +203,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			if (not var.match) {
 				error_t() << ERROR_LOCATION << '\n';
 				error_t() << "    A subscripted variable or a variable was "
-						   "expected.\n";
+							 "expected.\n";
 				return result::make_match_error(start_i);
 			}
 
@@ -242,7 +242,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	if (not value_to_assign.match) {
 		error_t() << ERROR_LOCATION << '\n';
 		error_t() << "    A Boolean expression could not be matched after "
-				   "operator '='.\n";
+					 "operator '='.\n";
 		return result::make_match_error(start_i);
 	}
 
@@ -348,7 +348,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				"Unexpected end of program after comma delimiter."
 			);
 
-			if (tokens[lexer::TokenType{i}] != lexer::token_type_t::Identifier) {
+			if (tokens[lexer::TokenType{i}] !=
+				lexer::token_type_t::Identifier) {
 				return MatchError{
 					.rules = {rule_t::Parse_Declaration},
 					.errors = {error_t::Expected_Identifier},
@@ -404,7 +405,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	if (not is_initializer) {
 
 		// this is the case for 'declare'. Now we should not have a '='.
-		if (tokens[lexer::TokenType{i}] == lexer::token_type_t::Op_Assignation) {
+		if (tokens[lexer::TokenType{i}] ==
+			lexer::token_type_t::Op_Assignation) {
 			return MatchError{
 				.rules = {rule_t::Parse_Declaration},
 				.errors = {error_t::Expected_Identifier},
@@ -454,8 +456,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		};
 	}
 
-	auto value_to_assign =
-		std::move(std::get<MatchedNode>(value_to_assign_));
+	auto value_to_assign = std::move(std::get<MatchedNode>(value_to_assign_));
 
 #if defined DEBUG
 	assert(value_to_assign.node != nullptr);
@@ -470,8 +471,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	};
 }
 
-result
-parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
+result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 {
 	if (i == tokens.size<lexer::Token>()) {
 		return EndOfProgram{};
