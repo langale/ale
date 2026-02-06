@@ -36,15 +36,16 @@
 #include <ale/Logger.hpp>
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/utils/result.hpp>
-#include <ale/parser/boolean_expression.hpp>
-#include <ale/parser/variable_sequence.hpp>
-#include <ale/parser/variables.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/binary_nodes/DeclarationNode.hpp>
 #include <ale/ast/binary_nodes/AssignationNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
+#include <ale/parser/utils/result.hpp>
+#include <ale/parser/boolean_expression.hpp>
+#include <ale/parser/variable_sequence.hpp>
+#include <ale/parser/variables.hpp>
+#include <ale/parser/utils/messages.hpp>
 
 namespace ale {
 namespace parser {
@@ -96,7 +97,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			std::move(std::get<MatchError>(res_)),
 			rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 			error_e::Expected_Variable_Sequence,
-			"Expected a variable sequence.",
+			"Error when parsing a variable sequence.",
 			i
 		);
 	}
@@ -110,7 +111,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			std::move(std::get<MatchError>(res_)),
 			rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 			error_e::Expected_Variable_Subscripted,
-			"Expected a subscripted variable.",
+			"Error when parsing a subscripted variable.",
 			i
 		);
 	}
@@ -124,7 +125,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			std::move(std::get<MatchError>(res_)),
 			rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 			error_e::Expected_Variable,
-			"Expected a variable.",
+			"Error when parsing a variable.",
 			i
 		);
 	}
@@ -154,8 +155,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			rule_e::Parse_Assignation,
 			error_e::
 				Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
-			"Expected a variable sequence, or a subscripted variable, or a "
-			"variable.",
+			"Error when parsing a variable sequence, a subscripted variable, "
+			"or a variable.",
 			i
 		);
 	}
@@ -163,8 +164,9 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return MatchError{
 			.rules = {rule_e::Parse_Assignation},
 			.errors =
-				{error_e::
-					 Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
+				{
+					error_e::
+						Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
 				},
 			.messages = {"Expected a variable sequence, or a subscripted "
 						 "variable, or a variable."},
@@ -184,8 +186,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return MatchError{
 			.rules = {rule_e::Parse_Assignation},
 			.errors = {error_e::Expected_Assignation},
-			.messages = {std::format(
-				"Expected either '{}' or '{}'. Instead found '{}'.",
+			.messages = {expected_token_either_or(
 				lexer::token_type_e::Delimiter_Comma,
 				lexer::token_type_e::Op_Assignation,
 				tokens[lexer::TokenType{i}]
@@ -217,9 +218,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				return MatchError{
 					.rules = {rule_e::Parse_Assignation},
 					.errors = {error_e::Expected_Identifier},
-					.messages = {std::format(
-						"Expected either identifier. Instead found '{}'.",
-						tokens[lexer::TokenType{i}]
+					.messages = {expected_token(
+						"identifier", tokens[lexer::TokenType{i}]
 					)},
 					.program_token_numbers = {i}
 				};
@@ -234,8 +234,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 					rule_e::Parse_Assignation,
 					error_e::
 						Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
-					"Expected a variable sequence, or a subscripted variable, "
-					"or a variable.",
+					"Error when parsing a variable sequence, a subscripted "
+					"variable, or a variable.",
 					i
 				);
 			}
@@ -243,8 +243,9 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				return MatchError{
 					.rules = {rule_e::Parse_Assignation},
 					.errors =
-						{error_e::
-							 Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
+						{
+							error_e::
+								Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
 						},
 					.messages =
 						{"Expected a variable sequence, or a subscripted "
@@ -276,11 +277,9 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Op_Assignation) {
 		return MatchError{
 			.rules = {rule_e::Parse_Assignation},
-			.errors = {error_e::Expected_Assignation_Operator},
-			.messages = {std::format(
-				"Expected assignation operator '{}'. Instead found '{}'.",
-				lexer::token_type_e::Op_Assignation,
-				tokens[lexer::TokenType{i}]
+			.errors = {error_e::Expected_Operator_Assignation},
+			.messages = {expected_token(
+				lexer::token_type_e::Op_Assignation, tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -298,7 +297,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			std::move(value_to_assign_),
 			rule_e::Parse_Assignation,
 			error_e::Expected_Expression_Boolean,
-			"Expected boolean expression.",
+			"Error when parsing a Boolean expression.",
 			i
 		);
 	}
@@ -306,9 +305,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return MatchError{
 			.rules = {rule_e::Parse_Assignation},
 			.errors = {error_e::Expected_Expression_Boolean},
-			.messages = {std::format(
-				"Expected boolean expression after assignation operator '{}'.",
-				lexer::token_type_e::Op_Assignation
+			.messages = {expected_after_token(
+				"boolean expression", lexer::token_type_e::Op_Assignation
 			)},
 			.program_token_numbers = {i}
 		};
@@ -361,9 +359,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return MatchError{
 			.rules = {rule_e::Parse_Declaration},
 			.errors = {error_e::Expected_Identifier},
-			.messages = {std::format(
-				"Expected identifier. Instead found: '{}'.",
-				tokens[lexer::TokenType{i}]
+			.messages = {expected_token(
+				"identifier", tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -377,8 +374,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			rule_e::Parse_Declaration,
 			error_e::
 				Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
-			"Expected a variable sequence, or a subscripted variable, or a "
-			"variable.",
+			"Error when parsing a variable sequence, a subscripted variable, "
+			"or a variable.",
 			i
 		);
 	}
@@ -419,9 +416,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				return MatchError{
 					.rules = {rule_e::Parse_Declaration},
 					.errors = {error_e::Expected_Identifier},
-					.messages = {std::format(
-						"Expected identifier. Instead found: '{}'.",
-						tokens[lexer::TokenType{i}]
+					.messages = {expected_token(
+						"identifier", tokens[lexer::TokenType{i}]
 					)},
 					.program_token_numbers = {i}
 				};
@@ -437,8 +433,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 					rule_e::Parse_Declaration,
 					error_e::
 						Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
-					"Expected a variable sequence, or a subscripted variable, "
-					"or a variable.",
+					"Error when parsing a variable sequence, a subscripted "
+					"variable, or a variable.",
 					i
 				);
 			}
@@ -473,11 +469,14 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		// this is the case for 'declare'. Now we should not have a '='.
 		if (tokens[lexer::TokenType{i}] ==
 			lexer::token_type_e::Op_Assignation) {
+
 			return MatchError{
 				.rules = {rule_e::Parse_Declaration},
-				.errors = {error_e::Expected_Identifier},
-				.messages = {"Declaration 'declare' should not contain a '=' "
-							 "operator."},
+				.errors = {error_e::Unexpected_Operator_Assignation},
+				.messages = {std::format(
+					"Found unexpected '{}' within 'declare'.",
+					lexer::token_type_e::Op_Assignation
+				)},
 				.program_token_numbers = {i}
 			};
 		}
@@ -493,10 +492,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return MatchError{
 			.rules = {rule_e::Parse_Declaration},
 			.errors = {error_e::Expected_Identifier},
-			.messages = {std::format(
-				"Declaration does not contain a '=' operator. Instead found: "
-				"'{}'.",
-				tokens[lexer::TokenType{i}]
+			.messages = {expected_token(
+				lexer::token_type_e::Op_Assignation, tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -509,7 +506,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			std::move(std::get<MatchError>(value_to_assign_)),
 			rule_e::Parse_Declaration,
 			error_e::Expected_Expression_Boolean,
-			"Expected boolean expression.",
+			"Error when parsing Boolean expression.",
 			i
 		);
 	}
@@ -517,7 +514,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return MatchError{
 			.rules = {rule_e::Parse_Declaration},
 			.errors = {error_e::Expected_Expression_Boolean},
-			.messages = {"Expected boolean expression."},
+			.messages = {"Expected Boolean expression."},
 			.program_token_numbers = {i}
 		};
 	}
@@ -550,7 +547,7 @@ result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 				std::move(std::get<MatchError>(res)),
 				rule_e::Parse_Declaration,
 				error_e::Expected_Declaration,
-				"Expected declaration.",
+				"Error when parsing declaration.",
 				i
 			);
 		}
@@ -566,7 +563,7 @@ result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 				std::move(std::get<MatchError>(res)),
 				rule_e::Parse_Assignation,
 				error_e::Expected_Assignation,
-				"Expected declaration.",
+				"Error when parsing assignation.",
 				i
 			);
 		}

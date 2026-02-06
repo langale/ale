@@ -31,9 +31,6 @@
 
 #pragma once
 
-#include <optional>
-#include <vector>
-
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/result.hpp>
@@ -54,7 +51,7 @@ namespace parser {
  * @returns Whether parsing starting at @e i resulted in a match for a program in
  * Ale.
  */
-[[nodiscard]] result parse_program(lexer::TokenVector& tokens, size_t i);
+[[nodiscard]] result parse_instruction_block(lexer::TokenVector& tokens, size_t i);
 
 /**
  * @brief Parses a program written in Ale.

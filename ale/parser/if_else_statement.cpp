@@ -32,10 +32,11 @@
 #include <ale/Logger.hpp>
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
+#include <ale/ast/ternary_nodes/IfElseNode.hpp>
 #include <ale/parser/utils/result.hpp>
 #include <ale/parser/parser.hpp>
 #include <ale/parser/boolean_expression.hpp>
-#include <ale/ast/ternary_nodes/IfElseNode.hpp>
+#include <ale/parser/utils/messages.hpp>
 
 namespace ale {
 namespace parser {
@@ -77,8 +78,8 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		return MatchError{
 			.rules = {rule_e::Parse_If_Statement},
 			.errors = {error_e::Expected_Parenthesis_Left},
-			.messages = {std::format(
-				"Expected right parenthesis '('. Instead found '{}'.",
+			.messages = {expected_token(
+				lexer::token_type_e::Parenthesis_Left,
 				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
@@ -96,7 +97,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			std::move(condition_),
 			rule_e::Parse_If_Statement,
 			error_e::Expected_Expression_Boolean,
-			"Expected Boolean expression.",
+			"Error when parsing a Boolean expression.",
 			i
 		);
 	}
@@ -120,8 +121,8 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		return MatchError{
 			.rules = {rule_e::Parse_If_Statement},
 			.errors = {error_e::Expected_Parenthesis_Right},
-			.messages = {std::format(
-				"Expected right parenthesis ')'. Instead found '{}'.",
+			.messages = {expected_token(
+				lexer::token_type_e::Parenthesis_Right,
 				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
@@ -136,11 +137,12 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 	if (tokens[lexer::TokenType{i}] !=
 		lexer::token_type_e::Curly_Bracket_Left) {
+
 		return MatchError{
 			.rules = {rule_e::Parse_If_Statement},
 			.errors = {error_e::Expected_Curly_Bracket_Left},
-			.messages = {std::format(
-				"Expected left curly bracket. Instead found '{}'.",
+			.messages = {expected_token(
+				lexer::token_type_e::Curly_Bracket_Left,
 				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
@@ -148,13 +150,13 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	}
 
 	++i;
-	result first_body_ = parse_program(tokens, i);
+	result first_body_ = parse_instruction_block(tokens, i);
 	if (result_is_match_error(first_body_)) {
 		return append_error(
 			std::move(first_body_),
 			rule_e::Parse_If_Statement,
 			error_e::Expected_Program,
-			"Expected to be able to parse a program a program after '{'.",
+			"Error when parsing a block of instructions after '{'.",
 			i
 		);
 	}
@@ -162,7 +164,9 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		return MatchError{
 			.rules = {rule_e::Parse_If_Statement},
 			.errors = {error_e::Expected_Program},
-			.messages = {"Expected to be able to parse a program after '{'."},
+			.messages = {expected_after_token(
+				"program", lexer::token_type_e::Curly_Bracket_Left
+			)},
 			.program_token_numbers = {i}
 		};
 	}
@@ -180,8 +184,8 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		return MatchError{
 			.rules = {rule_e::Parse_If_Statement},
 			.errors = {error_e::Expected_Curly_Bracket_Right},
-			.messages = {std::format(
-				"Expected right curly bracket. Instead found '{}'.",
+			.messages = {expected_token(
+				lexer::token_type_e::Curly_Bracket_Right,
 				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
@@ -215,13 +219,13 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			lexer::token_type_e::Curly_Bracket_Left) {
 
 			++i;
-			result second_body_ = parse_program(tokens, i);
+			result second_body_ = parse_instruction_block(tokens, i);
 			if (result_is_match_error(second_body_)) {
 				return append_error(
 					std::move(second_body_),
 					rule_e::Parse_If_Statement,
 					error_e::Expected_Program,
-					"Expected to be able to parse a program after else '{'.",
+					"Error when parsing a program after else '{'.",
 					i
 				);
 			}
@@ -229,8 +233,9 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				return MatchError{
 					.rules = {rule_e::Parse_If_Statement},
 					.errors = {error_e::Expected_Program},
-					.messages = {"Expected to be able to parse a program after "
-								 "else '{'."},
+					.messages = {expected_after_token(
+						"program", lexer::token_type_e::Curly_Bracket_Left
+					)},
 					.program_token_numbers = {i}
 				};
 			}
@@ -250,8 +255,8 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				return MatchError{
 					.rules = {rule_e::Parse_If_Statement},
 					.errors = {error_e::Expected_Curly_Bracket_Right},
-					.messages = {std::format(
-						"Expected right curly bracket. Instead found '{}'.",
+					.messages = {expected_token(
+						lexer::token_type_e::Curly_Bracket_Right,
 						tokens[lexer::TokenType{i}]
 					)},
 					.program_token_numbers = {i}
@@ -262,13 +267,14 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		}
 		else if (tokens[lexer::TokenType{i}] ==
 				 lexer::token_type_e::Keyword_If) {
+
 			result second_body_ = try_parse_if_else_statement(tokens, i);
 			if (result_is_match_error(second_body_)) {
 				return append_error(
 					std::move(second_body_),
 					rule_e::Parse_If_Statement,
 					error_e::Expected_Program,
-					"Expected to be able to parse a program after else '{'.",
+					"Error when parsing an if statement.",
 					i
 				);
 			}
@@ -276,8 +282,9 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				return MatchError{
 					.rules = {rule_e::Parse_If_Statement},
 					.errors = {error_e::Expected_Program},
-					.messages = {"Expected to be able to parse a program after "
-								 "else '{'."},
+					.messages = {expected_after_token(
+						"if statement", lexer::token_type_e::Keyword_If
+					)},
 					.program_token_numbers = {i}
 				};
 			}
@@ -289,7 +296,11 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_If_Statement},
 				.errors = {error_e::Expected_Program},
-				.messages = {"Expected either 'if' or '{' after 'else'."},
+				.messages = {expected_token_either_or(
+					lexer::token_type_e::Keyword_If,
+					lexer::token_type_e::Curly_Bracket_Left,
+					lexer::token_type_e::Keyword_Else
+				)},
 				.program_token_numbers = {i}
 			};
 		}

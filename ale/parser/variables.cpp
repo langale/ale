@@ -40,6 +40,7 @@
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/parser/utils/result.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
+#include <ale/parser/utils/messages.hpp>
 
 namespace ale {
 namespace parser {
@@ -102,7 +103,10 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_Subscripted_Variable},
 				.errors = {error_e::Expected_Curly_Bracket_Left},
-				.messages = {"Expected left curly bracket '{'."},
+				.messages = {expected_token(
+					lexer::token_type_e::Curly_Bracket_Left,
+					tokens[lexer::TokenType{i}]
+				)},
 				.program_token_numbers = {i}
 			};
 		}
@@ -136,8 +140,8 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_Subscripted_Variable},
 				.errors = {error_e::Expected_Curly_Bracket_Right},
-				.messages = {std::format(
-					"Unmatched right curly bracket. Found '{}' instead.",
+				.messages = {expected_token(
+					lexer::token_type_e::Curly_Bracket_Right,
 					tokens[lexer::TokenType{i}]
 				)},
 				.program_token_numbers = {i}
@@ -182,8 +186,7 @@ result try_parse_subscripted_variable_or_variable(
 			std::move(subscript),
 			rule_e::Parse_Subscripted_Variable_Or_Variable,
 			error_e::Expected_Variable_Subscripted,
-			"Error forwarded from "
-			"'try_parse_subscripted_variable_or_variable'.",
+			"Error when parsing a subscripted variable.",
 			i
 		);
 	}
@@ -198,8 +201,7 @@ result try_parse_subscripted_variable_or_variable(
 			std::move(variable),
 			rule_e::Parse_Subscripted_Variable_Or_Variable,
 			error_e::Expected_Variable,
-			"Error forwarded from "
-			"'try_parse_subscripted_variable_or_variable'.",
+			"Error when parsing a variable.",
 			i
 		);
 	}

@@ -30,10 +30,11 @@
  ********************************************************************/
 
 #include <ale/Logger.hpp>
+#include <ale/ast/binary_nodes/WhileLoopNode.hpp>
 #include <ale/parser/utils/result.hpp>
 #include <ale/parser/parser.hpp>
 #include <ale/parser/boolean_expression.hpp>
-#include <ale/ast/binary_nodes/WhileLoopNode.hpp>
+#include <ale/parser/utils/messages.hpp>
 
 namespace ale {
 namespace parser {
@@ -76,9 +77,8 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		return MatchError{
 			.rules = {rule_e::Parse_While_Statement},
 			.errors = {error_e::Expected_Parenthesis_Left},
-			.messages = {std::format(
-				"Expected left parenthesis '(' after while token. "
-				"Instead found: '{}'.",
+			.messages = {expected_token(
+				lexer::token_type_e::Parenthesis_Left,
 				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
@@ -97,15 +97,17 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 			std::move(condition_),
 			rule_e::Parse_While_Statement,
 			error_e::Expected_Expression_Boolean,
-			"Expected boolean expression in the condition of a while loop.",
+			"Error when parsing a Boolean expression in the condition of a "
+			"while loop.",
 			i
 		);
 	}
 	if (result_is_unmatched_rule(condition_)) {
 		return MatchError{
-			.rules = {rule_e::Parse_Expression_Boolean},
+			.rules = {rule_e::Parse_While_Statement},
 			.errors = {error_e::Expected_Expression_Boolean},
-			.messages = {"Expected boolean expression."},
+			.messages = {"Expected Boolean expression in the condition of a "
+						 "while loop."},
 			.program_token_numbers = {i}
 		};
 	}
@@ -122,8 +124,8 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		return MatchError{
 			.rules = {rule_e::Parse_While_Statement},
 			.errors = {error_e::Expected_Parenthesis_Right},
-			.messages = {std::format(
-				"Expected right parenthesis ')'. Instead found: '{}'.",
+			.messages = {expected_token(
+				lexer::token_type_e::Parenthesis_Right,
 				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
@@ -141,8 +143,8 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		return MatchError{
 			.rules = {rule_e::Parse_While_Statement},
 			.errors = {error_e::Expected_Curly_Bracket_Left},
-			.messages = {std::format(
-				"Expected left curly bracket. Instead found: '{}'.",
+			.messages = {expected_token(
+				lexer::token_type_e::Parenthesis_Left,
 				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
@@ -150,13 +152,13 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	}
 
 	++i;
-	result body_ = parse_program(tokens, i);
+	result body_ = parse_instruction_block(tokens, i);
 	if (result_is_match_error(body_)) {
 		return append_error(
 			std::move(body_),
 			rule_e::Parse_While_Statement,
 			error_e::Expected_Program,
-			"Expected program within while loop.",
+			"Error when parsing an instruction block within a while loop.",
 			i
 		);
 	}
@@ -164,7 +166,7 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		return MatchError{
 			.rules = {rule_e::Parse_While_Statement},
 			.errors = {error_e::Expected_Program},
-			.messages = {"Expected program within while loop."},
+			.messages = {"Expected an instruction block within a while loop."},
 			.program_token_numbers = {i}
 		};
 	}
@@ -182,8 +184,8 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		return MatchError{
 			.rules = {rule_e::Parse_While_Statement},
 			.errors = {error_e::Expected_Curly_Bracket_Right},
-			.messages = {std::format(
-				"Expected right curly bracket. Instead found: '{}'.",
+			.messages = {expected_token(
+				lexer::token_type_e::Curly_Bracket_Right,
 				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}

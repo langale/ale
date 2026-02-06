@@ -38,9 +38,6 @@
 
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/utils/result.hpp>
-#include <ale/parser/boolean_expression.hpp>
-#include <ale/parser/variables.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticMultiplicationNode.hpp>
@@ -55,6 +52,10 @@
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/ast/zero_ary_nodes/TrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/FalseNode.hpp>
+#include <ale/parser/utils/result.hpp>
+#include <ale/parser/boolean_expression.hpp>
+#include <ale/parser/variables.hpp>
+#include <ale/parser/utils/messages.hpp>
 
 namespace ale {
 namespace parser {
@@ -69,6 +70,12 @@ namespace parser {
 			i                                                                  \
 		);                                                                     \
 	}
+
+#define ERROR_PARSING_ARITHMETIC_EXPRESSION(type)                              \
+	"Error when parsing an arithmetic expression (" type ")."
+
+#define EXPECTED_ARITHMETIC_EXPRESSION(type, token)                            \
+	expected_after_token("arithmetic expression (" type ")", token)
 
 [[nodiscard]] result
 parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i);
@@ -166,8 +173,8 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			return append_error(
 				std::move(res_),
 				rule_e::Parse_Expression_Arithmetic,
-				error_e::Expected_Variable,
-				"Expected subscripted variable or a variable.",
+				error_e::Expected_Variable_Subscripted_Or_Variable,
+				"Error when parsing a subscripted variable or a variable.",
 				i
 			);
 		}
@@ -189,7 +196,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 				std::move(res_),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Boolean,
-				"Expected boolean expression.",
+				"Error when parsing a Boolean expression.",
 				i
 			);
 		}
@@ -197,7 +204,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Boolean},
-				.messages = {"Expected boolean expression."},
+				.messages = {"Expected Boolean expression."},
 				.program_token_numbers = {i}
 			};
 		}
@@ -209,8 +216,8 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Parenthesis_Right},
-				.messages = {std::format(
-					"Expected parenthesis right ')'. Instead found: '{}'.",
+				.messages = {expected_token(
+					lexer::token_type_e::Parenthesis_Right,
 					tokens[lexer::TokenType{i}]
 				)},
 				.program_token_numbers = {i}
@@ -233,7 +240,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 				std::move(res_),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Arithmetic,
-				"Expected arithmetic expression after unary '-'.",
+				ERROR_PARSING_ARITHMETIC_EXPRESSION("4"),
 				i
 			);
 		}
@@ -241,7 +248,12 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Arithmetic},
-				.messages = {"Expected arithmetic expression after unary '-'."},
+				.messages =
+					{
+						EXPECTED_ARITHMETIC_EXPRESSION(
+							"4", lexer::token_type_e::Op_Minus
+						),
+					},
 				.program_token_numbers = {i}
 			};
 		}
@@ -265,7 +277,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 				std::move(res_),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Arithmetic,
-				"Expected arithmetic expression after '+'.",
+				ERROR_PARSING_ARITHMETIC_EXPRESSION("4"),
 				i
 			);
 		}
@@ -273,7 +285,9 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Arithmetic},
-				.messages = {"Expected arithmetic expression after '+'."},
+				.messages = {EXPECTED_ARITHMETIC_EXPRESSION(
+					"4", lexer::token_type_e::Op_Plus
+				)},
 				.program_token_numbers = {i}
 			};
 		}
@@ -297,7 +311,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 				std::move(res_),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Arithmetic,
-				"Expected arithmetic expression after 'not'.",
+				ERROR_PARSING_ARITHMETIC_EXPRESSION("4"),
 				i
 			);
 		}
@@ -305,7 +319,9 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Arithmetic},
-				.messages = {"Expected arithmetic expression after 'not'."},
+				.messages = {EXPECTED_ARITHMETIC_EXPRESSION(
+					"4", lexer::token_type_e::Op_Log_Not
+				)},
 				.program_token_numbers = {i}
 			};
 		}
@@ -337,7 +353,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 			std::move(res_left_),
 			rule_e::Parse_Expression_Arithmetic,
 			error_e::Expected_Expression_Arithmetic,
-			"Expected arithmetic expression.",
+			ERROR_PARSING_ARITHMETIC_EXPRESSION("4"),
 			i
 		);
 	}
@@ -366,7 +382,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 				std::move(res_right_),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Arithmetic,
-				"Expected arithmetic expression.",
+				ERROR_PARSING_ARITHMETIC_EXPRESSION("4"),
 				i
 			);
 		}
@@ -374,9 +390,8 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Arithmetic},
-				.messages = {std::format(
-					"Expected more arithmetic expression after token '{}'.",
-					tokens[lexer::TokenType{i}]
+				.messages = {EXPECTED_ARITHMETIC_EXPRESSION(
+					"4", tokens[lexer::TokenType{i}]
 				)},
 				.program_token_numbers = {i}
 			};
@@ -435,7 +450,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 			std::move(res_left_),
 			rule_e::Parse_Expression_Arithmetic,
 			error_e::Expected_Expression_Arithmetic,
-			"Expected arithmetic expression.",
+			ERROR_PARSING_ARITHMETIC_EXPRESSION("3"),
 			i
 		);
 	}
@@ -464,7 +479,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 				std::move(res_right_),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Arithmetic,
-				"Expected arithmetic expression.",
+				ERROR_PARSING_ARITHMETIC_EXPRESSION("3"),
 				i
 			);
 		}
@@ -472,9 +487,8 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Arithmetic},
-				.messages = {std::format(
-					"Expected more arithmetic expression after token '{}'.",
-					tokens[lexer::TokenType{i}]
+				.messages = {EXPECTED_ARITHMETIC_EXPRESSION(
+					"3", tokens[lexer::TokenType{i}]
 				)},
 				.program_token_numbers = {i}
 			};
@@ -533,7 +547,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 			std::move(res_left_),
 			rule_e::Parse_Expression_Arithmetic,
 			error_e::Expected_Expression_Arithmetic,
-			"Expected arithmetic expression.",
+			ERROR_PARSING_ARITHMETIC_EXPRESSION("2"),
 			i
 		);
 	}
@@ -562,7 +576,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 				std::move(res_right_),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Arithmetic,
-				"Expected arithmetic expression.",
+				ERROR_PARSING_ARITHMETIC_EXPRESSION("2"),
 				i
 			);
 		}
@@ -570,9 +584,8 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Arithmetic},
-				.messages = {std::format(
-					"Expected more arithmetic expression after token '{}'.",
-					tokens[lexer::TokenType{i}]
+				.messages = {EXPECTED_ARITHMETIC_EXPRESSION(
+					"2", tokens[lexer::TokenType{i}]
 				)},
 				.program_token_numbers = {i}
 			};

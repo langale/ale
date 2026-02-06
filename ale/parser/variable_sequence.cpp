@@ -30,10 +30,11 @@
  ********************************************************************/
 
 #include <ale/Logger.hpp>
-#include <ale/parser/utils/result.hpp>
-#include <ale/parser/variables.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/parser/utils/result.hpp>
+#include <ale/parser/variables.hpp>
+#include <ale/parser/utils/messages.hpp>
 
 namespace ale {
 namespace parser {
@@ -80,7 +81,7 @@ result try_parse_variable_sequence(
 			std::move(first_var_),
 			rule_e::Parse_Variable_Sequence,
 			error_e::Expected_Variable_Subscripted,
-			"Expected to find a subscripted variable.",
+			"Error when parsing a subscripted variable.",
 			i
 		);
 	}
@@ -106,11 +107,7 @@ result try_parse_variable_sequence(
 		return MatchError{
 			.rules = {rule_e::Parse_Variable_Sequence},
 			.errors = {error_e::Expected_Operator},
-			.messages = {std::format(
-				"Expected to find operator '{}'. Instead found '{}'.",
-				op,
-				tokens[lexer::TokenType{i}]
-			)},
+			.messages = {expected_token(op, tokens[lexer::TokenType{i}])},
 			.program_token_numbers = {i}
 		};
 	}
@@ -122,11 +119,12 @@ result try_parse_variable_sequence(
 
 	if (tokens[lexer::TokenType{i}] !=
 		lexer::token_type_e::Sequence_Dotdotdot) {
+
 		return MatchError{
 			.rules = {rule_e::Parse_Variable_Sequence},
 			.errors = {error_e::Expected_Dotdotdot},
-			.messages = {std::format(
-				"Expected to find '...' sequence. Instead found '{}'.",
+			.messages = {expected_token(
+				lexer::token_type_e::Sequence_Dotdotdot,
 				tokens[lexer::TokenType{i}]
 			)},
 			.program_token_numbers = {i}
@@ -142,11 +140,7 @@ result try_parse_variable_sequence(
 		return MatchError{
 			.rules = {rule_e::Parse_Variable_Sequence},
 			.errors = {error_e::Expected_Operator},
-			.messages = {std::format(
-				"Expected to find operator '{}'. Instead found '{}'.",
-				op,
-				tokens[lexer::TokenType{i}]
-			)},
+			.messages = {expected_token(op, tokens[lexer::TokenType{i}])},
 			.program_token_numbers = {i}
 		};
 	}
@@ -164,7 +158,7 @@ result try_parse_variable_sequence(
 			std::move(second_var_),
 			rule_e::Parse_Variable_Sequence,
 			error_e::Expected_Variable_Subscripted,
-			"Expected to find a subscripted variable.",
+			"Error when parsing a subscripted variable.",
 			i
 		);
 	}
