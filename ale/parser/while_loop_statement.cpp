@@ -40,7 +40,7 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-using binary = ast::BinaryNode;
+using Binary = ast::BinaryNode;
 using while_loop = ast::WhileLoopNode;
 
 /* -------------------------------------------------------------------------- */

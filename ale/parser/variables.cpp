@@ -57,11 +57,11 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-using n_ary = ast::NAryNode;
-using subscripted_variable = ast::SubscriptedVariableNode;
+using NAry = ast::NAryNode;
+using SubscriptedVariable = ast::SubscriptedVariableNode;
 
-using zero_ary = ast::ZeroAryNode;
-using variable = ast::VariableNode;
+using ZeroAry = ast::ZeroAryNode;
+using Variable = ast::VariableNode;
 
 /* -------------------------------------------------------------------------- */
 
@@ -85,7 +85,7 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 	// past the point of ambiguity
 
-	auto var = std::make_unique<subscripted_variable>();
+	auto var = std::make_unique<SubscriptedVariable>();
 	var->set_variable_name(var_id);
 
 	while (i < tokens.size<lexer::Token>() and

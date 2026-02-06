@@ -75,23 +75,23 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i);
 
 /* -------------------------------------------------------------------------- */
 
-using n_ary = ast::NAryNode;
-using addition = ast::ArithmeticAdditionNode;
-using subtraction = ast::ArithmeticSubtractionNode;
-using multiplication = ast::ArithmeticMultiplicationNode;
-using division = ast::ArithmeticDivisionNode;
-using exponentiation = ast::ArithmeticExponentiationNode;
-using modulus = ast::ArithmeticModulusNode;
-using subscripted_variable = ast::SubscriptedVariableNode;
+using NAry = ast::NAryNode;
+using Addition = ast::ArithmeticAdditionNode;
+using Subtraction = ast::ArithmeticSubtractionNode;
+using Multiplication = ast::ArithmeticMultiplicationNode;
+using Division = ast::ArithmeticDivisionNode;
+using Exponentiation = ast::ArithmeticExponentiationNode;
+using Modulus = ast::ArithmeticModulusNode;
+using SubscriptedVariable = ast::SubscriptedVariableNode;
 
-using unary = ast::UnaryNode;
-using negation = ast::NegationNode;
-using negative = ast::NegativeNode;
-using positive = ast::PositiveNode;
+using Unary = ast::UnaryNode;
+using Negation = ast::NegationNode;
+using Negative = ast::NegativeNode;
+using Positive = ast::PositiveNode;
 
-using zero_ary = ast::ZeroAryNode;
-using literal = ast::LiteralNode;
-using variable = ast::VariableNode;
+using ZeroAry = ast::ZeroAryNode;
+using Literal = ast::LiteralNode;
+using Variable = ast::VariableNode;
 using True = ast::TrueNode;
 using False = ast::FalseNode;
 
@@ -101,14 +101,14 @@ template <typename T>
 [[nodiscard]] inline std::optional<T> parse_value(const std::string& s)
 {
 	T value;
-	const auto result = std::from_chars(&s[0], (&s[s.size() - 1]) + 1, value);
-	if (result.ec == std::errc::invalid_argument) {
+	const auto parse_result = std::from_chars(&s[0], (&s[s.size() - 1]) + 1, value);
+	if (parse_result.ec == std::errc::invalid_argument) {
 		return {};
 	}
 	return {value};
 }
 
-[[nodiscard]] inline std::optional<std::unique_ptr<literal>>
+[[nodiscard]] inline std::optional<std::unique_ptr<Literal>>
 parse_value(const std::string& s)
 {
 	if (s.find('.') == std::string::npos) {
@@ -246,7 +246,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 
 		auto res = std::move(std::get<MatchedRule>(res_));
 
-		auto neg = std::make_unique<negative>();
+		auto neg = std::make_unique<Negative>();
 		neg->set_child(std::move(res.node));
 		return MatchedRule{
 			.node = std::move(neg),
@@ -278,7 +278,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 
 		auto res = std::move(std::get<MatchedRule>(res_));
 
-		auto pos = std::make_unique<positive>();
+		auto pos = std::make_unique<Positive>();
 		pos->set_child(std::move(res.node));
 		return MatchedRule{
 			.node = std::move(pos),
@@ -310,7 +310,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 
 		auto res = std::move(std::get<MatchedRule>(res_));
 
-		auto op = std::make_unique<negation>();
+		auto op = std::make_unique<Negation>();
 		op->set_child(std::move(res.node));
 		return MatchedRule{
 			.node = std::move(op),
@@ -352,7 +352,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 			   t == lexer::token_type_t::Op_Percentage;
 	};
 
-	std::unique_ptr<n_ary> parent;
+	std::unique_ptr<NAry> parent;
 	while (i < tokens.size<lexer::Token>() and
 		   is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
@@ -383,14 +383,14 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
-		std::unique_ptr<n_ary> op;
+		std::unique_ptr<NAry> op;
 		if (tokens[lexer::TokenType{op_i}] ==
 			lexer::token_type_t::Op_Circumflex) {
-			op = std::make_unique<exponentiation>();
+			op = std::make_unique<Exponentiation>();
 		}
 		else if (tokens[lexer::TokenType{op_i}] ==
 				 lexer::token_type_t::Op_Percentage) {
-			op = std::make_unique<modulus>();
+			op = std::make_unique<Modulus>();
 		}
 
 #if defined DEBUG
@@ -450,7 +450,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 			   t == lexer::token_type_t::Op_Slash;
 	};
 
-	std::unique_ptr<n_ary> parent;
+	std::unique_ptr<NAry> parent;
 	while (i < tokens.size<lexer::Token>() and
 		   is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
@@ -481,14 +481,14 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
-		std::unique_ptr<n_ary> op;
+		std::unique_ptr<NAry> op;
 		if (tokens[lexer::TokenType{op_i}] ==
 			lexer::token_type_t::Op_Asterisk) {
-			op = std::make_unique<multiplication>();
+			op = std::make_unique<Multiplication>();
 		}
 		else if (tokens[lexer::TokenType{op_i}] ==
 				 lexer::token_type_t::Op_Slash) {
-			op = std::make_unique<division>();
+			op = std::make_unique<Division>();
 		}
 
 #if defined DEBUG
@@ -548,7 +548,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 			   t == lexer::token_type_t::Op_Minus;
 	};
 
-	std::unique_ptr<n_ary> parent;
+	std::unique_ptr<NAry> parent;
 	while (i < tokens.size<lexer::Token>() and
 		   is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
@@ -579,13 +579,13 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
-		std::unique_ptr<n_ary> op;
+		std::unique_ptr<NAry> op;
 		if (tokens[lexer::TokenType{op_i}] == lexer::token_type_t::Op_Plus) {
-			op = std::make_unique<addition>();
+			op = std::make_unique<Addition>();
 		}
 		else if (tokens[lexer::TokenType{op_i}] ==
 				 lexer::token_type_t::Op_Minus) {
-			op = std::make_unique<subtraction>();
+			op = std::make_unique<Subtraction>();
 		}
 
 #if defined DEBUG

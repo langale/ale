@@ -42,8 +42,8 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-using ternary = ast::TernaryNode;
-using if_else = ast::IfElseNode;
+using Ternary = ast::TernaryNode;
+using IfElse = ast::IfElseNode;
 
 /* -------------------------------------------------------------------------- */
 
@@ -190,7 +190,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 	++i;
 
-	auto conditional_if_else = std::make_unique<if_else>();
+	auto conditional_if_else = std::make_unique<IfElse>();
 	conditional_if_else->set_first_child(std::move(condition.node));
 	conditional_if_else->set_second_child(std::move(first_body.node));
 

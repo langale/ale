@@ -40,10 +40,10 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-using n_ary = ast::NAryNode;
-using subscripted_variable = ast::SubscriptedVariableNode;
+using NAry = ast::NAryNode;
+using SubscriptedVariable = ast::SubscriptedVariableNode;
 
-using binary = ast::BinaryNode;
+using Binary = ast::BinaryNode;
 using variable_sequence = ast::VariableSequenceNode;
 
 /* -------------------------------------------------------------------------- */

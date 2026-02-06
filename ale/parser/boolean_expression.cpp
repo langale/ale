@@ -68,19 +68,19 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i);
 
 using node = ast::Node;
 
-using n_ary = ast::NAryNode;
+using NAry = ast::NAryNode;
 
-using logical = ast::LogicalNode;
-using logical_or = ast::LogicalOrNode;
-using logical_and = ast::LogicalAndNode;
+using Logical = ast::LogicalNode;
+using LogicalOr = ast::LogicalOrNode;
+using LogicalAnd = ast::LogicalAndNode;
 
-using comparison = ast::ComparisonNode;
-using comparison_equal = ast::ComparisonEqualNode;
-using comparison_not_equal = ast::ComparisonNotEqualNode;
-using comparison_greater_equal = ast::ComparisonGreaterEqualNode;
-using comparison_greater_than = ast::ComparisonGreaterThanNode;
-using comparison_less_equal = ast::ComparisonLessEqualNode;
-using comparison_less_than = ast::ComparisonLessThanNode;
+using Comparison = ast::ComparisonNode;
+using ComparisonEqual = ast::ComparisonEqualNode;
+using ComparisonNotEqual = ast::ComparisonNotEqualNode;
+using ComparisonGreaterEqual = ast::ComparisonGreaterEqualNode;
+using ComparisonGreaterThan = ast::ComparisonGreaterThanNode;
+using ComparisonLessEqual = ast::ComparisonLessEqualNode;
+using ComparisonLessThan = ast::ComparisonLessThanNode;
 
 /* -------------------------------------------------------------------------- */
 
@@ -109,7 +109,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		}
 		if (result_is_matched_node(local_res_)) {
 			auto local_res = std::move(std::get<MatchedRule>(local_res_));
-			std::unique_ptr<comparison> op = std::make_unique<T>();
+			std::unique_ptr<Comparison> op = std::make_unique<T>();
 			op->push_node(std::move(local_res.node), true);
 			return MatchedRule{
 				.node = std::move(op),
@@ -121,7 +121,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 	};
 
 	result res = check_operator.operator(
-	)<comparison_equal>(lexer::token_type_t::Op_Equal);
+	)<ComparisonEqual>(lexer::token_type_t::Op_Equal);
 	if (result_is_match_error(res)) {
 		return append_error(
 			std::move(std::get<MatchError>(res)),
@@ -136,7 +136,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	res = check_operator.operator(
-	)<comparison_not_equal>(lexer::token_type_t::Op_Not_Equal);
+	)<ComparisonNotEqual>(lexer::token_type_t::Op_Not_Equal);
 	if (result_is_match_error(res)) {
 		return append_error(
 			std::move(std::get<MatchError>(res)),
@@ -151,7 +151,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	res = check_operator.operator(
-	)<comparison_greater_equal>(lexer::token_type_t::Op_Greater_Equal);
+	)<ComparisonGreaterEqual>(lexer::token_type_t::Op_Greater_Equal);
 	if (result_is_match_error(res)) {
 		return append_error(
 			std::move(std::get<MatchError>(res)),
@@ -166,7 +166,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	res = check_operator.operator(
-	)<comparison_greater_than>(lexer::token_type_t::Op_Greater_Than);
+	)<ComparisonGreaterThan>(lexer::token_type_t::Op_Greater_Than);
 	if (result_is_match_error(res)) {
 		return append_error(
 			std::move(std::get<MatchError>(res)),
@@ -181,7 +181,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	res = check_operator.operator(
-	)<comparison_less_equal>(lexer::token_type_t::Op_Less_Equal);
+	)<ComparisonLessEqual>(lexer::token_type_t::Op_Less_Equal);
 	if (result_is_match_error(res)) {
 		return append_error(
 			std::move(std::get<MatchError>(res)),
@@ -196,7 +196,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	res = check_operator.operator(
-	)<comparison_less_than>(lexer::token_type_t::Op_Less_Than);
+	)<ComparisonLessThan>(lexer::token_type_t::Op_Less_Than);
 	if (result_is_match_error(res)) {
 		return append_error(
 			std::move(std::get<MatchError>(res)),
@@ -246,7 +246,7 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 			   t == lexer::token_type_t::Op_Less_Than;
 	};
 
-	std::unique_ptr<n_ary> parent;
+	std::unique_ptr<NAry> parent;
 	while (i < tokens.size<lexer::Token>() and
 		   is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
@@ -274,25 +274,25 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
-		std::unique_ptr<n_ary> op;
+		std::unique_ptr<NAry> op;
 		if (tokens[lexer::TokenType{op_i}] == lexer::token_type_t::Op_Equal) {
-			op = std::make_unique<comparison_equal>();
+			op = std::make_unique<ComparisonEqual>();
 		}
 		else if (tokens[lexer::TokenType{op_i}] ==
 				 lexer::token_type_t::Op_Greater_Equal) {
-			op = std::make_unique<comparison_greater_equal>();
+			op = std::make_unique<ComparisonGreaterEqual>();
 		}
 		else if (tokens[lexer::TokenType{op_i}] ==
 				 lexer::token_type_t::Op_Greater_Than) {
-			op = std::make_unique<comparison_greater_than>();
+			op = std::make_unique<ComparisonGreaterThan>();
 		}
 		else if (tokens[lexer::TokenType{op_i}] ==
 				 lexer::token_type_t::Op_Less_Equal) {
-			op = std::make_unique<comparison_less_equal>();
+			op = std::make_unique<ComparisonLessEqual>();
 		}
 		else if (tokens[lexer::TokenType{op_i}] ==
 				 lexer::token_type_t::Op_Less_Than) {
-			op = std::make_unique<comparison_less_than>();
+			op = std::make_unique<ComparisonLessThan>();
 		}
 
 #if defined DEBUG
@@ -352,7 +352,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		return t == lexer::token_type_t::Op_Not_Equal;
 	};
 
-	std::unique_ptr<n_ary> parent;
+	std::unique_ptr<NAry> parent;
 	if (i < tokens.size<lexer::Token>() and
 		is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
@@ -380,10 +380,10 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
-		std::unique_ptr<n_ary> op;
+		std::unique_ptr<NAry> op;
 		if (tokens[lexer::TokenType{op_i}] ==
 			lexer::token_type_t::Op_Not_Equal) {
-			op = std::make_unique<comparison_not_equal>();
+			op = std::make_unique<ComparisonNotEqual>();
 		}
 
 #if defined DEBUG
@@ -434,7 +434,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 	}
 	if (result_is_matched_node(res_)) {
 		MatchedRule res = std::move(std::get<MatchedRule>(res_));
-		std::unique_ptr<logical> op = std::make_unique<logical_and>();
+		std::unique_ptr<Logical> op = std::make_unique<LogicalAnd>();
 		op->push_node(std::move(res.node), true);
 		return MatchedRule{
 			.node = std::move(op),
@@ -475,7 +475,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		return t == lexer::token_type_t::Op_Log_And;
 	};
 
-	std::unique_ptr<n_ary> parent;
+	std::unique_ptr<NAry> parent;
 	while (i < tokens.size<lexer::Token>() and
 		   is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
@@ -503,9 +503,9 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
-		std::unique_ptr<n_ary> op;
+		std::unique_ptr<NAry> op;
 		if (tokens[lexer::TokenType{op_i}] == lexer::token_type_t::Op_Log_And) {
-			op = std::make_unique<logical_and>();
+			op = std::make_unique<LogicalAnd>();
 		}
 
 #if defined DEBUG
@@ -556,7 +556,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 	}
 	if (result_is_matched_node(res_)) {
 		MatchedRule res = std::move(std::get<MatchedRule>(res_));
-		std::unique_ptr<logical> op = std::make_unique<logical_or>();
+		std::unique_ptr<Logical> op = std::make_unique<LogicalOr>();
 		op->push_node(std::move(res.node), true);
 		return MatchedRule{
 			.node = std::move(op),
@@ -597,7 +597,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		return t == lexer::token_type_t::Op_Log_Or;
 	};
 
-	std::unique_ptr<logical> parent;
+	std::unique_ptr<Logical> parent;
 	while (i < tokens.size<lexer::Token>() and
 		   is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
@@ -625,9 +625,9 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		auto res_right = std::move(std::get<MatchedRule>(res_right_));
 		i = res_right.next_token;
 
-		std::unique_ptr<logical> op;
+		std::unique_ptr<Logical> op;
 		if (tokens[lexer::TokenType{op_i}] == lexer::token_type_t::Op_Log_Or) {
-			op = std::make_unique<logical_or>();
+			op = std::make_unique<LogicalOr>();
 		}
 
 #if defined DEBUG
