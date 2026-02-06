@@ -45,7 +45,7 @@
 namespace ale {
 namespace lexer {
 
-typedef std::vector<size_t>::difference_type diff_t;
+using diff_t = std::vector<size_t>::difference_type;
 
 std::optional<TokenVector> read_file(const std::string& filename)
 {

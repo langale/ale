@@ -53,10 +53,10 @@ namespace lexer {
 
 /**
  * @brief Tokenizes a stream of characters.
- * @param stream The complete list of characters. This may contain blank spaces
- * (' '), tabulator characters ('\\t') but never endlines.
+ * @param tokens The complete list of characters. This may contain blank spaces
+ * (' '), tabulator characters ('\\t') but never end lines.
  */
-[[nodiscard]] bool tokenize(TokenVector& stream);
+[[nodiscard]] bool tokenize(TokenVector& tokens);
 
 } // namespace lexer
 } // namespace ale
