@@ -4,9 +4,7 @@ message(STATUS "=========================")
 message(STATUS "Configuring ALE library")
 message(STATUS "=========================")
 
-# needed includes to make CMake work
 include(CheckCXXCompilerFlag)
-# installation directories (platform dependent)
 include(GNUInstallDirs)
 
 # project declaration
