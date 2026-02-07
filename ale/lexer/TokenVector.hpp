@@ -106,6 +106,11 @@ public:
 		m_token_types.push_back(tt);
 	}
 
+	void add_line_number(const size_t l)
+	{
+		m_line_numbers.push_back(l);
+	}
+
 	/* GETTERS */
 
 	/**
