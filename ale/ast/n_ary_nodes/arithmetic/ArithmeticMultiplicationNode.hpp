@@ -60,8 +60,20 @@ public:
 	ArithmeticMultiplicationNode() noexcept
 		: ArithmeticNode()
 	{ }
+	/// Deleted copy constructor.
+	ArithmeticMultiplicationNode(const ArithmeticMultiplicationNode&) noexcept =
+		delete;
+	/// Deleted move constructor.
+	ArithmeticMultiplicationNode(ArithmeticMultiplicationNode&&) noexcept =
+		delete;
+	/// Deleted copy assignment operator.
+	ArithmeticMultiplicationNode&
+	operator= (const ArithmeticMultiplicationNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	ArithmeticMultiplicationNode&
+	operator= (ArithmeticMultiplicationNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~ArithmeticMultiplicationNode() noexcept override = default;
+	~ArithmeticMultiplicationNode() noexcept override = default;
 
 	/* GETTERS */
 

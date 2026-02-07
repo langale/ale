@@ -50,8 +50,16 @@ public:
 	AssignationNode() noexcept
 		: BinaryNode()
 	{ }
+	/// Deleted copy constructor.
+	AssignationNode(const AssignationNode&) noexcept = delete;
+	/// Deleted move constructor.
+	AssignationNode(AssignationNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	AssignationNode& operator= (const AssignationNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	AssignationNode& operator= (AssignationNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~AssignationNode() noexcept override = default;
+	~AssignationNode() noexcept override = default;
 
 	/* GETTERS */
 

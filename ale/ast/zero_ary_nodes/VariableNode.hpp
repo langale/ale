@@ -48,8 +48,16 @@ public:
 	VariableNode() noexcept
 		: ZeroAryNode()
 	{ }
+	/// Deleted copy constructor.
+	VariableNode(const VariableNode&) noexcept = delete;
+	/// Deleted move constructor.
+	VariableNode(VariableNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	VariableNode& operator= (const VariableNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	VariableNode& operator= (VariableNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~VariableNode() noexcept override = default;
+	~VariableNode() noexcept override = default;
 
 	/* MODIFIERS */
 

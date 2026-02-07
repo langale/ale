@@ -51,8 +51,18 @@ public:
 	CommaSeparatedGroupNode() noexcept
 		: NAryNode()
 	{ }
+	/// Deleted copy constructor.
+	CommaSeparatedGroupNode(const CommaSeparatedGroupNode&) noexcept = delete;
+	/// Deleted move constructor.
+	CommaSeparatedGroupNode(CommaSeparatedGroupNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	CommaSeparatedGroupNode&
+	operator= (const CommaSeparatedGroupNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	CommaSeparatedGroupNode&
+	operator= (CommaSeparatedGroupNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~CommaSeparatedGroupNode() noexcept override = default;
+	~CommaSeparatedGroupNode() noexcept override = default;
 
 	/* GETTERS */
 

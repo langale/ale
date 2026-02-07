@@ -49,8 +49,16 @@ public:
 	ZeroAryNode() noexcept
 		: Node()
 	{ }
+	/// Deleted copy constructor.
+	ZeroAryNode(const ZeroAryNode&) noexcept = delete;
+	/// Deleted move constructor.
+	ZeroAryNode(ZeroAryNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	ZeroAryNode& operator= (const ZeroAryNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	ZeroAryNode& operator= (ZeroAryNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~ZeroAryNode() noexcept override = default;
+	~ZeroAryNode() noexcept override = default;
 
 	/* GETTERS */
 

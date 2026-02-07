@@ -60,8 +60,16 @@ public:
 	LogicalAndNode() noexcept
 		: LogicalNode()
 	{ }
+	/// Deleted copy constructor.
+	LogicalAndNode(const LogicalAndNode&) noexcept = delete;
+	/// Deleted move constructor.
+	LogicalAndNode(LogicalAndNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	LogicalAndNode& operator= (const LogicalAndNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	LogicalAndNode& operator= (LogicalAndNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~LogicalAndNode() noexcept override = default;
+	~LogicalAndNode() noexcept override = default;
 
 	/* GETTERS */
 

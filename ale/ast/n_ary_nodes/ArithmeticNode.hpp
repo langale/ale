@@ -44,8 +44,16 @@ public:
 	ArithmeticNode() noexcept
 		: NAryNode()
 	{ }
+	/// Deleted copy constructor.
+	ArithmeticNode(const ArithmeticNode&) noexcept = delete;
+	/// Deleted move constructor.
+	ArithmeticNode(ArithmeticNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	ArithmeticNode& operator= (const ArithmeticNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	ArithmeticNode& operator= (ArithmeticNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~ArithmeticNode() noexcept override = default;
+	~ArithmeticNode() noexcept override = default;
 
 	/* GETTERS */
 

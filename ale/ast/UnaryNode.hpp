@@ -51,9 +51,16 @@ public:
 		: Node(),
 		  m_child(nullptr)
 	{ }
-
+	/// Deleted copy constructor.
+	UnaryNode(const UnaryNode&) noexcept = delete;
+	/// Deleted move constructor.
+	UnaryNode(UnaryNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	UnaryNode& operator= (const UnaryNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	UnaryNode& operator= (UnaryNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~UnaryNode() noexcept override = default;
+	~UnaryNode() noexcept override = default;
 
 	/* MODIFIERS */
 

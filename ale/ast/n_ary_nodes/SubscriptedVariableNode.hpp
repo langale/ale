@@ -48,8 +48,18 @@ public:
 	SubscriptedVariableNode() noexcept
 		: NAryNode()
 	{ }
+	/// Deleted copy constructor.
+	SubscriptedVariableNode(const SubscriptedVariableNode&) noexcept = delete;
+	/// Deleted move constructor.
+	SubscriptedVariableNode(SubscriptedVariableNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	SubscriptedVariableNode&
+	operator= (const SubscriptedVariableNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	SubscriptedVariableNode&
+	operator= (SubscriptedVariableNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~SubscriptedVariableNode() noexcept override = default;
+	~SubscriptedVariableNode() noexcept override = default;
 
 	/* SETTERS */
 

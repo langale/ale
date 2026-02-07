@@ -45,8 +45,16 @@ public:
 	TrueNode() noexcept
 		: ZeroAryNode()
 	{ }
+	/// Deleted copy constructor.
+	TrueNode(const TrueNode&) noexcept = delete;
+	/// Deleted move constructor.
+	TrueNode(TrueNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	TrueNode& operator= (const TrueNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	TrueNode& operator= (TrueNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~TrueNode() noexcept override = default;
+	~TrueNode() noexcept override = default;
 
 	/* MODIFIERS */
 

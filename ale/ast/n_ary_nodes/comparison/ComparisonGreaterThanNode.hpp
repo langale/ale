@@ -65,8 +65,19 @@ public:
 	ComparisonGreaterThanNode() noexcept
 		: ComparisonNode()
 	{ }
+	/// Deleted copy constructor.
+	ComparisonGreaterThanNode(const ComparisonGreaterThanNode&) noexcept =
+		delete;
+	/// Deleted move constructor.
+	ComparisonGreaterThanNode(ComparisonGreaterThanNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	ComparisonGreaterThanNode&
+	operator= (const ComparisonGreaterThanNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	ComparisonGreaterThanNode&
+	operator= (ComparisonGreaterThanNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~ComparisonGreaterThanNode() noexcept override = default;
+	~ComparisonGreaterThanNode() noexcept override = default;
 
 	/* GETTERS */
 

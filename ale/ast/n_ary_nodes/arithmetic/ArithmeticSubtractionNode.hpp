@@ -62,8 +62,19 @@ public:
 	ArithmeticSubtractionNode() noexcept
 		: ArithmeticNode()
 	{ }
+	/// Deleted copy constructor.
+	ArithmeticSubtractionNode(const ArithmeticSubtractionNode&) noexcept =
+		delete;
+	/// Deleted move constructor.
+	ArithmeticSubtractionNode(ArithmeticSubtractionNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	ArithmeticSubtractionNode&
+	operator= (const ArithmeticSubtractionNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	ArithmeticSubtractionNode&
+	operator= (ArithmeticSubtractionNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~ArithmeticSubtractionNode() noexcept override = default;
+	~ArithmeticSubtractionNode() noexcept override = default;
 
 	/* GETTERS */
 

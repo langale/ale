@@ -44,8 +44,16 @@ public:
 	NegativeNode() noexcept
 		: UnaryNode()
 	{ }
+	/// Deleted copy constructor.
+	NegativeNode(const NegativeNode&) noexcept = delete;
+	/// Deleted move constructor.
+	NegativeNode(NegativeNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	NegativeNode& operator= (const NegativeNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	NegativeNode& operator= (NegativeNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~NegativeNode() noexcept override = default;
+	~NegativeNode() noexcept override = default;
 
 	/* GETTERS */
 

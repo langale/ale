@@ -65,8 +65,17 @@ public:
 	ComparisonEqualNode() noexcept
 		: ComparisonNode()
 	{ }
+	/// Deleted copy constructor.
+	ComparisonEqualNode(const ComparisonEqualNode&) noexcept = delete;
+	/// Deleted move constructor.
+	ComparisonEqualNode(ComparisonEqualNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	ComparisonEqualNode&
+	operator= (const ComparisonEqualNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	ComparisonEqualNode& operator= (ComparisonEqualNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~ComparisonEqualNode() noexcept override = default;
+	~ComparisonEqualNode() noexcept override = default;
 
 	/* GETTERS */
 

@@ -50,8 +50,17 @@ public:
 	SubscopeModifierNode() noexcept
 		: NAryNode()
 	{ }
+	/// Deleted copy constructor.
+	SubscopeModifierNode(const SubscopeModifierNode&) noexcept = delete;
+	/// Deleted move constructor.
+	SubscopeModifierNode(SubscopeModifierNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	SubscopeModifierNode&
+	operator= (const SubscopeModifierNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	SubscopeModifierNode& operator= (SubscopeModifierNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~SubscopeModifierNode() noexcept override = default;
+	~SubscopeModifierNode() noexcept override = default;
 
 	/* GETTERS */
 

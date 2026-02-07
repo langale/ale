@@ -62,8 +62,18 @@ public:
 	ArithmeticDivisionNode() noexcept
 		: ArithmeticNode()
 	{ }
+	/// Deleted copy constructor.
+	ArithmeticDivisionNode(const ArithmeticDivisionNode&) noexcept = delete;
+	/// Deleted move constructor.
+	ArithmeticDivisionNode(ArithmeticDivisionNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	ArithmeticDivisionNode&
+	operator= (const ArithmeticDivisionNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	ArithmeticDivisionNode&
+	operator= (ArithmeticDivisionNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~ArithmeticDivisionNode() noexcept override = default;
+	~ArithmeticDivisionNode() noexcept override = default;
 
 	/* GETTERS */
 

@@ -50,8 +50,16 @@ public:
 	TernaryNode() noexcept
 		: Node()
 	{ }
+	/// Deleted copy constructor.
+	TernaryNode(const TernaryNode&) noexcept = delete;
+	/// Deleted move constructor.
+	TernaryNode(TernaryNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	TernaryNode& operator= (const TernaryNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	TernaryNode& operator= (TernaryNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~TernaryNode() noexcept override = default;
+	~TernaryNode() noexcept override = default;
 
 	/* MODIFIERS */
 

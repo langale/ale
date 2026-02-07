@@ -53,8 +53,17 @@ public:
 	VariableSequenceNode() noexcept
 		: BinaryNode()
 	{ }
+	/// Deleted copy constructor.
+	VariableSequenceNode(const VariableSequenceNode&) noexcept = delete;
+	/// Deleted move constructor.
+	VariableSequenceNode(VariableSequenceNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	VariableSequenceNode&
+	operator= (const VariableSequenceNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	VariableSequenceNode& operator= (VariableSequenceNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~VariableSequenceNode() noexcept override = default;
+	~VariableSequenceNode() noexcept override = default;
 
 	/* GETTERS */
 

@@ -46,8 +46,16 @@ public:
 	LogicalNode() noexcept
 		: NAryNode()
 	{ }
+	/// Deleted copy constructor.
+	LogicalNode(const LogicalNode&) noexcept = delete;
+	/// Deleted move constructor.
+	LogicalNode(LogicalNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	LogicalNode& operator= (const LogicalNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	LogicalNode& operator= (LogicalNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~LogicalNode() noexcept override = default;
+	~LogicalNode() noexcept override = default;
 
 	/* GETTERS */
 

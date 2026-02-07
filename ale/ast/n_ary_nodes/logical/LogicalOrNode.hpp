@@ -60,8 +60,16 @@ public:
 	LogicalOrNode() noexcept
 		: LogicalNode()
 	{ }
+	/// Deleted copy constructor.
+	LogicalOrNode(const LogicalOrNode&) noexcept = delete;
+	/// Deleted move constructor.
+	LogicalOrNode(LogicalOrNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	LogicalOrNode& operator= (const LogicalOrNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	LogicalOrNode& operator= (LogicalOrNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~LogicalOrNode() noexcept override = default;
+	~LogicalOrNode() noexcept override = default;
 
 	/* GETTERS */
 

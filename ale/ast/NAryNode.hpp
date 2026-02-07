@@ -50,8 +50,16 @@ public:
 	NAryNode() noexcept
 		: Node()
 	{ }
+	/// Deleted copy constructor.
+	NAryNode(const NAryNode&) noexcept = delete;
+	/// Deleted move constructor.
+	NAryNode(NAryNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	NAryNode& operator= (const NAryNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	NAryNode& operator= (NAryNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~NAryNode() noexcept override = default;
+	~NAryNode() noexcept override = default;
 
 	/* MODIFIERS */
 
@@ -136,11 +144,20 @@ protected:
 class NAryNodeIterator {
 public:
 
+	/// Deleted empty constructor.
+	NAryNodeIterator() noexcept = delete;
 	/// Constructor
 	NAryNodeIterator(const NAryNode& node) noexcept
 		: m_node(node)
 	{ }
-
+	/// Deleted copy constructor.
+	NAryNodeIterator(const NAryNodeIterator&) noexcept = delete;
+	/// Deleted move constructor.
+	NAryNodeIterator(NAryNodeIterator&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	NAryNodeIterator& operator= (const NAryNodeIterator&) noexcept = delete;
+	/// Deleted move assignment operator.
+	NAryNodeIterator& operator= (NAryNodeIterator&&) noexcept = delete;
 	/// Default destructor.
 	~NAryNodeIterator() noexcept = default;
 

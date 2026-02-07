@@ -50,8 +50,16 @@ public:
 	ProgramNode() noexcept
 		: NAryNode()
 	{ }
+	/// Deleted copy constructor.
+	ProgramNode(const ProgramNode&) noexcept = delete;
+	/// Deleted move constructor.
+	ProgramNode(ProgramNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	ProgramNode& operator= (const ProgramNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	ProgramNode& operator= (ProgramNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~ProgramNode() noexcept override = default;
+	~ProgramNode() noexcept override = default;
 
 	/* GETTERS */
 

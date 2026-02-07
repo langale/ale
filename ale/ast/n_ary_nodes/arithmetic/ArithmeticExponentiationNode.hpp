@@ -60,8 +60,20 @@ public:
 	ArithmeticExponentiationNode() noexcept
 		: ArithmeticNode()
 	{ }
+	/// Deleted copy constructor.
+	ArithmeticExponentiationNode(const ArithmeticExponentiationNode&) noexcept =
+		delete;
+	/// Deleted move constructor.
+	ArithmeticExponentiationNode(ArithmeticExponentiationNode&&) noexcept =
+		delete;
+	/// Deleted copy assignment operator.
+	ArithmeticExponentiationNode&
+	operator= (const ArithmeticExponentiationNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	ArithmeticExponentiationNode&
+	operator= (ArithmeticExponentiationNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~ArithmeticExponentiationNode() noexcept override = default;
+	~ArithmeticExponentiationNode() noexcept override = default;
 
 	/* GETTERS */
 

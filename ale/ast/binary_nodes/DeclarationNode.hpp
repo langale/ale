@@ -51,8 +51,16 @@ public:
 		: BinaryNode(),
 		  m_is_constant(false)
 	{ }
+	/// Deleted copy constructor.
+	DeclarationNode(const DeclarationNode&) noexcept = delete;
+	/// Deleted move constructor.
+	DeclarationNode(DeclarationNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	DeclarationNode& operator= (const DeclarationNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	DeclarationNode& operator= (DeclarationNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~DeclarationNode() noexcept override = default;
+	~DeclarationNode() noexcept override = default;
 
 	/* SETTERS */
 

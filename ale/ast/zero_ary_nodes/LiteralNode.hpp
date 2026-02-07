@@ -49,8 +49,16 @@ public:
 	LiteralNode() noexcept
 		: ZeroAryNode()
 	{ }
+	/// Deleted copy constructor.
+	LiteralNode(const LiteralNode&) noexcept = delete;
+	/// Deleted move constructor.
+	LiteralNode(LiteralNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	LiteralNode& operator= (const LiteralNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	LiteralNode& operator= (LiteralNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~LiteralNode() noexcept override = default;
+	~LiteralNode() noexcept override = default;
 
 	/* MODIFIERS */
 

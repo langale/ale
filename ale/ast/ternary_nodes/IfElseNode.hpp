@@ -48,8 +48,16 @@ public:
 	IfElseNode() noexcept
 		: TernaryNode()
 	{ }
+	/// Deleted copy constructor.
+	IfElseNode(const IfElseNode&) noexcept = delete;
+	/// Deleted move constructor.
+	IfElseNode(IfElseNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	IfElseNode& operator= (const IfElseNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	IfElseNode& operator= (IfElseNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~IfElseNode() noexcept override = default;
+	~IfElseNode() noexcept override = default;
 
 	/* GETTERS */
 

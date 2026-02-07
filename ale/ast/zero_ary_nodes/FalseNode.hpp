@@ -45,8 +45,16 @@ public:
 	FalseNode() noexcept
 		: ZeroAryNode()
 	{ }
+	/// Deleted copy constructor.
+	FalseNode(const FalseNode&) noexcept = delete;
+	/// Deleted move constructor.
+	FalseNode(FalseNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	FalseNode& operator= (const FalseNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	FalseNode& operator= (FalseNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~FalseNode() noexcept override = default;
+	~FalseNode() noexcept override = default;
 
 	/* MODIFIERS */
 

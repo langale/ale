@@ -44,8 +44,16 @@ public:
 	ComparisonNode() noexcept
 		: NAryNode()
 	{ }
+	/// Deleted copy constructor.
+	ComparisonNode(const ComparisonNode&) noexcept = delete;
+	/// Deleted move constructor.
+	ComparisonNode(ComparisonNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	ComparisonNode& operator= (const ComparisonNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	ComparisonNode& operator= (ComparisonNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~ComparisonNode() noexcept override = default;
+	~ComparisonNode() noexcept override = default;
 
 	/* GETTERS */
 

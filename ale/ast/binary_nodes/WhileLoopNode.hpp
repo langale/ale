@@ -48,8 +48,16 @@ public:
 	WhileLoopNode() noexcept
 		: BinaryNode()
 	{ }
+	/// Deleted copy constructor.
+	WhileLoopNode(const WhileLoopNode&) noexcept = delete;
+	/// Deleted move constructor.
+	WhileLoopNode(WhileLoopNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	WhileLoopNode& operator= (const WhileLoopNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	WhileLoopNode& operator= (WhileLoopNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~WhileLoopNode() noexcept override = default;
+	~WhileLoopNode() noexcept override = default;
 
 	/* GETTERS */
 
