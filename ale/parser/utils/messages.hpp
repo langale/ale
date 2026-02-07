@@ -36,30 +36,30 @@
 namespace ale {
 namespace parser {
 
-[[nodiscard]] inline std::string expected_after_token(
+[[nodiscard]] std::string expected_after_token(
 	const std::string_view msg, const lexer::token_type_e after
 );
 
-[[nodiscard]] inline std::string expected_token(
+[[nodiscard]] std::string expected_token(
 	const lexer::token_type_e expected, const lexer::token_type_e found
 );
 
-[[nodiscard]] inline std::string
+[[nodiscard]] std::string
 expected_token(const std::string_view msg, const lexer::token_type_e found);
 
-[[nodiscard]] inline std::string expected_token(
+[[nodiscard]] std::string expected_token(
 	const lexer::token_type_e expected,
 	const std::string_view msg,
 	const lexer::token_type_e found
 );
 
-[[nodiscard]] inline std::string expected_token_either_or(
+[[nodiscard]] std::string expected_token_either_or(
 	const lexer::token_type_e expected1,
 	const lexer::token_type_e expected2,
 	const lexer::token_type_e found
 );
 
-[[nodiscard]] inline std::string expected_token_either_or(
+[[nodiscard]] std::string expected_token_either_or(
 	const lexer::token_type_e expected1,
 	const lexer::token_type_e expected2,
 	const std::string_view msg,
