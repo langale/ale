@@ -81,33 +81,13 @@ concept Indexer_c = std::is_base_of_v<Indexer, T>;
 class TokenVector {
 public:
 
-	/* SETTERS */
-
-	/**
-	 * @brief Sets all characters to this object.
-	 * @param s The string of all the contents of the program, except comments.
-	 */
-	void set_all_chars(std::string&& s) noexcept
-	{
-		m_all_chars = std::move(s);
-	}
-	/// Sets all the line numbers to this object.
-	void set_all_line_numbers(std::vector<size_t>&& ls) noexcept
-	{
-		m_line_numbers = std::move(ls);
-	}
-
 	/* MODIFIERS */
 
 	/// Adds a token and its type.
-	void add_token(std::string&& s, const token_type_e& tt) noexcept
+	void add_token(std::string&& s, const token_type_e& tt, const size_t l) noexcept
 	{
 		m_tokens.push_back(std::move(s));
 		m_token_types.push_back(tt);
-	}
-
-	void add_line_number(const size_t l)
-	{
 		m_line_numbers.push_back(l);
 	}
 
@@ -199,19 +179,10 @@ public:
 		}
 	}
 
-	/// All the characters in the file.
-	[[nodiscard]] const std::string& get_all_chars() const noexcept
-	{
-		return m_all_chars;
-	}
-
 private:
 
-	/// All the characters in the file.
-	std::string m_all_chars;
 	/// The line number of each character in @ref m_all_chars.
 	std::vector<size_t> m_line_numbers;
-
 	/// All the tokens extracted from @ref m_all_chars.
 	std::vector<std::string> m_tokens;
 	/// The token type of each token in @ref m_tokens.

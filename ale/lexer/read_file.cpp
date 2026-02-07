@@ -34,28 +34,34 @@
 #endif
 #include <filesystem>
 #include <iostream>
-#include <optional>
 #include <fstream>
 #include <stack>
 
-#include <ale/Logger.hpp>
 #include <ale/lexer/token_type_enum.hpp>
-#include <ale/lexer/TokenVector.hpp>
+#include <ale/lexer/utils/result.hpp>
 
 namespace ale {
 namespace lexer {
 
 using diff_t = std::vector<size_t>::difference_type;
 
-std::optional<TokenVector> read_file(const std::string& filename)
+ReadResult read_file(const std::string& filename)
 {
 	if (not std::filesystem::exists(filename)) {
-		return {};
+		return ReadError{
+			.error = read_error_e::File_Does_Not_Exist,
+			.line = 0,
+			.character_number = 0
+		};
 	}
 
 	std::ifstream fin(filename);
 	if (not fin.is_open()) {
-		return {};
+		return ReadError{
+			.error = read_error_e::Could_Not_Open_File,
+			.line = 0,
+			.character_number = 0
+		};
 	}
 
 	std::string s;
@@ -107,15 +113,11 @@ std::optional<TokenVector> read_file(const std::string& filename)
 		}
 		else if (s[i] == '*' and s[i + 1] == '/') {
 			if (open_ml_comment.size() == 0) {
-				error() << ERROR_LOCATION << '\n';
-				error() << "    Unmatched comment close '*/' at line "
-						<< line_numbers[i] << ".\n";
-
-				const size_t start = (i < 5 ? 0 : i - 5);
-				const size_t end = std::min(i + 5, s.size());
-				error() << s.substr(start, end) << '\n';
-				error() << std::string(i - start, ' ') << "^\n";
-				return {};
+				return ReadError{
+					.error = read_error_e::Unmatched_Comments,
+					.line = line_numbers[i],
+					.character_number = i
+				};
 			}
 
 			const size_t previous_open = open_ml_comment.top();
@@ -144,14 +146,9 @@ std::optional<TokenVector> read_file(const std::string& filename)
 	assert(s.size() == line_numbers.size());
 #endif
 
-	for (size_t j = 0; j < s.size(); ++j) {
-		output() << s[j] << " : " << line_numbers[j] << '\n';
-	}
-
-	TokenVector res;
-	res.set_all_chars(std::move(s));
-	res.set_all_line_numbers(std::move(line_numbers));
-	return res;
+	return SuccessfulRead{
+		.characters = std::move(s), .line_numbers = std::move(line_numbers)
+	};
 }
 
 } // namespace lexer

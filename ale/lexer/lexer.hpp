@@ -31,11 +31,10 @@
 
 #pragma once
 
-#include <optional>
 #include <string>
 
 #include <ale/lexer/token_type_enum.hpp>
-#include <ale/lexer/TokenVector.hpp>
+#include <ale/lexer/utils/result.hpp>
 
 namespace ale {
 namespace lexer {
@@ -49,14 +48,14 @@ namespace lexer {
  * @param filename The name of the file.
  * @returns A string with the contents of all the file.
  */
-[[nodiscard]] std::optional<TokenVector> read_file(const std::string& filename);
+[[nodiscard]] ReadResult read_file(const std::string& filename);
 
 /**
  * @brief Tokenizes a stream of characters.
- * @param tokens The complete list of characters. This may contain blank spaces
+ * @param chars The complete list of characters. This may contain blank spaces
  * (' '), tabulator characters ('\\t') but never end lines.
  */
-[[nodiscard]] bool tokenize(TokenVector& tokens);
+[[nodiscard]] TokenizeResult tokenize(const SuccessfulRead& chars);
 
 } // namespace lexer
 } // namespace ale
