@@ -98,15 +98,15 @@ bool tokenize(TokenVector& tokens)
 	static const std::regex lit_string(R"("[^"]*")");
 	static const std::regex s_lit_string(R"(")");
 
-	static const std::regex _let(R"(let)");
-	static const std::regex _const(R"(const)");
-	static const std::regex _declare(R"(declare)");
+	static const std::regex let_keyword(R"(let)");
+	static const std::regex const_keyword(R"(const)");
+	static const std::regex declare_keyword(R"(declare)");
 
-	static const std::regex _if(R"(if)");
-	static const std::regex _else(R"(else)");
-	static const std::regex _while(R"(while)");
+	static const std::regex if_keyword(R"(if)");
+	static const std::regex else_keyword(R"(else)");
+	static const std::regex while_keyword(R"(while)");
 
-	static const std::regex _ln(R"([_a-zA-Z0-9])");
+	static const std::regex ln_keyword(R"([_a-zA-Z0-9])");
 
 	static const std::regex identifier(R"([_a-zA-Z]+[_a-zA-Z0-9]*)");
 	static const std::regex s_identifier(R"([_a-zA-Z])");
@@ -195,7 +195,7 @@ bool tokenize(TokenVector& tokens)
 
 		// or, ||, and, &&, not, !
 
-		else if (match_simple(stream.begin() + ii, 'o', 2, l_or, _ln)) {
+		else if (match_simple(stream.begin() + ii, 'o', 2, l_or, ln_keyword)) {
 			output() << "Matched logical or.\n";
 			tokens.add_token({}, token_type_e::Op_Log_Or);
 			i += 2;
@@ -206,7 +206,7 @@ bool tokenize(TokenVector& tokens)
 			i += 2;
 		}
 
-		else if (match_simple(stream.begin() + ii, 'a', 3, l_and, _ln)) {
+		else if (match_simple(stream.begin() + ii, 'a', 3, l_and, ln_keyword)) {
 			output() << "Matched logical and.\n";
 			tokens.add_token({}, token_type_e::Op_Log_And);
 			i += 3;
@@ -217,7 +217,7 @@ bool tokenize(TokenVector& tokens)
 			i += 2;
 		}
 
-		else if (match_simple(stream.begin() + ii, 'n', 3, l_not, _ln)) {
+		else if (match_simple(stream.begin() + ii, 'n', 3, l_not, ln_keyword)) {
 			output() << "Matched logical not.\n";
 			tokens.add_token({}, token_type_e::Op_Log_Not);
 			i += 3;
@@ -321,12 +321,16 @@ bool tokenize(TokenVector& tokens)
 
 		// true, false
 
-		else if (match_simple(stream.begin() + ii, 't', 4, l_true, _ln)) {
+		else if (match_simple(
+					 stream.begin() + ii, 't', 4, l_true, ln_keyword
+				 )) {
 			output() << "Matched literal true.\n";
 			tokens.add_token({}, token_type_e::True);
 			i += 4;
 		}
-		else if (match_simple(stream.begin() + ii, 'f', 5, l_false, _ln)) {
+		else if (match_simple(
+					 stream.begin() + ii, 'f', 5, l_false, ln_keyword
+				 )) {
 			output() << "Matched literal false.\n";
 			tokens.add_token({}, token_type_e::False);
 			i += 5;
@@ -334,17 +338,23 @@ bool tokenize(TokenVector& tokens)
 
 		// assignation
 
-		else if (match_simple(stream.begin() + ii, 'l', 3, _let, _ln)) {
+		else if (match_simple(
+					 stream.begin() + ii, 'l', 3, let_keyword, ln_keyword
+				 )) {
 			output() << "Matched 'let' declaration.\n";
 			tokens.add_token({}, token_type_e::Keyword_Let);
 			i += 3;
 		}
-		else if (match_simple(stream.begin() + ii, 'c', 5, _const, _ln)) {
+		else if (match_simple(
+					 stream.begin() + ii, 'c', 5, const_keyword, ln_keyword
+				 )) {
 			output() << "Matched 'const' declaration.\n";
 			tokens.add_token({}, token_type_e::Keyword_Const);
 			i += 5;
 		}
-		else if (match_simple(stream.begin() + ii, 'd', 7, _declare, _ln)) {
+		else if (match_simple(
+					 stream.begin() + ii, 'd', 7, declare_keyword, ln_keyword
+				 )) {
 			output() << "Matched 'declare' declaration.\n";
 			tokens.add_token({}, token_type_e::Keyword_Declare);
 			i += 7;
@@ -357,17 +367,23 @@ bool tokenize(TokenVector& tokens)
 
 		// if, else, while
 
-		else if (match_simple(stream.begin() + ii, 'i', 2, _if, _ln)) {
+		else if (match_simple(
+					 stream.begin() + ii, 'i', 2, if_keyword, ln_keyword
+				 )) {
 			output() << "Matched 'if' conditional.\n";
 			tokens.add_token({}, token_type_e::Keyword_If);
 			i += 2;
 		}
-		else if (match_simple(stream.begin() + ii, 'e', 4, _else, _ln)) {
+		else if (match_simple(
+					 stream.begin() + ii, 'e', 4, else_keyword, ln_keyword
+				 )) {
 			output() << "Matched 'else' conditional.\n";
 			tokens.add_token({}, token_type_e::Keyword_Else);
 			i += 4;
 		}
-		else if (match_simple(stream.begin() + ii, 'w', 5, _while, _ln)) {
+		else if (match_simple(
+					 stream.begin() + ii, 'w', 5, while_keyword, ln_keyword
+				 )) {
 			output() << "Matched 'while' loop.\n";
 			tokens.add_token({}, token_type_e::Keyword_While);
 			i += 5;
