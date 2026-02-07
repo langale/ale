@@ -29,8 +29,6 @@
  *
  ********************************************************************/
 
-#pragma once
-
 #include <ale/lexer/token_type_enum.hpp>
 
 namespace ale {
