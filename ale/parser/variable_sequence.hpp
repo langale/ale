@@ -33,7 +33,7 @@
 
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 
 namespace ale {
 namespace parser {
@@ -57,7 +57,7 @@ VAR_SEQUENCE(op) :
  * @returns Whether parsing starting at @e i resulted in a match for a variable
  * sequence.
  */
-[[nodiscard]] result try_parse_variable_sequence(
+[[nodiscard]] Result try_parse_variable_sequence(
 	lexer::TokenVector& tokens, size_t i, const lexer::token_type_e op
 );
 

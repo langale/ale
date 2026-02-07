@@ -32,7 +32,7 @@
 #include <string>
 
 #include <ale/lexer/token_type_enum.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 
 namespace ale {
 namespace parser {
@@ -79,7 +79,7 @@ MatchError append_error(
 }
 
 MatchError append_error(
-	result&& err,
+	Result&& err,
 	const rule_e rule,
 	const error_e error,
 	std::string&& message,

@@ -32,7 +32,7 @@
 #include <ale/Logger.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/variables.hpp>
 #include <ale/parser/utils/messages.hpp>
 
@@ -60,7 +60,7 @@ using variable_sequence = ast::VariableSequenceNode;
 		);                                                                     \
 	}
 
-result try_parse_variable_sequence(
+Result try_parse_variable_sequence(
 	lexer::TokenVector& tokens, size_t i, const lexer::token_type_e op
 )
 {
@@ -75,7 +75,7 @@ result try_parse_variable_sequence(
 	/* ---------------------------------------------------------------------- */
 	// parse subscripted variable
 
-	result first_var_ = try_parse_subscripted_variable(tokens, i);
+	Result first_var_ = try_parse_subscripted_variable(tokens, i);
 	if (result_is_match_error(first_var_)) {
 		return append_error(
 			std::move(first_var_),
@@ -152,7 +152,7 @@ result try_parse_variable_sequence(
 
 	/* ---------------------------------------------------------------------- */
 
-	result second_var_ = try_parse_subscripted_variable(tokens, i);
+	Result second_var_ = try_parse_subscripted_variable(tokens, i);
 	if (result_is_match_error(second_var_)) {
 		return append_error(
 			std::move(second_var_),

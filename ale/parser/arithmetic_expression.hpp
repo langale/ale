@@ -33,7 +33,7 @@
 
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 
 namespace ale {
 namespace parser {
@@ -71,7 +71,7 @@ NUM : (integer or decimal number)
  * @returns Whether parsing starting at @e i resulted in a match for
  * an arithmetic expression.
  */
-[[nodiscard]] result
+[[nodiscard]] Result
 parse_arithmetic_expression(lexer::TokenVector& tokens, const size_t i);
 
 } // namespace parser

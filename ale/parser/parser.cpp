@@ -32,7 +32,7 @@
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/parser.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/assignation_declaration.hpp>
@@ -50,7 +50,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 
 /* -------------------------------------------------------------------------- */
 
-[[nodiscard]] result parse_element(lexer::TokenVector& tokens, size_t i)
+[[nodiscard]] Result parse_element(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size<lexer::Token>()) {
 		return EndOfProgram{};
@@ -66,7 +66,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 		lexer::token_type_e::Curly_Bracket_Left) {
 		++i;
 
-		result prog_ = parse_instruction_block(tokens, i);
+		Result prog_ = parse_instruction_block(tokens, i);
 		if (result_is_match_error(prog_)) {
 			return append_error(
 				std::move(prog_),
@@ -102,7 +102,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 	}
 
 	{
-		result res_ = parse_assignation_declaration(tokens, i);
+		Result res_ = parse_assignation_declaration(tokens, i);
 		if (result_is_match_error(res_)) {
 			return append_error(
 				std::move(res_),
@@ -138,7 +138,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 	}
 
 	{
-		result res_ = parse_boolean_expression(tokens, i);
+		Result res_ = parse_boolean_expression(tokens, i);
 		if (result_is_match_error(res_)) {
 			return append_error(
 				std::move(res_),
@@ -174,7 +174,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 	}
 
 	{
-		result res_ = try_parse_if_else_statement(tokens, i);
+		Result res_ = try_parse_if_else_statement(tokens, i);
 		if (result_is_match_error(res_)) {
 			return append_error(
 				std::move(res_),
@@ -195,7 +195,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 	}
 
 	{
-		result res_ = parse_while_loop_statement(tokens, i);
+		Result res_ = parse_while_loop_statement(tokens, i);
 		if (result_is_match_error(res_)) {
 			return append_error(
 				std::move(res_),
@@ -218,7 +218,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 	return UnmatchedRule{};
 }
 
-result parse_instruction_block(lexer::TokenVector& tokens, size_t i)
+Result parse_instruction_block(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size<lexer::Token>()) {
 		return EndOfProgram{};
@@ -227,7 +227,7 @@ result parse_instruction_block(lexer::TokenVector& tokens, size_t i)
 	auto n = std::make_unique<subscope_modifier>();
 	while (i < tokens.size<lexer::Token>()) {
 
-		result res = parse_element(tokens, i);
+		Result res = parse_element(tokens, i);
 		if (result_is_match_error(res)) {
 			return append_error(
 				std::move(res),
@@ -261,9 +261,9 @@ result parse_instruction_block(lexer::TokenVector& tokens, size_t i)
 	};
 }
 
-result parse_program(lexer::TokenVector& tokens)
+Result parse_program(lexer::TokenVector& tokens)
 {
-	result res = parse_instruction_block(tokens, 0);
+	Result res = parse_instruction_block(tokens, 0);
 	if (result_is_match_error(res)) {
 		return append_error(
 			std::move(res),

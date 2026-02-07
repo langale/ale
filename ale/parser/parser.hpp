@@ -33,7 +33,7 @@
 
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 
 namespace ale {
 namespace parser {
@@ -51,7 +51,7 @@ namespace parser {
  * @returns Whether parsing starting at @e i resulted in a match for a program in
  * Ale.
  */
-[[nodiscard]] result
+[[nodiscard]] Result
 parse_instruction_block(lexer::TokenVector& tokens, size_t i);
 
 /**
@@ -79,7 +79,7 @@ PROGRAM :
  * @param tokens The tokens of the program.
  * @returns An executable program.
  */
-[[nodiscard]] result parse_program(lexer::TokenVector& tokens);
+[[nodiscard]] Result parse_program(lexer::TokenVector& tokens);
 
 } // namespace parser
 } // namespace ale

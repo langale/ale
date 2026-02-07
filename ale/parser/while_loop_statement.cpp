@@ -31,7 +31,7 @@
 
 #include <ale/Logger.hpp>
 #include <ale/ast/binary_nodes/WhileLoopNode.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/parser.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/utils/messages.hpp>
@@ -57,7 +57,7 @@ using while_loop = ast::WhileLoopNode;
 		);                                                                     \
 	}
 
-result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
+Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size<lexer::Token>()) {
 		return EndOfProgram{};
@@ -91,7 +91,7 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program after 'while ('."
 	);
 
-	result condition_ = parse_boolean_expression(tokens, i);
+	Result condition_ = parse_boolean_expression(tokens, i);
 	if (result_is_match_error(condition_)) {
 		return append_error(
 			std::move(condition_),
@@ -152,7 +152,7 @@ result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	}
 
 	++i;
-	result body_ = parse_instruction_block(tokens, i);
+	Result body_ = parse_instruction_block(tokens, i);
 	if (result_is_match_error(body_)) {
 		return append_error(
 			std::move(body_),

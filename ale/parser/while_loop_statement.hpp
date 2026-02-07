@@ -33,7 +33,7 @@
 
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 
 namespace ale {
 namespace parser {
@@ -55,7 +55,7 @@ WHILE_LOOP : 'while' '(' bool1 ')' '{' PROGRAM '}'
  * @returns Whether parsing starting at @e i resulted in a match for a while
  * statement.
  */
-[[nodiscard]] result
+[[nodiscard]] Result
 parse_while_loop_statement(lexer::TokenVector& tokens, size_t i);
 
 } // namespace parser

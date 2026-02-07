@@ -45,10 +45,10 @@ namespace ale {
 namespace parser {
 
 /// The type of result after trying to match a rule.
-struct Result { };
+struct ParseResult { };
 
 /// A rule was matched successfully and a node is returned.
-struct MatchedRule : public Result {
+struct MatchedRule : public ParseResult {
 	std::unique_ptr<ast::Node> node;
 	std::size_t next_token;
 	bool is_parenthesized;
@@ -64,10 +64,10 @@ struct MatchedRule : public Result {
  * token is matched, we would expect a '(' next: if that is not matched, we
  * return an error.
  */
-struct UnmatchedRule : public Result { };
+struct UnmatchedRule : public ParseResult { };
 
 /// The end of the set of tokens was reached.
-struct EndOfProgram : public Result { };
+struct EndOfProgram : public ParseResult { };
 
 /**
  * @brief A rule was not matched unsuccessfully.
@@ -80,7 +80,7 @@ struct EndOfProgram : public Result { };
  * 'if' is never matched. However, if the 'if' token is matched, we expect a
  * '(' next; if that is not matched, we return a value of this type, an error.
  */
-struct MatchError : public Result {
+struct MatchError : public ParseResult {
 	std::vector<rule_e> rules;
 	std::vector<error_e> errors;
 	std::vector<std::string> messages;
@@ -88,7 +88,7 @@ struct MatchError : public Result {
 };
 
 /// Result of trying to match a certain rule in the grammar.
-using result =
+using Result =
 	std::variant<MatchedRule, EndOfProgram, UnmatchedRule, MatchError>;
 
 [[nodiscard]] MatchError unexpected_end_of_program_error(
@@ -108,7 +108,7 @@ using result =
 );
 
 [[nodiscard]] MatchError append_error(
-	result&& err,
+	Result&& err,
 	const rule_e rule,
 	const error_e error,
 	std::string&& message,
@@ -116,30 +116,30 @@ using result =
 );
 
 template <typename T>
-[[nodiscard]] static inline bool result_is(const result& res) noexcept
+[[nodiscard]] static inline bool result_is(const Result& res) noexcept
 {
 	return std::holds_alternative<T>(res);
 }
 
-[[nodiscard]] static inline bool result_is_matched_rule(const result& res
+[[nodiscard]] static inline bool result_is_matched_rule(const Result& res
 ) noexcept
 {
 	return std::holds_alternative<MatchedRule>(res);
 }
 
-[[nodiscard]] static inline bool result_is_end_of_program(const result& res
+[[nodiscard]] static inline bool result_is_end_of_program(const Result& res
 ) noexcept
 {
 	return std::holds_alternative<EndOfProgram>(res);
 }
 
-[[nodiscard]] static inline bool result_is_unmatched_rule(const result& res
+[[nodiscard]] static inline bool result_is_unmatched_rule(const Result& res
 ) noexcept
 {
 	return std::holds_alternative<UnmatchedRule>(res);
 }
 
-[[nodiscard]] static inline bool result_is_match_error(const result& res
+[[nodiscard]] static inline bool result_is_match_error(const Result& res
 ) noexcept
 {
 	return std::holds_alternative<MatchError>(res);

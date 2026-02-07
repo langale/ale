@@ -41,7 +41,7 @@
 #include <ale/ast/binary_nodes/DeclarationNode.hpp>
 #include <ale/ast/binary_nodes/AssignationNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/variable_sequence.hpp>
 #include <ale/parser/variables.hpp>
@@ -76,7 +76,7 @@ using Variable = ast::VariableNode;
 		);                                                                     \
 	}
 
-[[nodiscard]] result
+[[nodiscard]] Result
 parse_variable_sequence_or_subscripted_variable_or_variable(
 	lexer::TokenVector& tokens, const size_t i
 )
@@ -89,7 +89,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return UnmatchedRule{};
 	}
 
-	result res_ = try_parse_variable_sequence(
+	Result res_ = try_parse_variable_sequence(
 		tokens, i, lexer::token_type_e::Delimiter_Comma
 	);
 	if (result_is_match_error(res_)) {
@@ -136,7 +136,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	return UnmatchedRule{};
 }
 
-[[nodiscard]] result parse_assignation(lexer::TokenVector& tokens, size_t i)
+[[nodiscard]] Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size<lexer::Token>()) {
 		return UnmatchedRule{};
@@ -147,7 +147,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return UnmatchedRule{};
 	}
 
-	result var_ =
+	Result var_ =
 		parse_variable_sequence_or_subscripted_variable_or_variable(tokens, i);
 	if (result_is_match_error(var_)) {
 		return append_error(
@@ -289,7 +289,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		"Unexpected end of program after Assignation operator."
 	);
 
-	result value_to_assign_ = parse_boolean_expression(tokens, i);
+	Result value_to_assign_ = parse_boolean_expression(tokens, i);
 	if (result_is_match_error(value_to_assign_)) {
 		return append_error(
 			std::move(value_to_assign_),
@@ -324,7 +324,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	};
 }
 
-[[nodiscard]] result parse_declaration(lexer::TokenVector& tokens, size_t i)
+[[nodiscard]] Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size<lexer::Token>()) {
 		return EndOfProgram{};
@@ -364,7 +364,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		};
 	}
 
-	result varseq_or_var_ =
+	Result varseq_or_var_ =
 		parse_variable_sequence_or_subscripted_variable_or_variable(tokens, i);
 	if (result_is_match_error(varseq_or_var_)) {
 		return append_error(
@@ -498,7 +498,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	}
 
 	++i;
-	result value_to_assign_ = parse_boolean_expression(tokens, i);
+	Result value_to_assign_ = parse_boolean_expression(tokens, i);
 	if (result_is_match_error(value_to_assign_)) {
 		return append_error(
 			std::move(std::get<MatchError>(value_to_assign_)),
@@ -532,14 +532,14 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	};
 }
 
-result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
+Result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 {
 	if (i == tokens.size<lexer::Token>()) {
 		return EndOfProgram{};
 	}
 
 	{
-		result res = parse_declaration(tokens, i);
+		Result res = parse_declaration(tokens, i);
 		if (result_is_match_error(res)) {
 			return append_error(
 				std::move(std::get<MatchError>(res)),
@@ -555,7 +555,7 @@ result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	{
-		result res = parse_assignation(tokens, i);
+		Result res = parse_assignation(tokens, i);
 		if (result_is_match_error(res)) {
 			return append_error(
 				std::move(std::get<MatchError>(res)),

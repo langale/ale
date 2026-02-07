@@ -33,7 +33,7 @@
 
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 
 namespace ale {
 namespace parser {
@@ -60,7 +60,7 @@ VARIABLE_TERM : SUBSCRIPTED_VARIABLE (',' '...' ',' SUBSCRIPTED_VARIABLE)?
  * @returns Whether parsing starting at @e i resulted in a match for an assignation
  * or a declaration.
  */
-[[nodiscard]] result
+[[nodiscard]] Result
 parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i);
 
 } // namespace parser

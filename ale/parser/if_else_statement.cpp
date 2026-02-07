@@ -33,7 +33,7 @@
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/ternary_nodes/IfElseNode.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/parser.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/utils/messages.hpp>
@@ -59,7 +59,7 @@ using IfElse = ast::IfElseNode;
 		);                                                                     \
 	}
 
-result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
+Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size<lexer::Token>()) {
 		return EndOfProgram{};
@@ -91,7 +91,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_If_Statement, "Unexpected end of program after 'if ('."
 	);
 
-	result condition_ = parse_boolean_expression(tokens, i);
+	Result condition_ = parse_boolean_expression(tokens, i);
 	if (result_is_match_error(condition_)) {
 		return append_error(
 			std::move(condition_),
@@ -150,7 +150,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	}
 
 	++i;
-	result first_body_ = parse_instruction_block(tokens, i);
+	Result first_body_ = parse_instruction_block(tokens, i);
 	if (result_is_match_error(first_body_)) {
 		return append_error(
 			std::move(first_body_),
@@ -219,7 +219,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			lexer::token_type_e::Curly_Bracket_Left) {
 
 			++i;
-			result second_body_ = parse_instruction_block(tokens, i);
+			Result second_body_ = parse_instruction_block(tokens, i);
 			if (result_is_match_error(second_body_)) {
 				return append_error(
 					std::move(second_body_),
@@ -268,7 +268,7 @@ result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		else if (tokens[lexer::TokenType{i}] ==
 				 lexer::token_type_e::Keyword_If) {
 
-			result second_body_ = try_parse_if_else_statement(tokens, i);
+			Result second_body_ = try_parse_if_else_statement(tokens, i);
 			if (result_is_match_error(second_body_)) {
 				return append_error(
 					std::move(second_body_),

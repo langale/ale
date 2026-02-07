@@ -38,7 +38,7 @@
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/utils/messages.hpp>
 
@@ -66,7 +66,7 @@ using Variable = ast::VariableNode;
 
 /* -------------------------------------------------------------------------- */
 
-result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
+Result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 {
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
 		return UnmatchedRule{};
@@ -117,7 +117,7 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 			"Unexpected end of program after '{'."
 		);
 
-		result expr = parse_arithmetic_expression(tokens, i);
+		Result expr = parse_arithmetic_expression(tokens, i);
 		if (result_is_match_error(expr)) {
 			return expr;
 		}
@@ -156,7 +156,7 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 	};
 }
 
-result try_parse_variable(lexer::TokenVector& tokens, const std::size_t i)
+Result try_parse_variable(lexer::TokenVector& tokens, const std::size_t i)
 {
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
 		return UnmatchedRule{};
@@ -168,7 +168,7 @@ result try_parse_variable(lexer::TokenVector& tokens, const std::size_t i)
 	};
 }
 
-result try_parse_subscripted_variable_or_variable(
+Result try_parse_subscripted_variable_or_variable(
 	lexer::TokenVector& tokens, std::size_t i
 )
 {
@@ -180,7 +180,7 @@ result try_parse_subscripted_variable_or_variable(
 	}
 
 	// Try parsing a subscripted variable first.
-	result subscript = try_parse_subscripted_variable(tokens, i);
+	Result subscript = try_parse_subscripted_variable(tokens, i);
 	if (result_is_match_error(subscript)) {
 		return append_error(
 			std::move(subscript),
@@ -195,7 +195,7 @@ result try_parse_subscripted_variable_or_variable(
 	}
 
 	// Try parsing a regular variable next.
-	result variable = try_parse_variable(tokens, i);
+	Result variable = try_parse_variable(tokens, i);
 	if (result_is_match_error(variable)) {
 		return append_error(
 			std::move(variable),

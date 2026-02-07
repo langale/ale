@@ -33,7 +33,7 @@
 
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 
 namespace ale {
 namespace parser {
@@ -67,7 +67,7 @@ COMP : '==' | '<=' | '<' | '>' | '>='
  * @returns Whether parsing starting at @e i resulted in a match for
  * a Boolean expression.
  */
-[[nodiscard]] result
+[[nodiscard]] Result
 parse_boolean_expression(lexer::TokenVector& tokens, const size_t i);
 
 } // namespace parser

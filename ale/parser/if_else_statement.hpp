@@ -33,7 +33,7 @@
 
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 
 namespace ale {
 namespace parser {
@@ -59,7 +59,7 @@ IF_STATEMENT :
  * @param i Where to start parsing tokens.
  * @returns Whether parsing starting at @e i resulted in a match for an if statement.
  */
-[[nodiscard]] result
+[[nodiscard]] Result
 try_parse_if_else_statement(lexer::TokenVector& tokens, const size_t i);
 
 } // namespace parser

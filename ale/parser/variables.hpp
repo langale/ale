@@ -32,7 +32,7 @@
 #pragma once
 
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/utils/result.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 
 namespace ale {
 namespace parser {
@@ -53,7 +53,7 @@ SUBSCRIPTED_VARIABLE : ID ('_' '{' expr1 '}' )*
  * @param i Where to start parsing tokens.
  * @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
  */
-[[nodiscard]] result
+[[nodiscard]] Result
 try_parse_subscripted_variable(lexer::TokenVector& tokens, size_t i);
 
 /**
@@ -62,7 +62,7 @@ try_parse_subscripted_variable(lexer::TokenVector& tokens, size_t i);
  * @param i Where to start parsing tokens.
  * @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
  */
-[[nodiscard]] result try_parse_variable(lexer::TokenVector& tokens, size_t i);
+[[nodiscard]] Result try_parse_variable(lexer::TokenVector& tokens, size_t i);
 
 /**
  * @brief Parses a subscripted variable or a variable.
@@ -71,7 +71,7 @@ try_parse_subscripted_variable(lexer::TokenVector& tokens, size_t i);
  * @returns Whether parsing starting at @e i resulted in a match for a subscripted
  * variable or a variable.
  */
-[[nodiscard]] result try_parse_subscripted_variable_or_variable(
+[[nodiscard]] Result try_parse_subscripted_variable_or_variable(
 	lexer::TokenVector& tokens, size_t i
 );
 
