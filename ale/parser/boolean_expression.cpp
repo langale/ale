@@ -154,7 +154,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 				i
 			);
 		}
-		if (result_is_matched_node(local_res_)) {
+		if (result_is_matched_rule(local_res_)) {
 			auto local_res = std::move(std::get<MatchedRule>(local_res_));
 			std::unique_ptr<Comparison> op = std::make_unique<T>();
 			op->push_node(std::move(local_res.node), true);
@@ -173,7 +173,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 	if (result_is_match_error(res)) {
 		return res;
 	}
-	if (result_is_matched_node(res)) {
+	if (result_is_matched_rule(res)) {
 		return std::move(std::get<MatchedRule>(res));
 	}
 
@@ -183,7 +183,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 	if (result_is_match_error(res)) {
 		return res;
 	}
-	if (result_is_matched_node(res)) {
+	if (result_is_matched_rule(res)) {
 		return std::move(std::get<MatchedRule>(res));
 	}
 
@@ -193,7 +193,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 	if (result_is_match_error(res)) {
 		return res;
 	}
-	if (result_is_matched_node(res)) {
+	if (result_is_matched_rule(res)) {
 		return std::move(std::get<MatchedRule>(res));
 	}
 
@@ -203,7 +203,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 	if (result_is_match_error(res)) {
 		return res;
 	}
-	if (result_is_matched_node(res)) {
+	if (result_is_matched_rule(res)) {
 		return std::move(std::get<MatchedRule>(res));
 	}
 
@@ -213,7 +213,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 	if (result_is_match_error(res)) {
 		return res;
 	}
-	if (result_is_matched_node(res)) {
+	if (result_is_matched_rule(res)) {
 		return std::move(std::get<MatchedRule>(res));
 	}
 
@@ -423,7 +423,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 			i
 		);
 	}
-	if (result_is_matched_node(res_)) {
+	if (result_is_matched_rule(res_)) {
 		MatchedRule res = std::move(std::get<MatchedRule>(res_));
 		std::unique_ptr<Logical> op = std::make_unique<LogicalAnd>();
 		op->push_node(std::move(res.node), true);
@@ -544,7 +544,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 			i
 		);
 	}
-	if (result_is_matched_node(res_)) {
+	if (result_is_matched_rule(res_)) {
 		MatchedRule res = std::move(std::get<MatchedRule>(res_));
 		std::unique_ptr<Logical> op = std::make_unique<LogicalOr>();
 		op->push_node(std::move(res.node), true);

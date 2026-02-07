@@ -121,7 +121,7 @@ template <typename T>
 	return std::holds_alternative<T>(res);
 }
 
-[[nodiscard]] static inline bool result_is_matched_node(const result& res
+[[nodiscard]] static inline bool result_is_matched_rule(const result& res
 ) noexcept
 {
 	return std::holds_alternative<MatchedRule>(res);

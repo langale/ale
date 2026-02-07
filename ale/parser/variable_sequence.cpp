@@ -90,7 +90,7 @@ result try_parse_variable_sequence(
 	}
 
 #if defined DEBUG
-	assert(result_is_matched_node(first_var_));
+	assert(result_is_matched_rule(first_var_));
 #endif
 
 	auto first_var = std::move(std::get<MatchedRule>(first_var_));
@@ -172,7 +172,7 @@ result try_parse_variable_sequence(
 	}
 
 #if defined DEBUG
-	assert(result_is_matched_node(second_var_));
+	assert(result_is_matched_rule(second_var_));
 #endif
 
 	auto second_var = std::move(std::get<MatchedRule>(second_var_));

@@ -123,7 +123,7 @@ result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		}
 
 #if defined DEBUG
-		assert(result_is_matched_node(expr));
+		assert(result_is_matched_rule(expr));
 #endif
 
 		MatchedRule expr_res = std::move(std::get<MatchedRule>(expr));
@@ -190,7 +190,7 @@ result try_parse_subscripted_variable_or_variable(
 			i
 		);
 	}
-	if (result_is_matched_node(subscript)) {
+	if (result_is_matched_rule(subscript)) {
 		return subscript;
 	}
 
@@ -205,7 +205,7 @@ result try_parse_subscripted_variable_or_variable(
 			i
 		);
 	}
-	if (result_is_matched_node(variable)) {
+	if (result_is_matched_rule(variable)) {
 		return variable;
 	}
 

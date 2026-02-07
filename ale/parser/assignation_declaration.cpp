@@ -101,7 +101,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			i
 		);
 	}
-	if (result_is_matched_node(res_)) {
+	if (result_is_matched_rule(res_)) {
 		return std::move(std::get<MatchedRule>(res_));
 	}
 
@@ -115,7 +115,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			i
 		);
 	}
-	if (result_is_matched_node(res_)) {
+	if (result_is_matched_rule(res_)) {
 		return std::move(std::get<MatchedRule>(res_));
 	}
 
@@ -129,7 +129,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			i
 		);
 	}
-	if (result_is_matched_node(res_)) {
+	if (result_is_matched_rule(res_)) {
 		return std::move(std::get<MatchedRule>(res_));
 	}
 
@@ -551,7 +551,7 @@ result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 				i
 			);
 		}
-		if (result_is_matched_node(res)) {
+		if (result_is_matched_rule(res)) {
 			return std::move(std::get<MatchedRule>(res));
 		}
 	}
@@ -567,7 +567,7 @@ result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 				i
 			);
 		}
-		if (result_is_matched_node(res)) {
+		if (result_is_matched_rule(res)) {
 			return std::move(std::get<MatchedRule>(res));
 		}
 	}

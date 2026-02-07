@@ -178,7 +178,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 				i
 			);
 		}
-		if (result_is_matched_node(res_)) {
+		if (result_is_matched_rule(res_)) {
 			auto res = std::move(std::get<MatchedRule>(res_));
 			return MatchedRule{
 				.node = std::move(res.node),

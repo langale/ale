@@ -112,7 +112,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 				i
 			);
 		}
-		if (result_is_matched_node(res_)) {
+		if (result_is_matched_rule(res_)) {
 			auto res = std::move(std::get<MatchedRule>(res_));
 
 			i = res.next_token;
@@ -148,7 +148,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 				i
 			);
 		}
-		if (result_is_matched_node(res_)) {
+		if (result_is_matched_rule(res_)) {
 			auto res = std::move(std::get<MatchedRule>(res_));
 
 			i = res.next_token;
@@ -184,7 +184,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 				i
 			);
 		}
-		if (result_is_matched_node(res_)) {
+		if (result_is_matched_rule(res_)) {
 			auto res = std::move(std::get<MatchedRule>(res_));
 			return MatchedRule{
 				.node = std::move(res.node),
@@ -205,7 +205,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 				i
 			);
 		}
-		if (result_is_matched_node(res_)) {
+		if (result_is_matched_rule(res_)) {
 			auto res = std::move(std::get<MatchedRule>(res_));
 			return MatchedRule{
 				.node = std::move(res.node),
@@ -274,7 +274,7 @@ result parse_program(lexer::TokenVector& tokens)
 		);
 	}
 
-	if (result_is_matched_node(res)) {
+	if (result_is_matched_rule(res)) {
 		return std::move(std::get<MatchedRule>(res));
 	}
 
