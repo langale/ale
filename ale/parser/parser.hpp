@@ -51,7 +51,8 @@ namespace parser {
  * @returns Whether parsing starting at @e i resulted in a match for a program in
  * Ale.
  */
-[[nodiscard]] result parse_instruction_block(lexer::TokenVector& tokens, size_t i);
+[[nodiscard]] result
+parse_instruction_block(lexer::TokenVector& tokens, size_t i);
 
 /**
  * @brief Parses a program written in Ale.

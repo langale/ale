@@ -241,8 +241,8 @@ result parse_instruction_block(lexer::TokenVector& tokens, size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_Program},
 				.errors = {error_e::Expected_Program},
-				.messages =
-					{"Something was not matched after commitment point."},
+				.messages = {"Something was not matched after commitment point."
+				},
 				.program_token_numbers = {i}
 			};
 		}

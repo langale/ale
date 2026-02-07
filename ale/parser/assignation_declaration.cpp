@@ -164,9 +164,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return MatchError{
 			.rules = {rule_e::Parse_Assignation},
 			.errors =
-				{
-					error_e::
-						Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
+				{error_e::
+					 Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
 				},
 			.messages = {"Expected a variable sequence, or a subscripted "
 						 "variable, or a variable."},
@@ -243,9 +242,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				return MatchError{
 					.rules = {rule_e::Parse_Assignation},
 					.errors =
-						{
-							error_e::
-								Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
+						{error_e::
+							 Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
 						},
 					.messages =
 						{"Expected a variable sequence, or a subscripted "

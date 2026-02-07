@@ -137,8 +137,8 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{};
 	}
 
-	const auto check_operator =
-		[&]<typename T>(const lexer::token_type_e& tt) -> result
+	const auto check_operator = [&]<typename T>(const lexer::token_type_e& tt
+								) -> result
 	{
 		result local_res_ = try_parse_variable_sequence(tokens, i, tt);
 		if (result_is_match_error(local_res_)) {
@@ -167,9 +167,8 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return UnmatchedRule{};
 	};
 
-	result res = check_operator.operator()<ComparisonEqual>(
-		lexer::token_type_e::Op_Equal
-	);
+	result res = check_operator.operator(
+	)<ComparisonEqual>(lexer::token_type_e::Op_Equal);
 	if (result_is_match_error(res)) {
 		return res;
 	}
@@ -177,9 +176,8 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return std::move(std::get<MatchedRule>(res));
 	}
 
-	res = check_operator.operator()<ComparisonGreaterEqual>(
-		lexer::token_type_e::Op_Greater_Equal
-	);
+	res = check_operator.operator(
+	)<ComparisonGreaterEqual>(lexer::token_type_e::Op_Greater_Equal);
 	if (result_is_match_error(res)) {
 		return res;
 	}
@@ -187,9 +185,8 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return std::move(std::get<MatchedRule>(res));
 	}
 
-	res = check_operator.operator()<ComparisonGreaterThan>(
-		lexer::token_type_e::Op_Greater_Than
-	);
+	res = check_operator.operator(
+	)<ComparisonGreaterThan>(lexer::token_type_e::Op_Greater_Than);
 	if (result_is_match_error(res)) {
 		return res;
 	}
@@ -197,9 +194,8 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return std::move(std::get<MatchedRule>(res));
 	}
 
-	res = check_operator.operator()<ComparisonLessEqual>(
-		lexer::token_type_e::Op_Less_Equal
-	);
+	res = check_operator.operator(
+	)<ComparisonLessEqual>(lexer::token_type_e::Op_Less_Equal);
 	if (result_is_match_error(res)) {
 		return res;
 	}
@@ -207,9 +203,8 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return std::move(std::get<MatchedRule>(res));
 	}
 
-	res = check_operator.operator()<ComparisonLessThan>(
-		lexer::token_type_e::Op_Less_Than
-	);
+	res = check_operator.operator(
+	)<ComparisonLessThan>(lexer::token_type_e::Op_Less_Than);
 	if (result_is_match_error(res)) {
 		return res;
 	}
