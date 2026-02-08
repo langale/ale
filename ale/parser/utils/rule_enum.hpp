@@ -61,5 +61,33 @@ enum class rule_e : std::uint8_t {
 	Parse_Program
 };
 
+[[nodiscard]] constexpr inline std::string
+rule_to_string(const rule_e r) noexcept
+{
+	switch (r) {
+	case rule_e::Parse_Subscripted_Variable:
+		return "Parse_Subscripted_Variable";
+	case rule_e::Parse_Variable: return "Parse_Variable";
+	case rule_e::Parse_Subscripted_Variable_Or_Variable:
+		return "Parse_Subscripted_Variable_Or_Variable";
+	case rule_e::Parse_Variable_Sequence: return "Parse_Variable_Sequence";
+	case rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable:
+		return "Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable";
+	case rule_e::Parse_If_Statement: return "Parse_If_Statement";
+	case rule_e::Parse_Expression_Arithmetic:
+		return "Parse_Expression_Arithmetic";
+	case rule_e::Parse_Expression_Boolean: return "Parse_Expression_Boolean";
+	case rule_e::Parse_While_Statement:	   return "Parse_While_Statement";
+	case rule_e::Parse_Assignation_Declaration:
+		return "Parse_Assignation_Declaration";
+	case rule_e::Parse_Declaration:		  return "Parse_Declaration";
+	case rule_e::Parse_Assignation:		  return "Parse_Assignation";
+	case rule_e::Parse_Instruction_Block: return "Parse_Instruction_Block";
+	case rule_e::Parse_Element:			  return "Parse_Element";
+	case rule_e::Parse_Program:			  return "Parse_Program";
+	default:							  return "?";
+	}
+}
+
 } // namespace parser
 } // namespace ale

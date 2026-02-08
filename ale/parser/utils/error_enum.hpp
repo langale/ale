@@ -86,5 +86,69 @@ enum class error_e : std::uint8_t {
 	Unknown_Error
 };
 
+[[nodiscard]] constexpr inline std::string
+error_to_string(const error_e e) noexcept
+{
+	switch (e) {
+	case error_e::Unexpected_End_Of_Program: return "Unexpected_End_Of_Program";
+	case error_e::Expected_Curly_Bracket_Left:
+		return "Expected_Curly_Bracket_Left";
+	case error_e::Expected_Curly_Bracket_Right:
+		return "Expected_Curly_Bracket_Right";
+	case error_e::Expected_Parenthesis_Left: return "Expected_Parenthesis_Left";
+	case error_e::Expected_Parenthesis_Right:
+		return "Expected_Parenthesis_Right";
+	case error_e::Expected_Operator: return "Expected_Operator";
+	case error_e::Expected_Operator_Assignation:
+		return "Expected_Operator_Assignation";
+	case error_e::Unexpected_Operator_Assignation:
+		return "Unexpected_Operator_Assignation";
+	case error_e::Expected_Dotdotdot: return "Expected_Dotdotdot";
+	case error_e::Expected_Variable:  return "Expected_Variable";
+	case error_e::Expected_Variable_Subscripted:
+		return "Expected_Variable_Subscripted";
+	case error_e::Expected_Variable_Subscripted_Or_Variable:
+		return "Expected_Variable_Subscripted_Or_Variable";
+	case error_e::Expected_Variable_Sequence:
+		return "Expected_Variable_Sequence";
+	case error_e::
+		Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable:
+		return "Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable";
+	case error_e::Expected_Variable_Sequence_Operator_Comma:
+		return "Expected_Variable_Sequence_Operator_Comma";
+	case error_e::Expected_Variable_Sequence_Operator_Or:
+		return "Expected_Variable_Sequence_Operator_Or";
+	case error_e::Expected_Variable_Sequence_Operator_And:
+		return "Expected_Variable_Sequence_Operator_And";
+	case error_e::Expected_Variable_Sequence_Operator_Equal:
+		return "Expected_Variable_Sequence_Operator_Equal";
+	case error_e::Expected_Variable_Sequence_Operator_Not_Equal:
+		return "Expected_Variable_Sequence_Operator_Not_Equal";
+	case error_e::Expected_Variable_Sequence_Operator_Less_Than:
+		return "Expected_Variable_Sequence_Operator_Less_Than";
+	case error_e::Expected_Variable_Sequence_Operator_Less_Equal:
+		return "Expected_Variable_Sequence_Operator_Less_Equal";
+	case error_e::Expected_Variable_Sequence_Operator_Greater_Than:
+		return "Expected_Variable_Sequence_Operator_Greater_Than";
+	case error_e::Expected_Variable_Sequence_Operator_Greater_Equal:
+		return "Expected_Variable_Sequence_Operator_Greater_Equal";
+	case error_e::Expected_Expression_Boolean:
+		return "Expected_Expression_Boolean";
+	case error_e::Expected_Expression_Arithmetic:
+		return "Expected_Expression_Arithmetic";
+	case error_e::Expected_If_Statement: return "Expected_If_Statement";
+	case error_e::Expected_While_Loop:	 return "Expected_While_Loop";
+	case error_e::Expected_Declaration:	 return "Expected_Declaration";
+	case error_e::Expected_Assignation:	 return "Expected_Assignation";
+	case error_e::Expected_Identifier:	 return "Expected_Identifier";
+	case error_e::Expected_Program:		 return "Expected_Program";
+	case error_e::Expected_Semicolon:	 return "Expected_Semicolon";
+	case error_e::Construction_Node_Variable_Sequence:
+		return "Construction_Node_Variable_Sequence";
+	case error_e::Unknown_Error: return "Unknown_Error";
+	default:					 return "?";
+	};
+}
+
 } // namespace parser
 } // namespace ale
