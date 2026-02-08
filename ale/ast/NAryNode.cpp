@@ -67,9 +67,9 @@ void NAryNode::push_node(std::unique_ptr<Node> v, bool prevent_uproot) noexcept
 	}
 
 	const bool is_ok_pair =
-		get_node_type() == node_type_t::Arithmetic_Addition or
-		get_node_type() == node_type_t::Arithmetic_Multiplication or
-		get_node_type() == node_type_t::Logical_And;
+		get_node_type() == node_type_e::Arithmetic_Addition or
+		get_node_type() == node_type_e::Arithmetic_Multiplication or
+		get_node_type() == node_type_e::Logical_And;
 
 	NAryNode * const vv = dynamic_cast<NAryNode *>(v.get());
 	if (not prevent_uproot or is_ok_pair) {

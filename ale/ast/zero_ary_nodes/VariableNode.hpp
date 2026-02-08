@@ -34,7 +34,7 @@
 #include <memory>
 #include <string>
 
-#include <ale/ast/node_type.hpp>
+#include <ale/ast/node_type_enum.hpp>
 #include <ale/ast/ZeroAryNode.hpp>
 
 namespace ale {
@@ -91,9 +91,9 @@ public:
 		return m_name;
 	}
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept override
+	[[nodiscard]] node_type_e get_node_type() const noexcept override
 	{
-		return node_type_t::Variable;
+		return node_type_e::Variable;
 	}
 
 	/* OTHERS */

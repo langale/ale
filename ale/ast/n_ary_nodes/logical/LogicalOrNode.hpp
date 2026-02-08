@@ -73,9 +73,9 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept override
+	[[nodiscard]] node_type_e get_node_type() const noexcept override
 	{
-		return node_type_t::Logical_Or;
+		return node_type_e::Logical_Or;
 	}
 
 	[[nodiscard]] std::string_view

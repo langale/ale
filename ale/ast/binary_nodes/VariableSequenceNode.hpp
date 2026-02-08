@@ -82,9 +82,9 @@ public:
 	[[nodiscard]] std::string
 	make_variable_name(const std::vector<int64_t>& indices) const noexcept;
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept override
+	[[nodiscard]] node_type_e get_node_type() const noexcept override
 	{
-		return node_type_t::Variable_Sequence;
+		return node_type_e::Variable_Sequence;
 	}
 
 	/* OTHERS */

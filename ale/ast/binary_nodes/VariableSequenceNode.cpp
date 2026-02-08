@@ -44,13 +44,13 @@ namespace ast {
 
 bool VariableSequenceNode::check_range_is_Ok() const noexcept
 {
-	if (m_left->get_node_type() != ast::node_type_t::Subscripted_Variable) {
+	if (m_left->get_node_type() != ast::node_type_e::Subscripted_Variable) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Left child of variable sequence node is not a "
 				   "subscripted variable.\n";
 		return false;
 	}
-	if (m_right->get_node_type() != ast::node_type_t::Subscripted_Variable) {
+	if (m_right->get_node_type() != ast::node_type_e::Subscripted_Variable) {
 		error() << ERROR_LOCATION << '\n';
 		error() << "    Right child of variable sequence node is not a "
 				   "subscripted variable.\n";
@@ -81,7 +81,7 @@ VariableSequenceNode::make_variable_name(const std::vector<int64_t>& indices
 ) const noexcept
 {
 #if defined DEBUG
-	assert(m_left->get_node_type() == ast::node_type_t::Subscripted_Variable);
+	assert(m_left->get_node_type() == ast::node_type_e::Subscripted_Variable);
 #endif
 
 	std::string var_name = dynamic_cast<SubscriptedVariableNode *>(m_left.get())

@@ -81,9 +81,9 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept override
+	[[nodiscard]] node_type_e get_node_type() const noexcept override
 	{
-		return node_type_t::Comparison_Greater_Equal;
+		return node_type_e::Comparison_Greater_Equal;
 	}
 
 	[[nodiscard]] std::string_view

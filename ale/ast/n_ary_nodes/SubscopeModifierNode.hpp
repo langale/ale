@@ -31,7 +31,7 @@
 
 #pragma once
 
-#include <ale/ast/node_type.hpp>
+#include <ale/ast/node_type_enum.hpp>
 #include <ale/ast/NAryNode.hpp>
 
 namespace ale {
@@ -64,9 +64,9 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept override
+	[[nodiscard]] node_type_e get_node_type() const noexcept override
 	{
-		return node_type_t::Subscope_Modifier;
+		return node_type_e::Subscope_Modifier;
 	}
 
 	/* OTHERS */

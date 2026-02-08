@@ -38,7 +38,7 @@ namespace ale {
 namespace ast {
 
 /// All the different types of nodes.
-enum class node_type_t : std::uint8_t {
+enum class node_type_e : std::uint8_t {
 	/* n-ary nodes */
 
 	/// Arithmetic addition node @ref ale::ast::ArithmeticAdditionNode.
@@ -125,71 +125,71 @@ enum class node_type_t : std::uint8_t {
 };
 
 /// Converts a node type to a string.
-[[nodiscard]] inline std::string_view node_type_to_string(node_type_t t
+[[nodiscard]] inline std::string_view node_type_to_string(node_type_e t
 ) noexcept
 {
 	switch (t) {
 	/* n-ary nodes */
-	case node_type_t::Arithmetic_Addition:	  return "arithmetic addition";
-	case node_type_t::Arithmetic_Subtraction: return "arithmetic subtraction";
-	case node_type_t::Arithmetic_Multiplication:
+	case node_type_e::Arithmetic_Addition:	  return "arithmetic addition";
+	case node_type_e::Arithmetic_Subtraction: return "arithmetic subtraction";
+	case node_type_e::Arithmetic_Multiplication:
 		return "arithmetic multiplication";
-	case node_type_t::Arithmetic_Division: return "arithmetic division";
-	case node_type_t::Arithmetic_Exponentiation:
+	case node_type_e::Arithmetic_Division: return "arithmetic division";
+	case node_type_e::Arithmetic_Exponentiation:
 		return "arithmetic exponentiation";
-	case node_type_t::Arithmetic_Modulus:	return "arithmetic modulus";
+	case node_type_e::Arithmetic_Modulus:	return "arithmetic modulus";
 
-	case node_type_t::Comparison_Equal:		return "comparison equal (==)";
-	case node_type_t::Comparison_Not_Equal: return "comparison not-equal (!=)";
-	case node_type_t::Comparison_Less_Equal:
+	case node_type_e::Comparison_Equal:		return "comparison equal (==)";
+	case node_type_e::Comparison_Not_Equal: return "comparison not-equal (!=)";
+	case node_type_e::Comparison_Less_Equal:
 		return "comparison less equal (<=)";
-	case node_type_t::Comparison_Less_Than: return "comparison less than (<)";
-	case node_type_t::Comparison_Greater_Equal:
+	case node_type_e::Comparison_Less_Than: return "comparison less than (<)";
+	case node_type_e::Comparison_Greater_Equal:
 		return "comparison greater equal (>=)";
-	case node_type_t::Comparison_Greater_Than:
+	case node_type_e::Comparison_Greater_Than:
 		return "comparison greater than (>)";
 
-	case node_type_t::Logical_And:			 return "and (logical)";
-	case node_type_t::Logical_Or:			 return "or (logical)";
+	case node_type_e::Logical_And:			 return "and (logical)";
+	case node_type_e::Logical_Or:			 return "or (logical)";
 
-	case node_type_t::Comma_Separated_Group: return "comma separated group";
-	case node_type_t::Subscope_Modifier:	 return "subscope modifier";
-	case node_type_t::Subscripted_Variable:	 return "subscripted variable";
+	case node_type_e::Comma_Separated_Group: return "comma separated group";
+	case node_type_e::Subscope_Modifier:	 return "subscope modifier";
+	case node_type_e::Subscripted_Variable:	 return "subscripted variable";
 
-	case node_type_t::Program:
+	case node_type_e::Program:
 		return "program";
 
 		/* ternary nodes */
 
-	case node_type_t::If_Else_Statement:
+	case node_type_e::If_Else_Statement:
 		return "if statement";
 
 		/* binary nodes */
 
-	case node_type_t::Assignation:		 return "variable assignation (=)";
-	case node_type_t::Declaration:		 return "variable declaration (=)";
-	case node_type_t::Variable_Sequence: return "variable sequence (...)";
-	case node_type_t::While_Loop:
+	case node_type_e::Assignation:		 return "variable assignation (=)";
+	case node_type_e::Declaration:		 return "variable declaration (=)";
+	case node_type_e::Variable_Sequence: return "variable sequence (...)";
+	case node_type_e::While_Loop:
 		return "while loop";
 
 		/* unary nodes */
 
-	case node_type_t::Negation: return "negation (unary, Boolean)";
-	case node_type_t::Negative: return "negation (unary, arithmetic)";
-	case node_type_t::Positive:
+	case node_type_e::Negation: return "negation (unary, Boolean)";
+	case node_type_e::Negative: return "negation (unary, arithmetic)";
+	case node_type_e::Positive:
 		return "positive (unary, arithmetic)";
 
 		/* zero-ary nodes */
 
-	case node_type_t::Literal_True:	 return "true (logical)";
-	case node_type_t::Literal_False: return "false (logical)";
-	case node_type_t::Variable:		 return "variable";
-	case node_type_t::Literal:
+	case node_type_e::Literal_True:	 return "true (logical)";
+	case node_type_e::Literal_False: return "false (logical)";
+	case node_type_e::Variable:		 return "variable";
+	case node_type_e::Literal:
 		return "literal";
 
 		/* invalid values */
 
-	case node_type_t::None:
+	case node_type_e::None:
 	default:				return "None";
 	}
 	return "?";

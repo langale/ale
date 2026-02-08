@@ -61,9 +61,9 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_t get_node_type() const noexcept override
+	[[nodiscard]] node_type_e get_node_type() const noexcept override
 	{
-		return node_type_t::While_Loop;
+		return node_type_e::While_Loop;
 	}
 
 	/* OTHERS */

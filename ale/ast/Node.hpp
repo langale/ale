@@ -32,7 +32,7 @@
 #pragma once
 
 #include <ale/Logger.hpp>
-#include <ale/ast/node_type.hpp>
+#include <ale/ast/node_type_enum.hpp>
 
 namespace ale {
 namespace ast {
@@ -70,7 +70,7 @@ public:
 	/* GETTERS */
 
 	/// Returns the type of this node.
-	[[nodiscard]] virtual node_type_t get_node_type() const noexcept = 0;
+	[[nodiscard]] virtual node_type_e get_node_type() const noexcept = 0;
 
 	/// Is this node an n-ary node?
 	[[nodiscard]] virtual bool is_n_ary_node() const noexcept = 0;

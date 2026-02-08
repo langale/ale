@@ -31,7 +31,7 @@
 
 #pragma once
 
-#include <ale/ast/node_type.hpp>
+#include <ale/ast/node_type_enum.hpp>
 #include <ale/ast/Node.hpp>
 
 namespace ale {
