@@ -70,10 +70,10 @@ struct LineNum : Indexer { };
 
 /**
  * @brief Is type @e T an indexer type?
- * @tparam T Type.
+ * @tparam type_t Type.
  */
-template <typename T>
-concept Indexer_c = std::is_base_of_v<Indexer, T>;
+template <typename type_t>
+concept Indexer_c = std::is_base_of_v<Indexer, type_t>;
 
 /**
  * @brief The token_vector class
@@ -95,11 +95,11 @@ public:
 
 	/**
 	 * @brief Access operator.
-	 * @tparam Ind_t Type of the indexer @e i.
+	 * @tparam ind_t Type of the indexer @e i.
 	 * @param i Index to an array of data.
 	 */
-	template <Indexer_c Ind_t>
-	[[nodiscard]] const auto& operator[] (const Ind_t& i) const noexcept
+	template <Indexer_c ind_t>
+	[[nodiscard]] const auto& operator[] (const ind_t& i) const noexcept
 	{
 #if defined DEBUG
 		assert(m_tokens.size() == m_token_types.size());
@@ -107,13 +107,13 @@ public:
 		assert(*i < m_tokens.size());
 #endif
 
-		if constexpr (std::is_same_v<Ind_t, Token>) {
+		if constexpr (std::is_same_v<ind_t, Token>) {
 			return m_tokens[*i];
 		}
-		else if constexpr (std::is_same_v<Ind_t, TokenType>) {
+		else if constexpr (std::is_same_v<ind_t, TokenType>) {
 			return m_token_types[*i];
 		}
-		else if constexpr (std::is_same_v<Ind_t, LineNum>) {
+		else if constexpr (std::is_same_v<ind_t, LineNum>) {
 			return m_line_numbers[*i];
 		}
 		else {
