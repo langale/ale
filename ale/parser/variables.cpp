@@ -46,7 +46,7 @@ namespace ale {
 namespace parser {
 
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size<lexer::Token>()) {                                    \
+	if (i == tokens.size()) {                                    \
 		return unexpected_end_of_program_error(                                \
 			rule,                                                              \
 			message,                                                           \
@@ -75,7 +75,7 @@ Result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 	const std::string& var_id = tokens[lexer::Token{i}];
 
 	++i;
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return UnmatchedRule{};
 	}
 
@@ -89,7 +89,7 @@ Result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 	auto var = std::make_unique<SubscriptedVariable>();
 	var->set_variable_name(var_id);
 
-	while (i < tokens.size<lexer::Token>() and
+	while (i < tokens.size() and
 		   tokens[lexer::TokenType{i}] == lexer::token_type_e::Underscore) {
 		++i;
 		UNEXPECTED_END_OF_INPUT(
@@ -172,7 +172,7 @@ Result try_parse_subscripted_variable_or_variable(
 	lexer::TokenVector& tokens, std::size_t i
 )
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return EndOfProgram{};
 	}
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {

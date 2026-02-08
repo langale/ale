@@ -52,7 +52,7 @@ namespace ale {
 namespace parser {
 
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size<lexer::Token>()) {                                    \
+	if (i == tokens.size()) {                                    \
 		return unexpected_end_of_program_error(                                \
 			rule,                                                              \
 			message,                                                           \
@@ -133,7 +133,7 @@ expected_var_sequence_error(const lexer::token_type_e t)
 [[nodiscard]] Result
 parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return EndOfProgram{};
 	}
 
@@ -218,7 +218,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 [[nodiscard]] Result
 parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return UnmatchedRule{};
 	}
 
@@ -249,7 +249,7 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 	};
 
 	std::unique_ptr<NAry> parent;
-	while (i < tokens.size<lexer::Token>() and
+	while (i < tokens.size() and
 		   is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
 
@@ -311,7 +311,7 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] Result
 parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return UnmatchedRule{};
 	}
 
@@ -338,7 +338,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 	};
 
 	std::unique_ptr<NAry> parent;
-	if (i < tokens.size<lexer::Token>() and
+	if (i < tokens.size() and
 		is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
 
@@ -403,7 +403,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] Result
 parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return EndOfProgram{};
 	}
 
@@ -435,7 +435,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 [[nodiscard]] Result
 parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return EndOfProgram{};
 	}
 
@@ -462,7 +462,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 	};
 
 	std::unique_ptr<NAry> parent;
-	while (i < tokens.size<lexer::Token>() and
+	while (i < tokens.size() and
 		   is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
 
@@ -524,7 +524,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] Result
 parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return EndOfProgram{};
 	}
 
@@ -556,7 +556,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 [[nodiscard]] Result
 parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return UnmatchedRule{};
 	}
 
@@ -583,7 +583,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 	};
 
 	std::unique_ptr<NAry> parent;
-	while (i < tokens.size<lexer::Token>() and
+	while (i < tokens.size() and
 		   is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
 

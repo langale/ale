@@ -50,7 +50,7 @@ using variable_sequence = ast::VariableSequenceNode;
 /* -------------------------------------------------------------------------- */
 
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size<lexer::Token>()) {                                    \
+	if (i == tokens.size()) {                                    \
 		return unexpected_end_of_program_error(                                \
 			rule,                                                              \
 			message,                                                           \
@@ -64,7 +64,7 @@ Result try_parse_variable_sequence(
 	lexer::TokenVector& tokens, size_t i, const lexer::token_type_e op
 )
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return EndOfProgram{};
 	}
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {

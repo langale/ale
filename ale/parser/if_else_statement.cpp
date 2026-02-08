@@ -49,7 +49,7 @@ using IfElse = ast::IfElseNode;
 /* -------------------------------------------------------------------------- */
 
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size<lexer::Token>()) {                                    \
+	if (i == tokens.size()) {                                    \
 		return unexpected_end_of_program_error(                                \
 			rule,                                                              \
 			message,                                                           \
@@ -61,7 +61,7 @@ using IfElse = ast::IfElseNode;
 
 Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return EndOfProgram{};
 	}
 
@@ -199,7 +199,7 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	conditional_if_else->set_second_child(std::move(first_body.node));
 
 	// all input tokens were consumed
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return MatchedRule{
 			.node = std::move(conditional_if_else),
 			.next_token = i,

@@ -66,7 +66,7 @@ using Variable = ast::VariableNode;
 /* -------------------------------------------------------------------------- */
 
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size<lexer::Token>()) {                                    \
+	if (i == tokens.size()) {                                                  \
 		return unexpected_end_of_program_error(                                \
 			rule,                                                              \
 			message,                                                           \
@@ -81,7 +81,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	lexer::TokenVector& tokens, const size_t i
 )
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return UnmatchedRule{};
 	}
 
@@ -138,7 +138,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 [[nodiscard]] Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return UnmatchedRule{};
 	}
 
@@ -164,8 +164,9 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return MatchError{
 			.rules = {rule_e::Parse_Assignation},
 			.errors =
-				{error_e::
-					 Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
+				{
+					error_e::
+						Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
 				},
 			.messages = {"Expected a variable sequence, or a subscripted "
 						 "variable, or a variable."},
@@ -201,9 +202,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		auto group = std::make_unique<CommaSeparatedGroup>();
 		group->push_node(std::move(var.node), true);
 
-		while (i < tokens.size<lexer::Token>() and
-			   tokens[lexer::TokenType{i}] ==
-				   lexer::token_type_e::Delimiter_Comma) {
+		while (i < tokens.size() and tokens[lexer::TokenType{i}] ==
+										 lexer::token_type_e::Delimiter_Comma) {
 
 			++i;
 			UNEXPECTED_END_OF_INPUT(
@@ -242,8 +242,9 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				return MatchError{
 					.rules = {rule_e::Parse_Assignation},
 					.errors =
-						{error_e::
-							 Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
+						{
+							error_e::
+								Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
 						},
 					.messages =
 						{"Expected a variable sequence, or a subscripted "
@@ -326,7 +327,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 [[nodiscard]] Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return EndOfProgram{};
 	}
 
@@ -534,7 +535,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 Result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return EndOfProgram{};
 	}
 

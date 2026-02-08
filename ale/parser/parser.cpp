@@ -52,7 +52,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 
 [[nodiscard]] Result parse_element(lexer::TokenVector& tokens, size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return EndOfProgram{};
 	}
 
@@ -220,12 +220,12 @@ using subscope_modifier = ast::SubscopeModifierNode;
 
 Result parse_instruction_block(lexer::TokenVector& tokens, size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return EndOfProgram{};
 	}
 
 	auto n = std::make_unique<subscope_modifier>();
-	while (i < tokens.size<lexer::Token>()) {
+	while (i < tokens.size()) {
 
 		Result res = parse_element(tokens, i);
 		if (result_is_match_error(res)) {

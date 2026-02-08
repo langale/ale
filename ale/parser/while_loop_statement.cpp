@@ -47,7 +47,7 @@ using while_loop = ast::WhileLoopNode;
 /* -------------------------------------------------------------------------- */
 
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size<lexer::Token>()) {                                    \
+	if (i == tokens.size()) {                                    \
 		return unexpected_end_of_program_error(                                \
 			rule,                                                              \
 			message,                                                           \
@@ -59,7 +59,7 @@ using while_loop = ast::WhileLoopNode;
 
 Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 {
-	if (i == tokens.size<lexer::Token>()) {
+	if (i == tokens.size()) {
 		return EndOfProgram{};
 	}
 
