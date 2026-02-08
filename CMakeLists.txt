@@ -1,14 +1,16 @@
 cmake_minimum_required(VERSION 3.16)
 project(alelang LANGUAGES CXX)
 
-# Turn on export of compile commands
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# project's version
 set(ALE_MAJOR 99.99)
 set(ALE_PATCH 99)
 
-option(ENABLE_ASAN "Enable AddressSanitizer" OFF)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set(ALE_DIR ${CMAKE_SOURCE_DIR})
+message(STATUS "ALE_DIR: ${ALE_DIR}")
 
 # ******************************************************************************
 # Custom functions
@@ -32,14 +34,12 @@ function(define_symbol executable symbol)
 endfunction(define_symbol)
 
 function(configure_executable executable)
-	# define executable's properties
+	# executable's properties
 	set_target_properties(${executable} PROPERTIES SOVERSION 1)
 	set_target_properties(${executable} PROPERTIES LINKER_LANGUAGE CXX)
 
-	# ******************************************************************************
 	# Definitions
 
-	# ******************************************************************************
 	# Warning flags
 
 	add_compile_flag(${executable} -Wall)
@@ -62,10 +62,10 @@ function(configure_executable executable)
 	add_compile_flag(${executable} -Wuseless-cast)
 	add_compile_flag(${executable} -Wrestrict)
 
-	# ******************************************************************************
 	# Compile-mode dependent flags
 
 	if ("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
+		add_compile_flag(${executable} -g)
 		add_compile_flag(${executable} -Og)
 		define_symbol(${executable} -DDEBUG)
 		define_symbol(${executable} -D_GLIBCXX_DEBUG)
@@ -90,7 +90,6 @@ function(configure_executable executable)
 		target_link_options(${executable} PRIVATE -fsanitize=address)
 	endif()
 
-	# ***************************************************************************
 	# Include paths
 
 	target_include_directories(${executable} PRIVATE ${ALE_DIR})
@@ -118,40 +117,34 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 # ******************************************************************************
-# Use C++23
-set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# ******************************************************************************
-# Path to the current CMakeFile
-
-set(ALE_DIR ${CMAKE_SOURCE_DIR})
-message(STATUS "ALE_DIR: ${ALE_DIR}")
-
-# ******************************************************************************
-
-message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
+message(STATUS "Build type and directories:")
+message(STATUS "    Build type: ${CMAKE_BUILD_TYPE}")
 
 if ("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
-	set(ALE_BUILD_DIR cmake-build-debug)
 	set(ALE_LIB_NAME ale)
 elseif ("${CMAKE_BUILD_TYPE}" STREQUAL "Profiling")
-	set(ALE_BUILD_DIR cmake-build-profiling)
 	set(ALE_LIB_NAME aleprofiling)
 elseif ("${CMAKE_BUILD_TYPE}" STREQUAL "Instrumentation")
-	set(ALE_BUILD_DIR cmake-build-instrumentation)
 	set(ALE_LIB_NAME aleinstrumentation)
 else()
-	set(ALE_BUILD_DIR cmake-build-release)
 	set(ALE_LIB_NAME aleoptimized)
 endif()
-set(ALE_LIB_DIR ${ALE_DIR}/${ALE_BUILD_DIR})
-message(STATUS "    ALE_LIB_DIR:  ${ALE_LIB_DIR}")
-message(STATUS "    ALE_LIB_NAME: ${ALE_LIB_NAME}")
+
+get_filename_component(ALE_BUILD_DIR "${CMAKE_BINARY_DIR}" NAME)
+
+set(ALE_LIB_DIR ${ALE_DIR}/${ALE_BUILD_DIR}/ale)
+
+message(STATUS "    ALE_BUILD_DIR: ${ALE_BUILD_DIR}")
+message(STATUS "    ALE_LIB_DIR:   ${ALE_LIB_DIR}")
+message(STATUS "    ALE_LIB_NAME:  ${ALE_LIB_NAME}")
 
 # *******************************************************************************
 # Build-dependent options
 
+message(STATUS "Build-depdendent options:")
+
+option(ENABLE_ASAN "Enable AddressSanitizer" OFF)
 if ("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
 elseif ("${CMAKE_BUILD_TYPE}" STREQUAL "Profiling")
 elseif ("${CMAKE_BUILD_TYPE}" STREQUAL "Instrumentation")
@@ -159,7 +152,7 @@ else()
 	# IPO: Inter-Procedural Optimization
 	include(CheckIPOSupported)
 	check_ipo_supported(RESULT IPO_IS_SUPPORTED OUTPUT IPO_CHECK_ERROR)
-	message(STATUS "IPO_IS_SUPPORTED='${IPO_IS_SUPPORTED}'")
+	message(STATUS "    IPO_IS_SUPPORTED='${IPO_IS_SUPPORTED}'")
 	if("${IPO_IS_SUPPORTED}" STREQUAL "YES")
 		message(STATUS "    IPO is supported.")
 	else()
@@ -168,7 +161,10 @@ else()
 	endif()
 endif()
 
+message(STATUS "    Enable ASAN (-DENABLE_ASAN=ON/OFF)? ${ENABLE_ASAN}")
+
 # *******************************************************************************
 # Add subdirectories
 
 add_subdirectory(ale)
+add_subdirectory(tests)
