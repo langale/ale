@@ -67,6 +67,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i);
 
 using TokenType = lexer::TokenType;
 using Token = lexer::Token;
+using LineNum = lexer::LineNum;
 #define token_type_e lexer::token_type_e
 
 /* -------------------------------------------------------------------------- */
@@ -193,8 +194,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Parenthesis_Left) {
-		++i;
-		Result res_ = parse_boolean_expression(tokens, i);
+		Result res_ = parse_boolean_expression(tokens, i + 1);
 		if (result_is_match_error(res_) or result_is_end_of_program(res_)) {
 			return append_error(
 				std::move(res_),
@@ -215,6 +215,11 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 
 		auto res = std::move(std::get<MatchedRule>(res_));
 		i = res.next_token;
+		UNEXPECTED_END_OF_INPUT(
+			rule_e::Parse_Expression_Arithmetic,
+			"Expected more arithmetic expression (4)."
+		);
+
 		if (tokens[TokenType{i}] != token_type_e::Parenthesis_Right) {
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
@@ -226,17 +231,15 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		++i;
 		return MatchedRule{
 			.node = std::move(res.node),
-			.next_token = i,
+			.next_token = i + 1,
 			.is_parenthesized = true
 		};
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Op_Minus) {
-		++i;
-		Result res_ = parse_arithmetic_expression_4(tokens, i);
+		Result res_ = parse_arithmetic_expression_4(tokens, i + 1);
 		if (result_is_match_error(res_) or result_is_end_of_program(res_)) {
 			return append_error(
 				std::move(res_),
@@ -272,8 +275,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Op_Plus) {
-		++i;
-		Result res_ = parse_arithmetic_expression_4(tokens, i);
+		Result res_ = parse_arithmetic_expression_4(tokens, i + 1);
 		if (result_is_match_error(res_) or result_is_end_of_program(res_)) {
 			return append_error(
 				std::move(res_),
@@ -306,8 +308,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Op_Log_Not) {
-		++i;
-		Result res_ = parse_arithmetic_expression_4(tokens, i);
+		Result res_ = parse_arithmetic_expression_4(tokens, i + 1);
 		if (result_is_match_error(res_) or result_is_end_of_program(res_)) {
 			return append_error(
 				std::move(res_),
@@ -464,8 +465,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 	while (i < tokens.size() and is_op(tokens[TokenType{i}])) {
 		const size_t op_i = i;
 
-		++i;
-		Result right_ = parse_arithmetic_expression_3(tokens, i);
+		Result right_ = parse_arithmetic_expression_3(tokens, i + 1);
 		if (result_is_match_error(right_) or result_is_end_of_program(right_)) {
 			return append_error(
 				std::move(right_),
