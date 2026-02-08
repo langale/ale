@@ -32,6 +32,7 @@
 #pragma once
 
 #include <cstdint>
+#include <format>
 
 namespace ale {
 namespace parser {
@@ -91,3 +92,18 @@ rule_to_string(const rule_e r) noexcept
 
 } // namespace parser
 } // namespace ale
+
+template <>
+struct std::formatter<ale::parser::rule_e> : std::formatter<std::string> {
+	auto format(const ale::parser::rule_e t, std::format_context& ctx) const
+	{
+		return std::format_to(ctx.out(), "{}", ale::parser::rule_to_string(t));
+	}
+};
+
+template <typename stream_t>
+stream_t& operator<< (stream_t& os, const ale::parser::rule_e t)
+{
+	os << ale::parser::rule_to_string(t);
+	return os;
+}
