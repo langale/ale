@@ -146,7 +146,7 @@ parse_value(const std::string& s)
 parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic};
 	}
 
 	if (tokens[TokenType{i}] == lexer::token_type_e::Literal_Number) {
@@ -340,14 +340,14 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	return UnmatchedRule{};
+	return UnmatchedRule{.rule = rule_e::Parse_Expression_Arithmetic};
 }
 
 [[nodiscard]] Result
 parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic};
 	}
 
 	Result res_left_ = parse_arithmetic_expression_4(tokens, i);
@@ -361,7 +361,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 		);
 	}
 	if (result_is_unmatched_rule(res_left_)) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic};
 	}
 
 	auto res_left = std::move(std::get<MatchedRule>(res_left_));
@@ -441,7 +441,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic};
 	}
 
 	Result res_left_ = parse_arithmetic_expression_3(tokens, i);
@@ -455,7 +455,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		);
 	}
 	if (result_is_unmatched_rule(res_left_)) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic};
 	}
 
 	auto res_left = std::move(std::get<MatchedRule>(res_left_));
@@ -535,7 +535,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic};
 	}
 
 	Result res_left_ = parse_arithmetic_expression_2(tokens, i);
@@ -549,7 +549,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		);
 	}
 	if (result_is_unmatched_rule(res_left_)) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic};
 	}
 
 	auto res_left = std::move(std::get<MatchedRule>(res_left_));

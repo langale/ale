@@ -82,11 +82,17 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 )
 {
 	if (i == tokens.size()) {
-		return UnmatchedRule{};
+		return EndOfProgram{
+			.rule = rule_e::
+				Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
+		};
 	}
 
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
-		return UnmatchedRule{};
+		return UnmatchedRule{
+			.rule = rule_e::
+				Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
+		};
 	}
 
 	Result res_ = try_parse_variable_sequence(
@@ -133,18 +139,21 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return std::move(std::get<MatchedRule>(res_));
 	}
 
-	return UnmatchedRule{};
+	return UnmatchedRule{
+		.rule =
+			rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
+	};
 }
 
 [[nodiscard]] Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return UnmatchedRule{};
+		return EndOfProgram{.rule = rule_e::Parse_Assignation};
 	}
 
 	// first, ensure we found an identifier.
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Assignation};
 	}
 
 	Result var_ =
@@ -328,7 +337,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 [[nodiscard]] Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Declaration};
 	}
 
 	const bool is_declaration =
@@ -345,7 +354,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 	// this is not a declaration
 	if (not is_declaration) {
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Declaration};
 	}
 
 	++i;
@@ -536,7 +545,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 Result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Assignation_Declaration};
 	}
 
 	{
@@ -571,7 +580,7 @@ Result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 		}
 	}
 
-	return UnmatchedRule{};
+	return UnmatchedRule{.rule = rule_e::Parse_Assignation_Declaration};
 }
 
 } // namespace parser

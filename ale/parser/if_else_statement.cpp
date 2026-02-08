@@ -49,7 +49,7 @@ using IfElse = ast::IfElseNode;
 /* -------------------------------------------------------------------------- */
 
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size()) {                                    \
+	if (i == tokens.size()) {                                                  \
 		return unexpected_end_of_program_error(                                \
 			rule,                                                              \
 			message,                                                           \
@@ -62,11 +62,11 @@ using IfElse = ast::IfElseNode;
 Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_If_Statement};
 	}
 
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Keyword_If) {
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_If_Statement};
 	}
 
 	++i;

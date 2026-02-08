@@ -46,7 +46,7 @@ namespace ale {
 namespace parser {
 
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size()) {                                    \
+	if (i == tokens.size()) {                                                  \
 		return unexpected_end_of_program_error(                                \
 			rule,                                                              \
 			message,                                                           \
@@ -68,20 +68,24 @@ using Variable = ast::VariableNode;
 
 Result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 {
+	if (i == tokens.size()) {
+		return EndOfProgram{.rule = rule_e::Parse_Subscripted_Variable};
+	}
+
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Subscripted_Variable};
 	}
 
 	const std::string& var_id = tokens[lexer::Token{i}];
 
 	++i;
 	if (i == tokens.size()) {
-		return UnmatchedRule{};
+		return EndOfProgram{.rule = rule_e::Parse_Subscripted_Variable};
 	}
 
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Underscore) {
 		// this is not a *subscripted* variable
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Subscripted_Variable};
 	}
 
 	// past the point of ambiguity
@@ -158,8 +162,12 @@ Result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 Result try_parse_variable(lexer::TokenVector& tokens, const std::size_t i)
 {
+	if (i == tokens.size()) {
+		return EndOfProgram{.rule = rule_e::Parse_Variable};
+	}
+
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Variable};
 	}
 
 	auto var = ast::make_variable_node(tokens[lexer::Token{i}]);
@@ -173,10 +181,15 @@ Result try_parse_subscripted_variable_or_variable(
 )
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{
+			.rule = rule_e::Parse_Subscripted_Variable_Or_Variable
+		};
 	}
+
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
-		return UnmatchedRule{};
+		return UnmatchedRule{
+			.rule = rule_e::Parse_Subscripted_Variable_Or_Variable
+		};
 	}
 
 	// Try parsing a subscripted variable first.
@@ -209,7 +222,9 @@ Result try_parse_subscripted_variable_or_variable(
 		return variable;
 	}
 
-	return UnmatchedRule{};
+	return UnmatchedRule{
+		.rule = rule_e::Parse_Subscripted_Variable_Or_Variable
+	};
 }
 
 } // namespace parser

@@ -52,7 +52,7 @@ namespace ale {
 namespace parser {
 
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size()) {                                    \
+	if (i == tokens.size()) {                                                  \
 		return unexpected_end_of_program_error(                                \
 			rule,                                                              \
 			message,                                                           \
@@ -134,11 +134,11 @@ expected_var_sequence_error(const lexer::token_type_e t)
 parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
-	const auto check_operator = [&]<typename T>(const lexer::token_type_e& tt
-								) -> Result
+	const auto check_operator =
+		[&]<typename T>(const lexer::token_type_e& tt) -> Result
 	{
 		Result local_res_ = try_parse_variable_sequence(tokens, i, tt);
 		if (result_is_match_error(local_res_)) {
@@ -164,11 +164,12 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 				.is_parenthesized = local_res.is_parenthesized
 			};
 		}
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
 	};
 
-	Result res = check_operator.operator(
-	)<ComparisonEqual>(lexer::token_type_e::Op_Equal);
+	Result res = check_operator.operator()<ComparisonEqual>(
+		lexer::token_type_e::Op_Equal
+	);
 	if (result_is_match_error(res)) {
 		return res;
 	}
@@ -176,8 +177,9 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return std::move(std::get<MatchedRule>(res));
 	}
 
-	res = check_operator.operator(
-	)<ComparisonGreaterEqual>(lexer::token_type_e::Op_Greater_Equal);
+	res = check_operator.operator()<ComparisonGreaterEqual>(
+		lexer::token_type_e::Op_Greater_Equal
+	);
 	if (result_is_match_error(res)) {
 		return res;
 	}
@@ -185,8 +187,9 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return std::move(std::get<MatchedRule>(res));
 	}
 
-	res = check_operator.operator(
-	)<ComparisonGreaterThan>(lexer::token_type_e::Op_Greater_Than);
+	res = check_operator.operator()<ComparisonGreaterThan>(
+		lexer::token_type_e::Op_Greater_Than
+	);
 	if (result_is_match_error(res)) {
 		return res;
 	}
@@ -194,8 +197,9 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return std::move(std::get<MatchedRule>(res));
 	}
 
-	res = check_operator.operator(
-	)<ComparisonLessEqual>(lexer::token_type_e::Op_Less_Equal);
+	res = check_operator.operator()<ComparisonLessEqual>(
+		lexer::token_type_e::Op_Less_Equal
+	);
 	if (result_is_match_error(res)) {
 		return res;
 	}
@@ -203,8 +207,9 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return std::move(std::get<MatchedRule>(res));
 	}
 
-	res = check_operator.operator(
-	)<ComparisonLessThan>(lexer::token_type_e::Op_Less_Than);
+	res = check_operator.operator()<ComparisonLessThan>(
+		lexer::token_type_e::Op_Less_Than
+	);
 	if (result_is_match_error(res)) {
 		return res;
 	}
@@ -219,7 +224,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return UnmatchedRule{};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
 	Result res_left_ = parse_boolean_expression_4_1(tokens, i);
@@ -233,7 +238,7 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 		);
 	}
 	if (result_is_unmatched_rule(res_left_)) {
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
 	auto res_left = std::move(std::get<MatchedRule>(res_left_));
@@ -249,8 +254,7 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 	};
 
 	std::unique_ptr<NAry> parent;
-	while (i < tokens.size() and
-		   is_op(tokens[lexer::TokenType{i}])) {
+	while (i < tokens.size() and is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
 
 		++i;
@@ -312,7 +316,7 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return UnmatchedRule{};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
 	Result res_left_ = parse_boolean_expression_4(tokens, i);
@@ -326,7 +330,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		);
 	}
 	if (result_is_unmatched_rule(res_left_)) {
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
 	auto res_left = std::move(std::get<MatchedRule>(res_left_));
@@ -338,8 +342,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 	};
 
 	std::unique_ptr<NAry> parent;
-	if (i < tokens.size() and
-		is_op(tokens[lexer::TokenType{i}])) {
+	if (i < tokens.size() and is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
 
 		++i;
@@ -404,7 +407,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
 	Result res_ =
@@ -436,7 +439,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
 	Result res_left_ = parse_boolean_expression_2_1(tokens, i);
@@ -450,7 +453,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		);
 	}
 	if (result_is_unmatched_rule(res_left_)) {
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
 	auto res_left = std::move(std::get<MatchedRule>(res_left_));
@@ -462,8 +465,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 	};
 
 	std::unique_ptr<NAry> parent;
-	while (i < tokens.size() and
-		   is_op(tokens[lexer::TokenType{i}])) {
+	while (i < tokens.size() and is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
 
 		++i;
@@ -525,7 +527,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
 	Result res_ =
@@ -557,7 +559,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
 	Result res_left_ = parse_boolean_expression_1_1(tokens, i);
@@ -571,7 +573,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		);
 	}
 	if (result_is_unmatched_rule(res_left_)) {
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
 	auto res_left = std::move(std::get<MatchedRule>(res_left_));
@@ -583,8 +585,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 	};
 
 	std::unique_ptr<NAry> parent;
-	while (i < tokens.size() and
-		   is_op(tokens[lexer::TokenType{i}])) {
+	while (i < tokens.size() and is_op(tokens[lexer::TokenType{i}])) {
 		const size_t op_i = i;
 
 		++i;

@@ -53,7 +53,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 [[nodiscard]] Result parse_element(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Element};
 	}
 
 	// ignore semicolons that separate nothing
@@ -221,7 +221,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 Result parse_instruction_block(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Instruction_Block};
 	}
 
 	auto n = std::make_unique<subscope_modifier>();
@@ -241,8 +241,8 @@ Result parse_instruction_block(lexer::TokenVector& tokens, size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_Program},
 				.errors = {error_e::Expected_Program},
-				.messages = {"Something was not matched after commitment point."
-				},
+				.messages =
+					{"Something was not matched after commitment point."},
 				.program_token_numbers = {i}
 			};
 		}
@@ -253,7 +253,7 @@ Result parse_instruction_block(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (n->get_num_children() == 0) {
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Program};
 	}
 
 	return MatchedRule{

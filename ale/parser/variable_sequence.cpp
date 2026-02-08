@@ -45,12 +45,12 @@ using NAry = ast::NAryNode;
 using SubscriptedVariable = ast::SubscriptedVariableNode;
 
 using Binary = ast::BinaryNode;
-using variable_sequence = ast::VariableSequenceNode;
+using VariableSequence = ast::VariableSequenceNode;
 
 /* -------------------------------------------------------------------------- */
 
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size()) {                                    \
+	if (i == tokens.size()) {                                                  \
 		return unexpected_end_of_program_error(                                \
 			rule,                                                              \
 			message,                                                           \
@@ -65,11 +65,11 @@ Result try_parse_variable_sequence(
 )
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{};
+		return EndOfProgram{.rule = rule_e::Parse_Variable_Sequence};
 	}
 	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
 		// this is not a variable sequence
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Variable_Sequence};
 	}
 
 	/* ---------------------------------------------------------------------- */
@@ -178,7 +178,7 @@ Result try_parse_variable_sequence(
 	auto second_var = std::move(std::get<MatchedRule>(second_var_));
 	i = second_var.next_token;
 
-	auto var_seq = std::make_unique<variable_sequence>();
+	auto var_seq = std::make_unique<VariableSequence>();
 	var_seq->set_left_child(std::move(first_var.node));
 	var_seq->set_right_child(std::move(second_var.node));
 	if (not var_seq->check_range_is_Ok()) {

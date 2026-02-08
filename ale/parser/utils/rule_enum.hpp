@@ -56,6 +56,8 @@ enum class rule_e : std::uint8_t {
 	Parse_Declaration,
 	Parse_Assignation,
 
+	Parse_Instruction_Block,
+	Parse_Element,
 	Parse_Program
 };
 

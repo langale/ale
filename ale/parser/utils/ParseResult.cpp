@@ -33,6 +33,7 @@
 
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
+#include <ale/parser/utils/rule_enum.hpp>
 
 namespace ale {
 namespace parser {
@@ -73,7 +74,7 @@ MatchError append_error(
 {
 	err.rules.push_back(rule);
 	err.errors.push_back(error);
-	err.messages.push_back(std::forward<std::string>(message));
+	err.messages.push_back(std::move(message));
 	err.program_token_numbers.push_back(token_number);
 	return err;
 }
@@ -86,13 +87,26 @@ MatchError append_error(
 	const size_t token_number
 )
 {
-	return append_error(
-		std::move(std::get<MatchError>(err)),
-		rule,
-		error,
-		std::move(message),
-		token_number
-	);
+	if (result_is_match_error(err)) {
+		return append_error(
+			std::get<MatchError>(std::move(err)),
+			rule,
+			error,
+			std::move(message),
+			token_number
+		);
+	}
+	if (result_is_end_of_program(err)) {
+		const EndOfProgram end_of_program =
+			std::get<EndOfProgram>(std::move(err));
+		return MatchError{
+			.rules = {end_of_program.rule, rule},
+			.errors = {error_e::Unexpected_End_Of_Program, error},
+			.messages = {"Unexpected end of program.", std::move(message)},
+			.program_token_numbers = {0, token_number}
+		};
+	}
+	return MatchError{};
 }
 
 } // namespace parser

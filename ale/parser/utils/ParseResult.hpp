@@ -64,10 +64,14 @@ struct MatchedRule : public ParseResult {
  * token is matched, we would expect a '(' next: if that is not matched, we
  * return an error.
  */
-struct UnmatchedRule : public ParseResult { };
+struct UnmatchedRule : public ParseResult {
+	rule_e rule;
+};
 
 /// The end of the set of tokens was reached.
-struct EndOfProgram : public ParseResult { };
+struct EndOfProgram : public ParseResult {
+	rule_e rule;
+};
 
 /**
  * @brief A rule was not matched unsuccessfully.
