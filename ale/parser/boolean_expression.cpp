@@ -561,7 +561,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
 	Result res_left_ = parse_boolean_expression_1_1(tokens, i);
