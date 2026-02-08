@@ -41,6 +41,13 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
+using TokenType = lexer::TokenType;
+using Token = lexer::Token;
+using LineNum = lexer::LineNum;
+#define token_type_e lexer::token_type_e
+
+/* -------------------------------------------------------------------------- */
+
 using NAry = ast::NAryNode;
 using SubscriptedVariable = ast::SubscriptedVariableNode;
 
@@ -52,22 +59,20 @@ using VariableSequence = ast::VariableSequenceNode;
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
 	if (i == tokens.size()) {                                                  \
 		return unexpected_end_of_program_error(                                \
-			rule,                                                              \
-			message,                                                           \
-			tokens[lexer::TokenType{i - 1}],                                   \
-			tokens[lexer::LineNum{i - 1}],                                     \
-			i                                                                  \
+			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
 		);                                                                     \
 	}
 
+/* -------------------------------------------------------------------------- */
+
 Result try_parse_variable_sequence(
-	lexer::TokenVector& tokens, size_t i, const lexer::token_type_e op
+	lexer::TokenVector& tokens, size_t i, const token_type_e op
 )
 {
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Variable_Sequence};
 	}
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
+	if (tokens[TokenType{i}] != token_type_e::Identifier) {
 		// this is not a variable sequence
 		return UnmatchedRule{.rule = rule_e::Parse_Variable_Sequence};
 	}
@@ -103,11 +108,11 @@ Result try_parse_variable_sequence(
 	/* ---------------------------------------------------------------------- */
 	// parse:  op '...' op
 
-	if (tokens[lexer::TokenType{i}] != op) {
+	if (tokens[TokenType{i}] != op) {
 		return MatchError{
 			.rules = {rule_e::Parse_Variable_Sequence},
 			.errors = {error_e::Expected_Operator},
-			.messages = {expected_token(op, tokens[lexer::TokenType{i}])},
+			.messages = {expected_token(op, tokens[TokenType{i}])},
 			.program_token_numbers = {i}
 		};
 	}
@@ -117,15 +122,13 @@ Result try_parse_variable_sequence(
 		std::format("Unexpected end of program after '{}'.", op)
 	);
 
-	if (tokens[lexer::TokenType{i}] !=
-		lexer::token_type_e::Sequence_Dotdotdot) {
+	if (tokens[TokenType{i}] != token_type_e::Sequence_Dotdotdot) {
 
 		return MatchError{
 			.rules = {rule_e::Parse_Variable_Sequence},
 			.errors = {error_e::Expected_Dotdotdot},
 			.messages = {expected_token(
-				lexer::token_type_e::Sequence_Dotdotdot,
-				tokens[lexer::TokenType{i}]
+				token_type_e::Sequence_Dotdotdot, tokens[TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -136,11 +139,11 @@ Result try_parse_variable_sequence(
 		"Unexpected end of program after '...'."
 	);
 
-	if (tokens[lexer::TokenType{i}] != op) {
+	if (tokens[TokenType{i}] != op) {
 		return MatchError{
 			.rules = {rule_e::Parse_Variable_Sequence},
 			.errors = {error_e::Expected_Operator},
-			.messages = {expected_token(op, tokens[lexer::TokenType{i}])},
+			.messages = {expected_token(op, tokens[TokenType{i}])},
 			.program_token_numbers = {i}
 		};
 	}

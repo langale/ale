@@ -45,6 +45,13 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
+using TokenType = lexer::TokenType;
+using Token = lexer::Token;
+using LineNum = lexer::LineNum;
+#define token_type_e lexer::token_type_e
+
+/* -------------------------------------------------------------------------- */
+
 using NAry = ast::NAryNode;
 using subscope_modifier = ast::SubscopeModifierNode;
 
@@ -57,13 +64,11 @@ using subscope_modifier = ast::SubscopeModifierNode;
 	}
 
 	// ignore semicolons that separate nothing
-	while (tokens[lexer::TokenType{i}] ==
-		   lexer::token_type_e::Delimiter_Semicolon) {
+	while (tokens[TokenType{i}] == token_type_e::Delimiter_Semicolon) {
 		++i;
 	}
 
-	if (tokens[lexer::TokenType{i}] ==
-		lexer::token_type_e::Curly_Bracket_Left) {
+	if (tokens[TokenType{i}] == token_type_e::Curly_Bracket_Left) {
 		++i;
 
 		Result prog_ = parse_instruction_block(tokens, i);
@@ -79,15 +84,13 @@ using subscope_modifier = ast::SubscopeModifierNode;
 
 		auto prog = std::move(std::get<MatchedRule>(prog_));
 		i = prog.next_token;
-		if (tokens[lexer::TokenType{i}] !=
-			lexer::token_type_e::Curly_Bracket_Right) {
+		if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Right) {
 
 			return MatchError{
 				.rules = {rule_e::Parse_Program},
 				.errors = {error_e::Expected_Curly_Bracket_Right},
 				.messages = {expected_token(
-					lexer::token_type_e::Curly_Bracket_Right,
-					tokens[lexer::TokenType{i}]
+					token_type_e::Curly_Bracket_Right, tokens[TokenType{i}]
 				)},
 				.program_token_numbers = {i}
 			};
@@ -116,14 +119,12 @@ using subscope_modifier = ast::SubscopeModifierNode;
 			auto res = std::move(std::get<MatchedRule>(res_));
 
 			i = res.next_token;
-			if (tokens[lexer::TokenType{i}] !=
-				lexer::token_type_e::Delimiter_Semicolon) {
+			if (tokens[TokenType{i}] != token_type_e::Delimiter_Semicolon) {
 				return MatchError{
 					.rules = {rule_e::Parse_Program},
 					.errors = {error_e::Expected_Semicolon},
 					.messages = {expected_token(
-						lexer::token_type_e::Delimiter_Semicolon,
-						tokens[lexer::TokenType{i}]
+						token_type_e::Delimiter_Semicolon, tokens[TokenType{i}]
 					)},
 					.program_token_numbers = {i}
 				};
@@ -152,14 +153,12 @@ using subscope_modifier = ast::SubscopeModifierNode;
 			auto res = std::move(std::get<MatchedRule>(res_));
 
 			i = res.next_token;
-			if (tokens[lexer::TokenType{i}] !=
-				lexer::token_type_e::Delimiter_Semicolon) {
+			if (tokens[TokenType{i}] != token_type_e::Delimiter_Semicolon) {
 				return MatchError{
 					.rules = {rule_e::Parse_Program},
 					.errors = {error_e::Expected_Semicolon},
 					.messages = {expected_token(
-						lexer::token_type_e::Delimiter_Semicolon,
-						tokens[lexer::TokenType{i}]
+						token_type_e::Delimiter_Semicolon, tokens[TokenType{i}]
 					)},
 					.program_token_numbers = {i}
 				};

@@ -41,21 +41,26 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
+using TokenType = lexer::TokenType;
+using Token = lexer::Token;
+using LineNum = lexer::LineNum;
+#define token_type_e lexer::token_type_e
+
+/* -------------------------------------------------------------------------- */
+
 using Binary = ast::BinaryNode;
-using while_loop = ast::WhileLoopNode;
+using WhileLoop = ast::WhileLoopNode;
 
 /* -------------------------------------------------------------------------- */
 
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
 	if (i == tokens.size()) {                                                  \
 		return unexpected_end_of_program_error(                                \
-			rule,                                                              \
-			message,                                                           \
-			tokens[lexer::TokenType{i - 1}],                                   \
-			tokens[lexer::LineNum{i - 1}],                                     \
-			i                                                                  \
+			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
 		);                                                                     \
 	}
+
+/* -------------------------------------------------------------------------- */
 
 Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 {
@@ -63,7 +68,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_While_Statement};
 	}
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Keyword_While) {
+	if (tokens[TokenType{i}] != token_type_e::Keyword_While) {
 		return UnmatchedRule{.rule = rule_e::Parse_While_Statement};
 	}
 
@@ -73,13 +78,12 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program at 'while' keyword."
 	);
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Parenthesis_Left) {
+	if (tokens[TokenType{i}] != token_type_e::Parenthesis_Left) {
 		return MatchError{
 			.rules = {rule_e::Parse_While_Statement},
 			.errors = {error_e::Expected_Parenthesis_Left},
 			.messages = {expected_token(
-				lexer::token_type_e::Parenthesis_Left,
-				tokens[lexer::TokenType{i}]
+				token_type_e::Parenthesis_Left, tokens[TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -120,13 +124,12 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"(...'."
 	);
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Parenthesis_Right) {
+	if (tokens[TokenType{i}] != token_type_e::Parenthesis_Right) {
 		return MatchError{
 			.rules = {rule_e::Parse_While_Statement},
 			.errors = {error_e::Expected_Parenthesis_Right},
 			.messages = {expected_token(
-				lexer::token_type_e::Parenthesis_Right,
-				tokens[lexer::TokenType{i}]
+				token_type_e::Parenthesis_Right, tokens[TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -138,14 +141,12 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program after 'while (...)'."
 	);
 
-	if (tokens[lexer::TokenType{i}] !=
-		lexer::token_type_e::Curly_Bracket_Left) {
+	if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Left) {
 		return MatchError{
 			.rules = {rule_e::Parse_While_Statement},
 			.errors = {error_e::Expected_Curly_Bracket_Left},
 			.messages = {expected_token(
-				lexer::token_type_e::Parenthesis_Left,
-				tokens[lexer::TokenType{i}]
+				token_type_e::Parenthesis_Left, tokens[TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -179,20 +180,18 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"(...) {...'."
 	);
 
-	if (tokens[lexer::TokenType{i}] !=
-		lexer::token_type_e::Curly_Bracket_Right) {
+	if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Right) {
 		return MatchError{
 			.rules = {rule_e::Parse_While_Statement},
 			.errors = {error_e::Expected_Curly_Bracket_Right},
 			.messages = {expected_token(
-				lexer::token_type_e::Curly_Bracket_Right,
-				tokens[lexer::TokenType{i}]
+				token_type_e::Curly_Bracket_Right, tokens[TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
 	}
 
-	auto n = std::make_unique<while_loop>();
+	auto n = std::make_unique<WhileLoop>();
 	n->set_left_child(std::move(condition.node));
 	n->set_right_child(std::move(body.node));
 	return MatchedRule{

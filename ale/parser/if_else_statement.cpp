@@ -43,6 +43,13 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
+using TokenType = lexer::TokenType;
+using Token = lexer::Token;
+using LineNum = lexer::LineNum;
+#define token_type_e lexer::token_type_e
+
+/* -------------------------------------------------------------------------- */
+
 using Ternary = ast::TernaryNode;
 using IfElse = ast::IfElseNode;
 
@@ -51,13 +58,11 @@ using IfElse = ast::IfElseNode;
 #define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
 	if (i == tokens.size()) {                                                  \
 		return unexpected_end_of_program_error(                                \
-			rule,                                                              \
-			message,                                                           \
-			tokens[lexer::TokenType{i - 1}],                                   \
-			tokens[lexer::LineNum{i - 1}],                                     \
-			i                                                                  \
+			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
 		);                                                                     \
 	}
+
+/* -------------------------------------------------------------------------- */
 
 Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 {
@@ -65,7 +70,7 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_If_Statement};
 	}
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Keyword_If) {
+	if (tokens[TokenType{i}] != token_type_e::Keyword_If) {
 		return UnmatchedRule{.rule = rule_e::Parse_If_Statement};
 	}
 
@@ -74,13 +79,12 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_If_Statement, "Unexpected end of program at 'if' keyword."
 	);
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Parenthesis_Left) {
+	if (tokens[TokenType{i}] != token_type_e::Parenthesis_Left) {
 		return MatchError{
 			.rules = {rule_e::Parse_If_Statement},
 			.errors = {error_e::Expected_Parenthesis_Left},
 			.messages = {expected_token(
-				lexer::token_type_e::Parenthesis_Left,
-				tokens[lexer::TokenType{i}]
+				token_type_e::Parenthesis_Left, tokens[TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -117,13 +121,12 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program when trying to match a ')' after 'if (...'."
 	);
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Parenthesis_Right) {
+	if (tokens[TokenType{i}] != token_type_e::Parenthesis_Right) {
 		return MatchError{
 			.rules = {rule_e::Parse_If_Statement},
 			.errors = {error_e::Expected_Parenthesis_Right},
 			.messages = {expected_token(
-				lexer::token_type_e::Parenthesis_Right,
-				tokens[lexer::TokenType{i}]
+				token_type_e::Parenthesis_Right, tokens[TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -135,15 +138,13 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program after 'if (...)'."
 	);
 
-	if (tokens[lexer::TokenType{i}] !=
-		lexer::token_type_e::Curly_Bracket_Left) {
+	if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Left) {
 
 		return MatchError{
 			.rules = {rule_e::Parse_If_Statement},
 			.errors = {error_e::Expected_Curly_Bracket_Left},
 			.messages = {expected_token(
-				lexer::token_type_e::Curly_Bracket_Left,
-				tokens[lexer::TokenType{i}]
+				token_type_e::Curly_Bracket_Left, tokens[TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -165,7 +166,7 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			.rules = {rule_e::Parse_If_Statement},
 			.errors = {error_e::Expected_Program},
 			.messages = {expected_after_token(
-				"program", lexer::token_type_e::Curly_Bracket_Left
+				"program", token_type_e::Curly_Bracket_Left
 			)},
 			.program_token_numbers = {i}
 		};
@@ -179,14 +180,12 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		"{...'."
 	);
 
-	if (tokens[lexer::TokenType{i}] !=
-		lexer::token_type_e::Curly_Bracket_Right) {
+	if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Right) {
 		return MatchError{
 			.rules = {rule_e::Parse_If_Statement},
 			.errors = {error_e::Expected_Curly_Bracket_Right},
 			.messages = {expected_token(
-				lexer::token_type_e::Curly_Bracket_Right,
-				tokens[lexer::TokenType{i}]
+				token_type_e::Curly_Bracket_Right, tokens[TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -207,7 +206,7 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	if (tokens[lexer::TokenType{i}] == lexer::token_type_e::Keyword_Else) {
+	if (tokens[TokenType{i}] == token_type_e::Keyword_Else) {
 
 		++i;
 		UNEXPECTED_END_OF_INPUT(
@@ -215,8 +214,7 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			"Unexpected end of program at 'else' keyword."
 		);
 
-		if (tokens[lexer::TokenType{i}] ==
-			lexer::token_type_e::Curly_Bracket_Left) {
+		if (tokens[TokenType{i}] == token_type_e::Curly_Bracket_Left) {
 
 			++i;
 			Result second_body_ = parse_instruction_block(tokens, i);
@@ -234,7 +232,7 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 					.rules = {rule_e::Parse_If_Statement},
 					.errors = {error_e::Expected_Program},
 					.messages = {expected_after_token(
-						"program", lexer::token_type_e::Curly_Bracket_Left
+						"program", token_type_e::Curly_Bracket_Left
 					)},
 					.program_token_numbers = {i}
 				};
@@ -250,14 +248,12 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				"match left curly bracket '{'."
 			);
 
-			if (tokens[lexer::TokenType{i}] !=
-				lexer::token_type_e::Curly_Bracket_Right) {
+			if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Right) {
 				return MatchError{
 					.rules = {rule_e::Parse_If_Statement},
 					.errors = {error_e::Expected_Curly_Bracket_Right},
 					.messages = {expected_token(
-						lexer::token_type_e::Curly_Bracket_Right,
-						tokens[lexer::TokenType{i}]
+						token_type_e::Curly_Bracket_Right, tokens[TokenType{i}]
 					)},
 					.program_token_numbers = {i}
 				};
@@ -265,8 +261,7 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 			++i;
 		}
-		else if (tokens[lexer::TokenType{i}] ==
-				 lexer::token_type_e::Keyword_If) {
+		else if (tokens[TokenType{i}] == token_type_e::Keyword_If) {
 
 			Result second_body_ = try_parse_if_else_statement(tokens, i);
 			if (result_is_match_error(second_body_)) {
@@ -283,7 +278,7 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 					.rules = {rule_e::Parse_If_Statement},
 					.errors = {error_e::Expected_Program},
 					.messages = {expected_after_token(
-						"if statement", lexer::token_type_e::Keyword_If
+						"if statement", token_type_e::Keyword_If
 					)},
 					.program_token_numbers = {i}
 				};
@@ -297,9 +292,9 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				.rules = {rule_e::Parse_If_Statement},
 				.errors = {error_e::Expected_Program},
 				.messages = {expected_token_either_or(
-					lexer::token_type_e::Keyword_If,
-					lexer::token_type_e::Curly_Bracket_Left,
-					lexer::token_type_e::Keyword_Else
+					token_type_e::Keyword_If,
+					token_type_e::Curly_Bracket_Left,
+					token_type_e::Keyword_Else
 				)},
 				.program_token_numbers = {i}
 			};

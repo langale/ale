@@ -45,16 +45,12 @@
 namespace ale {
 namespace parser {
 
-#define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size()) {                                                  \
-		return unexpected_end_of_program_error(                                \
-			rule,                                                              \
-			message,                                                           \
-			tokens[lexer::TokenType{i - 1}],                                   \
-			tokens[lexer::LineNum{i - 1}],                                     \
-			i                                                                  \
-		);                                                                     \
-	}
+/* -------------------------------------------------------------------------- */
+
+using TokenType = lexer::TokenType;
+using Token = lexer::Token;
+using LineNum = lexer::LineNum;
+#define token_type_e lexer::token_type_e
 
 /* -------------------------------------------------------------------------- */
 
@@ -66,24 +62,33 @@ using Variable = ast::VariableNode;
 
 /* -------------------------------------------------------------------------- */
 
+#define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
+	if (i == tokens.size()) {                                                  \
+		return unexpected_end_of_program_error(                                \
+			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
+		);                                                                     \
+	}
+
+/* -------------------------------------------------------------------------- */
+
 Result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 {
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Subscripted_Variable};
 	}
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
+	if (tokens[TokenType{i}] != token_type_e::Identifier) {
 		return UnmatchedRule{.rule = rule_e::Parse_Subscripted_Variable};
 	}
 
-	const std::string& var_id = tokens[lexer::Token{i}];
+	const std::string& var_id = tokens[Token{i}];
 
 	++i;
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Subscripted_Variable};
 	}
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Underscore) {
+	if (tokens[TokenType{i}] != token_type_e::Underscore) {
 		// this is not a *subscripted* variable
 		return UnmatchedRule{.rule = rule_e::Parse_Subscripted_Variable};
 	}
@@ -93,23 +98,19 @@ Result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 	auto var = std::make_unique<SubscriptedVariable>();
 	var->set_variable_name(var_id);
 
-	while (i < tokens.size() and
-		   tokens[lexer::TokenType{i}] == lexer::token_type_e::Underscore) {
+	while (i < tokens.size() and tokens[TokenType{i}] == token_type_e::Underscore) {
 		++i;
 		UNEXPECTED_END_OF_INPUT(
 			rule_e::Parse_Subscripted_Variable,
 			"Unexpected end of program after underscore '_'."
 		);
 
-		if (tokens[lexer::TokenType{i}] !=
-			lexer::token_type_e::Curly_Bracket_Left) {
-
+		if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Left) {
 			return MatchError{
 				.rules = {rule_e::Parse_Subscripted_Variable},
 				.errors = {error_e::Expected_Curly_Bracket_Left},
 				.messages = {expected_token(
-					lexer::token_type_e::Curly_Bracket_Left,
-					tokens[lexer::TokenType{i}]
+					token_type_e::Curly_Bracket_Left, tokens[TokenType{i}]
 				)},
 				.program_token_numbers = {i}
 			};
@@ -139,14 +140,12 @@ Result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 		var->push_node(std::move(expr_res.node), true);
 
-		if (tokens[lexer::TokenType{i}] !=
-			lexer::token_type_e::Curly_Bracket_Right) {
+		if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Right) {
 			return MatchError{
 				.rules = {rule_e::Parse_Subscripted_Variable},
 				.errors = {error_e::Expected_Curly_Bracket_Right},
 				.messages = {expected_token(
-					lexer::token_type_e::Curly_Bracket_Right,
-					tokens[lexer::TokenType{i}]
+					token_type_e::Curly_Bracket_Right, tokens[TokenType{i}]
 				)},
 				.program_token_numbers = {i}
 			};
@@ -166,11 +165,11 @@ Result try_parse_variable(lexer::TokenVector& tokens, const std::size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Variable};
 	}
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
+	if (tokens[TokenType{i}] != token_type_e::Identifier) {
 		return UnmatchedRule{.rule = rule_e::Parse_Variable};
 	}
 
-	auto var = ast::make_variable_node(tokens[lexer::Token{i}]);
+	auto var = ast::make_variable_node(tokens[Token{i}]);
 	return MatchedRule{
 		.node = std::move(var), .next_token = i + 1, .is_parenthesized = false
 	};
@@ -186,7 +185,7 @@ Result try_parse_subscripted_variable_or_variable(
 		};
 	}
 
-	if (tokens[lexer::TokenType{i}] != lexer::token_type_e::Identifier) {
+	if (tokens[TokenType{i}] != token_type_e::Identifier) {
 		return UnmatchedRule{
 			.rule = rule_e::Parse_Subscripted_Variable_Or_Variable
 		};
