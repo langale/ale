@@ -84,7 +84,7 @@ public:
 	/* MODIFIERS */
 
 	/// Adds a token and its type.
-	void add_token(std::string&& s, const token_type_e& tt, const size_t l) noexcept
+	void add_token(std::string&& s, const token_type_e& tt, const size_t l)
 	{
 		m_tokens.push_back(std::move(s));
 		m_token_types.push_back(tt);
@@ -95,28 +95,25 @@ public:
 
 	/**
 	 * @brief Access operator.
-	 * @tparam I Type of the indexer @e i.
+	 * @tparam Ind_t Type of the indexer @e i.
 	 * @param i Index to an array of data.
 	 */
-	template <Indexer_c I>
-	[[nodiscard]] const auto& operator[] (const I& i) const noexcept
+	template <Indexer_c Ind_t>
+	[[nodiscard]] const auto& operator[] (const Ind_t& i) const noexcept
 	{
-		if constexpr (std::is_same_v<I, Token>) {
 #if defined DEBUG
-			assert(*i < m_tokens.size());
+		assert(m_tokens.size() == m_token_types.size());
+		assert(m_token_types.size() == m_line_numbers.size());
+		assert(*i < m_tokens.size());
 #endif
+
+		if constexpr (std::is_same_v<Ind_t, Token>) {
 			return m_tokens[*i];
 		}
-		else if constexpr (std::is_same_v<I, TokenType>) {
-#if defined DEBUG
-			assert(*i < m_token_types.size());
-#endif
+		else if constexpr (std::is_same_v<Ind_t, TokenType>) {
 			return m_token_types[*i];
 		}
-		else if constexpr (std::is_same_v<I, LineNum>) {
-#if defined DEBUG
-			assert(*i < m_line_numbers.size());
-#endif
+		else if constexpr (std::is_same_v<Ind_t, LineNum>) {
 			return m_line_numbers[*i];
 		}
 		else {
@@ -126,28 +123,25 @@ public:
 
 	/**
 	 * @brief Access operator.
-	 * @tparam I Type of the indexer @e i.
+	 * @tparam ind_t Type of the indexer @e i.
 	 * @param i Index to an array of data.
 	 */
-	template <Indexer_c I>
-	[[nodiscard]] auto& operator[] (const I& i) noexcept
+	template <Indexer_c ind_t>
+	[[nodiscard]] auto& operator[] (const ind_t& i) noexcept
 	{
-		if constexpr (std::is_same_v<I, Token>) {
 #if defined DEBUG
-			assert(*i < m_tokens.size());
+		assert(m_tokens.size() == m_token_types.size());
+		assert(m_token_types.size() == m_line_numbers.size());
+		assert(*i < m_tokens.size());
 #endif
+
+		if constexpr (std::is_same_v<ind_t, Token>) {
 			return m_tokens[*i];
 		}
-		else if constexpr (std::is_same_v<I, TokenType>) {
-#if defined DEBUG
-			assert(*i < m_token_types.size());
-#endif
+		else if constexpr (std::is_same_v<ind_t, TokenType>) {
 			return m_token_types[*i];
 		}
-		else if constexpr (std::is_same_v<I, LineNum>) {
-#if defined DEBUG
-			assert(*i < m_line_numbers.size());
-#endif
+		else if constexpr (std::is_same_v<ind_t, LineNum>) {
 			return m_line_numbers[*i];
 		}
 		else {
@@ -162,16 +156,16 @@ public:
 	}
 
 	/// Returns the size of the elements referenced by @e I.
-	template <Indexer_c I>
+	template <Indexer_c ind_t>
 	[[nodiscard]] size_t size() const noexcept
 	{
-		if constexpr (std::is_same_v<I, Token>) {
+		if constexpr (std::is_same_v<ind_t, Token>) {
 			return m_tokens.size();
 		}
-		else if constexpr (std::is_same_v<I, TokenType>) {
+		else if constexpr (std::is_same_v<ind_t, TokenType>) {
 			return m_token_types.size();
 		}
-		else if constexpr (std::is_same_v<I, LineNum>) {
+		else if constexpr (std::is_same_v<ind_t, LineNum>) {
 			return m_line_numbers.size();
 		}
 		else {
