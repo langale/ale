@@ -156,21 +156,9 @@ public:
 	}
 
 	/// Returns the size of the elements referenced by @e I.
-	template <Indexer_c ind_t>
 	[[nodiscard]] size_t size() const noexcept
 	{
-		if constexpr (std::is_same_v<ind_t, Token>) {
-			return m_tokens.size();
-		}
-		else if constexpr (std::is_same_v<ind_t, TokenType>) {
-			return m_token_types.size();
-		}
-		else if constexpr (std::is_same_v<ind_t, LineNum>) {
-			return m_line_numbers.size();
-		}
-		else {
-			static_assert(false);
-		}
+		return m_tokens.size();
 	}
 
 private:
