@@ -52,17 +52,18 @@ expr2.1 : VAR_SEQUENCE( '*' | '/' ) | expr3
 expr3 : expr4 ( '^' | '%'  expr4 )*
 expr3.1 : VAR_SEQUENCE( '^' | '%' ) | expr4
 
-expr4 : ( '-' | '+' | 'not' )? expr4 |
-		'(' bool1 ')' |
-		NUM  |
-		SUBSCRIPTED_VARIABLE |
-		'true'  |
-		'false'
+expr4 :
+	( '-' | '+' | 'not' )? bool |
+	'(' bool ')' |
+	NUM  |
+	SUBSCRIPTED_VARIABLE |
+	'true'  |
+	'false'
 
 NUM : (integer or decimal number)
 @endverbatim
  * where
- * - 'bool1' is an @ref ale::parser::parse_boolean_expression,
+ * - 'bool' is an @ref ale::parser::parse_boolean_expression,
  * - SUBSCRIPTED_VARIABLE is an @ref ale::parser::parse_subscripted_variable.
  *
  * This method links all nodes created to the program's memory pointed by @e mem.
