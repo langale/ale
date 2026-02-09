@@ -103,6 +103,10 @@ public:
 	{
 		return m_child;
 	}
+	[[nodiscard]] std::unique_ptr<Node> retrieve_child() noexcept
+	{
+		return std::move(m_child);
+	}
 
 	/* OTHERS */
 

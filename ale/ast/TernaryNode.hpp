@@ -109,17 +109,32 @@ public:
 	{
 		return m_first;
 	}
+	/// Moves the first child out of this node.
+	[[nodiscard]] std::unique_ptr<Node> retrieve_first_child() noexcept
+	{
+		return std::move(m_first);
+	}
 
 	/// Returns a constant reference to the second child.
 	[[nodiscard]] const std::unique_ptr<Node>& get_second_child() const noexcept
 	{
 		return m_second;
 	}
+	/// Moves the second child out of this node.
+	[[nodiscard]] std::unique_ptr<Node> retrieve_second_child() noexcept
+	{
+		return std::move(m_second);
+	}
 
 	/// Returns a constant reference to the third child.
 	[[nodiscard]] const std::unique_ptr<Node>& get_third_child() const noexcept
 	{
 		return m_third;
+	}
+	/// Moves the third child out of this node.
+	[[nodiscard]] std::unique_ptr<Node> retrieve_third_child() noexcept
+	{
+		return std::move(m_third);
 	}
 
 	/* OTHERS */

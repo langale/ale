@@ -100,10 +100,21 @@ public:
 	{
 		return m_left;
 	}
+	/// Moves the left child out of this node.
+	[[nodiscard]] std::unique_ptr<Node> retrieve_left_child() noexcept
+	{
+		return std::move(m_left);
+	}
+
 	/// Returns a non-owning reference to the right child.
 	[[nodiscard]] const std::unique_ptr<Node>& get_right_child() const noexcept
 	{
 		return m_right;
+	}
+	/// Moves the right child out of this node.
+	[[nodiscard]] std::unique_ptr<Node> retrieve_right_child() noexcept
+	{
+		return std::move(m_right);
 	}
 
 	/* OTHERS */
