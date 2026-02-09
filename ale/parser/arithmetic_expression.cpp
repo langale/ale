@@ -126,13 +126,22 @@ template <typename type_t>
 parse_value(const std::string& s)
 {
 	if (s.find('.') == std::string::npos) {
-		// this is a natural number
-		const auto r = parse_value<uint64_t>(s);
-		if (r.has_value()) {
+		if (s.find('-') == std::string::npos) {
+			// this is a positive number
+			if (const auto r = parse_value<uint64_t>(s); r.has_value()) {
+				return ast::make_literal_node(*r);
+			}
+			return {};
+		}
+
+		// this is a negative number
+		if (const auto r = parse_value<int64_t>(s); r.has_value()) {
 			return ast::make_literal_node(*r);
 		}
 		return {};
 	}
+
+	// this is a decimal number
 	const auto r = parse_value<double>(s);
 	if (r.has_value()) {
 		return ast::make_literal_node(*r);
@@ -150,8 +159,15 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Literal_Number) {
+		auto val = parse_value(tokens[Token{i}]);
+
+#if defined DEBUG
+		assert(val.has_value());
+		assert(*val != nullptr);
+#endif
+
 		return MatchedRule{
-			.node = *parse_value(tokens[Token{i}]),
+			.node = std::move(*val),
 			.next_token = i + 1,
 			.is_parenthesized = false
 		};
