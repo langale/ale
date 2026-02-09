@@ -190,7 +190,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Identifier) {
-		Result res_w = try_parse_subscripted_variable_or_variable(tokens, i);
+		Result res_w = parse_subscripted_variable_or_variable(tokens, i);
 		if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 			return append_error(
 				std::move(res_w),

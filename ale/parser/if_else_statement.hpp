@@ -60,7 +60,7 @@ IF_STATEMENT :
  * @returns Whether parsing starting at @e i resulted in a match for an if statement.
  */
 [[nodiscard]] Result
-try_parse_if_else_statement(lexer::TokenVector& tokens, const size_t i);
+parse_if_else_statement(lexer::TokenVector& tokens, const size_t i);
 
 } // namespace parser
 } // namespace ale

@@ -57,7 +57,7 @@ VAR_SEQUENCE(op) :
  * @returns Whether parsing starting at @e i resulted in a match for a variable
  * sequence.
  */
-[[nodiscard]] Result try_parse_variable_sequence(
+[[nodiscard]] Result parse_variable_sequence(
 	lexer::TokenVector& tokens, size_t i, const lexer::token_type_e op
 );
 

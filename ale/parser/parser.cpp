@@ -173,7 +173,7 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 	}
 
 	{
-		Result res_w = try_parse_if_else_statement(tokens, i);
+		Result res_w = parse_if_else_statement(tokens, i);
 		if (result_is_match_error(res_w)) {
 			return append_error(
 				std::move(res_w),

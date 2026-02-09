@@ -63,7 +63,7 @@ using IfElse = ast::IfElseNode;
 
 /* -------------------------------------------------------------------------- */
 
-Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
+Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_If_Statement};
@@ -262,7 +262,7 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		}
 		else if (tokens[TokenType{i}] == token_type_e::Keyword_If) {
 
-			Result second_body_w = try_parse_if_else_statement(tokens, i);
+			Result second_body_w = parse_if_else_statement(tokens, i);
 			if (result_is_match_error(second_body_w)) {
 				return append_error(
 					std::move(second_body_w),

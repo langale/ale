@@ -101,7 +101,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	}
 
 	Result res_ =
-		try_parse_variable_sequence(tokens, i, token_type_e::Delimiter_Comma);
+		parse_variable_sequence(tokens, i, token_type_e::Delimiter_Comma);
 	if (result_is_match_error(res_)) {
 		return append_error(
 			std::move(std::get<MatchError>(res_)),
@@ -115,7 +115,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return std::move(std::get<MatchedRule>(res_));
 	}
 
-	res_ = try_parse_subscripted_variable(tokens, i);
+	res_ = parse_subscripted_variable(tokens, i);
 	if (result_is_match_error(res_)) {
 		return append_error(
 			std::move(std::get<MatchError>(res_)),
@@ -129,7 +129,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return std::move(std::get<MatchedRule>(res_));
 	}
 
-	res_ = try_parse_variable(tokens, i);
+	res_ = parse_variable(tokens, i);
 	if (result_is_match_error(res_)) {
 		return append_error(
 			std::move(std::get<MatchError>(res_)),

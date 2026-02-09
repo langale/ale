@@ -137,7 +137,7 @@ template <typename type_t>
 [[nodiscard]] Result
 check_op(lexer::TokenVector& tokens, const size_t i, const token_type_e& tt)
 {
-	Result local_res_w = try_parse_variable_sequence(tokens, i, tt);
+	Result local_res_w = parse_variable_sequence(tokens, i, tt);
 	if (result_is_match_error(local_res_w)) {
 		return append_error(
 			std::move(std::get<MatchError>(local_res_w)),
@@ -409,7 +409,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	Result res_w =
-		try_parse_variable_sequence(tokens, i, token_type_e::Op_Log_And);
+		parse_variable_sequence(tokens, i, token_type_e::Op_Log_And);
 	if (result_is_match_error(res_w)) {
 		return append_error(
 			std::move(std::get<MatchError>(res_w)),
@@ -529,7 +529,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	Result res_w =
-		try_parse_variable_sequence(tokens, i, token_type_e::Op_Log_Or);
+		parse_variable_sequence(tokens, i, token_type_e::Op_Log_Or);
 	if (result_is_match_error(res_w)) {
 		return append_error(
 			std::move(std::get<MatchError>(res_w)),

@@ -65,7 +65,7 @@ using VariableSequence = ast::VariableSequenceNode;
 
 /* -------------------------------------------------------------------------- */
 
-Result try_parse_variable_sequence(
+Result parse_variable_sequence(
 	lexer::TokenVector& tokens, size_t i, const token_type_e op
 )
 {
@@ -80,7 +80,7 @@ Result try_parse_variable_sequence(
 	/* ---------------------------------------------------------------------- */
 	// parse subscripted variable
 
-	Result first_var_w = try_parse_subscripted_variable(tokens, i);
+	Result first_var_w = parse_subscripted_variable(tokens, i);
 	if (result_is_match_error(first_var_w)) {
 		return append_error(
 			std::move(first_var_w),
@@ -155,7 +155,7 @@ Result try_parse_variable_sequence(
 
 	/* ---------------------------------------------------------------------- */
 
-	Result second_var_w = try_parse_subscripted_variable(tokens, i);
+	Result second_var_w = parse_subscripted_variable(tokens, i);
 	if (result_is_match_error(second_var_w)) {
 		return append_error(
 			std::move(second_var_w),

@@ -71,7 +71,7 @@ using Variable = ast::VariableNode;
 
 /* -------------------------------------------------------------------------- */
 
-Result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
+Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 {
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Subscripted_Variable};
@@ -166,7 +166,7 @@ Result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 	};
 }
 
-Result try_parse_variable(lexer::TokenVector& tokens, const std::size_t i)
+Result parse_variable(lexer::TokenVector& tokens, const std::size_t i)
 {
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Variable};
@@ -182,7 +182,7 @@ Result try_parse_variable(lexer::TokenVector& tokens, const std::size_t i)
 	};
 }
 
-Result try_parse_subscripted_variable_or_variable(
+Result parse_subscripted_variable_or_variable(
 	lexer::TokenVector& tokens, std::size_t i
 )
 {
@@ -199,7 +199,7 @@ Result try_parse_subscripted_variable_or_variable(
 	}
 
 	// Try parsing a subscripted variable first.
-	Result subscript_w = try_parse_subscripted_variable(tokens, i);
+	Result subscript_w = parse_subscripted_variable(tokens, i);
 	if (result_is_match_error(subscript_w)) {
 		return append_error(
 			std::move(subscript_w),
@@ -214,7 +214,7 @@ Result try_parse_subscripted_variable_or_variable(
 	}
 
 	// Try parsing a regular variable next.
-	Result variable_w = try_parse_variable(tokens, i);
+	Result variable_w = parse_variable(tokens, i);
 	if (result_is_match_error(variable_w)) {
 		return append_error(
 			std::move(variable_w),
