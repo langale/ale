@@ -98,7 +98,8 @@ Result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 	auto var = std::make_unique<SubscriptedVariable>();
 	var->set_variable_name(var_id);
 
-	while (i < tokens.size() and tokens[TokenType{i}] == token_type_e::Underscore) {
+	while (i < tokens.size() and
+		   tokens[TokenType{i}] == token_type_e::Underscore) {
 		++i;
 		UNEXPECTED_END_OF_INPUT(
 			rule_e::Parse_Subscripted_Variable,
@@ -122,23 +123,29 @@ Result try_parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 			"Unexpected end of program after '{'."
 		);
 
-		Result expr = parse_arithmetic_expression(tokens, i);
-		if (result_is_match_error(expr)) {
-			return expr;
+		Result expr_w = parse_arithmetic_expression(tokens, i);
+		if (result_is_match_error(expr_w)) {
+			return append_error(
+				std::move(expr_w),
+				rule_e::Parse_Subscripted_Variable,
+				error_e::Expected_Expression_Arithmetic,
+				"Error when parsing an arithmetic expression.",
+				i
+			);
 		}
 
 #if defined DEBUG
-		assert(result_is_matched_rule(expr));
+		assert(result_is_matched_rule(expr_w));
 #endif
 
-		MatchedRule expr_res = std::move(std::get<MatchedRule>(expr));
-		i = expr_res.next_token;
+		MatchedRule expr = std::move(std::get<MatchedRule>(expr_w));
+		i = expr.next_token;
 		UNEXPECTED_END_OF_INPUT(
 			rule_e::Parse_Subscripted_Variable,
 			"Unexpected end of program after arithmetic expression."
 		);
 
-		var->push_node(std::move(expr_res.node), true);
+		var->push_node(std::move(expr.node), true);
 
 		if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Right) {
 			return MatchError{
@@ -192,33 +199,33 @@ Result try_parse_subscripted_variable_or_variable(
 	}
 
 	// Try parsing a subscripted variable first.
-	Result subscript = try_parse_subscripted_variable(tokens, i);
-	if (result_is_match_error(subscript)) {
+	Result subscript_w = try_parse_subscripted_variable(tokens, i);
+	if (result_is_match_error(subscript_w)) {
 		return append_error(
-			std::move(subscript),
+			std::move(subscript_w),
 			rule_e::Parse_Subscripted_Variable_Or_Variable,
 			error_e::Expected_Variable_Subscripted,
 			"Error when parsing a subscripted variable.",
 			i
 		);
 	}
-	if (result_is_matched_rule(subscript)) {
-		return subscript;
+	if (result_is_matched_rule(subscript_w)) {
+		return subscript_w;
 	}
 
 	// Try parsing a regular variable next.
-	Result variable = try_parse_variable(tokens, i);
-	if (result_is_match_error(variable)) {
+	Result variable_w = try_parse_variable(tokens, i);
+	if (result_is_match_error(variable_w)) {
 		return append_error(
-			std::move(variable),
+			std::move(variable_w),
 			rule_e::Parse_Subscripted_Variable_Or_Variable,
 			error_e::Expected_Variable,
 			"Error when parsing a variable.",
 			i
 		);
 	}
-	if (result_is_matched_rule(variable)) {
-		return variable;
+	if (result_is_matched_rule(variable_w)) {
+		return variable_w;
 	}
 
 	return UnmatchedRule{

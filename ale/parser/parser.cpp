@@ -53,7 +53,7 @@ using LineNum = lexer::LineNum;
 /* -------------------------------------------------------------------------- */
 
 using NAry = ast::NAryNode;
-using subscope_modifier = ast::SubscopeModifierNode;
+using SubscopeModifier = ast::SubscopeModifierNode;
 
 /* -------------------------------------------------------------------------- */
 
@@ -71,10 +71,10 @@ using subscope_modifier = ast::SubscopeModifierNode;
 	if (tokens[TokenType{i}] == token_type_e::Curly_Bracket_Left) {
 		++i;
 
-		Result prog_ = parse_instruction_block(tokens, i);
-		if (result_is_match_error(prog_)) {
+		Result prog_w = parse_instruction_block(tokens, i);
+		if (result_is_match_error(prog_w)) {
 			return append_error(
-				std::move(prog_),
+				std::move(prog_w),
 				rule_e::Parse_Program,
 				error_e::Expected_Program,
 				"Error when parsing a block of instructions within a subscope.",
@@ -82,7 +82,7 @@ using subscope_modifier = ast::SubscopeModifierNode;
 			);
 		}
 
-		auto prog = std::move(std::get<MatchedRule>(prog_));
+		auto prog = std::move(std::get<MatchedRule>(prog_w));
 		i = prog.next_token;
 		if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Right) {
 
@@ -105,18 +105,18 @@ using subscope_modifier = ast::SubscopeModifierNode;
 	}
 
 	{
-		Result res_ = parse_assignation_declaration(tokens, i);
-		if (result_is_match_error(res_)) {
+		Result res_w = parse_assignation_declaration(tokens, i);
+		if (result_is_match_error(res_w)) {
 			return append_error(
-				std::move(res_),
+				std::move(res_w),
 				rule_e::Parse_Program,
 				error_e::Expected_Assignation,
 				"Error when parsing an assignation or a declaration.",
 				i
 			);
 		}
-		if (result_is_matched_rule(res_)) {
-			auto res = std::move(std::get<MatchedRule>(res_));
+		if (result_is_matched_rule(res_w)) {
+			auto res = std::move(std::get<MatchedRule>(res_w));
 
 			i = res.next_token;
 			if (tokens[TokenType{i}] != token_type_e::Delimiter_Semicolon) {
@@ -139,18 +139,18 @@ using subscope_modifier = ast::SubscopeModifierNode;
 	}
 
 	{
-		Result res_ = parse_boolean_expression(tokens, i);
-		if (result_is_match_error(res_)) {
+		Result res_w = parse_boolean_expression(tokens, i);
+		if (result_is_match_error(res_w)) {
 			return append_error(
-				std::move(res_),
+				std::move(res_w),
 				rule_e::Parse_Program,
 				error_e::Expected_Expression_Boolean,
 				"Error when pasring a Boolean expression.",
 				i
 			);
 		}
-		if (result_is_matched_rule(res_)) {
-			auto res = std::move(std::get<MatchedRule>(res_));
+		if (result_is_matched_rule(res_w)) {
+			auto res = std::move(std::get<MatchedRule>(res_w));
 
 			i = res.next_token;
 			if (tokens[TokenType{i}] != token_type_e::Delimiter_Semicolon) {
@@ -173,18 +173,18 @@ using subscope_modifier = ast::SubscopeModifierNode;
 	}
 
 	{
-		Result res_ = try_parse_if_else_statement(tokens, i);
-		if (result_is_match_error(res_)) {
+		Result res_w = try_parse_if_else_statement(tokens, i);
+		if (result_is_match_error(res_w)) {
 			return append_error(
-				std::move(res_),
+				std::move(res_w),
 				rule_e::Parse_Program,
 				error_e::Expected_If_Statement,
 				"Error when parsing an if statement.",
 				i
 			);
 		}
-		if (result_is_matched_rule(res_)) {
-			auto res = std::move(std::get<MatchedRule>(res_));
+		if (result_is_matched_rule(res_w)) {
+			auto res = std::move(std::get<MatchedRule>(res_w));
 			return MatchedRule{
 				.node = std::move(res.node),
 				.next_token = res.next_token,
@@ -194,18 +194,18 @@ using subscope_modifier = ast::SubscopeModifierNode;
 	}
 
 	{
-		Result res_ = parse_while_loop_statement(tokens, i);
-		if (result_is_match_error(res_)) {
+		Result res_w = parse_while_loop_statement(tokens, i);
+		if (result_is_match_error(res_w)) {
 			return append_error(
-				std::move(res_),
+				std::move(res_w),
 				rule_e::Parse_Program,
 				error_e::Expected_While_Loop,
 				"Error when parsing a while loop.",
 				i
 			);
 		}
-		if (result_is_matched_rule(res_)) {
-			auto res = std::move(std::get<MatchedRule>(res_));
+		if (result_is_matched_rule(res_w)) {
+			auto res = std::move(std::get<MatchedRule>(res_w));
 			return MatchedRule{
 				.node = std::move(res.node),
 				.next_token = res.next_token,
@@ -223,7 +223,7 @@ Result parse_instruction_block(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Instruction_Block};
 	}
 
-	auto n = std::make_unique<subscope_modifier>();
+	auto n = std::make_unique<SubscopeModifier>();
 	while (i < tokens.size()) {
 
 		Result res = parse_element(tokens, i);

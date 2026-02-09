@@ -225,21 +225,21 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
-	Result res_left_ = parse_boolean_expression_4_1(tokens, i);
-	if (result_is_match_error(res_left_)) {
+	Result res_left_w = parse_boolean_expression_4_1(tokens, i);
+	if (result_is_match_error(res_left_w)) {
 		return append_error(
-			std::move(res_left_),
+			std::move(res_left_w),
 			rule_e::Parse_Expression_Boolean,
 			error_e::Expected_Expression_Boolean,
 			ERROR_PARSING_BOOLEAN_EXPRESSION("4_1"),
 			i
 		);
 	}
-	if (result_is_unmatched_rule(res_left_)) {
+	if (result_is_unmatched_rule(res_left_w)) {
 		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
-	auto res_left = std::move(std::get<MatchedRule>(res_left_));
+	auto res_left = std::move(std::get<MatchedRule>(res_left_w));
 	i = res_left.next_token;
 
 	const auto is_op = [](const token_type_e t)
@@ -256,17 +256,17 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 		const size_t op_i = i;
 
 		++i;
-		Result res_right_ = parse_boolean_expression_4_1(tokens, i);
-		if (result_is_match_error(res_right_)) {
+		Result res_right_w = parse_boolean_expression_4_1(tokens, i);
+		if (result_is_match_error(res_right_w)) {
 			return append_error(
-				std::move(res_right_),
+				std::move(res_right_w),
 				rule_e::Parse_Expression_Boolean,
 				error_e::Expected_Expression_Boolean,
 				ERROR_PARSING_BOOLEAN_EXPRESSION("4_1"),
 				i
 			);
 		}
-		if (result_is_unmatched_rule(res_right_)) {
+		if (result_is_unmatched_rule(res_right_w)) {
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Boolean},
 				.errors = {error_e::Expected_Expression_Boolean},
@@ -277,7 +277,7 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res_right = std::move(std::get<MatchedRule>(res_right_));
+		auto res_right = std::move(std::get<MatchedRule>(res_right_w));
 		i = res_right.next_token;
 
 		std::unique_ptr<NAry> op = make_node(tokens[TokenType{op_i}]);
@@ -317,21 +317,21 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
-	Result res_left_ = parse_boolean_expression_4(tokens, i);
-	if (result_is_match_error(res_left_)) {
+	Result res_left_w = parse_boolean_expression_4(tokens, i);
+	if (result_is_match_error(res_left_w)) {
 		return append_error(
-			std::move(res_left_),
+			std::move(res_left_w),
 			rule_e::Parse_Expression_Boolean,
 			error_e::Expected_Expression_Boolean,
 			ERROR_PARSING_BOOLEAN_EXPRESSION("4_1"),
 			i
 		);
 	}
-	if (result_is_unmatched_rule(res_left_)) {
+	if (result_is_unmatched_rule(res_left_w)) {
 		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
-	auto res_left = std::move(std::get<MatchedRule>(res_left_));
+	auto res_left = std::move(std::get<MatchedRule>(res_left_w));
 	i = res_left.next_token;
 
 	const auto is_op = [](const token_type_e t)
@@ -344,17 +344,17 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		const size_t op_i = i;
 
 		++i;
-		Result res_right_ = parse_boolean_expression_4(tokens, i);
-		if (result_is_match_error(res_right_)) {
+		Result res_right_w = parse_boolean_expression_4(tokens, i);
+		if (result_is_match_error(res_right_w)) {
 			return append_error(
-				std::move(res_right_),
+				std::move(res_right_w),
 				rule_e::Parse_Expression_Boolean,
 				error_e::Expected_Expression_Boolean,
 				ERROR_PARSING_BOOLEAN_EXPRESSION("4_1"),
 				i
 			);
 		}
-		if (result_is_unmatched_rule(res_right_)) {
+		if (result_is_unmatched_rule(res_right_w)) {
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Boolean},
 				.errors = {error_e::Expected_Expression_Boolean},
@@ -368,7 +368,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res_right = std::move(std::get<MatchedRule>(res_right_));
+		auto res_right = std::move(std::get<MatchedRule>(res_right_w));
 		i = res_right.next_token;
 
 		std::unique_ptr<NAry> op = make_node(tokens[TokenType{op_i}]);
@@ -408,19 +408,19 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
-	Result res_ =
+	Result res_w =
 		try_parse_variable_sequence(tokens, i, token_type_e::Op_Log_And);
-	if (result_is_match_error(res_)) {
+	if (result_is_match_error(res_w)) {
 		return append_error(
-			std::move(std::get<MatchError>(res_)),
+			std::move(std::get<MatchError>(res_w)),
 			rule_e::Parse_Expression_Boolean,
 			error_e::Expected_Variable_Sequence_Operator_And,
 			"Error when parsing a variable sequence.",
 			i
 		);
 	}
-	if (result_is_matched_rule(res_)) {
-		MatchedRule res = std::move(std::get<MatchedRule>(res_));
+	if (result_is_matched_rule(res_w)) {
+		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
 		std::unique_ptr<Logical> op = std::make_unique<LogicalAnd>();
 		op->push_node(std::move(res.node), true);
 		return MatchedRule{
@@ -440,21 +440,21 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
-	Result res_left_ = parse_boolean_expression_2_1(tokens, i);
-	if (result_is_match_error(res_left_)) {
+	Result res_left_w = parse_boolean_expression_2_1(tokens, i);
+	if (result_is_match_error(res_left_w)) {
 		return append_error(
-			std::move(res_left_),
+			std::move(res_left_w),
 			rule_e::Parse_Expression_Boolean,
 			error_e::Expected_Expression_Boolean,
 			ERROR_PARSING_BOOLEAN_EXPRESSION("2_1"),
 			i
 		);
 	}
-	if (result_is_unmatched_rule(res_left_)) {
+	if (result_is_unmatched_rule(res_left_w)) {
 		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
-	auto res_left = std::move(std::get<MatchedRule>(res_left_));
+	auto res_left = std::move(std::get<MatchedRule>(res_left_w));
 	i = res_left.next_token;
 
 	const auto is_op = [](const token_type_e t)
@@ -467,17 +467,17 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		const size_t op_i = i;
 
 		++i;
-		Result res_right_ = parse_boolean_expression_2_1(tokens, i);
-		if (result_is_match_error(res_right_)) {
+		Result res_right_w = parse_boolean_expression_2_1(tokens, i);
+		if (result_is_match_error(res_right_w)) {
 			return append_error(
-				std::move(res_right_),
+				std::move(res_right_w),
 				rule_e::Parse_Expression_Boolean,
 				error_e::Expected_Expression_Boolean,
 				ERROR_PARSING_BOOLEAN_EXPRESSION("2_1"),
 				i
 			);
 		}
-		if (result_is_unmatched_rule(res_right_)) {
+		if (result_is_unmatched_rule(res_right_w)) {
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Boolean},
 				.errors = {error_e::Expected_Expression_Boolean},
@@ -488,7 +488,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res_right = std::move(std::get<MatchedRule>(res_right_));
+		auto res_right = std::move(std::get<MatchedRule>(res_right_w));
 		i = res_right.next_token;
 
 		std::unique_ptr<NAry> op = make_node(tokens[TokenType{op_i}]);
@@ -528,19 +528,19 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
-	Result res_ =
+	Result res_w =
 		try_parse_variable_sequence(tokens, i, token_type_e::Op_Log_Or);
-	if (result_is_match_error(res_)) {
+	if (result_is_match_error(res_w)) {
 		return append_error(
-			std::move(std::get<MatchError>(res_)),
+			std::move(std::get<MatchError>(res_w)),
 			rule_e::Parse_Expression_Boolean,
 			error_e::Expected_Variable_Sequence_Operator_Or,
 			"Error when parsing a variable sequence.",
 			i
 		);
 	}
-	if (result_is_matched_rule(res_)) {
-		MatchedRule res = std::move(std::get<MatchedRule>(res_));
+	if (result_is_matched_rule(res_w)) {
+		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
 		std::unique_ptr<Logical> op = std::make_unique<LogicalOr>();
 		op->push_node(std::move(res.node), true);
 		return MatchedRule{
@@ -560,21 +560,21 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
-	Result res_left_ = parse_boolean_expression_1_1(tokens, i);
-	if (result_is_match_error(res_left_)) {
+	Result res_left_w = parse_boolean_expression_1_1(tokens, i);
+	if (result_is_match_error(res_left_w)) {
 		return append_error(
-			std::move(res_left_),
+			std::move(res_left_w),
 			rule_e::Parse_If_Statement,
 			error_e::Expected_Expression_Boolean,
 			ERROR_PARSING_BOOLEAN_EXPRESSION("1_1"),
 			i
 		);
 	}
-	if (result_is_unmatched_rule(res_left_)) {
+	if (result_is_unmatched_rule(res_left_w)) {
 		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
-	auto res_left = std::move(std::get<MatchedRule>(res_left_));
+	auto res_left = std::move(std::get<MatchedRule>(res_left_w));
 	i = res_left.next_token;
 
 	const auto is_op = [](const token_type_e t)
@@ -587,17 +587,17 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		const size_t op_i = i;
 
 		++i;
-		Result res_right_ = parse_boolean_expression_1_1(tokens, i);
-		if (result_is_match_error(res_right_)) {
+		Result res_right_w = parse_boolean_expression_1_1(tokens, i);
+		if (result_is_match_error(res_right_w)) {
 			return append_error(
-				std::move(res_right_),
+				std::move(res_right_w),
 				rule_e::Parse_Expression_Boolean,
 				error_e::Expected_Expression_Boolean,
 				ERROR_PARSING_BOOLEAN_EXPRESSION("1_1"),
 				i
 			);
 		}
-		if (result_is_unmatched_rule(res_right_)) {
+		if (result_is_unmatched_rule(res_right_w)) {
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Boolean},
 				.errors = {error_e::Expected_Expression_Boolean},
@@ -608,7 +608,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res_right = std::move(std::get<MatchedRule>(res_right_));
+		auto res_right = std::move(std::get<MatchedRule>(res_right_w));
 		i = res_right.next_token;
 
 		std::unique_ptr<NAry> op = make_node(tokens[TokenType{op_i}]);

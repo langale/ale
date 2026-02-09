@@ -95,10 +95,10 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program after 'while ('."
 	);
 
-	Result condition_ = parse_boolean_expression(tokens, i);
-	if (result_is_match_error(condition_)) {
+	Result condition_w = parse_boolean_expression(tokens, i);
+	if (result_is_match_error(condition_w)) {
 		return append_error(
-			std::move(condition_),
+			std::move(condition_w),
 			rule_e::Parse_While_Statement,
 			error_e::Expected_Expression_Boolean,
 			"Error when parsing a Boolean expression in the condition of a "
@@ -106,7 +106,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 			i
 		);
 	}
-	if (result_is_unmatched_rule(condition_)) {
+	if (result_is_unmatched_rule(condition_w)) {
 		return MatchError{
 			.rules = {rule_e::Parse_While_Statement},
 			.errors = {error_e::Expected_Expression_Boolean},
@@ -116,7 +116,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	auto condition = std::move(std::get<MatchedRule>(condition_));
+	auto condition = std::move(std::get<MatchedRule>(condition_w));
 	i = condition.next_token;
 	UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_While_Statement,
@@ -153,17 +153,17 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	}
 
 	++i;
-	Result body_ = parse_instruction_block(tokens, i);
-	if (result_is_match_error(body_)) {
+	Result body_w = parse_instruction_block(tokens, i);
+	if (result_is_match_error(body_w)) {
 		return append_error(
-			std::move(body_),
+			std::move(body_w),
 			rule_e::Parse_While_Statement,
 			error_e::Expected_Program,
 			"Error when parsing an instruction block within a while loop.",
 			i
 		);
 	}
-	if (result_is_unmatched_rule(body_)) {
+	if (result_is_unmatched_rule(body_w)) {
 		return MatchError{
 			.rules = {rule_e::Parse_While_Statement},
 			.errors = {error_e::Expected_Program},
@@ -172,7 +172,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	auto body = std::move(std::get<MatchedRule>(body_));
+	auto body = std::move(std::get<MatchedRule>(body_w));
 	i = body.next_token;
 	UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_While_Statement,

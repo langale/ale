@@ -180,6 +180,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			.is_parenthesized = false
 		};
 	}
+
 	if (tokens[TokenType{i}] == token_type_e::False) {
 		return MatchedRule{
 			.node = std::make_unique<False>(),
@@ -189,18 +190,18 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Identifier) {
-		Result res_ = try_parse_subscripted_variable_or_variable(tokens, i);
-		if (result_is_match_error(res_) or result_is_end_of_program(res_)) {
+		Result res_w = try_parse_subscripted_variable_or_variable(tokens, i);
+		if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 			return append_error(
-				std::move(res_),
+				std::move(res_w),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Variable_Subscripted_Or_Variable,
 				"Error when parsing a subscripted variable or a variable.",
 				i
 			);
 		}
-		if (result_is_matched_rule(res_)) {
-			auto res = std::move(std::get<MatchedRule>(res_));
+		if (result_is_matched_rule(res_w)) {
+			auto res = std::move(std::get<MatchedRule>(res_w));
 			return MatchedRule{
 				.node = std::move(res.node),
 				.next_token = res.next_token,
@@ -210,17 +211,17 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Parenthesis_Left) {
-		Result res_ = parse_boolean_expression(tokens, i + 1);
-		if (result_is_match_error(res_) or result_is_end_of_program(res_)) {
+		Result res_w = parse_boolean_expression(tokens, i + 1);
+		if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 			return append_error(
-				std::move(res_),
+				std::move(res_w),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Boolean,
 				"Error when parsing a Boolean expression.",
 				i
 			);
 		}
-		if (result_is_unmatched_rule(res_)) {
+		if (result_is_unmatched_rule(res_w)) {
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Boolean},
@@ -229,7 +230,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res = std::move(std::get<MatchedRule>(res_));
+		auto res = std::move(std::get<MatchedRule>(res_w));
 		i = res.next_token;
 		UNEXPECTED_END_OF_INPUT(
 			rule_e::Parse_Expression_Arithmetic,
@@ -255,17 +256,17 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Op_Minus) {
-		Result res_ = parse_arithmetic_expression_4(tokens, i + 1);
-		if (result_is_match_error(res_) or result_is_end_of_program(res_)) {
+		Result res_w = parse_arithmetic_expression_4(tokens, i + 1);
+		if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 			return append_error(
-				std::move(res_),
+				std::move(res_w),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Arithmetic,
 				ERROR_PARSING_ARITHMETIC_EXPRESSION("4"),
 				i
 			);
 		}
-		if (result_is_unmatched_rule(res_)) {
+		if (result_is_unmatched_rule(res_w)) {
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Arithmetic},
@@ -279,7 +280,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res = std::move(std::get<MatchedRule>(res_));
+		auto res = std::move(std::get<MatchedRule>(res_w));
 
 		auto neg = std::make_unique<Negative>();
 		neg->set_child(std::move(res.node));
@@ -291,17 +292,17 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Op_Plus) {
-		Result res_ = parse_arithmetic_expression_4(tokens, i + 1);
-		if (result_is_match_error(res_) or result_is_end_of_program(res_)) {
+		Result res_w = parse_arithmetic_expression_4(tokens, i + 1);
+		if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 			return append_error(
-				std::move(res_),
+				std::move(res_w),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Arithmetic,
 				ERROR_PARSING_ARITHMETIC_EXPRESSION("4"),
 				i
 			);
 		}
-		if (result_is_unmatched_rule(res_)) {
+		if (result_is_unmatched_rule(res_w)) {
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Arithmetic},
@@ -312,7 +313,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res = std::move(std::get<MatchedRule>(res_));
+		auto res = std::move(std::get<MatchedRule>(res_w));
 
 		auto pos = std::make_unique<Positive>();
 		pos->set_child(std::move(res.node));
@@ -324,17 +325,17 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Op_Log_Not) {
-		Result res_ = parse_arithmetic_expression_4(tokens, i + 1);
-		if (result_is_match_error(res_) or result_is_end_of_program(res_)) {
+		Result res_w = parse_arithmetic_expression_4(tokens, i + 1);
+		if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 			return append_error(
-				std::move(res_),
+				std::move(res_w),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Arithmetic,
 				ERROR_PARSING_ARITHMETIC_EXPRESSION("4"),
 				i
 			);
 		}
-		if (result_is_unmatched_rule(res_)) {
+		if (result_is_unmatched_rule(res_w)) {
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Arithmetic},
@@ -345,7 +346,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto res = std::move(std::get<MatchedRule>(res_));
+		auto res = std::move(std::get<MatchedRule>(res_w));
 
 		auto op = std::make_unique<Negation>();
 		op->set_child(std::move(res.node));
@@ -366,21 +367,21 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic};
 	}
 
-	Result left_ = parse_arithmetic_expression_4(tokens, i);
-	if (result_is_match_error(left_) or result_is_end_of_program(left_)) {
+	Result left_w = parse_arithmetic_expression_4(tokens, i);
+	if (result_is_match_error(left_w) or result_is_end_of_program(left_w)) {
 		return append_error(
-			std::move(left_),
+			std::move(left_w),
 			rule_e::Parse_Expression_Arithmetic,
 			error_e::Expected_Expression_Arithmetic,
 			ERROR_PARSING_ARITHMETIC_EXPRESSION("4"),
 			i
 		);
 	}
-	if (result_is_unmatched_rule(left_)) {
+	if (result_is_unmatched_rule(left_w)) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic};
 	}
 
-	auto left = std::move(std::get<MatchedRule>(left_));
+	auto left = std::move(std::get<MatchedRule>(left_w));
 	i = left.next_token;
 
 	const auto is_op = [](const token_type_e t)
@@ -393,17 +394,18 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 	while (i < tokens.size() and is_op(tokens[TokenType{i}])) {
 		const size_t op_i = i;
 
-		Result right_ = parse_arithmetic_expression_4(tokens, i + 1);
-		if (result_is_match_error(right_) or result_is_end_of_program(right_)) {
+		Result right_w = parse_arithmetic_expression_4(tokens, i + 1);
+		if (result_is_match_error(right_w) or
+			result_is_end_of_program(right_w)) {
 			return append_error(
-				std::move(right_),
+				std::move(right_w),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Arithmetic,
 				ERROR_PARSING_ARITHMETIC_EXPRESSION("4"),
 				i
 			);
 		}
-		if (result_is_unmatched_rule(right_)) {
+		if (result_is_unmatched_rule(right_w)) {
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Arithmetic},
@@ -414,7 +416,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto right = std::move(std::get<MatchedRule>(right_));
+		auto right = std::move(std::get<MatchedRule>(right_w));
 		i = right.next_token;
 
 		std::unique_ptr<NAry> op;
@@ -455,21 +457,21 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic};
 	}
 
-	Result left_ = parse_arithmetic_expression_3(tokens, i);
-	if (result_is_match_error(left_) or result_is_end_of_program(left_)) {
+	Result left_w = parse_arithmetic_expression_3(tokens, i);
+	if (result_is_match_error(left_w) or result_is_end_of_program(left_w)) {
 		return append_error(
-			std::move(left_),
+			std::move(left_w),
 			rule_e::Parse_Expression_Arithmetic,
 			error_e::Expected_Expression_Arithmetic,
 			ERROR_PARSING_ARITHMETIC_EXPRESSION("3"),
 			i
 		);
 	}
-	if (result_is_unmatched_rule(left_)) {
+	if (result_is_unmatched_rule(left_w)) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic};
 	}
 
-	auto left = std::move(std::get<MatchedRule>(left_));
+	auto left = std::move(std::get<MatchedRule>(left_w));
 	i = left.next_token;
 
 	const auto is_op = [](const token_type_e t)
@@ -481,17 +483,18 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 	while (i < tokens.size() and is_op(tokens[TokenType{i}])) {
 		const size_t op_i = i;
 
-		Result right_ = parse_arithmetic_expression_3(tokens, i + 1);
-		if (result_is_match_error(right_) or result_is_end_of_program(right_)) {
+		Result right_w = parse_arithmetic_expression_3(tokens, i + 1);
+		if (result_is_match_error(right_w) or
+			result_is_end_of_program(right_w)) {
 			return append_error(
-				std::move(right_),
+				std::move(right_w),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Arithmetic,
 				ERROR_PARSING_ARITHMETIC_EXPRESSION("3"),
 				i
 			);
 		}
-		if (result_is_unmatched_rule(right_)) {
+		if (result_is_unmatched_rule(right_w)) {
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Arithmetic},
@@ -502,7 +505,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto right = std::move(std::get<MatchedRule>(right_));
+		auto right = std::move(std::get<MatchedRule>(right_w));
 		i = right.next_token;
 
 		std::unique_ptr<NAry> op;
@@ -543,21 +546,21 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic};
 	}
 
-	Result left_ = parse_arithmetic_expression_2(tokens, i);
-	if (result_is_match_error(left_) or result_is_end_of_program(left_)) {
+	Result left_w = parse_arithmetic_expression_2(tokens, i);
+	if (result_is_match_error(left_w) or result_is_end_of_program(left_w)) {
 		return append_error(
-			std::move(left_),
+			std::move(left_w),
 			rule_e::Parse_Expression_Arithmetic,
 			error_e::Expected_Expression_Arithmetic,
 			ERROR_PARSING_ARITHMETIC_EXPRESSION("2"),
 			i
 		);
 	}
-	if (result_is_unmatched_rule(left_)) {
+	if (result_is_unmatched_rule(left_w)) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic};
 	}
 
-	auto left = std::move(std::get<MatchedRule>(left_));
+	auto left = std::move(std::get<MatchedRule>(left_w));
 	i = left.next_token;
 
 	const auto is_op = [](const token_type_e t)
@@ -569,17 +572,18 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 	while (i < tokens.size() and is_op(tokens[TokenType{i}])) {
 		const size_t op_i = i;
 
-		Result right_ = parse_arithmetic_expression_2(tokens, i + 1);
-		if (result_is_match_error(right_) or result_is_end_of_program(right_)) {
+		Result right_w = parse_arithmetic_expression_2(tokens, i + 1);
+		if (result_is_match_error(right_w) or
+			result_is_end_of_program(right_w)) {
 			return append_error(
-				std::move(right_),
+				std::move(right_w),
 				rule_e::Parse_Expression_Arithmetic,
 				error_e::Expected_Expression_Arithmetic,
 				ERROR_PARSING_ARITHMETIC_EXPRESSION("2"),
 				i
 			);
 		}
-		if (result_is_unmatched_rule(right_)) {
+		if (result_is_unmatched_rule(right_w)) {
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic},
 				.errors = {error_e::Expected_Expression_Arithmetic},
@@ -590,7 +594,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 			};
 		}
 
-		auto right = std::move(std::get<MatchedRule>(right_));
+		auto right = std::move(std::get<MatchedRule>(right_w));
 		i = right.next_token;
 
 		std::unique_ptr<NAry> op;

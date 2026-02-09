@@ -80,25 +80,25 @@ Result try_parse_variable_sequence(
 	/* ---------------------------------------------------------------------- */
 	// parse subscripted variable
 
-	Result first_var_ = try_parse_subscripted_variable(tokens, i);
-	if (result_is_match_error(first_var_)) {
+	Result first_var_w = try_parse_subscripted_variable(tokens, i);
+	if (result_is_match_error(first_var_w)) {
 		return append_error(
-			std::move(first_var_),
+			std::move(first_var_w),
 			rule_e::Parse_Variable_Sequence,
 			error_e::Expected_Variable_Subscripted,
 			"Error when parsing a subscripted variable.",
 			i
 		);
 	}
-	if (result_is_unmatched_rule(first_var_)) {
+	if (result_is_unmatched_rule(first_var_w)) {
 		return UnmatchedRule{};
 	}
 
 #if defined DEBUG
-	assert(result_is_matched_rule(first_var_));
+	assert(result_is_matched_rule(first_var_w));
 #endif
 
-	auto first_var = std::move(std::get<MatchedRule>(first_var_));
+	auto first_var = std::move(std::get<MatchedRule>(first_var_w));
 	i = first_var.next_token;
 	UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_Variable_Sequence,
@@ -155,17 +155,17 @@ Result try_parse_variable_sequence(
 
 	/* ---------------------------------------------------------------------- */
 
-	Result second_var_ = try_parse_subscripted_variable(tokens, i);
-	if (result_is_match_error(second_var_)) {
+	Result second_var_w = try_parse_subscripted_variable(tokens, i);
+	if (result_is_match_error(second_var_w)) {
 		return append_error(
-			std::move(second_var_),
+			std::move(second_var_w),
 			rule_e::Parse_Variable_Sequence,
 			error_e::Expected_Variable_Subscripted,
 			"Error when parsing a subscripted variable.",
 			i
 		);
 	}
-	if (result_is_unmatched_rule(second_var_)) {
+	if (result_is_unmatched_rule(second_var_w)) {
 		return MatchError{
 			.rules = {rule_e::Parse_Variable_Sequence},
 			.errors = {error_e::Expected_Variable_Subscripted},
@@ -175,10 +175,10 @@ Result try_parse_variable_sequence(
 	}
 
 #if defined DEBUG
-	assert(result_is_matched_rule(second_var_));
+	assert(result_is_matched_rule(second_var_w));
 #endif
 
-	auto second_var = std::move(std::get<MatchedRule>(second_var_));
+	auto second_var = std::move(std::get<MatchedRule>(second_var_w));
 	i = second_var.next_token;
 
 	auto var_seq = std::make_unique<VariableSequence>();

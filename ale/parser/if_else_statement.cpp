@@ -29,7 +29,6 @@
  *
  ********************************************************************/
 
-#include <ale/Logger.hpp>
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/ternary_nodes/IfElseNode.hpp>
@@ -95,17 +94,17 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_If_Statement, "Unexpected end of program after 'if ('."
 	);
 
-	Result condition_ = parse_boolean_expression(tokens, i);
-	if (result_is_match_error(condition_)) {
+	Result condition_w = parse_boolean_expression(tokens, i);
+	if (result_is_match_error(condition_w)) {
 		return append_error(
-			std::move(condition_),
+			std::move(condition_w),
 			rule_e::Parse_If_Statement,
 			error_e::Expected_Expression_Boolean,
 			"Error when parsing a Boolean expression.",
 			i
 		);
 	}
-	if (result_is_unmatched_rule(condition_)) {
+	if (result_is_unmatched_rule(condition_w)) {
 		return MatchError{
 			.rules = {rule_e::Parse_If_Statement},
 			.errors = {error_e::Expected_Expression_Boolean},
@@ -114,7 +113,7 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	auto condition = std::move(std::get<MatchedRule>(condition_));
+	auto condition = std::move(std::get<MatchedRule>(condition_w));
 	i = condition.next_token;
 	UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_If_Statement,
@@ -151,17 +150,17 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	}
 
 	++i;
-	Result first_body_ = parse_instruction_block(tokens, i);
-	if (result_is_match_error(first_body_)) {
+	Result first_body_w = parse_instruction_block(tokens, i);
+	if (result_is_match_error(first_body_w)) {
 		return append_error(
-			std::move(first_body_),
+			std::move(first_body_w),
 			rule_e::Parse_If_Statement,
 			error_e::Expected_Program,
 			"Error when parsing a block of instructions after '{'.",
 			i
 		);
 	}
-	if (result_is_unmatched_rule(first_body_)) {
+	if (result_is_unmatched_rule(first_body_w)) {
 		return MatchError{
 			.rules = {rule_e::Parse_If_Statement},
 			.errors = {error_e::Expected_Program},
@@ -172,7 +171,7 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	auto first_body = std::move(std::get<MatchedRule>(first_body_));
+	auto first_body = std::move(std::get<MatchedRule>(first_body_w));
 	i = first_body.next_token;
 	UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_If_Statement,
@@ -217,17 +216,17 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		if (tokens[TokenType{i}] == token_type_e::Curly_Bracket_Left) {
 
 			++i;
-			Result second_body_ = parse_instruction_block(tokens, i);
-			if (result_is_match_error(second_body_)) {
+			Result second_body_w = parse_instruction_block(tokens, i);
+			if (result_is_match_error(second_body_w)) {
 				return append_error(
-					std::move(second_body_),
+					std::move(second_body_w),
 					rule_e::Parse_If_Statement,
 					error_e::Expected_Program,
 					"Error when parsing a program after else '{'.",
 					i
 				);
 			}
-			if (result_is_unmatched_rule(second_body_)) {
+			if (result_is_unmatched_rule(second_body_w)) {
 				return MatchError{
 					.rules = {rule_e::Parse_If_Statement},
 					.errors = {error_e::Expected_Program},
@@ -238,7 +237,7 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				};
 			}
 
-			auto second_body = std::move(std::get<MatchedRule>(second_body_));
+			auto second_body = std::move(std::get<MatchedRule>(second_body_w));
 			conditional_if_else->set_third_child(std::move(second_body.node));
 
 			i = second_body.next_token;
@@ -263,17 +262,17 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		}
 		else if (tokens[TokenType{i}] == token_type_e::Keyword_If) {
 
-			Result second_body_ = try_parse_if_else_statement(tokens, i);
-			if (result_is_match_error(second_body_)) {
+			Result second_body_w = try_parse_if_else_statement(tokens, i);
+			if (result_is_match_error(second_body_w)) {
 				return append_error(
-					std::move(second_body_),
+					std::move(second_body_w),
 					rule_e::Parse_If_Statement,
 					error_e::Expected_Program,
 					"Error when parsing an if statement.",
 					i
 				);
 			}
-			if (result_is_unmatched_rule(second_body_)) {
+			if (result_is_unmatched_rule(second_body_w)) {
 				return MatchError{
 					.rules = {rule_e::Parse_If_Statement},
 					.errors = {error_e::Expected_Program},
@@ -284,7 +283,7 @@ Result try_parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				};
 			}
 
-			auto second_body = std::move(std::get<MatchedRule>(second_body_));
+			auto second_body = std::move(std::get<MatchedRule>(second_body_w));
 			conditional_if_else->set_third_child(std::move(second_body.node));
 		}
 		else {
