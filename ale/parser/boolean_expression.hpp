@@ -53,22 +53,23 @@ AND : '&&' | 'and'
 
 bool3 : bool4 ( '!=' bool4 )?
 
-bool4 : 'not' bool1 | bool4.1 ( COMP bool4.1 )*
-bool4.1 : VAR_SEQUENCE(COMP) | expr1
+bool4 : bool4.1 ( COMP bool4.1 )*
+bool4.1 : VAR_SEQUENCE(COMP) | arithmetic
+
 COMP : '==' | '<=' | '<' | '>' | '>='
 @endverbatim
  * where
- * - 'expr1' is an @ref ale::parser::parse_arithmetic_expression,
- * - VAR_SEQUENCE(op) is a @ref ale::parser::parse_variable_sequence.
+ * - 'arithmetic' is an @ref ale::parser::parse_arithmetic_expression,
+ * - VAR_SEQUENCE(op) is an @ref ale::parser::try_parse_variable_sequence with operator op.
  *
  * This method links all nodes created to the program's memory pointed by @e mem.
  * @param tokens List of tokens.
  * @param i Where to start parsing tokens.
- * @returns Whether parsing starting at @e i resulted in a match for
- * a Boolean expression.
+ * @returns Whether parsing starting at @e i resulted in a match for a Boolean
+ * expression.
  */
 [[nodiscard]] Result
-parse_boolean_expression(lexer::TokenVector& tokens, const size_t i);
+parse_boolean_expression(lexer::TokenVector& tokens, size_t i);
 
 } // namespace parser
 } // namespace ale

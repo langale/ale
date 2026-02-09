@@ -137,10 +137,10 @@ template <typename type_t>
 [[nodiscard]] Result
 check_op(lexer::TokenVector& tokens, const size_t i, const token_type_e& tt)
 {
-	Result local_res_ = try_parse_variable_sequence(tokens, i, tt);
-	if (result_is_match_error(local_res_)) {
+	Result local_res_w = try_parse_variable_sequence(tokens, i, tt);
+	if (result_is_match_error(local_res_w)) {
 		return append_error(
-			std::move(std::get<MatchError>(local_res_)),
+			std::move(std::get<MatchError>(local_res_w)),
 			rule_e::Parse_Expression_Boolean,
 			expected_var_sequence_error(tt),
 			std::format(
@@ -149,8 +149,8 @@ check_op(lexer::TokenVector& tokens, const size_t i, const token_type_e& tt)
 			i
 		);
 	}
-	if (result_is_matched_rule(local_res_)) {
-		auto local_res = std::move(std::get<MatchedRule>(local_res_));
+	if (result_is_matched_rule(local_res_w)) {
+		auto local_res = std::move(std::get<MatchedRule>(local_res_w));
 		std::unique_ptr<Comparison> op = std::make_unique<type_t>();
 		op->push_node(std::move(local_res.node), true);
 		return MatchedRule{
