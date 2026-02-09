@@ -133,6 +133,35 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 	}
 }
 
+template <typename type_t>
+[[nodiscard]] Result
+check_op(lexer::TokenVector& tokens, const size_t i, const token_type_e& tt)
+{
+	Result local_res_ = try_parse_variable_sequence(tokens, i, tt);
+	if (result_is_match_error(local_res_)) {
+		return append_error(
+			std::move(std::get<MatchError>(local_res_)),
+			rule_e::Parse_Expression_Boolean,
+			expected_var_sequence_error(tt),
+			std::format(
+				"Error when parsing a variable sequence with operator '{}'.", tt
+			),
+			i
+		);
+	}
+	if (result_is_matched_rule(local_res_)) {
+		auto local_res = std::move(std::get<MatchedRule>(local_res_));
+		std::unique_ptr<Comparison> op = std::make_unique<type_t>();
+		op->push_node(std::move(local_res.node), true);
+		return MatchedRule{
+			.node = std::move(op),
+			.next_token = local_res.next_token,
+			.is_parenthesized = local_res.is_parenthesized
+		};
+	}
+	return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
+}
+
 [[nodiscard]] Result
 parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 {
@@ -140,38 +169,9 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
 	}
 
-	const auto check_operator =
-		[&]<typename type_t>(const token_type_e& tt) -> Result
-	{
-		Result local_res_ = try_parse_variable_sequence(tokens, i, tt);
-		if (result_is_match_error(local_res_)) {
-			return append_error(
-				std::move(std::get<MatchError>(local_res_)),
-				rule_e::Parse_Expression_Boolean,
-				expected_var_sequence_error(tt),
-				std::format(
-					"Error when parsing a variable sequence with operator "
-					"'{}'.",
-					tt
-				),
-				i
-			);
-		}
-		if (result_is_matched_rule(local_res_)) {
-			auto local_res = std::move(std::get<MatchedRule>(local_res_));
-			std::unique_ptr<Comparison> op = std::make_unique<type_t>();
-			op->push_node(std::move(local_res.node), true);
-			return MatchedRule{
-				.node = std::move(op),
-				.next_token = local_res.next_token,
-				.is_parenthesized = local_res.is_parenthesized
-			};
-		}
-		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
-	};
+	Result res;
 
-	Result res =
-		check_operator.operator()<ComparisonEqual>(token_type_e::Op_Equal);
+	res = check_op<ComparisonEqual>(tokens, i, token_type_e::Op_Equal);
 	if (result_is_match_error(res)) {
 		return res;
 	}
@@ -179,8 +179,8 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return std::move(std::get<MatchedRule>(res));
 	}
 
-	res = check_operator.operator()<ComparisonGreaterEqual>(
-		token_type_e::Op_Greater_Equal
+	res = check_op<ComparisonGreaterEqual>(
+		tokens, i, token_type_e::Op_Greater_Equal
 	);
 	if (result_is_match_error(res)) {
 		return res;
@@ -189,8 +189,8 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return std::move(std::get<MatchedRule>(res));
 	}
 
-	res = check_operator.operator()<ComparisonGreaterThan>(
-		token_type_e::Op_Greater_Than
+	res = check_op<ComparisonGreaterThan>(
+		tokens, i, token_type_e::Op_Greater_Than
 	);
 	if (result_is_match_error(res)) {
 		return res;
@@ -199,9 +199,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return std::move(std::get<MatchedRule>(res));
 	}
 
-	res = check_operator.operator()<ComparisonLessEqual>(
-		token_type_e::Op_Less_Equal
-	);
+	res = check_op<ComparisonLessEqual>(tokens, i, token_type_e::Op_Less_Equal);
 	if (result_is_match_error(res)) {
 		return res;
 	}
@@ -209,9 +207,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 		return std::move(std::get<MatchedRule>(res));
 	}
 
-	res = check_operator.operator()<ComparisonLessThan>(
-		token_type_e::Op_Less_Than
-	);
+	res = check_op<ComparisonLessThan>(tokens, i, token_type_e::Op_Less_Than);
 	if (result_is_match_error(res)) {
 		return res;
 	}
