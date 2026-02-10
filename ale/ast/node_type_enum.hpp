@@ -33,6 +33,7 @@
 
 #include <string_view>
 #include <cstdint>
+#include <format>
 
 namespace ale {
 namespace ast {
@@ -197,3 +198,18 @@ enum class node_type_e : std::uint8_t {
 
 } // namespace ast
 } // namespace ale
+
+template <>
+struct std::formatter<ale::ast::node_type_e> : std::formatter<std::string> {
+	auto format(const ale::ast::node_type_e t, std::format_context& ctx) const
+	{
+		return std::format_to(ctx.out(), "{}", ale::ast::node_type_to_string(t));
+	}
+};
+
+template <typename stream_t>
+stream_t& operator<< (stream_t& os, const ale::ast::node_type_e t)
+{
+	os << ale::ast::node_type_to_string(t);
+	return os;
+}
