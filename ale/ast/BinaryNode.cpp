@@ -31,10 +31,9 @@
 
 #include <ale/ast/BinaryNode.hpp>
 
+#include <ostream>
 #include <memory>
 #include <string>
-
-#include <ale/Logger.hpp>
 
 namespace ale {
 namespace ast {
@@ -62,7 +61,7 @@ void BinaryNode::set_right_child(std::unique_ptr<Node> v) noexcept
 
 /* OTHERS */
 
-void BinaryNode::print_tree(Stream& os, const std::string& tab) const noexcept
+void BinaryNode::print_tree(std::ostream& os, const std::string& tab) const
 {
 	os << tab << "'binary node\\n";
 	print_tree_id(os);

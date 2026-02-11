@@ -31,6 +31,8 @@
 
 #pragma once
 
+#include <ostream>
+
 #include <ale/ast/node_type_enum.hpp>
 #include <ale/ast/Node.hpp>
 
@@ -85,7 +87,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree(Stream& os, const std::string& tab) const noexcept override;
+	void print_tree(std::ostream& os, const std::string& tab) const override;
 };
 
 } // namespace ast

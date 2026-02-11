@@ -31,6 +31,8 @@
 
 #pragma once
 
+#include <ostream>
+
 #include <ale/ast/TernaryNode.hpp>
 
 namespace ale {
@@ -68,7 +70,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept override
+	void print_tree_id(std::ostream& os) const override
 	{
 		os << "if statement";
 	}

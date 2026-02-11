@@ -33,14 +33,12 @@
 
 #include <string>
 
-#include <ale/Logger.hpp>
-
 namespace ale {
 namespace ast {
 
 /* OTHERS */
 
-void ZeroAryNode::print_tree(Stream& os, const std::string& tab) const noexcept
+void ZeroAryNode::print_tree(std::ostream& os, const std::string& tab) const
 {
 	os << tab << '\'';
 	print_tree_id(os);

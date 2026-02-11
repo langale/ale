@@ -31,7 +31,8 @@
 
 #pragma once
 
-#include <ale/Logger.hpp>
+#include <ostream>
+
 #include <ale/ast/node_type_enum.hpp>
 
 namespace ale {
@@ -94,7 +95,7 @@ public:
 	 * @param tab Indentation tabulator.
 	 */
 	virtual void
-	print_tree(Stream& os, const std::string& tab = "") const noexcept = 0;
+	print_tree(std::ostream& os, const std::string& tab = "") const = 0;
 
 	/**
 	 * @brief Prints this node's string code.
@@ -103,7 +104,7 @@ public:
 	 * for this node in the tree output.
 	 * @param os Stream to print to.
 	 */
-	virtual void print_tree_id(Stream& os) const noexcept = 0;
+	virtual void print_tree_id(std::ostream& os) const = 0;
 };
 
 } // namespace ast

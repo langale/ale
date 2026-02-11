@@ -33,8 +33,6 @@
 
 #include <string>
 
-#include <ale/Logger.hpp>
-
 namespace ale {
 namespace ast {
 
@@ -47,7 +45,7 @@ void UnaryNode::clear() noexcept
 
 /* OTHERS */
 
-void UnaryNode::print_tree(Stream& os, const std::string& tab) const noexcept
+void UnaryNode::print_tree(std::ostream& os, const std::string& tab) const
 {
 	os << tab << '\'';
 	print_tree_id(os);

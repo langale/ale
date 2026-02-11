@@ -31,6 +31,7 @@
 
 #pragma once
 
+#include <ostream>
 #include <string>
 #include <vector>
 
@@ -89,9 +90,9 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept override
+	void print_tree_id(std::ostream& os) const override
 	{
-		os << "Variable sequence (...)";
+		os << "Variable sequence (" << get_node_type() << ")";
 	}
 };
 

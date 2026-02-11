@@ -34,6 +34,7 @@
 #if defined DEBUG
 #include <cassert>
 #endif
+#include <ostream>
 #include <memory>
 #include <vector>
 
@@ -133,7 +134,7 @@ public:
 	/* OTHERS */
 
 	void
-	print_tree(Stream& os, const std::string& tab = "") const noexcept override;
+	print_tree(std::ostream& os, const std::string& tab = "") const override;
 
 protected:
 

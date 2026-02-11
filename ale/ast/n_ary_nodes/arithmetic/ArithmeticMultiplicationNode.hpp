@@ -31,6 +31,8 @@
 
 #pragma once
 
+#include <ostream>
+
 #include <ale/ast/n_ary_nodes/ArithmeticNode.hpp>
 
 namespace ale {
@@ -90,9 +92,9 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept override
+	void print_tree_id(std::ostream& os) const override
 	{
-		os << "Multiplication (*)";
+		os << "Multiplication (" << get_node_type() << ")";
 	}
 };
 

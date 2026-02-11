@@ -98,10 +98,9 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept override
+	void print_tree_id(std::ostream& os) const override
 	{
-		os << "(terminal node)\\nvalue:";
-		os << " variable: " << get_name();
+		os << "(terminal node)\\nvalue: variable: " << get_name();
 	}
 
 private:

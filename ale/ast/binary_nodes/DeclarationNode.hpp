@@ -31,6 +31,8 @@
 
 #pragma once
 
+#include <ostream>
+
 #include <ale/ast/BinaryNode.hpp>
 
 namespace ale {
@@ -85,19 +87,20 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept override
+	void print_tree_id(std::ostream& os) const override
 	{
 		if (m_right == nullptr) {
-			os << "Non-initializer declaration (declare)";
+			os << "Non-initializer declare";
 			return;
 		}
 
 		if (m_is_constant) {
-			os << "Constant (const) declaration (=)";
+			os << "Constant (const) declaration";
 		}
 		else {
-			os << "Non-constant (let) declaration (=)";
+			os << "Non-constant (let) declaration";
 		}
+os << " (" << get_node_type() << ")";
 	}
 
 private:

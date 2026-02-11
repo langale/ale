@@ -37,8 +37,6 @@
 #include <memory>
 #include <string>
 
-#include <ale/Logger.hpp>
-
 namespace ale {
 namespace ast {
 
@@ -84,7 +82,7 @@ void NAryNode::push_node(std::unique_ptr<Node> v, bool prevent_uproot) noexcept
 
 /* OTHERS */
 
-void NAryNode::print_tree(Stream& os, const std::string& tab) const noexcept
+void NAryNode::print_tree(std::ostream& os, const std::string& tab) const
 {
 	os << tab << "'n-ary node (" << m_children.size() << ")\\n";
 	print_tree_id(os);

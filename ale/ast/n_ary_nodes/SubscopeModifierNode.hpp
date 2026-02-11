@@ -31,6 +31,8 @@
 
 #pragma once
 
+#include <ostream>
+
 #include <ale/ast/node_type_enum.hpp>
 #include <ale/ast/NAryNode.hpp>
 
@@ -71,7 +73,7 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(Stream& os) const noexcept override
+	void print_tree_id(std::ostream& os) const override
 	{
 		os << "Subscope modifier";
 	}

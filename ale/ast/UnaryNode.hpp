@@ -31,6 +31,7 @@
 
 #pragma once
 
+#include <ostream>
 #include <memory>
 
 #include <ale/ast/Node.hpp>
@@ -111,7 +112,7 @@ public:
 	/* OTHERS */
 
 	void
-	print_tree(Stream& os, const std::string& tab = "") const noexcept override;
+	print_tree(std::ostream& os, const std::string& tab = "") const override;
 
 protected:
 

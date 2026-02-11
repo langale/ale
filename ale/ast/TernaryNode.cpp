@@ -34,8 +34,6 @@
 #include <memory>
 #include <string>
 
-#include <ale/Logger.hpp>
-
 namespace ale {
 namespace ast {
 
@@ -69,7 +67,7 @@ void TernaryNode::set_third_child(std::unique_ptr<Node> v) noexcept
 
 /* OTHERS */
 
-void TernaryNode::print_tree(Stream& os, const std::string& tab) const noexcept
+void TernaryNode::print_tree(std::ostream& os, const std::string& tab) const
 {
 	os << tab << "'ternary node\\n";
 	print_tree_id(os);

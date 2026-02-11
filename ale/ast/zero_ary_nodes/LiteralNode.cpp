@@ -31,7 +31,6 @@
 
 #include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 
-#include <ale/Logger.hpp>
 #include <ale/detail/any_output.hpp>
 
 namespace ale {
@@ -39,12 +38,11 @@ namespace ast {
 
 /* OTHERS */
 
-void LiteralNode::print_tree_id(Stream& os) const noexcept
+void LiteralNode::print_tree_id(std::ostream& os) const
 {
 	using detail::operator<<;
 
-	os << "(terminal node)\\nvalue:";
-	os << " literal: " << m_value;
+	os << "(terminal node)\\nvalue: literal: " << m_value;
 }
 
 } // namespace ast
