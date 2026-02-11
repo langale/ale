@@ -36,6 +36,8 @@
 namespace ale {
 namespace parser {
 
+[[nodiscard]] std::string found_token(const lexer::token_type_e t);
+
 [[nodiscard]] std::string expected_after_token(
 	const std::string_view msg, const lexer::token_type_e after
 );

@@ -1,5 +1,5 @@
 /*********************************************************************
-*
+ *
  * ALE language -- an interpreted programming language
  * Copyright (C) 2024 - 2026 Lluís Alemany Puig
  *
@@ -33,6 +33,11 @@
 
 namespace ale {
 namespace parser {
+
+std::string found_token(const lexer::token_type_e t)
+{
+	return std::format("Found token '{}'.", t);
+}
 
 std::string expected_after_token(
 	const std::string_view msg, const lexer::token_type_e after
