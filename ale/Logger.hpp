@@ -32,13 +32,15 @@
 #pragma once
 
 #include <iostream>
+#include <print>
 
 #include <ale/Stream.hpp>
 
 namespace ale {
+namespace logger {
 
 #define ERROR_LOCATION                                                         \
-	"Error (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
+	"Error (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "):   "
 #define WARNING_LOCATION                                                       \
 	"Warning (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
 
@@ -50,7 +52,6 @@ namespace ale {
 class Logger {
 public:
 
-	/// Returns the only instance that can exist for this class.
 	[[nodiscard]] static inline Logger& get_instance() noexcept
 	{
 		static Logger instance;
@@ -63,15 +64,22 @@ public:
 	Logger& operator= (Logger&&) = delete;
 	~Logger() = default;
 
-	/// Returns a reference to @ref m_cout.
-	[[nodiscard]] Stream& out() noexcept
+	[[nodiscard]] Stream& sout() noexcept
 	{
 		return m_out;
 	}
-	/// Returns a reference to @ref m_cerr.
-	[[nodiscard]] Stream& err() noexcept
+	[[nodiscard]] std::ostream& out() noexcept
+	{
+		return m_out.out();
+	}
+
+	[[nodiscard]] Stream& serr() noexcept
 	{
 		return m_err;
+	}
+	[[nodiscard]] std::ostream& err() noexcept
+	{
+		return m_err.out();
 	}
 
 	void force_flush() noexcept
@@ -80,82 +88,75 @@ public:
 		m_out.flush<true>();
 	}
 
-	/// Disable all streams.
+	void disable_terminal() noexcept
+	{
+		set_terminal_output_state(false);
+		set_terminal_error_state(false);
+	}
+	void disable_file() noexcept
+	{
+		set_file_output_state(false);
+		set_file_error_state(false);
+	}
 	void disable_all() noexcept
 	{
-		m_out.set_terminal_state(false);
-		m_out.set_file_state(false);
-		m_err.set_terminal_state(false);
-		m_err.set_file_state(false);
+		disable_terminal();
+		disable_file();
 	}
 
 	void use_terminal_output() noexcept
 	{
 		m_out.use_terminal();
-	}
-	void set_terminal_output_state(const bool v) noexcept
-	{
-		m_out.set_terminal_state(v);
+		set_terminal_output_state(true);
+		set_file_output_state(false);
 	}
 	void use_file_output() noexcept
 	{
 		m_out.use_file();
+		set_terminal_output_state(false);
+		set_file_output_state(true);
+	}
+
+	void set_terminal_output_state(const bool v) noexcept
+	{
+		m_out.set_terminal_state(v);
 	}
 	void set_file_output_state(const bool v) noexcept
 	{
 		m_out.set_file_state(v);
 	}
+
 	void use_terminal_error() noexcept
 	{
 		m_err.use_terminal();
-	}
-	void set_terminal_error_state(const bool v) noexcept
-	{
-		m_err.set_terminal_state(v);
+		set_terminal_error_state(true);
+		set_file_error_state(false);
 	}
 	void use_file_error() noexcept
 	{
 		m_err.use_file();
+		set_terminal_error_state(false);
+		set_file_error_state(true);
+	}
+
+	void set_terminal_error_state(const bool v) noexcept
+	{
+		m_err.set_terminal_state(v);
 	}
 	void set_file_error_state(const bool v) noexcept
 	{
 		m_err.set_file_state(v);
 	}
 
-	void use_terminal_output_only() noexcept
-	{
-		use_terminal_output();
-		set_terminal_output_state(true);
-		set_file_output_state(false);
-	}
-	void use_terminal_error_only() noexcept
-	{
-		use_terminal_error();
-		set_terminal_error_state(true);
-		set_file_error_state(false);
-	}
 	void use_terminal_only() noexcept
 	{
-		use_terminal_output_only();
-		use_terminal_error_only();
-	}
-
-	void use_file_output_only() noexcept
-	{
-		use_file_output();
-		set_terminal_output_state(false);
-		set_file_output_state(true);
-	}
-	void use_file_error_only() noexcept
-	{
-		use_file_error();
-		set_terminal_error_state(false);
-		set_file_error_state(true);
+		use_terminal_output();
+		use_terminal_error();
 	}
 	void use_file_only() noexcept
 	{
-		use_file_output_only();
-		use_file_error_only();
+		use_file_output();
+		use_file_error();
 	}
 
 	void open_file_output(const std::string& name) noexcept
@@ -173,37 +174,86 @@ public:
 		m_err.fout().open(name);
 	}
 
+	void push_tab(const std::string& add = "    ")
+	{
+		m_tab += add;
+	}
+	void pop_tab()
+	{
+		m_tab = m_tab.substr(0, m_tab.length() - 4);
+	}
+	[[nodiscard]] size_t tab_depth() const noexcept
+	{
+		return m_tab.size() / 4;
+	}
+	[[nodiscard]] const std::string& tab() const noexcept
+	{
+		return m_tab;
+	}
+
 private:
 
 	/// Constructor
 	Logger() noexcept
-		: m_out(true, false, true, std::cout, m_fout),
-		  m_err(true, false, true, std::cerr, m_ferr)
+		: m_out(false, false, false, std::cout, m_fout),
+		  m_err(false, false, false, std::cerr, m_ferr)
 	{
 		use_terminal_only();
 	}
 
 private:
 
+	std::string m_tab;
+
 	std::ofstream m_fout;
 	std::ofstream m_ferr;
 
-	/// output stream.
 	Stream m_out;
-	/// error stream.
 	Stream m_err;
 };
 
-/// Shortcut to get the output stream of @ref logger.
-[[nodiscard]] static inline Stream& output() noexcept
+[[nodiscard]] inline Stream& output() noexcept
 {
-	return Logger::get_instance().out();
+	return Logger::get_instance().sout();
 }
 
-/// Shortcut to get the error stream of @ref logger.
-[[nodiscard]] static inline Stream& error() noexcept
+Logger& get_instance() noexcept
 {
-	return Logger::get_instance().err();
+	return Logger::get_instance();
+}
+
+} // namespace logger
+
+template <typename... Args>
+void print(std::format_string<Args...> fmt, Args&&...args)
+{
+	auto& l = logger::get_instance();
+	std::print(l.out(), "{}", l.tab());
+	std::print(l.out(), fmt, std::forward<Args>(args)...);
+}
+
+template <typename... Args>
+void println(std::format_string<Args...> fmt, Args&&...args)
+{
+	auto& l = logger::get_instance();
+	std::print(l.out(), "{}", l.tab());
+	std::println(l.out(), fmt, std::forward<Args>(args)...);
+}
+
+template <typename... Args>
+void printerr(std::format_string<Args...> fmt, Args&&...args)
+{
+	auto& l = logger::get_instance();
+	std::print(l.err(), "{}", l.tab());
+	std::print(l.err(), fmt, std::forward<Args>(args)...);
+}
+
+template <typename... Args>
+void printlnerr(std::format_string<Args...> fmt, Args&&...args)
+{
+	auto& l = logger::get_instance();
+	std::print(l.err(), "{}", l.tab());
+	std::println(l.err(), fmt, std::forward<Args>(args)...);
 }
 
 } // namespace ale

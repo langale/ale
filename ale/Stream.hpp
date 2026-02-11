@@ -35,17 +35,36 @@
 #include <ostream>
 
 namespace ale {
+namespace logger {
 
-#define ERROR_LOCATION                                                         \
-	"Error (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
-#define WARNING_LOCATION                                                       \
-	"Warning (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
+namespace detail {
+
+struct NullBuffer : std::streambuf {
+	[[nodiscard]] int overflow(const int c) override
+	{
+		return traits_type::not_eof(c);
+	}
+};
+
+class NullOstream : public std::ostream {
+public:
+
+	NullOstream()
+		: std::ostream(&m_buffer)
+	{ }
+
+private:
+
+	NullBuffer m_buffer;
+};
+
+} // namespace detail
 
 /**
  * @brief Stream class.
  *
- * A helper class for @ref logger to be able to more easily log messages to
- * different streams.
+ * A helper class for @ref Logger to be able to more easily log messages
+ * to different streams.
  */
 class Stream {
 public:
@@ -89,7 +108,6 @@ public:
 		return *this;
 	}
 
-	/// Flush the steam into its output
 	template <bool force = false>
 	void flush() noexcept
 	{
@@ -107,44 +125,52 @@ public:
 		}
 	}
 
-	[[nodiscard]] inline std::ostream& tout() noexcept
+	[[nodiscard]] std::ostream& tout() noexcept
 	{
 		return m_tos;
 	}
-	[[nodiscard]] inline std::ofstream& fout() noexcept
+	[[nodiscard]] std::ofstream& fout() noexcept
 	{
 		return m_fos;
 	}
+	[[nodiscard]] std::ostream& out() noexcept
+	{
+		if (m_use_tos and m_enabled_tos) {
+			return m_tos;
+		}
+		if (not m_use_tos and m_enabled_fos) {
+			return m_fos;
+		}
+		return m_null;
+	}
 
-	inline void use_terminal() noexcept
+	void use_terminal() noexcept
 	{
 		m_use_tos = true;
 	}
-	inline void use_file() noexcept
+	void use_file() noexcept
 	{
 		m_use_tos = false;
 	}
-	inline void set_terminal_state(const bool v) noexcept
+	void set_terminal_state(const bool v) noexcept
 	{
 		m_enabled_tos = v;
 	}
-	inline void set_file_state(const bool v) noexcept
+	void set_file_state(const bool v) noexcept
 	{
 		m_enabled_fos = v;
 	}
 
 private:
 
-	/// What stream should we use?
 	bool m_use_tos;
-	/// Is the @ref m_tos stream enabled?
 	bool m_enabled_tos;
-	/// Is the @ref m_fos stream enabled?
 	bool m_enabled_fos;
-	/// Reference to the actual (terminal) output stream.
+
 	std::ostream& m_tos;
-	/// Reference to the actual (file) output stream.
 	std::ofstream& m_fos;
+	detail::NullOstream m_null;
 };
 
+} // namespace logger
 } // namespace ale
