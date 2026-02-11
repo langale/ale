@@ -66,9 +66,17 @@ public:
 	/* SETTERS */
 
 	/// Sets the variable name to this node.
-	void set_name(std::string&& v) noexcept;
+	void set_name(std::string&& v) noexcept
+	{
+		m_name = std::move(v);
+		// TODO: write a check that ensures that the variable's name is not empty
+	}
 	/// Sets the variable name to this node.
-	void set_name(const std::string& v) noexcept;
+	void set_name(const std::string& v) noexcept
+	{
+		m_name = v;
+		// TODO: write a check that ensures that the variable's name is not empty
+	}
 
 	/* GETTERS */
 
