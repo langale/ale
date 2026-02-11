@@ -217,7 +217,7 @@ private:
 	return Logger::get_instance().sout();
 }
 
-Logger& get_instance() noexcept
+[[nodiscard]] inline Logger& get_instance() noexcept
 {
 	return Logger::get_instance();
 }
@@ -256,4 +256,47 @@ void printlnerr(std::format_string<Args...> fmt, Args&&...args)
 	std::println(l.err(), fmt, std::forward<Args>(args)...);
 }
 
+namespace logger {
+
+template <typename Callable_t>
+struct AutomaticTab {
+	AutomaticTab(
+		const std::string_view func_name, const size_t l, Callable_t print
+	) noexcept
+		: function_name(func_name),
+		  file_line(l),
+		  print_function(print)
+	{
+		print_function(
+			"Entering function '{}', line {}", function_name, file_line
+		);
+		get_instance().push_tab();
+	}
+	AutomaticTab(const AutomaticTab&) noexcept = default;
+	AutomaticTab(AutomaticTab&&) noexcept = default;
+	~AutomaticTab() noexcept
+	{
+		get_instance().pop_tab();
+		print_function(
+			"Leaving function {}, started at line {}", function_name, file_line
+		);
+	}
+
+	const std::string_view function_name;
+	const size_t file_line;
+	const Callable_t print_function;
+};
+
+} // namespace logger
+
 } // namespace ale
+
+#define ALE_ENTER_FUNCTION(func)                                               \
+	ale::logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
+		__PRETTY_FUNCTION__,                                                   \
+		__LINE__,                                                              \
+		[]<typename... T0>(std::format_string<T0...> fmt, T0&&...args)         \
+		{                                                                      \
+			ale::println(fmt, std::forward<T0>(args)...);                      \
+		}                                                                      \
+	)
