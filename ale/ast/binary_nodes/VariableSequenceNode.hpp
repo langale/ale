@@ -36,6 +36,7 @@
 #include <vector>
 
 #include <ale/ast/BinaryNode.hpp>
+#include <ale/ast/utils/range_correctness_enum.hpp>
 
 namespace ale {
 namespace ast {
@@ -72,7 +73,8 @@ public:
 	 * @brief Checks that the range of variables determined by the children is Ok.
 	 * @returns True if the variables are the same; false otherwise.
 	 */
-	[[nodiscard]] bool check_range_is_Ok() const noexcept;
+	[[nodiscard]] variable_sequence_node::range_correctness_e
+	check_range() const noexcept;
 
 	/**
 	 * @brief Make the name of the variable used in the sequence.

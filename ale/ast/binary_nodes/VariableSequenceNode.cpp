@@ -34,7 +34,6 @@
 #include <vector>
 #include <string>
 
-#include <ale/Logger.hpp>
 #include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/detail/macros.hpp>
@@ -42,19 +41,16 @@
 namespace ale {
 namespace ast {
 
-bool VariableSequenceNode::check_range_is_Ok() const noexcept
+variable_sequence_node::range_correctness_e
+VariableSequenceNode::check_range() const noexcept
 {
-	if (m_left->get_node_type() != ast::node_type_e::Subscripted_Variable) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Left child of variable sequence node is not a "
-				   "subscripted variable.\n";
-		return false;
+	if (m_left->get_node_type() != node_type_e::Subscripted_Variable) {
+		return variable_sequence_node::range_correctness_e::
+			Left_Child_Is_Not_Subscripted_Variable;
 	}
-	if (m_right->get_node_type() != ast::node_type_e::Subscripted_Variable) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Right child of variable sequence node is not a "
-				   "subscripted variable.\n";
-		return false;
+	if (m_right->get_node_type() != node_type_e::Subscripted_Variable) {
+		return variable_sequence_node::range_correctness_e::
+			Right_Child_Is_Not_Subscripted_Variable;
 	}
 
 	const SubscriptedVariableNode * const left =
@@ -64,20 +60,15 @@ bool VariableSequenceNode::check_range_is_Ok() const noexcept
 		dynamic_cast<SubscriptedVariableNode *>(m_right.get());
 
 	if (left->get_variable_name() != right->get_variable_name()) {
-		error() << ERROR_LOCATION << '\n';
-		error() << "    Variable names do not coincide.\n";
-		error() << "    Left variable: '" << left->get_variable_name()
-				<< "'.\n";
-		error() << "    Right variable: '" << right->get_variable_name()
-				<< "'.\n";
-		return false;
+		return variable_sequence_node::range_correctness_e::
+			Different_Variable_Names;
 	}
 
-	return true;
+	return variable_sequence_node::range_correctness_e::Ok;
 }
 
-std::string
-VariableSequenceNode::make_variable_name(const std::vector<int64_t>& indices
+std::string VariableSequenceNode::make_variable_name(
+	const std::vector<int64_t>& indices
 ) const noexcept
 {
 #if defined DEBUG
@@ -86,7 +77,7 @@ VariableSequenceNode::make_variable_name(const std::vector<int64_t>& indices
 
 	std::string var_name = dynamic_cast<SubscriptedVariableNode *>(m_left.get())
 							   ->get_variable_name();
-	for (int64_t v : indices) {
+	for (const int64_t v : indices) {
 		var_name += "_" + std::to_string(v);
 	}
 	return var_name;
