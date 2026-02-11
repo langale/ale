@@ -31,6 +31,7 @@
 
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/utils/range_correctness_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/variables.hpp>
 #include <ale/parser/utils/messages.hpp>
@@ -183,12 +184,18 @@ Result parse_variable_sequence(
 	auto var_seq = std::make_unique<VariableSequence>();
 	var_seq->set_left_child(std::move(first_var.node));
 	var_seq->set_right_child(std::move(second_var.node));
-	if (not var_seq->check_range_is_Ok()) {
+
+	const auto check = var_seq->check_range();
+	if (check != ast::variable_sequence_node::range_correctness_e::Ok) {
+
 		return MatchError{
 			.rules = {rule_e::Parse_Variable_Sequence},
 			.errors = {error_e::Construction_Node_Variable_Sequence},
-			.messages = {"The range from the first variable to the second "
-						 "variable is not Ok."},
+			.messages = {std::format(
+				"The range from the first variable to the second "
+				"variable is incorrect {}.",
+				check
+			)},
 			.program_token_numbers = {i}
 		};
 	}
