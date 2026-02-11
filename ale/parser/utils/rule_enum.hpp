@@ -31,6 +31,7 @@
 
 #pragma once
 
+#include <string_view>
 #include <cstdint>
 #include <format>
 
@@ -62,7 +63,7 @@ enum class rule_e : std::uint8_t {
 	Parse_Program
 };
 
-[[nodiscard]] constexpr inline std::string
+[[nodiscard]] constexpr inline std::string_view
 rule_to_string(const rule_e r) noexcept
 {
 	switch (r) {

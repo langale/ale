@@ -31,6 +31,7 @@
 
 #pragma once
 
+#include <string_view>
 #include <cstdint>
 #include <format>
 
@@ -87,7 +88,7 @@ enum class error_e : std::uint8_t {
 	Unknown_Error
 };
 
-[[nodiscard]] constexpr inline std::string
+[[nodiscard]] constexpr inline std::string_view
 error_to_string(const error_e e) noexcept
 {
 	switch (e) {
