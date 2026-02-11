@@ -42,6 +42,8 @@ namespace parser {
 enum class error_e : std::uint8_t {
 	Unexpected_End_Of_Program,
 
+	Unexpected_Token,
+
 	Expected_Curly_Bracket_Left,
 	Expected_Curly_Bracket_Right,
 	Expected_Parenthesis_Left,
@@ -93,6 +95,7 @@ error_to_string(const error_e e) noexcept
 {
 	switch (e) {
 	case error_e::Unexpected_End_Of_Program: return "Unexpected_End_Of_Program";
+	case error_e::Unexpected_Token:			 return "Unexpected_Token";
 	case error_e::Expected_Curly_Bracket_Left:
 		return "Expected_Curly_Bracket_Left";
 	case error_e::Expected_Curly_Bracket_Right:
