@@ -29,7 +29,6 @@
  *
  ********************************************************************/
 
-#include <ale/Logger.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>

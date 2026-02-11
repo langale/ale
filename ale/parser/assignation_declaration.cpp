@@ -33,7 +33,6 @@
 #include <cassert>
 #endif
 
-#include <ale/Logger.hpp>
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>

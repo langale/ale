@@ -29,7 +29,6 @@
  *
  ********************************************************************/
 
-#include <ale/Logger.hpp>
 #include <ale/ast/binary_nodes/WhileLoopNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/parser.hpp>
