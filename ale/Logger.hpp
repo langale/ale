@@ -174,7 +174,7 @@ public:
 		m_err.fout().open(name);
 	}
 
-	void push_tab(const std::string& add = "    ")
+	void push_tab(const std::string& add = "|   ")
 	{
 		m_tab += add;
 	}
@@ -254,17 +254,43 @@ void printlnerr(std::format_string<Args...> fmt, Args&&...args)
 	std::println(l.err(), fmt, std::forward<Args>(args)...);
 }
 
+#define WHITE "1"
+#define GRAY "2"
+#define RED "31"
+#define GREEN "32"
+#define YELLOW "33"
+#define BLUE "34"
+#define PURPLE "35"
+#define CYAN "36"
+#define LIGHT_GRAY "37"
+
+#define COLOR(c) "\033[m\033[1;" c "m"
+#define DIM(c) "\033[m\033[2;" c "m"
+#define ITALICS(c) "\033[m\033[3;" c "m"
+#define BLINKING(c) "\033[m\033[6;" c "m"
+#define HIGHLIGHT(c) "\033[m\033[7;" c "m"
+#define END_COLOR "\033[0m"
+
 template <typename Callable_t>
 struct AutomaticTab {
 	AutomaticTab(
-		const std::string_view func_name, const size_t l, Callable_t print
+		const std::string_view func_name,
+		const size_t l,
+		const size_t token_num,
+		Callable_t print
 	) noexcept
 		: function_name(func_name),
 		  file_line(l),
+		  token_number(token_num),
 		  print_function(print)
 	{
 		print_function(
-			"Entering function '{}', line {}", function_name, file_line
+			ITALICS(
+				CYAN
+			) "Entering function '{}', line {}, from token {}" END_COLOR,
+			function_name,
+			file_line,
+			token_number
 		);
 		get_instance().push_tab();
 	}
@@ -274,22 +300,26 @@ struct AutomaticTab {
 	{
 		get_instance().pop_tab();
 		print_function(
-			"Leaving function {}, started at line {}", function_name, file_line
+			DIM(CYAN) "Leaving function {}, started at line {}" END_COLOR,
+			function_name,
+			file_line
 		);
 	}
 
 	const std::string_view function_name;
 	const size_t file_line;
+	const size_t token_number;
 	const Callable_t print_function;
 };
 
 } // namespace logger
 } // namespace ale
 
-#define ALE_ENTER_FUNCTION(func)                                               \
+#define ALE_ENTER_FUNCTION(func, i)                                            \
 	ale::logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
 		__PRETTY_FUNCTION__,                                                   \
 		__LINE__,                                                              \
+		i,                                                                     \
 		[]<typename... T0>(std::format_string<T0...> fmt, T0&&...args)         \
 		{                                                                      \
 			func(fmt, std::forward<T0>(args)...);                              \
