@@ -188,12 +188,13 @@ Result parse_variable_sequence(
 	const auto check = var_seq->check_range();
 	if (check != ast::variable_sequence_node::range_correctness_e::Ok) {
 
+		/// TODO: Move this into a semantic check
 		return MatchError{
 			.rules = {rule_e::Parse_Variable_Sequence},
 			.errors = {error_e::Construction_Node_Variable_Sequence},
 			.messages = {std::format(
-				"The range from the first variable to the second "
-				"variable is incorrect {}.",
+				"The range from the first variable to the second variable is "
+				"incorrect {}.",
 				check
 			)},
 			.program_token_numbers = {i}
