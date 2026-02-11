@@ -31,11 +31,13 @@
 
 #pragma once
 
+#if defined DEBUG
+#include <cassert>
+#endif
 #include <cxxabi.h>
+#include <ostream>
 #include <string>
 #include <any>
-
-#include <ale/Logger.hpp>
 
 #include <ale/detail/any_type.hpp>
 
@@ -48,7 +50,7 @@ namespace detail {
  * @param a std::any value.
  * @returns A reference to an output stream @e os.
  */
-inline ale::Stream& operator<< (ale::Stream& os, const std::any& a) noexcept
+inline std::ostream& operator<< (std::ostream& os, const std::any& a) noexcept
 {
 	const std::string name = demangle_name_type(a.type().name());
 	if (is_type<bool>(name)) {
@@ -67,7 +69,9 @@ inline ale::Stream& operator<< (ale::Stream& os, const std::any& a) noexcept
 		os << std::any_cast<std::string>(a);
 	}
 	else {
-		os << ERROR_LOCATION << "Unhandled type '" << name << '\'';
+#if defined DEBUG
+		assert(false);
+#endif
 	}
 
 	return os;
