@@ -212,11 +212,6 @@ private:
 	Stream m_err;
 };
 
-[[nodiscard]] inline Stream& output() noexcept
-{
-	return Logger::get_instance().sout();
-}
-
 [[nodiscard]] inline Logger& get_instance() noexcept
 {
 	return Logger::get_instance();
@@ -225,7 +220,7 @@ private:
 template <typename... Args>
 void print(std::format_string<Args...> fmt, Args&&...args)
 {
-	auto& l = logger::get_instance();
+	auto& l = get_instance();
 	std::print(l.out(), "{}", l.tab());
 	std::print(l.out(), fmt, std::forward<Args>(args)...);
 }
@@ -233,7 +228,7 @@ void print(std::format_string<Args...> fmt, Args&&...args)
 template <typename... Args>
 void println(std::format_string<Args...> fmt, Args&&...args)
 {
-	auto& l = logger::get_instance();
+	auto& l = get_instance();
 	std::print(l.out(), "{}", l.tab());
 	std::println(l.out(), fmt, std::forward<Args>(args)...);
 }
@@ -241,7 +236,7 @@ void println(std::format_string<Args...> fmt, Args&&...args)
 template <typename... Args>
 void printerr(std::format_string<Args...> fmt, Args&&...args)
 {
-	auto& l = logger::get_instance();
+	auto& l = get_instance();
 	std::print(l.err(), "{}", l.tab());
 	std::print(l.err(), fmt, std::forward<Args>(args)...);
 }
@@ -249,7 +244,7 @@ void printerr(std::format_string<Args...> fmt, Args&&...args)
 template <typename... Args>
 void printlnerr(std::format_string<Args...> fmt, Args&&...args)
 {
-	auto& l = logger::get_instance();
+	auto& l = get_instance();
 	std::print(l.err(), "{}", l.tab());
 	std::println(l.err(), fmt, std::forward<Args>(args)...);
 }
@@ -316,7 +311,7 @@ struct AutomaticTab {
 } // namespace ale
 
 #define ALE_ENTER_FUNCTION(func, i)                                            \
-	ale::logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
+	ale::Logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
 		__PRETTY_FUNCTION__,                                                   \
 		__LINE__,                                                              \
 		i,                                                                     \
