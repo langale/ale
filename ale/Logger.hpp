@@ -222,8 +222,6 @@ private:
 	return Logger::get_instance();
 }
 
-} // namespace logger
-
 template <typename... Args>
 void print(std::format_string<Args...> fmt, Args&&...args)
 {
@@ -256,8 +254,6 @@ void printlnerr(std::format_string<Args...> fmt, Args&&...args)
 	std::println(l.err(), fmt, std::forward<Args>(args)...);
 }
 
-namespace logger {
-
 template <typename Callable_t>
 struct AutomaticTab {
 	AutomaticTab(
@@ -288,7 +284,6 @@ struct AutomaticTab {
 };
 
 } // namespace logger
-
 } // namespace ale
 
 #define ALE_ENTER_FUNCTION(func)                                               \
@@ -297,6 +292,6 @@ struct AutomaticTab {
 		__LINE__,                                                              \
 		[]<typename... T0>(std::format_string<T0...> fmt, T0&&...args)         \
 		{                                                                      \
-			ale::println(fmt, std::forward<T0>(args)...);                      \
+			func(fmt, std::forward<T0>(args)...);                              \
 		}                                                                      \
 	)
