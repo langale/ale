@@ -49,6 +49,10 @@ enum class rule_e : std::uint8_t {
 
 	Parse_If_Statement,
 
+	Parse_Expression_Arithmetic_4,
+	Parse_Expression_Arithmetic_3,
+	Parse_Expression_Arithmetic_2,
+	Parse_Expression_Arithmetic_1,
 	Parse_Expression_Arithmetic,
 	Parse_Expression_Boolean,
 
@@ -76,6 +80,14 @@ rule_to_string(const rule_e r) noexcept
 	case rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable:
 		return "Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable";
 	case rule_e::Parse_If_Statement: return "Parse_If_Statement";
+	case rule_e::Parse_Expression_Arithmetic_4:
+		return "Parse_Expression_Arithmetic_4";
+	case rule_e::Parse_Expression_Arithmetic_3:
+		return "Parse_Expression_Arithmetic_3";
+	case rule_e::Parse_Expression_Arithmetic_2:
+		return "Parse_Expression_Arithmetic_2";
+	case rule_e::Parse_Expression_Arithmetic_1:
+		return "Parse_Expression_Arithmetic_1";
 	case rule_e::Parse_Expression_Arithmetic:
 		return "Parse_Expression_Arithmetic";
 	case rule_e::Parse_Expression_Boolean: return "Parse_Expression_Boolean";
