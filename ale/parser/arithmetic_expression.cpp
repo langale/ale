@@ -166,7 +166,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 #if defined ALE_LOGGING_MESSAGES
-	logger::println("Found '{}'", tokens[TokenType{i}]);
+	logger::println("Found '{}' at token {}.", tokens[TokenType{i}], i);
 #endif
 
 	if (tokens[TokenType{i}] == token_type_e::Literal_Number) {
@@ -428,6 +428,12 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 	while (i < tokens.size() and is_op(tokens[TokenType{i}])) {
 		const size_t op_i = i;
 
+#if defined ALE_LOGGING_MESSAGES
+		logger::println(
+			"Operator '{}' found at token {}.", tokens[TokenType{i}], i
+		);
+#endif
+
 		Result right_w = parse_arithmetic_expression_4(tokens, i + 1);
 		if (result_is_match_error(right_w) or
 			result_is_end_of_program(right_w)) {
@@ -536,6 +542,12 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 	std::unique_ptr<NAry> parent;
 	while (i < tokens.size() and is_op(tokens[TokenType{i}])) {
 		const size_t op_i = i;
+
+#if defined ALE_LOGGING_MESSAGES
+		logger::println(
+			"Operator '{}' found at token {}.", tokens[TokenType{i}], i
+		);
+#endif
 
 		Result right_w = parse_arithmetic_expression_3(tokens, i + 1);
 		if (result_is_match_error(right_w) or
@@ -648,7 +660,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 
 #if defined ALE_LOGGING_MESSAGES
 		logger::println(
-			"Operator '{}' found at token {}", tokens[TokenType{i}], i
+			"Operator '{}' found at token {}.", tokens[TokenType{i}], i
 		);
 #endif
 
