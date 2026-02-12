@@ -311,7 +311,7 @@ struct AutomaticTab {
 } // namespace ale
 
 #define ALE_ENTER_FUNCTION(func, i)                                            \
-	ale::Logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
+	ale::logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
 		__PRETTY_FUNCTION__,                                                   \
 		__LINE__,                                                              \
 		i,                                                                     \
