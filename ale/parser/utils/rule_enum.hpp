@@ -54,6 +54,14 @@ enum class rule_e : std::uint8_t {
 	Parse_Expression_Arithmetic_2,
 	Parse_Expression_Arithmetic_1,
 	Parse_Expression_Arithmetic,
+
+	Parse_Expression_Boolean_4_1,
+	Parse_Expression_Boolean_4,
+	Parse_Expression_Boolean_3,
+	Parse_Expression_Boolean_2_1,
+	Parse_Expression_Boolean_2,
+	Parse_Expression_Boolean_1_1,
+	Parse_Expression_Boolean_1,
 	Parse_Expression_Boolean,
 
 	Parse_While_Statement,
@@ -90,6 +98,20 @@ rule_to_string(const rule_e r) noexcept
 		return "Parse_Expression_Arithmetic_1";
 	case rule_e::Parse_Expression_Arithmetic:
 		return "Parse_Expression_Arithmetic";
+	case rule_e::Parse_Expression_Boolean_4_1:
+		return "Parse_Expression_Boolean_4_1";
+	case rule_e::Parse_Expression_Boolean_4:
+		return "Parse_Expression_Boolean_4";
+	case rule_e::Parse_Expression_Boolean_3:
+		return "Parse_Expression_Boolean_3";
+	case rule_e::Parse_Expression_Boolean_2_1:
+		return "Parse_Expression_Boolean_2_1";
+	case rule_e::Parse_Expression_Boolean_2:
+		return "Parse_Expression_Boolean_2";
+	case rule_e::Parse_Expression_Boolean_1_1:
+		return "Parse_Expression_Boolean_1_1";
+	case rule_e::Parse_Expression_Boolean_1:
+		return "Parse_Expression_Boolean_1";
 	case rule_e::Parse_Expression_Boolean: return "Parse_Expression_Boolean";
 	case rule_e::Parse_While_Statement:	   return "Parse_While_Statement";
 	case rule_e::Parse_Assignation_Declaration:
