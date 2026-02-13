@@ -412,7 +412,18 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 			rule_e::Parse_Expression_Arithmetic_4
 		);
 #endif
-		return UnmatchedRule{.rule = rule_e::Parse_Expression_Arithmetic_3};
+		return MatchError{
+			.rules =
+				{rule_e::Parse_Expression_Arithmetic_4,
+				 rule_e::Parse_Expression_Arithmetic_3},
+			.errors =
+				{error_e::Unexpected_Token,
+				 error_e::Expected_Expression_Arithmetic},
+			.messages =
+				{found_token(tokens[TokenType{i + 1}]),
+				 EXPECTED_ARITHMETIC_EXPRESSION("4", tokens[TokenType{i}])},
+			.program_token_numbers = {i + 1, i}
+		};
 	}
 
 	auto left = std::move(std::get<MatchedRule>(left_w));
@@ -454,7 +465,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 #endif
 			return MatchError{
 				.rules =
-					{rule_e::Parse_Expression_Arithmetic_3,
+					{rule_e::Parse_Expression_Arithmetic_4,
 					 rule_e::Parse_Expression_Arithmetic_3},
 				.errors =
 					{error_e::Unexpected_Token,
@@ -524,11 +535,22 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 	if (result_is_unmatched_rule(left_w)) {
 #if defined ALE_LOGGING_MESSAGES
 		logger::println(
-			"Higher-priority rule '{}' could not be matched.",
+			"Higher-priority rule '{}' could not be matched. Error.",
 			rule_e::Parse_Expression_Arithmetic_3
 		);
 #endif
-		return UnmatchedRule{.rule = rule_e::Parse_Expression_Arithmetic_2};
+		return MatchError{
+			.rules =
+				{rule_e::Parse_Expression_Arithmetic_3,
+				 rule_e::Parse_Expression_Arithmetic_2},
+			.errors =
+				{error_e::Unexpected_Token,
+				 error_e::Expected_Expression_Arithmetic},
+			.messages =
+				{found_token(tokens[TokenType{i + 1}]),
+				 EXPECTED_ARITHMETIC_EXPRESSION("3", tokens[TokenType{i}])},
+			.program_token_numbers = {i + 1, i}
+		};
 	}
 
 	auto left = std::move(std::get<MatchedRule>(left_w));
@@ -569,7 +591,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 #endif
 			return MatchError{
 				.rules =
-					{rule_e::Parse_Expression_Arithmetic_2,
+					{rule_e::Parse_Expression_Arithmetic_3,
 					 rule_e::Parse_Expression_Arithmetic_2},
 				.errors =
 					{error_e::Unexpected_Token,
@@ -639,11 +661,22 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 	if (result_is_unmatched_rule(left_w)) {
 #if defined ALE_LOGGING_MESSAGES
 		logger::println(
-			"Higher-priority rule '{}' could not be matched.",
+			"Higher-priority rule '{}' could not be matched. Error.",
 			rule_e::Parse_Expression_Arithmetic_2
 		);
 #endif
-		return UnmatchedRule{.rule = rule_e::Parse_Expression_Arithmetic_1};
+		return MatchError{
+			.rules =
+				{rule_e::Parse_Expression_Arithmetic_2,
+				 rule_e::Parse_Expression_Arithmetic_1},
+			.errors =
+				{error_e::Unexpected_Token,
+				 error_e::Expected_Expression_Arithmetic},
+			.messages =
+				{found_token(tokens[TokenType{i + 1}]),
+				 EXPECTED_ARITHMETIC_EXPRESSION("2", tokens[TokenType{i}])},
+			.program_token_numbers = {i + 1, i}
+		};
 	}
 
 	auto left = std::move(std::get<MatchedRule>(left_w));
@@ -684,7 +717,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 #endif
 			return MatchError{
 				.rules =
-					{rule_e::Parse_Expression_Arithmetic_1,
+					{rule_e::Parse_Expression_Arithmetic_2,
 					 rule_e::Parse_Expression_Arithmetic_1},
 				.errors =
 					{error_e::Unexpected_Token,
