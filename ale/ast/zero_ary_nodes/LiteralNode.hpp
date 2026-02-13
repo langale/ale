@@ -68,10 +68,10 @@ public:
 	/* SETTERS */
 
 	/// Sets an integer value to this node.
-	template <typename T>
-	void set_value(T&& v) noexcept
+	template <typename type_t>
+	void set_value(type_t&& v) noexcept
 	{
-		m_value = std::move(v);
+		m_value = std::forward<type_t>(v);
 	}
 
 	/* GETTERS */
@@ -81,7 +81,7 @@ public:
 		return node_type_e::Literal;
 	}
 
-	[[nodiscard]] std::optional<std::any> get_value() const noexcept
+	[[nodiscard]] const std::any& get_value() const noexcept
 	{
 		return m_value;
 	}
