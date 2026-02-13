@@ -33,6 +33,9 @@
 #include <cassert>
 #endif
 
+#if defined ALE_LOGGING_MESSAGES
+#include <ale/Logger.hpp>
+#endif
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
@@ -137,6 +140,11 @@ template <typename type_t>
 [[nodiscard]] Result
 check_op(lexer::TokenVector& tokens, const size_t i, const token_type_e& tt)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(ale::logger::println, i);
+	logger::println("Trying operator '{}'.", tt);
+#endif
+
 	Result local_res_w = parse_variable_sequence(tokens, i, tt);
 	if (result_is_match_error(local_res_w)) {
 		return append_error(
@@ -159,61 +167,56 @@ check_op(lexer::TokenVector& tokens, const size_t i, const token_type_e& tt)
 			.is_parenthesized = local_res.is_parenthesized
 		};
 	}
-	return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
+	return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean_4_1};
 }
 
 [[nodiscard]] Result
 parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(ale::logger::println, i);
+#endif
+
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_4_1};
 	}
 
 	Result res;
 
 	res = check_op<ComparisonEqual>(tokens, i, token_type_e::Op_Equal);
-	if (result_is_match_error(res)) {
+	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
-	}
-	if (result_is_matched_rule(res)) {
-		return std::move(std::get<MatchedRule>(res));
 	}
 
 	res = check_op<ComparisonGreaterEqual>(
 		tokens, i, token_type_e::Op_Greater_Equal
 	);
-	if (result_is_match_error(res)) {
+	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
-	}
-	if (result_is_matched_rule(res)) {
-		return std::move(std::get<MatchedRule>(res));
 	}
 
 	res = check_op<ComparisonGreaterThan>(
 		tokens, i, token_type_e::Op_Greater_Than
 	);
-	if (result_is_match_error(res)) {
+	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
-	}
-	if (result_is_matched_rule(res)) {
-		return std::move(std::get<MatchedRule>(res));
 	}
 
 	res = check_op<ComparisonLessEqual>(tokens, i, token_type_e::Op_Less_Equal);
-	if (result_is_match_error(res)) {
+	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
-	}
-	if (result_is_matched_rule(res)) {
-		return std::move(std::get<MatchedRule>(res));
 	}
 
 	res = check_op<ComparisonLessThan>(tokens, i, token_type_e::Op_Less_Than);
-	if (result_is_match_error(res)) {
+	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
 	}
-	if (result_is_matched_rule(res)) {
-		return std::move(std::get<MatchedRule>(res));
-	}
+
+#if defined ALE_LOGGING_MESSAGES
+	logger::println(
+		"No comparison operator was matched. Trying arithmetic expression."
+	);
+#endif
 
 	return parse_arithmetic_expression(tokens, i);
 }
@@ -221,22 +224,43 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 [[nodiscard]] Result
 parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(ale::logger::println, i);
+#endif
+
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_4};
 	}
 
 	Result left_w = parse_boolean_expression_4_1(tokens, i);
 	if (result_is_match_error(left_w) or result_is_end_of_program(left_w)) {
 		return append_error(
 			std::move(left_w),
-			rule_e::Parse_Expression_Boolean,
+			rule_e::Parse_Expression_Boolean_4,
 			error_e::Expected_Expression_Boolean,
 			ERROR_PARSING_BOOLEAN_EXPRESSION("4_1"),
 			i
 		);
 	}
 	if (result_is_unmatched_rule(left_w)) {
-		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
+#if defined ALE_LOGGING_MESSAGES
+		logger::println(
+			"Higher-priority rule '{}' could not be matched.",
+			rule_e::Parse_Expression_Boolean_4_1
+		);
+#endif
+		return MatchError{
+			.rules =
+				{rule_e::Parse_Expression_Boolean_4_1,
+				 rule_e::Parse_Expression_Boolean_4},
+			.errors =
+				{error_e::Unexpected_Token,
+				 error_e::Expected_Expression_Boolean},
+			.messages =
+				{found_token(tokens[TokenType{i + 1}]),
+				 EXPECTED_BOOLEAN_EXPRESSION("4_1", tokens[TokenType{i}])},
+			.program_token_numbers = {i + 1, i}
+		};
 	}
 
 	auto left = std::move(std::get<MatchedRule>(left_w));
@@ -255,25 +279,41 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 	while (i < tokens.size() and is_op(tokens[TokenType{i}])) {
 		const size_t op_i = i;
 
+#if defined ALE_LOGGING_MESSAGES
+		logger::println(
+			"Operator '{}' found at token {}.", tokens[TokenType{i}], i
+		);
+#endif
+
 		Result right_w = parse_boolean_expression_4_1(tokens, i + 1);
 		if (result_is_match_error(right_w) or
 			result_is_end_of_program(right_w)) {
 			return append_error(
 				std::move(right_w),
-				rule_e::Parse_Expression_Boolean,
+				rule_e::Parse_Expression_Boolean_4,
 				error_e::Expected_Expression_Boolean,
 				ERROR_PARSING_BOOLEAN_EXPRESSION("4_1"),
 				i
 			);
 		}
 		if (result_is_unmatched_rule(right_w)) {
+#if defined ALE_LOGGING_MESSAGES
+			logger::println(
+				"Higher-priority rule '{}' could not be matched. Error.",
+				rule_e::Parse_Expression_Boolean_4_1
+			);
+#endif
 			return MatchError{
-				.rules = {rule_e::Parse_Expression_Boolean},
-				.errors = {error_e::Expected_Expression_Boolean},
-				.messages = {EXPECTED_BOOLEAN_EXPRESSION(
-					"4_1", tokens[TokenType{op_i}]
-				)},
-				.program_token_numbers = {i}
+				.rules =
+					{rule_e::Parse_Expression_Boolean_4_1,
+					 rule_e::Parse_Expression_Boolean_4},
+				.errors =
+					{error_e::Unexpected_Token,
+					 error_e::Expected_Expression_Boolean},
+				.messages =
+					{found_token(tokens[TokenType{i + 1}]),
+					 EXPECTED_BOOLEAN_EXPRESSION("4_1", tokens[TokenType{i}])},
+				.program_token_numbers = {i + 1, i}
 			};
 		}
 
@@ -307,22 +347,43 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] Result
 parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(ale::logger::println, i);
+#endif
+
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_3};
 	}
 
 	Result left_w = parse_boolean_expression_4(tokens, i);
 	if (result_is_match_error(left_w) or result_is_end_of_program(left_w)) {
 		return append_error(
 			std::move(left_w),
-			rule_e::Parse_Expression_Boolean,
+			rule_e::Parse_Expression_Boolean_3,
 			error_e::Expected_Expression_Boolean,
 			ERROR_PARSING_BOOLEAN_EXPRESSION("4_1"),
 			i
 		);
 	}
 	if (result_is_unmatched_rule(left_w)) {
-		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
+#if defined ALE_LOGGING_MESSAGES
+		logger::println(
+			"Higher-priority rule '{}' could not be matched.",
+			rule_e::Parse_Expression_Boolean_4
+		);
+#endif
+		return MatchError{
+			.rules =
+				{rule_e::Parse_Expression_Boolean_4,
+				 rule_e::Parse_Expression_Boolean_3},
+			.errors =
+				{error_e::Unexpected_Token,
+				 error_e::Expected_Expression_Boolean},
+			.messages =
+				{found_token(tokens[TokenType{i + 1}]),
+				 EXPECTED_BOOLEAN_EXPRESSION("4", tokens[TokenType{i}])},
+			.program_token_numbers = {i + 1, i}
+		};
 	}
 
 	auto left = std::move(std::get<MatchedRule>(left_w));
@@ -337,28 +398,41 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 	if (i < tokens.size() and is_op(tokens[TokenType{i}])) {
 		const size_t op_i = i;
 
+#if defined ALE_LOGGING_MESSAGES
+		logger::println(
+			"Operator '{}' found at token {}.", tokens[TokenType{i}], i
+		);
+#endif
+
 		Result right_w = parse_boolean_expression_4(tokens, i + 1);
 		if (result_is_match_error(right_w) or
 			result_is_end_of_program(right_w)) {
 			return append_error(
 				std::move(right_w),
-				rule_e::Parse_Expression_Boolean,
+				rule_e::Parse_Expression_Boolean_3,
 				error_e::Expected_Expression_Boolean,
 				ERROR_PARSING_BOOLEAN_EXPRESSION("4_1"),
 				i
 			);
 		}
 		if (result_is_unmatched_rule(right_w)) {
+#if defined ALE_LOGGING_MESSAGES
+			logger::println(
+				"Higher-priority rule '{}' could not be matched.",
+				rule_e::Parse_Expression_Boolean_4
+			);
+#endif
 			return MatchError{
-				.rules = {rule_e::Parse_Expression_Boolean},
-				.errors = {error_e::Expected_Expression_Boolean},
+				.rules =
+					{rule_e::Parse_Expression_Boolean_4,
+					 rule_e::Parse_Expression_Boolean_3},
+				.errors =
+					{error_e::Unexpected_Token,
+					 error_e::Expected_Expression_Boolean},
 				.messages =
-					{
-						EXPECTED_BOOLEAN_EXPRESSION(
-							"4_1", tokens[TokenType{op_i}]
-						),
-					},
-				.program_token_numbers = {i}
+					{found_token(tokens[TokenType{i + 1}]),
+					 EXPECTED_BOOLEAN_EXPRESSION("4", tokens[TokenType{i}])},
+				.program_token_numbers = {i + 1, i}
 			};
 		}
 
@@ -392,15 +466,19 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] Result
 parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(ale::logger::println, i);
+#endif
+
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_2_1};
 	}
 
 	Result res_w = parse_variable_sequence(tokens, i, token_type_e::Op_Log_And);
 	if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 		return append_error(
 			std::move(std::get<MatchError>(res_w)),
-			rule_e::Parse_Expression_Boolean,
+			rule_e::Parse_Expression_Boolean_2_1,
 			error_e::Expected_Variable_Sequence_Operator_And,
 			"Error when parsing a variable sequence.",
 			i
@@ -417,28 +495,56 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 		};
 	}
 
+#if defined ALE_LOGGING_MESSAGES
+	logger::println(
+		"Variable sequence with operator '{}' could not be matched.",
+		token_type_e::Op_Log_And
+	);
+#endif
+
 	return parse_boolean_expression_3(tokens, i);
 }
 
 [[nodiscard]] Result
 parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(ale::logger::println, i);
+#endif
+
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_2};
 	}
 
 	Result left_w = parse_boolean_expression_2_1(tokens, i);
 	if (result_is_match_error(left_w) or result_is_end_of_program(left_w)) {
 		return append_error(
 			std::move(left_w),
-			rule_e::Parse_Expression_Boolean,
+			rule_e::Parse_Expression_Boolean_2,
 			error_e::Expected_Expression_Boolean,
 			ERROR_PARSING_BOOLEAN_EXPRESSION("2_1"),
 			i
 		);
 	}
 	if (result_is_unmatched_rule(left_w)) {
-		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
+#if defined ALE_LOGGING_MESSAGES
+		logger::println(
+			"Higher-priority rule '{}' could not be matched.",
+			rule_e::Parse_Expression_Boolean_2_1
+		);
+#endif
+		return MatchError{
+			.rules =
+				{rule_e::Parse_Expression_Boolean_2_1,
+				 rule_e::Parse_Expression_Boolean_2},
+			.errors =
+				{error_e::Unexpected_Token,
+				 error_e::Expected_Expression_Boolean},
+			.messages =
+				{found_token(tokens[TokenType{i + 1}]),
+				 EXPECTED_BOOLEAN_EXPRESSION("4", tokens[TokenType{i}])},
+			.program_token_numbers = {i + 1, i}
+		};
 	}
 
 	auto left = std::move(std::get<MatchedRule>(left_w));
@@ -453,26 +559,41 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 	while (i < tokens.size() and is_op(tokens[TokenType{i}])) {
 		const size_t op_i = i;
 
-		++i;
-		Result right_w = parse_boolean_expression_2_1(tokens, i);
+#if defined ALE_LOGGING_MESSAGES
+		logger::println(
+			"Operator '{}' found at token {}.", tokens[TokenType{i}], i
+		);
+#endif
+
+		Result right_w = parse_boolean_expression_2_1(tokens, i + 1);
 		if (result_is_match_error(right_w) or
 			result_is_end_of_program(right_w)) {
 			return append_error(
 				std::move(right_w),
-				rule_e::Parse_Expression_Boolean,
+				rule_e::Parse_Expression_Boolean_2,
 				error_e::Expected_Expression_Boolean,
 				ERROR_PARSING_BOOLEAN_EXPRESSION("2_1"),
 				i
 			);
 		}
 		if (result_is_unmatched_rule(right_w)) {
+#if defined ALE_LOGGING_MESSAGES
+			logger::println(
+				"Higher-priority rule '{}' could not be matched.",
+				rule_e::Parse_Expression_Boolean_2_1
+			);
+#endif
 			return MatchError{
-				.rules = {rule_e::Parse_Expression_Boolean},
-				.errors = {error_e::Expected_Expression_Boolean},
-				.messages = {EXPECTED_BOOLEAN_EXPRESSION(
-					"2_1", tokens[TokenType{op_i}]
-				)},
-				.program_token_numbers = {i}
+				.rules =
+					{rule_e::Parse_Expression_Boolean_2_1,
+					 rule_e::Parse_Expression_Boolean_2},
+				.errors =
+					{error_e::Unexpected_Token,
+					 error_e::Expected_Expression_Boolean},
+				.messages =
+					{found_token(tokens[TokenType{i + 1}]),
+					 EXPECTED_BOOLEAN_EXPRESSION("2_1", tokens[TokenType{i}])},
+				.program_token_numbers = {i + 1, i}
 			};
 		}
 
@@ -506,15 +627,19 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] Result
 parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(ale::logger::println, i);
+#endif
+
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1_1};
 	}
 
 	Result res_w = parse_variable_sequence(tokens, i, token_type_e::Op_Log_Or);
 	if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 		return append_error(
 			std::move(std::get<MatchError>(res_w)),
-			rule_e::Parse_Expression_Boolean,
+			rule_e::Parse_Expression_Boolean_1_1,
 			error_e::Expected_Variable_Sequence_Operator_Or,
 			"Error when parsing a variable sequence.",
 			i
@@ -537,22 +662,43 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 [[nodiscard]] Result
 parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(ale::logger::println, i);
+#endif
+
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean};
+		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1};
 	}
 
 	Result left_w = parse_boolean_expression_1_1(tokens, i);
 	if (result_is_match_error(left_w) or result_is_end_of_program(left_w)) {
 		return append_error(
 			std::move(left_w),
-			rule_e::Parse_If_Statement,
+			rule_e::Parse_Expression_Boolean_1,
 			error_e::Expected_Expression_Boolean,
 			ERROR_PARSING_BOOLEAN_EXPRESSION("1_1"),
 			i
 		);
 	}
 	if (result_is_unmatched_rule(left_w)) {
-		return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean};
+#if defined ALE_LOGGING_MESSAGES
+		logger::println(
+			"Higher-priority rule '{}' could not be matched.",
+			rule_e::Parse_Expression_Boolean_1_1
+		);
+#endif
+		return MatchError{
+			.rules =
+				{rule_e::Parse_Expression_Boolean_1_1,
+				 rule_e::Parse_Expression_Boolean_1},
+			.errors =
+				{error_e::Unexpected_Token,
+				 error_e::Expected_Expression_Boolean},
+			.messages =
+				{found_token(tokens[TokenType{i + 1}]),
+				 EXPECTED_BOOLEAN_EXPRESSION("1_1", tokens[TokenType{i}])},
+			.program_token_numbers = {i + 1, i}
+		};
 	}
 
 	auto left = std::move(std::get<MatchedRule>(left_w));
@@ -567,26 +713,41 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 	while (i < tokens.size() and is_op(tokens[TokenType{i}])) {
 		const size_t op_i = i;
 
-		++i;
-		Result right_w = parse_boolean_expression_1_1(tokens, i);
+#if defined ALE_LOGGING_MESSAGES
+		logger::println(
+			"Operator '{}' found at token {}.", tokens[TokenType{i}], i
+		);
+#endif
+
+		Result right_w = parse_boolean_expression_1_1(tokens, i + 1);
 		if (result_is_match_error(right_w) or
 			result_is_end_of_program(right_w)) {
 			return append_error(
 				std::move(right_w),
-				rule_e::Parse_Expression_Boolean,
+				rule_e::Parse_Expression_Boolean_1,
 				error_e::Expected_Expression_Boolean,
 				ERROR_PARSING_BOOLEAN_EXPRESSION("1_1"),
 				i
 			);
 		}
 		if (result_is_unmatched_rule(right_w)) {
+#if defined ALE_LOGGING_MESSAGES
+			logger::println(
+				"Higher-priority rule '{}' could not be matched.",
+				rule_e::Parse_Expression_Boolean_1_1
+			);
+#endif
 			return MatchError{
-				.rules = {rule_e::Parse_Expression_Boolean},
-				.errors = {error_e::Expected_Expression_Boolean},
-				.messages = {EXPECTED_BOOLEAN_EXPRESSION(
-					"1_1", tokens[TokenType{op_i}]
-				)},
-				.program_token_numbers = {i}
+				.rules =
+					{rule_e::Parse_Expression_Boolean_1_1,
+					 rule_e::Parse_Expression_Boolean_1},
+				.errors =
+					{error_e::Unexpected_Token,
+					 error_e::Expected_Expression_Boolean},
+				.messages =
+					{found_token(tokens[TokenType{i + 1}]),
+					 EXPECTED_BOOLEAN_EXPRESSION("1_1", tokens[TokenType{i}])},
+				.program_token_numbers = {i + 1, i}
 			};
 		}
 
@@ -619,6 +780,10 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 
 Result parse_boolean_expression(lexer::TokenVector& tokens, const size_t i)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(ale::logger::println, i);
+#endif
+
 	return parse_boolean_expression_1(tokens, i);
 }
 
