@@ -46,8 +46,7 @@ namespace detail {
  * @param name Input name from type().name()
  * @returns A more human-readable string for the name of a std::any.
  */
-[[nodiscard]] static inline std::string demangle_name_type(const char *name
-) noexcept
+[[nodiscard]] inline std::string demangle_name_type(const char *name) noexcept
 {
 	int status = -4;
 	std::unique_ptr<char, void (*)(void *)> res{
@@ -57,38 +56,38 @@ namespace detail {
 }
 
 /// Returns a 'standardized' name for 'a'.
-[[nodiscard]] static inline std::string get_name(const std::any& a) noexcept
+[[nodiscard]] inline std::string get_name(const std::any& a) noexcept
 {
 	return demangle_name_type(a.type().name());
 }
 
 /**
  * @brief Checks whether an input string corresponds to a given type.
- * @tparam T Given type.
+ * @tparam type_t Given type.
  * @param name Name of the type.
  * @returns True or false depending on whether the input string corresponds to
  * type @e T.
  */
-template <typename T>
-[[nodiscard]] static inline bool is_type(const std::string& name) noexcept
+template <typename type_t>
+[[nodiscard]] bool is_type(const std::string& name) noexcept
 {
-	if constexpr (std::is_same_v<T, bool>) {
+	if constexpr (std::is_same_v<type_t, bool>) {
 		return name == "bool";
 	}
-	else if constexpr (std::is_same_v<T, int64_t>) {
+	else if constexpr (std::is_same_v<type_t, int64_t>) {
 		return name == "long";
 	}
-	else if constexpr (std::is_same_v<T, uint64_t>) {
+	else if constexpr (std::is_same_v<type_t, uint64_t>) {
 		return name == "unsigned long";
 	}
-	else if constexpr (std::is_same_v<T, double>) {
+	else if constexpr (std::is_same_v<type_t, double>) {
 		return name == "double";
 	}
-	else if constexpr (std::is_same_v<T, std::string>) {
+	else if constexpr (std::is_same_v<type_t, std::string>) {
 		return name == "std::__cxx11::basic_string<char, "
 					   "std::char_traits<char>, std::allocator<char> >";
 	}
-	else if constexpr (std::is_void_v<T>) {
+	else if constexpr (std::is_void_v<type_t>) {
 		return name == "void";
 	}
 	else {
@@ -98,16 +97,16 @@ template <typename T>
 
 /**
  * @brief Checks whether the input std::any holds a specific given type.
- * @tparam T Given type.
+ * @tparam type_t Given type.
  * @param a Input std::any.
  * @returns True or false depending on whether the input std::any holds the a value
  * of the given type @e T.
  */
-template <typename T>
-[[nodiscard]] static inline bool is_type(const std::any& a) noexcept
+template <typename type_t>
+[[nodiscard]] bool is_type(const std::any& a) noexcept
 {
 	const std::string name = demangle_name_type(a.type().name());
-	return is_type<T>(name);
+	return is_type<type_t>(name);
 }
 
 #define UNHANDLED_ANY(os, a)                                                   \
