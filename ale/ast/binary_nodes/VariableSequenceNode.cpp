@@ -88,13 +88,11 @@ std::string VariableSequenceNode::make_variable_name(
 VariableSequenceNodeIterator::VariableSequenceNodeIterator(
 	std::vector<int64_t>&& first_indices, std::vector<int64_t>&& last_indices
 ) noexcept
-{
-	m_first_indices = std::move(first_indices);
-	m_current_indices = m_first_indices;
-	m_last_indices = std::move(last_indices);
-
-	m_reached_end = false;
-}
+	: m_reached_end(false),
+	  m_first_indices(std::move(first_indices)),
+	  m_current_indices(m_first_indices),
+	  m_last_indices(std::move(last_indices))
+{ }
 
 size_t VariableSequenceNodeIterator::size() const noexcept
 {
