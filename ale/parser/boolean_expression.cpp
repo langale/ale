@@ -34,7 +34,8 @@
 #endif
 
 #if defined ALE_LOGGING_MESSAGES
-#include <ale/Logger.hpp>
+#include <ale/logger/Logger.hpp>
+#include <ale/logger/AutomaticTab.hpp>
 #endif
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>

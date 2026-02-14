@@ -34,15 +34,10 @@
 #include <iostream>
 #include <print>
 
-#include <ale/Stream.hpp>
+#include <ale/logger/Stream.hpp>
 
 namespace ale {
 namespace logger {
-
-#define ERROR_LOCATION                                                         \
-	"Error (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "):   "
-#define WARNING_LOCATION                                                       \
-	"Warning (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
 
 /**
  * @brief Logger class.
@@ -217,106 +212,37 @@ private:
 	return Logger::get_instance();
 }
 
-template <typename... Args>
-void print(std::format_string<Args...> fmt, Args&&...args)
+template <typename... args_t>
+void print(std::format_string<args_t...> fmt, args_t&&...args)
 {
 	auto& l = get_instance();
 	std::print(l.out(), "{}", l.tab());
-	std::print(l.out(), fmt, std::forward<Args>(args)...);
+	std::print(l.out(), fmt, std::forward<args_t>(args)...);
 }
 
-template <typename... Args>
-void println(std::format_string<Args...> fmt, Args&&...args)
+template <typename... args_t>
+void println(std::format_string<args_t...> fmt, args_t&&...args)
 {
 	auto& l = get_instance();
 	std::print(l.out(), "{}", l.tab());
-	std::println(l.out(), fmt, std::forward<Args>(args)...);
+	std::println(l.out(), fmt, std::forward<args_t>(args)...);
 }
 
-template <typename... Args>
-void printerr(std::format_string<Args...> fmt, Args&&...args)
+template <typename... args_t>
+void printerr(std::format_string<args_t...> fmt, args_t&&...args)
 {
 	auto& l = get_instance();
 	std::print(l.err(), "{}", l.tab());
-	std::print(l.err(), fmt, std::forward<Args>(args)...);
+	std::print(l.err(), fmt, std::forward<args_t>(args)...);
 }
 
-template <typename... Args>
-void printlnerr(std::format_string<Args...> fmt, Args&&...args)
+template <typename... args_t>
+void printlnerr(std::format_string<args_t...> fmt, args_t&&...args)
 {
 	auto& l = get_instance();
 	std::print(l.err(), "{}", l.tab());
-	std::println(l.err(), fmt, std::forward<Args>(args)...);
+	std::println(l.err(), fmt, std::forward<args_t>(args)...);
 }
-
-#define WHITE "1"
-#define GRAY "2"
-#define RED "31"
-#define GREEN "32"
-#define YELLOW "33"
-#define BLUE "34"
-#define PURPLE "35"
-#define CYAN "36"
-#define LIGHT_GRAY "37"
-
-#define COLOR(c) "\033[m\033[1;" c "m"
-#define DIM(c) "\033[m\033[2;" c "m"
-#define ITALICS(c) "\033[m\033[3;" c "m"
-#define BLINKING(c) "\033[m\033[6;" c "m"
-#define HIGHLIGHT(c) "\033[m\033[7;" c "m"
-#define END_COLOR "\033[0m"
-
-template <typename Callable_t>
-struct AutomaticTab {
-	AutomaticTab(
-		const std::string_view func_name,
-		const size_t l,
-		const size_t token_num,
-		Callable_t print
-	) noexcept
-		: function_name(func_name),
-		  file_line(l),
-		  token_number(token_num),
-		  print_function(print)
-	{
-		print_function(
-			ITALICS(
-				CYAN
-			) "Entering function '{}', line {}, from token {}" END_COLOR,
-			function_name,
-			file_line,
-			token_number
-		);
-		get_instance().push_tab();
-	}
-	AutomaticTab(const AutomaticTab&) noexcept = default;
-	AutomaticTab(AutomaticTab&&) noexcept = default;
-	~AutomaticTab() noexcept
-	{
-		get_instance().pop_tab();
-		print_function(
-			DIM(CYAN) "Leaving function {}, started at line {}" END_COLOR,
-			function_name,
-			file_line
-		);
-	}
-
-	const std::string_view function_name;
-	const size_t file_line;
-	const size_t token_number;
-	const Callable_t print_function;
-};
 
 } // namespace logger
 } // namespace ale
-
-#define ALE_ENTER_FUNCTION(func, i)                                            \
-	ale::logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
-		__PRETTY_FUNCTION__,                                                   \
-		__LINE__,                                                              \
-		i,                                                                     \
-		[]<typename... T0>(std::format_string<T0...> fmt, T0&&...args)         \
-		{                                                                      \
-			func(fmt, std::forward<T0>(args)...);                              \
-		}                                                                      \
-	)
