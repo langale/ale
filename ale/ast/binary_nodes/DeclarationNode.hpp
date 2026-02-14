@@ -100,7 +100,7 @@ public:
 		else {
 			os << "Non-constant (let) declaration";
 		}
-os << " (" << get_node_type() << ")";
+		os << " (" << get_node_type() << ")";
 	}
 
 private:
