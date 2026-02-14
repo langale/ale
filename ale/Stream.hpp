@@ -91,21 +91,9 @@ public:
 	Stream& operator= (Stream&&) = delete;
 
 	/// Destructor
-	inline ~Stream() noexcept
+	~Stream() noexcept
 	{
 		flush();
-	}
-
-	template <typename T>
-	inline Stream& operator<< (const T& t) noexcept
-	{
-		if (m_use_tos and m_enabled_tos) {
-			m_tos << t;
-		}
-		if (not m_use_tos and m_enabled_fos) {
-			m_fos << t;
-		}
-		return *this;
 	}
 
 	template <bool force = false>
