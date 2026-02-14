@@ -120,31 +120,27 @@ using Result =
 );
 
 template <typename type_t>
-[[nodiscard]] static inline bool result_is(const Result& res) noexcept
+[[nodiscard]] bool result_is(const Result& res) noexcept
 {
 	return std::holds_alternative<type_t>(res);
 }
 
-[[nodiscard]] static inline bool
-result_is_matched_rule(const Result& res) noexcept
+[[nodiscard]] inline bool result_is_matched_rule(const Result& res) noexcept
 {
 	return std::holds_alternative<MatchedRule>(res);
 }
 
-[[nodiscard]] static inline bool
-result_is_end_of_program(const Result& res) noexcept
+[[nodiscard]] inline bool result_is_end_of_program(const Result& res) noexcept
 {
 	return std::holds_alternative<EndOfProgram>(res);
 }
 
-[[nodiscard]] static inline bool
-result_is_unmatched_rule(const Result& res) noexcept
+[[nodiscard]] inline bool result_is_unmatched_rule(const Result& res) noexcept
 {
 	return std::holds_alternative<UnmatchedRule>(res);
 }
 
-[[nodiscard]] static inline bool
-result_is_match_error(const Result& res) noexcept
+[[nodiscard]] inline bool result_is_match_error(const Result& res) noexcept
 {
 	return std::holds_alternative<MatchError>(res);
 }

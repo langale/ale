@@ -113,7 +113,7 @@ using False = ast::FalseNode;
 /* -------------------------------------------------------------------------- */
 
 template <typename type_t>
-[[nodiscard]] inline std::optional<type_t> parse_value(const std::string& s)
+[[nodiscard]] static std::optional<type_t> parse_value(const std::string& s)
 {
 	type_t value;
 	const auto parse_result =
@@ -125,7 +125,7 @@ template <typename type_t>
 	return {value};
 }
 
-[[nodiscard]] inline std::optional<std::unique_ptr<Literal>>
+[[nodiscard]] static std::optional<std::unique_ptr<Literal>>
 parse_value(const std::string& s)
 {
 	if (s.find('.') == std::string::npos) {

@@ -57,7 +57,7 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 
 /* -------------------------------------------------------------------------- */
 
-[[nodiscard]] Result parse_element(lexer::TokenVector& tokens, size_t i)
+[[nodiscard]] static Result parse_element(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Element};

@@ -54,9 +54,6 @@
 namespace ale {
 namespace parser {
 
-[[nodiscard]] Result
-parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i);
-
 /* -------------------------------------------------------------------------- */
 
 using TokenType = lexer::TokenType;
@@ -99,7 +96,7 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 
 /* -------------------------------------------------------------------------- */
 
-[[nodiscard]] inline error_e expected_var_sequence_error(const token_type_e t)
+[[nodiscard]] static error_e expected_var_sequence_error(const token_type_e t)
 {
 	switch (t) {
 	case token_type_e::Op_Equal:
@@ -116,7 +113,7 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 	}
 }
 
-[[nodiscard]] std::unique_ptr<NAry> make_node(const token_type_e t)
+[[nodiscard]] static std::unique_ptr<NAry> make_node(const token_type_e t)
 {
 	switch (t) {
 	case token_type_e::Op_Equal: return std::make_unique<ComparisonEqual>();
@@ -137,7 +134,7 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 }
 
 template <typename type_t>
-[[nodiscard]] Result
+[[nodiscard]] static Result
 check_op(lexer::TokenVector& tokens, const size_t i, const token_type_e& tt)
 {
 #if defined ALE_LOGGING_MESSAGES
@@ -170,7 +167,7 @@ check_op(lexer::TokenVector& tokens, const size_t i, const token_type_e& tt)
 	return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean_4_1};
 }
 
-[[nodiscard]] Result
+[[nodiscard]] static Result
 parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
@@ -221,7 +218,7 @@ parse_boolean_expression_4_1(lexer::TokenVector& tokens, const size_t i)
 	return parse_arithmetic_expression(tokens, i);
 }
 
-[[nodiscard]] Result
+[[nodiscard]] static Result
 parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
@@ -344,7 +341,7 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 	};
 }
 
-[[nodiscard]] Result
+[[nodiscard]] static Result
 parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
@@ -463,7 +460,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 	};
 }
 
-[[nodiscard]] Result
+[[nodiscard]] static Result
 parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
@@ -505,7 +502,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 	return parse_boolean_expression_3(tokens, i);
 }
 
-[[nodiscard]] Result
+[[nodiscard]] static Result
 parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
@@ -624,7 +621,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 	};
 }
 
-[[nodiscard]] Result
+[[nodiscard]] static Result
 parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
@@ -659,7 +656,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 	return parse_boolean_expression_2(tokens, i);
 }
 
-[[nodiscard]] Result
+[[nodiscard]] static Result
 parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES

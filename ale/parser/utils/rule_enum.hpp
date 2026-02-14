@@ -75,8 +75,7 @@ enum class rule_e : std::uint8_t {
 	Parse_Program
 };
 
-[[nodiscard]] constexpr inline std::string_view
-rule_to_string(const rule_e r) noexcept
+[[nodiscard]] constexpr std::string_view rule_to_string(const rule_e r) noexcept
 {
 	switch (r) {
 	case rule_e::Parse_Subscripted_Variable:
