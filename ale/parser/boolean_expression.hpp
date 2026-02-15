@@ -51,12 +51,10 @@ bool2 : bool2.1 ( AND bool2.1 )*
 bool2.1 : VAR_SEQUENCE(AND) | bool3
 AND : '&&' | 'and'
 
-bool3 : bool4 ( '!=' bool4 )?
+bool3 : bool3.1 ( COMP bool3.1 )*
+bool3.1 : VAR_SEQUENCE(COMP) | arithmetic
 
-bool4 : bool4.1 ( COMP bool4.1 )*
-bool4.1 : VAR_SEQUENCE(COMP) | arithmetic
-
-COMP : '==' | '<=' | '<' | '>' | '>='
+COMP : '==' | '!=' '<=' | '<' | '>' | '>='
 @endverbatim
  * where
  * - 'arithmetic' is an @ref ale::parser::parse_arithmetic_expression,

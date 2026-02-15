@@ -55,8 +55,7 @@ enum class rule_e : std::uint8_t {
 	Parse_Expression_Arithmetic_1,
 	Parse_Expression_Arithmetic,
 
-	Parse_Expression_Boolean_4_1,
-	Parse_Expression_Boolean_4,
+	Parse_Expression_Boolean_3_1,
 	Parse_Expression_Boolean_3,
 	Parse_Expression_Boolean_2_1,
 	Parse_Expression_Boolean_2,
@@ -97,10 +96,8 @@ enum class rule_e : std::uint8_t {
 		return "Parse_Expression_Arithmetic_1";
 	case rule_e::Parse_Expression_Arithmetic:
 		return "Parse_Expression_Arithmetic";
-	case rule_e::Parse_Expression_Boolean_4_1:
-		return "Parse_Expression_Boolean_4_1";
-	case rule_e::Parse_Expression_Boolean_4:
-		return "Parse_Expression_Boolean_4";
+	case rule_e::Parse_Expression_Boolean_3_1:
+		return "Parse_Expression_Boolean_3_1";
 	case rule_e::Parse_Expression_Boolean_3:
 		return "Parse_Expression_Boolean_3";
 	case rule_e::Parse_Expression_Boolean_2_1:
