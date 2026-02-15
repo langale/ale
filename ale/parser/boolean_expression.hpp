@@ -54,7 +54,7 @@ AND : '&&' | 'and'
 bool3 : bool3.1 ( COMP bool3.1 )*
 bool3.1 : VAR_SEQUENCE(COMP) | arithmetic
 
-COMP : '==' | '!=' '<=' | '<' | '>' | '>='
+COMP : '==' | '!=' | '<=' | '<' | '>' | '>='
 @endverbatim
  * where
  * - 'arithmetic' is an @ref ale::parser::parse_arithmetic_expression,
