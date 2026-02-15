@@ -69,7 +69,7 @@ void NAryNode::push_node(std::unique_ptr<Node> v, bool prevent_uproot) noexcept
 		get_node_type() == node_type_e::Arithmetic_Multiplication or
 		get_node_type() == node_type_e::Logical_And;
 
-	NAryNode * const vv = dynamic_cast<NAryNode *>(v.get());
+	const auto vv = dynamic_cast<NAryNode *>(v.get());
 	if (not prevent_uproot or is_ok_pair) {
 		for (std::unique_ptr<Node>& n : vv->m_children) {
 			m_children.push_back(std::move(n));
