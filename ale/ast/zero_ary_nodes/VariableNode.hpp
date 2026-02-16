@@ -66,13 +66,13 @@ public:
 	/* SETTERS */
 
 	/// Sets the variable name to this node.
-	void set_name(std::string&& v) noexcept
+	void set_variable_name(std::string&& v) noexcept
 	{
 		m_name = std::move(v);
 		// TODO: write a check that ensures that the variable's name is not empty
 	}
 	/// Sets the variable name to this node.
-	void set_name(const std::string& v) noexcept
+	void set_variable_name(const std::string& v) noexcept
 	{
 		m_name = v;
 		// TODO: write a check that ensures that the variable's name is not empty
@@ -85,7 +85,7 @@ public:
 	 * @returns A constant reference to the std::string that contains the name
 	 * of the variable.
 	 */
-	[[nodiscard]] const std::string& get_name() const noexcept
+	[[nodiscard]] const std::string& get_variable_name() const noexcept
 	{
 		return m_name;
 	}
@@ -94,7 +94,7 @@ public:
 	 * @returns A non-constant reference to the std::string that contains the
 	 * name of the variable.
 	 */
-	[[nodiscard]] std::string& get_name() noexcept
+	[[nodiscard]] std::string& get_variable_name() noexcept
 	{
 		return m_name;
 	}
@@ -108,7 +108,7 @@ public:
 
 	void print_tree_id(std::ostream& os) const override
 	{
-		os << "(terminal node)\\nvalue: variable: " << get_name();
+		os << "(terminal node)\\nvalue: variable: " << get_variable_name();
 	}
 
 private:
@@ -122,7 +122,7 @@ private:
 make_variable_node(std::string&& v) noexcept
 {
 	auto n = std::make_unique<VariableNode>();
-	n->set_name(std::move(v));
+	n->set_variable_name(std::move(v));
 	return n;
 }
 /// Factory method to create a variable node.
@@ -130,7 +130,7 @@ make_variable_node(std::string&& v) noexcept
 make_variable_node(const std::string& v) noexcept
 {
 	auto n = std::make_unique<VariableNode>();
-	n->set_name(v);
+	n->set_variable_name(v);
 	return n;
 }
 
