@@ -61,7 +61,7 @@ enum class token_type_e : std::uint8_t {
 	/// @verbatim + @endverbatim
 	Op_Plus,
 	/// @verbatim - @endverbatim
-	Op_Minus,
+	Op_Dash,
 	/// @verbatim * @endverbatim
 	Op_Asterisk,
 	/// @verbatim / @endverbatim
@@ -140,7 +140,7 @@ token_type_to_string(const token_type_e& t) noexcept
 	case token_type_e::True:				return "True";
 	case token_type_e::False:				return "False";
 	case token_type_e::Op_Plus:				return "op plus (+)";
-	case token_type_e::Op_Minus:			return "op minus (-)";
+	case token_type_e::Op_Dash:			return "op minus (-)";
 	case token_type_e::Op_Asterisk:			return "op asterisk (*)";
 	case token_type_e::Op_Slash:			return "op slash (/)";
 	case token_type_e::Op_Circumflex:		return "op circumflex (^)";

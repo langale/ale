@@ -239,7 +239,7 @@ TokenizeResult tokenize(SuccessfulRead& chars)
 		}
 		else if (match_simple(stream.begin() + ii, '-', 1, a_sub)) {
 
-			tokens.add_token("", token_type_e::Op_Minus, lines[i]);
+			tokens.add_token("", token_type_e::Op_Dash, lines[i]);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '*', 1, a_prod)) {

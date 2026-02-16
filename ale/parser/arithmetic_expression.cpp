@@ -271,7 +271,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
-	if (tokens[TokenType{i}] == token_type_e::Op_Minus) {
+	if (tokens[TokenType{i}] == token_type_e::Op_Dash) {
 		Result res_w = parse_boolean_expression(tokens, i + 1);
 		if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 			return append_error(
@@ -289,7 +289,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 				.messages =
 					{
 						EXPECTED_ARITHMETIC_EXPRESSION(
-							"4", token_type_e::Op_Minus
+							"4", token_type_e::Op_Dash
 						),
 					},
 				.program_token_numbers = {i}
@@ -685,7 +685,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 
 	const auto is_op = [](const token_type_e t)
 	{
-		return t == token_type_e::Op_Plus or t == token_type_e::Op_Minus;
+		return t == token_type_e::Op_Plus or t == token_type_e::Op_Dash;
 	};
 
 	std::unique_ptr<NAry> parent;
@@ -737,7 +737,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		if (tokens[TokenType{op_i}] == token_type_e::Op_Plus) {
 			op = std::make_unique<Addition>();
 		}
-		else if (tokens[TokenType{op_i}] == token_type_e::Op_Minus) {
+		else if (tokens[TokenType{op_i}] == token_type_e::Op_Dash) {
 			op = std::make_unique<Subtraction>();
 		}
 
