@@ -40,7 +40,7 @@
 #include <ale/logger/Logger.hpp>
 #include <ale/logger/AutomaticTab.hpp>
 #endif
-#include <ale/lexer/token_type_enum.hpp>
+#include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>

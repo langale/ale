@@ -34,7 +34,7 @@
 #endif
 #include <string>
 
-#include <ale/lexer/token_type_enum.hpp>
+#include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>

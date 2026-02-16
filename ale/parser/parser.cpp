@@ -29,7 +29,7 @@
  *
  ********************************************************************/
 
-#include <ale/lexer/token_type_enum.hpp>
+#include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>

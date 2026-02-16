@@ -33,11 +33,10 @@
 
 #include <variant>
 #include <memory>
-#include <format>
 #include <vector>
 
 #include <ale/ast/Node.hpp>
-#include <ale/lexer/token_type_enum.hpp>
+#include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/parser/utils/error_enum.hpp>
 #include <ale/parser/utils/rule_enum.hpp>
 

@@ -31,7 +31,7 @@
 
 #include <string>
 
-#include <ale/lexer/token_type_enum.hpp>
+#include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/rule_enum.hpp>
 
