@@ -85,7 +85,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 	++i;
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Subscripted_Variable};
+		return UnmatchedRule{.rule = rule_e::Parse_Subscripted_Variable};
 	}
 
 	if (tokens[TokenType{i}] != token_type_e::Underscore) {
