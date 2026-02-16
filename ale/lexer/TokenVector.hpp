@@ -90,6 +90,13 @@ public:
 		m_token_types.push_back(tt);
 		m_line_numbers.push_back(l);
 	}
+	/// Adds a token and its type.
+	void add_token(const token_type_e& tt, const size_t l)
+	{
+		m_tokens.push_back("");
+		m_token_types.push_back(tt);
+		m_line_numbers.push_back(l);
+	}
 
 	/* GETTERS */
 
