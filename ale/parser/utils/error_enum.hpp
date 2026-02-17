@@ -44,30 +44,84 @@ enum class error_e : std::uint8_t {
 
 	Unexpected_Token,
 
+	Expected_Operator,
+	Expected_Operator_Assignation,
+	Unexpected_Operator_Assignation,
+
 	Expected_Curly_Bracket_Left,
 	Expected_Curly_Bracket_Right,
 	Expected_Parenthesis_Left,
 	Expected_Parenthesis_Right,
-
-	Expected_Operator,
-	Expected_Operator_Assignation,
-	Unexpected_Operator_Assignation,
+	Expected_Equal,
+	Expected_Not_Equal,
+	Expected_Less_Than,
+	Expected_Less_Equal,
+	Expected_Greater_Than,
+	Expected_Greater_Equal,
+	Expected_Plus,
+	Expected_Dash,
+	Expected_Asterisk,
+	Expected_Slash,
+	Expected_Caret,
+	Expected_Percentage,
 	Expected_Dotdotdot,
+
+	Unexpected_Curly_Bracket_Left,
+	Unexpected_Curly_Bracket_Right,
+	Unexpected_Parenthesis_Left,
+	Unexpected_Parenthesis_Right,
+	Unexpected_Equal,
+	Unexpected_Not_Equal,
+	Unexpected_Less_Than,
+	Unexpected_Less_Equal,
+	Unexpected_Greater_Than,
+	Unexpected_Greater_Equal,
+	Unexpected_Plus,
+	Unexpected_Dash,
+	Unexpected_Asterisk,
+	Unexpected_Slash,
+	Unexpected_Caret,
+	Unexpected_Percentage,
+	Unexpected_Dotdotdot,
 
 	Expected_Variable,
 	Expected_Variable_Subscripted,
 	Expected_Variable_Subscripted_Or_Variable,
-	Expected_Variable_Sequence,
 	Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
-	Expected_Variable_Sequence_Operator_Comma,
-	Expected_Variable_Sequence_Operator_Or,
-	Expected_Variable_Sequence_Operator_And,
-	Expected_Variable_Sequence_Operator_Equal,
-	Expected_Variable_Sequence_Operator_Not_Equal,
-	Expected_Variable_Sequence_Operator_Less_Than,
-	Expected_Variable_Sequence_Operator_Less_Equal,
-	Expected_Variable_Sequence_Operator_Greater_Than,
-	Expected_Variable_Sequence_Operator_Greater_Equal,
+
+	Expected_Variable_Sequence,
+	Expected_Variable_Sequence_Comma,
+	Expected_Variable_Sequence_Or,
+	Expected_Variable_Sequence_And,
+	Expected_Variable_Sequence_Equal,
+	Expected_Variable_Sequence_Not_Equal,
+	Expected_Variable_Sequence_Less_Than,
+	Expected_Variable_Sequence_Less_Equal,
+	Expected_Variable_Sequence_Greater_Than,
+	Expected_Variable_Sequence_Greater_Equal,
+	Expected_Variable_Sequence_Plus,
+	Expected_Variable_Sequence_Dash,
+	Expected_Variable_Sequence_Asterisk,
+	Expected_Variable_Sequence_Slash,
+	Expected_Variable_Sequence_Caret,
+	Expected_Variable_Sequence_Percentage,
+
+	Expected_Nested_Variable_Sequence,
+	Expected_Nested_Variable_Sequence_Comma,
+	Expected_Nested_Variable_Sequence_Or,
+	Expected_Nested_Variable_Sequence_And,
+	Expected_Nested_Variable_Sequence_Equal,
+	Expected_Nested_Variable_Sequence_Not_Equal,
+	Expected_Nested_Variable_Sequence_Less_Than,
+	Expected_Nested_Variable_Sequence_Less_Equal,
+	Expected_Nested_Variable_Sequence_Greater_Than,
+	Expected_Nested_Variable_Sequence_Greater_Equal,
+	Expected_Nested_Variable_Sequence_Plus,
+	Expected_Nested_Variable_Sequence_Dash,
+	Expected_Nested_Variable_Sequence_Asterisk,
+	Expected_Nested_Variable_Sequence_Slash,
+	Expected_Nested_Variable_Sequence_Caret,
+	Expected_Nested_Variable_Sequence_Percentage,
 
 	Expected_Expression_Boolean,
 	Expected_Expression_Arithmetic,
@@ -87,7 +141,9 @@ enum class error_e : std::uint8_t {
 	// Errors in the construction of AST nodes
 	Construction_Node_Variable_Sequence,
 
-	Unknown_Error
+	Unknown_Error,
+	Unknown_Error_Expected,
+	Unknown_Error_Unexpected,
 };
 
 [[nodiscard]] constexpr std::string_view
@@ -112,30 +168,25 @@ error_to_string(const error_e e) noexcept
 	case error_e::Expected_Variable:  return "Expected_Variable";
 	case error_e::Expected_Variable_Subscripted:
 		return "Expected_Variable_Subscripted";
-	case error_e::Expected_Variable_Subscripted_Or_Variable:
-		return "Expected_Variable_Subscripted_Or_Variable";
 	case error_e::Expected_Variable_Sequence:
 		return "Expected_Variable_Sequence";
-	case error_e::
-		Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable:
-		return "Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable";
-	case error_e::Expected_Variable_Sequence_Operator_Comma:
+	case error_e::Expected_Variable_Sequence_Comma:
 		return "Expected_Variable_Sequence_Operator_Comma";
-	case error_e::Expected_Variable_Sequence_Operator_Or:
+	case error_e::Expected_Variable_Sequence_Or:
 		return "Expected_Variable_Sequence_Operator_Or";
-	case error_e::Expected_Variable_Sequence_Operator_And:
+	case error_e::Expected_Variable_Sequence_And:
 		return "Expected_Variable_Sequence_Operator_And";
-	case error_e::Expected_Variable_Sequence_Operator_Equal:
+	case error_e::Expected_Variable_Sequence_Equal:
 		return "Expected_Variable_Sequence_Operator_Equal";
-	case error_e::Expected_Variable_Sequence_Operator_Not_Equal:
+	case error_e::Expected_Variable_Sequence_Not_Equal:
 		return "Expected_Variable_Sequence_Operator_Not_Equal";
-	case error_e::Expected_Variable_Sequence_Operator_Less_Than:
+	case error_e::Expected_Variable_Sequence_Less_Than:
 		return "Expected_Variable_Sequence_Operator_Less_Than";
-	case error_e::Expected_Variable_Sequence_Operator_Less_Equal:
+	case error_e::Expected_Variable_Sequence_Less_Equal:
 		return "Expected_Variable_Sequence_Operator_Less_Equal";
-	case error_e::Expected_Variable_Sequence_Operator_Greater_Than:
+	case error_e::Expected_Variable_Sequence_Greater_Than:
 		return "Expected_Variable_Sequence_Operator_Greater_Than";
-	case error_e::Expected_Variable_Sequence_Operator_Greater_Equal:
+	case error_e::Expected_Variable_Sequence_Greater_Equal:
 		return "Expected_Variable_Sequence_Operator_Greater_Equal";
 	case error_e::Expected_Expression_Boolean:
 		return "Expected_Expression_Boolean";

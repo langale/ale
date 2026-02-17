@@ -44,6 +44,7 @@ enum class rule_e : std::uint8_t {
 	Parse_Variable,
 	Parse_Subscripted_Variable_Or_Variable,
 
+	Parse_Nested_Variable_Sequence,
 	Parse_Variable_Sequence,
 	Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 
