@@ -416,14 +416,15 @@ TokenizeResult tokenize(SuccessfulRead& chars)
 				}
 			}
 		}
-
 		else {
-			return TokenizeError{
-				.error = tokenize_error_e::No_Rule_Matched,
-				.line = 0,
-				.character = stream[i],
-				.unmatched_text = stream.substr(i, i + 20)
-			};
+			return std::unexpected(
+				TokenizeError{
+					.error = tokenize_error_e::No_Rule_Matched,
+					.line = 0,
+					.character = stream[i],
+					.unmatched_text = stream.substr(i, i + 20)
+				}
+			);
 		}
 	}
 

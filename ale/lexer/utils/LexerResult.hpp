@@ -31,6 +31,7 @@
 
 #pragma once
 
+#include <expected>
 #include <variant>
 #include <vector>
 
@@ -40,11 +41,8 @@
 namespace ale {
 namespace lexer {
 
-/// The type of result after trying to read a file.
-struct LexerResult { };
-
 /// The file was successfully read
-struct SuccessfulRead : LexerResult {
+struct SuccessfulRead {
 	std::string characters;
 	std::vector<size_t> line_numbers;
 };
@@ -52,13 +50,13 @@ struct SuccessfulRead : LexerResult {
 /**
  * @brief Unsuccessful read of a file.
  */
-struct ReadError : LexerResult {
+struct ReadError {
 	read_error_e error;
 	size_t line;
 	size_t character_number;
 };
 
-struct TokenizeError : LexerResult {
+struct TokenizeError {
 	tokenize_error_e error;
 	size_t line;
 	char character;
@@ -69,7 +67,7 @@ struct TokenizeError : LexerResult {
 /// Result of trying to read a file.
 using ReadResult = std::variant<SuccessfulRead, ReadError>;
 /// Result of trying to tokenize a file.
-using TokenizeResult = std::variant<TokenVector, TokenizeError>;
+using TokenizeResult = std::expected<TokenVector, TokenizeError>;
 
 } // namespace lexer
 } // namespace ale
