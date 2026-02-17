@@ -52,7 +52,6 @@
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/variable_sequence.hpp>
 #include <ale/parser/utils/messages.hpp>
-#include <ale/utils/unique_cast.hpp>
 
 namespace ale {
 namespace parser {
@@ -134,7 +133,6 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 	}
 }
 
-template <typename type_t>
 [[nodiscard]] static Result
 check_op(lexer::TokenVector& tokens, const size_t i, const token_type_e& tt)
 {
@@ -157,13 +155,8 @@ check_op(lexer::TokenVector& tokens, const size_t i, const token_type_e& tt)
 	}
 	if (result_is_matched_rule(res_w)) {
 		auto sequence_w = std::move(std::get<MatchedRule>(res_w));
-		std::unique_ptr<Comparison> op = std::make_unique<type_t>();
-		auto n = utils::dynamic_unique_cast<ast::VariableSequenceNode>(
-			std::move(sequence_w.node)
-		);
-		n->set_operator(std::move(op));
 		return MatchedRule{
-			.node = std::move(n),
+			.node = std::move(sequence_w.node),
 			.next_token = sequence_w.next_token,
 			.is_parenthesized = sequence_w.is_parenthesized
 		};
@@ -184,30 +177,27 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 
 	Result res;
 
-	res = check_op<ComparisonEqual>(tokens, i, token_type_e::Equal);
+	res = check_op(tokens, i, token_type_e::Equal);
 	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
 	}
 
-	res = check_op<ComparisonGreaterEqual>(
-		tokens, i, token_type_e::Greater_Equal
-	);
+	res = check_op(tokens, i, token_type_e::Greater_Equal);
 	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
 	}
 
-	res =
-		check_op<ComparisonGreaterThan>(tokens, i, token_type_e::Greater_Than);
+	res = check_op(tokens, i, token_type_e::Greater_Than);
 	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
 	}
 
-	res = check_op<ComparisonLessEqual>(tokens, i, token_type_e::Less_Equal);
+	res = check_op(tokens, i, token_type_e::Less_Equal);
 	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
 	}
 
-	res = check_op<ComparisonLessThan>(tokens, i, token_type_e::Less_Than);
+	res = check_op(tokens, i, token_type_e::Less_Than);
 	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
 	}
