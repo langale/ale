@@ -135,7 +135,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 					 expected_token(
 						 token_type_e::Curly_Bracket_Left, tokens[TokenType{i}]
 					 )},
-				.program_token_numbers = {i + 1, i}
+				.program_token_numbers = {i, i}
 			};
 		}
 
@@ -192,7 +192,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 					 expected_token(
 						 token_type_e::Curly_Bracket_Right, tokens[TokenType{i}]
 					 )},
-				.program_token_numbers = {i + 1, i}
+				.program_token_numbers = {i, i}
 			};
 		}
 
