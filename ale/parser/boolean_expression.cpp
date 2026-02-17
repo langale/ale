@@ -62,6 +62,7 @@ using TokenType = lexer::TokenType;
 using Token = lexer::Token;
 using LineNum = lexer::LineNum;
 #define token_type_e lexer::token_type_e
+#define node_type_e ast::node_type_e
 
 /* -------------------------------------------------------------------------- */
 
@@ -98,23 +99,6 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 
 /* -------------------------------------------------------------------------- */
 
-[[nodiscard]] static error_e expected_var_sequence_error(const token_type_e t)
-{
-	switch (t) {
-	case token_type_e::Equal:
-		return error_e::Expected_Variable_Sequence_Operator_Equal;
-	case token_type_e::Less_Than:
-		return error_e::Expected_Variable_Sequence_Operator_Less_Than;
-	case token_type_e::Less_Equal:
-		return error_e::Expected_Variable_Sequence_Operator_Less_Equal;
-	case token_type_e::Greater_Than:
-		return error_e::Expected_Variable_Sequence_Operator_Greater_Than;
-	case token_type_e::Greater_Equal:
-		return error_e::Expected_Variable_Sequence_Operator_Greater_Equal;
-	default: return error_e::Unknown_Error;
-	}
-}
-
 [[nodiscard]] static std::unique_ptr<NAry> make_node(const token_type_e t)
 {
 	switch (t) {
@@ -134,37 +118,6 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 }
 
 [[nodiscard]] static Result
-check_op(lexer::TokenVector& tokens, const size_t i, const token_type_e& tt)
-{
-#if defined ALE_LOGGING_MESSAGES
-	ALE_ENTER_FUNCTION(ale::logger::println, i);
-	logger::println("Trying operator '{}'.", tt);
-#endif
-
-	Result res_w = parse_variable_sequence(tokens, i, tt);
-	if (result_is_match_error(res_w)) {
-		return append_error(
-			std::move(std::get<MatchError>(res_w)),
-			rule_e::Parse_Expression_Boolean_3_1,
-			expected_var_sequence_error(tt),
-			std::format(
-				"Error when parsing a variable sequence with operator '{}'.", tt
-			),
-			i
-		);
-	}
-	if (result_is_matched_rule(res_w)) {
-		auto sequence_w = std::move(std::get<MatchedRule>(res_w));
-		return MatchedRule{
-			.node = std::move(sequence_w.node),
-			.next_token = sequence_w.next_token,
-			.is_parenthesized = sequence_w.is_parenthesized
-		};
-	}
-	return UnmatchedRule{.rule = rule_e::Parse_Expression_Boolean_3_1};
-}
-
-[[nodiscard]] static Result
 parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
@@ -175,36 +128,18 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_3_1};
 	}
 
-	Result res;
-
-	res = check_op(tokens, i, token_type_e::Equal);
-	if (result_is_match_error(res) or result_is_matched_rule(res)) {
-		return res;
+	Result res_w = parse_variable_sequence(tokens, i);
+	if (result_is_match_error(res_w)) {
+		return res_w;
 	}
-
-	res = check_op(tokens, i, token_type_e::Greater_Equal);
-	if (result_is_match_error(res) or result_is_matched_rule(res)) {
-		return res;
-	}
-
-	res = check_op(tokens, i, token_type_e::Greater_Than);
-	if (result_is_match_error(res) or result_is_matched_rule(res)) {
-		return res;
-	}
-
-	res = check_op(tokens, i, token_type_e::Less_Equal);
-	if (result_is_match_error(res) or result_is_matched_rule(res)) {
-		return res;
-	}
-
-	res = check_op(tokens, i, token_type_e::Less_Than);
-	if (result_is_match_error(res) or result_is_matched_rule(res)) {
-		return res;
+	if (result_is_matched_rule(res_w)) {
+		/// TODO: write a check that ensures that the operator used is a Boolean operator
+		return res_w;
 	}
 
 #if defined ALE_LOGGING_MESSAGES
 	logger::println(
-		"No comparison operator was matched. Trying arithmetic expression."
+		"Could not match a variable sequence. Trying arithmetic expression."
 	);
 #endif
 
@@ -344,23 +279,40 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_2_1};
 	}
 
-	Result res_w =
-		parse_variable_sequence(tokens, i, token_type_e::Logical_And);
+	Result res_w = parse_variable_sequence(tokens, i);
 	if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 		return append_error(
 			std::move(std::get<MatchError>(res_w)),
 			rule_e::Parse_Expression_Boolean_2_1,
-			error_e::Expected_Variable_Sequence_Operator_And,
+			error_e::Expected_Variable_Sequence_And,
 			"Error when parsing a variable sequence.",
 			i
 		);
 	}
 	if (result_is_matched_rule(res_w)) {
 		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
-		std::unique_ptr<Logical> op = std::make_unique<LogicalAnd>();
-		op->push_node(std::move(res.node), true);
+		const auto n = dynamic_cast<const ast::VariableSequenceNode * const>(
+			res.node.get()
+		);
+#if defined DEBUG
+		assert(n != nullptr);
+#endif
+		if (n->get_operator() == nullptr or
+			n->get_operator()->get_node_type() != node_type_e::Logical_And) {
+			return MatchError{
+				.rules = {rule_e::Parse_Expression_Boolean_2_1},
+				.errors = {error_e::Expected_Variable_Sequence_And},
+				.messages = {std::format(
+					"A variable sequence could be matched, but its operator is "
+					"either non-existent or different from '{}'.",
+					token_type_e::Logical_And
+				)},
+				.program_token_numbers = {i, i}
+			};
+		}
+
 		return MatchedRule{
-			.node = std::move(op),
+			.node = std::move(res.node),
 			.next_token = res.next_token,
 			.is_parenthesized = res.is_parenthesized
 		};
@@ -368,7 +320,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 
 #if defined ALE_LOGGING_MESSAGES
 	logger::println(
-		"Variable sequence with operator '{}' could not be matched.",
+		"Could not match variable sequence with operator '{}'.",
 		token_type_e::Logical_And
 	);
 #endif
@@ -506,26 +458,51 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1_1};
 	}
 
-	Result res_w = parse_variable_sequence(tokens, i, token_type_e::Logical_Or);
+	Result res_w = parse_variable_sequence(tokens, i);
 	if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 		return append_error(
 			std::move(std::get<MatchError>(res_w)),
-			rule_e::Parse_Expression_Boolean_1_1,
-			error_e::Expected_Variable_Sequence_Operator_Or,
+			rule_e::Parse_Expression_Boolean_2_1,
+			error_e::Expected_Variable_Sequence_And,
 			"Error when parsing a variable sequence.",
 			i
 		);
 	}
 	if (result_is_matched_rule(res_w)) {
 		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
-		std::unique_ptr<Logical> op = std::make_unique<LogicalOr>();
-		op->push_node(std::move(res.node), true);
+		const auto n = dynamic_cast<const ast::VariableSequenceNode * const>(
+			res.node.get()
+		);
+#if defined DEBUG
+		assert(n != nullptr);
+#endif
+		if (n->get_operator() == nullptr or
+			n->get_operator()->get_node_type() != node_type_e::Logical_Or) {
+			return MatchError{
+				.rules = {rule_e::Parse_Expression_Boolean_1_1},
+				.errors = {error_e::Expected_Variable_Sequence_Or},
+				.messages = {std::format(
+					"A variable sequence could be matched, but its operator is "
+					"either non-existent or different from '{}'.",
+					token_type_e::Logical_Or
+				)},
+				.program_token_numbers = {i, i}
+			};
+		}
+
 		return MatchedRule{
-			.node = std::move(op),
+			.node = std::move(res.node),
 			.next_token = res.next_token,
 			.is_parenthesized = res.is_parenthesized
 		};
 	}
+
+#if defined ALE_LOGGING_MESSAGES
+	logger::println(
+		"Could not match variable sequence with operator '{}'.",
+		token_type_e::Logical_Or
+	);
+#endif
 
 	return parse_boolean_expression_2(tokens, i);
 }

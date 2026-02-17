@@ -39,6 +39,7 @@
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/binary_nodes/DeclarationNode.hpp>
 #include <ale/ast/binary_nodes/AssignationNode.hpp>
+#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
@@ -55,6 +56,7 @@ using TokenType = lexer::TokenType;
 using Token = lexer::Token;
 using LineNum = lexer::LineNum;
 #define token_type_e lexer::token_type_e
+#define node_type_e ast::node_type_e
 
 /* -------------------------------------------------------------------------- */
 
@@ -99,8 +101,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		};
 	}
 
-	Result res_w =
-		parse_variable_sequence(tokens, i, token_type_e::Comma);
+	Result res_w = parse_variable_sequence(tokens, i);
 	if (result_is_match_error(res_w)) {
 		return append_error(
 			std::move(std::get<MatchError>(res_w)),
@@ -111,6 +112,30 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		);
 	}
 	if (result_is_matched_rule(res_w)) {
+		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
+		const auto n = dynamic_cast<const ast::VariableSequenceNode * const>(
+			res.node.get()
+		);
+#if defined DEBUG
+		assert(n != nullptr);
+#endif
+		if (n->get_operator() != nullptr) {
+			return MatchError{
+				.rules =
+					{
+						rule_e::
+							Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
+					},
+				.errors = {error_e::Expected_Variable_Sequence_Comma},
+				.messages = {std::format(
+					"A variable sequence was matched, but its operator is not "
+					"null (which is what you get when you parse with '{}').",
+					token_type_e::Comma
+				)},
+				.program_token_numbers = {i, i}
+			};
+		}
+
 		return std::move(std::get<MatchedRule>(res_w));
 	}
 
