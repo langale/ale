@@ -47,7 +47,7 @@ namespace parser {
 struct ParseResult { };
 
 /// A rule was matched successfully and a node is returned.
-struct MatchedRule : public ParseResult {
+struct MatchedRule : ParseResult {
 	std::unique_ptr<ast::Node> node;
 	std::size_t next_token;
 	bool is_parenthesized;
@@ -63,12 +63,12 @@ struct MatchedRule : public ParseResult {
  * token is matched, we would expect a '(' next: if that is not matched, we
  * return an error.
  */
-struct UnmatchedRule : public ParseResult {
+struct UnmatchedRule : ParseResult {
 	rule_e rule;
 };
 
 /// The end of the set of tokens was reached.
-struct EndOfProgram : public ParseResult {
+struct EndOfProgram : ParseResult {
 	rule_e rule;
 };
 
@@ -83,7 +83,7 @@ struct EndOfProgram : public ParseResult {
  * 'if' is never matched. However, if the 'if' token is matched, we expect a
  * '(' next; if that is not matched, we return a value of this type, an error.
  */
-struct MatchError : public ParseResult {
+struct MatchError : ParseResult {
 	std::vector<rule_e> rules;
 	std::vector<error_e> errors;
 	std::vector<std::string> messages;
