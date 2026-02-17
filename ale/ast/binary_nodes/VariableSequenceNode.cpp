@@ -29,8 +29,6 @@
  *
  ********************************************************************/
 
-#include <ale/ast/binary_nodes/DeclarationNode.hpp>
-
 #include <vector>
 #include <string>
 
@@ -41,30 +39,11 @@
 namespace ale {
 namespace ast {
 
-variable_sequence_node::range_correctness_e
-VariableSequenceNode::check_range() const noexcept
+variable_sequence_node::correctness_check_result_e
+VariableSequenceNode::check_correctness() const noexcept
 {
-	if (m_left->get_node_type() != node_type_e::Subscripted_Variable) {
-		return variable_sequence_node::range_correctness_e::
-			Left_Child_Is_Not_Subscripted_Variable;
-	}
-	if (m_right->get_node_type() != node_type_e::Subscripted_Variable) {
-		return variable_sequence_node::range_correctness_e::
-			Right_Child_Is_Not_Subscripted_Variable;
-	}
-
-	const SubscriptedVariableNode * const left =
-		dynamic_cast<SubscriptedVariableNode *>(m_left.get());
-
-	const SubscriptedVariableNode * const right =
-		dynamic_cast<SubscriptedVariableNode *>(m_right.get());
-
-	if (left->get_variable_name() != right->get_variable_name()) {
-		return variable_sequence_node::range_correctness_e::
-			Different_Variable_Names;
-	}
-
-	return variable_sequence_node::range_correctness_e::Ok;
+	/// TODO: reimplement taking into account the new definition of VariableSequenceNodes
+	return variable_sequence_node::correctness_check_result_e::Ok;
 }
 
 std::string VariableSequenceNode::make_variable_name(

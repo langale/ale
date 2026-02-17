@@ -34,12 +34,40 @@
 #include <ostream>
 #include <string>
 #include <vector>
+#include <format>
 
 #include <ale/ast/BinaryNode.hpp>
-#include <ale/ast/utils/range_correctness_enum.hpp>
 
 namespace ale {
 namespace ast {
+namespace variable_sequence_node {
+
+enum class correctness_check_result_e : std::uint8_t {
+	Ok,
+	Left_Child_Is_Not_Subscripted_Variable,
+	Right_Child_Is_Not_Subscripted_Variable,
+	Children_Mismatch,
+	Different_Variable_Names
+};
+
+[[nodiscard]] constexpr std::string_view
+range_correctness_to_string(const correctness_check_result_e e) noexcept
+{
+	switch (e) {
+	case correctness_check_result_e::Ok: return "Ok";
+	case correctness_check_result_e::Left_Child_Is_Not_Subscripted_Variable:
+		return "Left Child Is Not Subscripted Variable";
+	case correctness_check_result_e::Right_Child_Is_Not_Subscripted_Variable:
+		return "Right Child Is Not Subscripted Variable";
+	case correctness_check_result_e::Children_Mismatch:
+		return "There is a mismatch between the children";
+	case correctness_check_result_e::Different_Variable_Names:
+		return "Different Variable Names";
+	default: return "?";
+	}
+}
+
+} // namespace variable_sequence_node
 
 /**
  * @brief Variable sequence node.
@@ -73,8 +101,8 @@ public:
 	 * @brief Checks that the range of variables determined by the children is Ok.
 	 * @returns True if the variables are the same; false otherwise.
 	 */
-	[[nodiscard]] variable_sequence_node::range_correctness_e
-	check_range() const noexcept;
+	[[nodiscard]] variable_sequence_node::correctness_check_result_e
+	check_correctness() const noexcept;
 
 	/**
 	 * @brief Make the name of the variable used in the sequence.
@@ -179,3 +207,30 @@ private:
 
 } // namespace ast
 } // namespace ale
+
+template <>
+struct std::formatter<
+	ale::ast::variable_sequence_node::correctness_check_result_e>
+	: std::formatter<std::string> {
+	auto format(
+		const ale::ast::variable_sequence_node::correctness_check_result_e t,
+		std::format_context& ctx
+	) const
+	{
+		return std::format_to(
+			ctx.out(),
+			"{}",
+			ale::ast::variable_sequence_node::range_correctness_to_string(t)
+		);
+	}
+};
+
+template <typename stream_t>
+stream_t& operator<< (
+	stream_t& os,
+	const ale::ast::variable_sequence_node::correctness_check_result_e t
+)
+{
+	os << ale::ast::variable_sequence_node::range_correctness_to_string(t);
+	return os;
+}
