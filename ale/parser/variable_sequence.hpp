@@ -43,23 +43,42 @@ namespace parser {
  *
  * Grammar:
 @verbatim
-VAR_SEQUENCE(op) :
+VARIABLE_SEQUENCE :
 	SUBSCRIPTED_VARIABLE op '...' op SUBSCRIPTED_VARIABLE
 @endverbatim
  * where
- * - 'expr1' is a @ref ale::parser::parse_arithmetic_expression,
  * - 'SUBSCRIPTED_VARIABLE' is a @ref ale::parser::parse_subscripted_variable.
  *
- * This method links all nodes created to the program's memory pointed by @e mem.
+ * The operator @e op is inferred by this rule.
  * @param tokens List of tokens.
  * @param i Where to start parsing tokens.
- * @param op The separating token for this variable sequence.
  * @returns Whether parsing starting at @e i resulted in a match for a variable
  * sequence.
  */
-[[nodiscard]] Result parse_variable_sequence(
-	lexer::TokenVector& tokens, size_t i, const lexer::token_type_e op
-);
+[[nodiscard]] Result
+parse_variable_sequence(lexer::TokenVector& tokens, size_t i);
+
+/**
+ * @brief Parses a nested variable sequence.
+ *
+ * Grammar:
+@verbatim
+NESTED_VARIABLE_SEQUENCE :
+	'(' NESTED_VARIABLE_SEQUENCE_1 ')' op '...' op '(' NESTED_VARIABLE_SEQUENCE_2 ')'
+	|
+	VARIABLE_SEQUENCE
+@endverbatim
+ * where
+ * - 'SUBSCRIPTED_VARIABLE' is a @ref ale::parser::parse_subscripted_variable.
+ *
+ * The operator @e op is inferred by this rule.
+ * @param tokens List of tokens.
+ * @param i Where to start parsing tokens.
+ * @returns Whether parsing starting at @e i resulted in a match for a variable
+ * sequence.
+ */
+[[nodiscard]] Result
+parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i);
 
 } // namespace parser
 } // namespace ale
