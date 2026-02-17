@@ -1,7 +1,7 @@
 /*********************************************************************
  *
  * ALE language -- an interpreted programming language
- * Copyright (C) 2024 Lluís Alemany Puig
+ * Copyright (C) 2024 - 2026 Lluís Alemany Puig
  *
  * This file is part of the implementation of ALE. The full code is
  * available at:
