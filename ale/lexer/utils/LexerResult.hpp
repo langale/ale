@@ -44,7 +44,7 @@ namespace lexer {
 struct LexerResult { };
 
 /// The file was successfully read
-struct SuccessfulRead : public LexerResult {
+struct SuccessfulRead : LexerResult {
 	std::string characters;
 	std::vector<size_t> line_numbers;
 };
@@ -52,13 +52,13 @@ struct SuccessfulRead : public LexerResult {
 /**
  * @brief Unsuccessful read of a file.
  */
-struct ReadError : public LexerResult {
+struct ReadError : LexerResult {
 	read_error_e error;
 	size_t line;
 	size_t character_number;
 };
 
-struct TokenizeError : public LexerResult {
+struct TokenizeError : LexerResult {
 	tokenize_error_e error;
 	size_t line;
 	char character;
