@@ -165,32 +165,26 @@ TokenizeResult tokenize(SuccessfulRead& chars)
 		// ==, !=, <=, <, >=, >
 
 		if (match_simple(stream.begin() + ii, '=', 2, compare_eq)) {
-
 			tokens.add_token("", token_type_e::Equal, lines[i]);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '!', 2, compare_ne)) {
-
 			tokens.add_token("", token_type_e::Not_Equal, lines[i]);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '<', 2, compare_le)) {
-
 			tokens.add_token("", token_type_e::Less_Equal, lines[i]);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '<', 1, compare_lt)) {
-
 			tokens.add_token("", token_type_e::Less_Than, lines[i]);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '>', 2, compare_ge)) {
-
 			tokens.add_token("", token_type_e::Greater_Equal, lines[i]);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '>', 1, compare_gt)) {
-
 			tokens.add_token("", token_type_e::Greater_Than, lines[i]);
 			i += 1;
 		}
@@ -198,34 +192,28 @@ TokenizeResult tokenize(SuccessfulRead& chars)
 		// or, ||, and, &&, not, !
 
 		else if (match_simple(stream.begin() + ii, 'o', 2, l_or, ln_keyword)) {
-
 			tokens.add_token("", token_type_e::Logical_Or, lines[i]);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '|', 2, l_or_old, b_or)) {
-
 			tokens.add_token("", token_type_e::Logical_Or, lines[i]);
 			i += 2;
 		}
 
 		else if (match_simple(stream.begin() + ii, 'a', 3, l_and, ln_keyword)) {
-
 			tokens.add_token("", token_type_e::Logical_And, lines[i]);
 			i += 3;
 		}
 		else if (match_simple(stream.begin() + ii, '&', 2, l_and_old)) {
-
 			tokens.add_token("", token_type_e::Logical_And, lines[i]);
 			i += 2;
 		}
 
 		else if (match_simple(stream.begin() + ii, 'n', 3, l_not, ln_keyword)) {
-
 			tokens.add_token("", token_type_e::Not, lines[i]);
 			i += 3;
 		}
 		else if (match_simple(stream.begin() + ii, '!', 1, l_not_old)) {
-
 			tokens.add_token("", token_type_e::Not, lines[i]);
 			i += 1;
 		}
@@ -233,32 +221,26 @@ TokenizeResult tokenize(SuccessfulRead& chars)
 		// +, -, *, /, ^, %
 
 		else if (match_simple(stream.begin() + ii, '+', 1, a_sum)) {
-
 			tokens.add_token("", token_type_e::Plus, lines[i]);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '-', 1, a_sub)) {
-
 			tokens.add_token("", token_type_e::Dash, lines[i]);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '*', 1, a_prod)) {
-
 			tokens.add_token("", token_type_e::Asterisk, lines[i]);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '/', 1, a_div)) {
-
 			tokens.add_token("", token_type_e::Slash, lines[i]);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '^', 1, a_pow)) {
-
 			tokens.add_token("", token_type_e::Caret, lines[i]);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '%', 1, a_mod)) {
-
 			tokens.add_token("", token_type_e::Percentage, lines[i]);
 			i += 1;
 		}
@@ -266,26 +248,22 @@ TokenizeResult tokenize(SuccessfulRead& chars)
 		// (, ), {, }
 
 		else if (match_simple(stream.begin() + ii, '(', 1, paren_left)) {
-
 			tokens.add_token("", token_type_e::Parenthesis_Left, lines[i]);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, ')', 1, paren_right)) {
-
 			tokens.add_token("", token_type_e::Parenthesis_Right, lines[i]);
 			i += 1;
 		}
 		else if (match_simple(
 					 stream.begin() + ii, '{', 1, curly_bracket_left
 				 )) {
-
 			tokens.add_token("", token_type_e::Curly_Bracket_Left, lines[i]);
 			i += 1;
 		}
 		else if (match_simple(
 					 stream.begin() + ii, '}', 1, curly_bracket_right
 				 )) {
-
 			tokens.add_token("", token_type_e::Curly_Bracket_Right, lines[i]);
 			i += 1;
 		}
@@ -293,12 +271,10 @@ TokenizeResult tokenize(SuccessfulRead& chars)
 		// |, &
 
 		else if (match_simple(stream.begin() + ii, '|', 1, b_or, b_or)) {
-
 			tokens.add_token("", token_type_e::Bitwise_Or, lines[i]);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '&', 1, b_and, b_and)) {
-
 			tokens.add_token("", token_type_e::Bitwise_And, lines[i]);
 			i += 1;
 		}
@@ -306,17 +282,14 @@ TokenizeResult tokenize(SuccessfulRead& chars)
 		// ; , ...
 
 		else if (match_simple(stream.begin() + ii, ';', 1, semicolon)) {
-
 			tokens.add_token("", token_type_e::Semicolon, lines[i]);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, ',', 1, comma)) {
-
 			tokens.add_token("", token_type_e::Comma, lines[i]);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '.', 3, dotdotdot)) {
-
 			tokens.add_token("", token_type_e::Dotdotdot, lines[i]);
 			i += 3;
 		}
@@ -326,14 +299,12 @@ TokenizeResult tokenize(SuccessfulRead& chars)
 		else if (match_simple(
 					 stream.begin() + ii, 't', 4, l_true, ln_keyword
 				 )) {
-
 			tokens.add_token("", token_type_e::Literal_True, lines[i]);
 			i += 4;
 		}
 		else if (match_simple(
 					 stream.begin() + ii, 'f', 5, l_false, ln_keyword
 				 )) {
-
 			tokens.add_token("", token_type_e::Literal_False, lines[i]);
 			i += 5;
 		}
@@ -343,26 +314,22 @@ TokenizeResult tokenize(SuccessfulRead& chars)
 		else if (match_simple(
 					 stream.begin() + ii, 'l', 3, let_keyword, ln_keyword
 				 )) {
-
 			tokens.add_token("", token_type_e::Keyword_Let, lines[i]);
 			i += 3;
 		}
 		else if (match_simple(
 					 stream.begin() + ii, 'c', 5, const_keyword, ln_keyword
 				 )) {
-
 			tokens.add_token("", token_type_e::Keyword_Const, lines[i]);
 			i += 5;
 		}
 		else if (match_simple(
 					 stream.begin() + ii, 'd', 7, declare_keyword, ln_keyword
 				 )) {
-
 			tokens.add_token("", token_type_e::Keyword_Declare, lines[i]);
 			i += 7;
 		}
 		else if (match_simple(stream.begin() + ii, '=', 1, assignation)) {
-
 			tokens.add_token("", token_type_e::Assignation, lines[i]);
 			i += 1;
 		}
@@ -372,21 +339,18 @@ TokenizeResult tokenize(SuccessfulRead& chars)
 		else if (match_simple(
 					 stream.begin() + ii, 'i', 2, if_keyword, ln_keyword
 				 )) {
-
 			tokens.add_token("", token_type_e::Keyword_If, lines[i]);
 			i += 2;
 		}
 		else if (match_simple(
 					 stream.begin() + ii, 'e', 4, else_keyword, ln_keyword
 				 )) {
-
 			tokens.add_token("", token_type_e::Keyword_Else, lines[i]);
 			i += 4;
 		}
 		else if (match_simple(
 					 stream.begin() + ii, 'w', 5, while_keyword, ln_keyword
 				 )) {
-
 			tokens.add_token("", token_type_e::Keyword_While, lines[i]);
 			i += 5;
 		}
