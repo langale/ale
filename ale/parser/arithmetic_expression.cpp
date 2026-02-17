@@ -421,7 +421,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 				{error_e::Unexpected_Token,
 				 error_e::Expected_Expression_Arithmetic},
 			.messages =
-				{found_token(tokens[TokenType{i}]),
+				{found_unexpected_token(tokens[TokenType{i}]),
 				 EXPECTED_ARITHMETIC_EXPRESSION("4", tokens[TokenType{i}])},
 			.program_token_numbers = {i, i}
 		};
@@ -472,7 +472,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 					{error_e::Unexpected_Token,
 					 error_e::Expected_Expression_Arithmetic},
 				.messages =
-					{found_token(tokens[TokenType{i + 1}]),
+					{found_unexpected_token(tokens[TokenType{i + 1}]),
 					 EXPECTED_ARITHMETIC_EXPRESSION("4", tokens[TokenType{i}])},
 				.program_token_numbers = {i + 1, i}
 			};
@@ -548,7 +548,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 				{error_e::Unexpected_Token,
 				 error_e::Expected_Expression_Arithmetic},
 			.messages =
-				{found_token(tokens[TokenType{i}]),
+				{found_unexpected_token(tokens[TokenType{i}]),
 				 EXPECTED_ARITHMETIC_EXPRESSION("3", tokens[TokenType{i}])},
 			.program_token_numbers = {i, i}
 		};
@@ -598,7 +598,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 					{error_e::Unexpected_Token,
 					 error_e::Expected_Expression_Arithmetic},
 				.messages =
-					{found_token(tokens[TokenType{i + 1}]),
+					{found_unexpected_token(tokens[TokenType{i + 1}]),
 					 EXPECTED_ARITHMETIC_EXPRESSION("3", tokens[TokenType{i}])},
 				.program_token_numbers = {i + 1, i}
 			};
@@ -674,7 +674,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 				{error_e::Unexpected_Token,
 				 error_e::Expected_Expression_Arithmetic},
 			.messages =
-				{found_token(tokens[TokenType{i}]),
+				{found_unexpected_token(tokens[TokenType{i}]),
 				 EXPECTED_ARITHMETIC_EXPRESSION("2", tokens[TokenType{i}])},
 			.program_token_numbers = {i, i}
 		};
@@ -724,7 +724,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 					{error_e::Unexpected_Token,
 					 error_e::Expected_Expression_Arithmetic},
 				.messages =
-					{found_token(tokens[TokenType{i + 1}]),
+					{found_unexpected_token(tokens[TokenType{i + 1}]),
 					 EXPECTED_ARITHMETIC_EXPRESSION("2", tokens[TokenType{i}])},
 				.program_token_numbers = {i + 1, i}
 			};

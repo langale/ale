@@ -34,9 +34,9 @@
 namespace ale {
 namespace parser {
 
-std::string found_token(const lexer::token_type_e t)
+std::string found_unexpected_token(const lexer::token_type_e t)
 {
-	return std::format("Found token '{}'.", t);
+	return std::format("Found unexpected token '{}'.", t);
 }
 
 std::string expected_after_token(

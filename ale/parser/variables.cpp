@@ -131,7 +131,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 					{error_e::Unexpected_Token,
 					 error_e::Expected_Curly_Bracket_Left},
 				.messages =
-					{found_token(tokens[TokenType{i}]),
+					{found_unexpected_token(tokens[TokenType{i}]),
 					 expected_token(
 						 token_type_e::Curly_Bracket_Left, tokens[TokenType{i}]
 					 )},
@@ -188,7 +188,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 					{error_e::Unexpected_Token,
 					 error_e::Expected_Curly_Bracket_Right},
 				.messages =
-					{found_token(tokens[TokenType{i}]),
+					{found_unexpected_token(tokens[TokenType{i}]),
 					 expected_token(
 						 token_type_e::Curly_Bracket_Right, tokens[TokenType{i}]
 					 )},
