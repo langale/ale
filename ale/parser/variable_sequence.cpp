@@ -33,8 +33,22 @@
 #include <ale/logger/Logger.hpp>
 #include <ale/logger/AutomaticTab.hpp>
 #endif
-#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterThanNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonLessEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonLessThanNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticMultiplicationNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticDivisionNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
+#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/utils/range_correctness_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/variables.hpp>
@@ -49,6 +63,25 @@ using TokenType = lexer::TokenType;
 using Token = lexer::Token;
 using LineNum = lexer::LineNum;
 #define token_type_e lexer::token_type_e
+
+using Logical = ast::LogicalNode;
+using LogicalOr = ast::LogicalOrNode;
+using LogicalAnd = ast::LogicalAndNode;
+
+using Comparison = ast::ComparisonNode;
+using ComparisonEqual = ast::ComparisonEqualNode;
+using ComparisonNotEqual = ast::ComparisonNotEqualNode;
+using ComparisonGreaterEqual = ast::ComparisonGreaterEqualNode;
+using ComparisonGreaterThan = ast::ComparisonGreaterThanNode;
+using ComparisonLessEqual = ast::ComparisonLessEqualNode;
+using ComparisonLessThan = ast::ComparisonLessThanNode;
+
+using ArithmeticAddition = ast::ArithmeticAdditionNode;
+using ArithmeticSubtraction = ast::ArithmeticSubtractionNode;
+using ArithmeticMultiplication = ast::ArithmeticMultiplicationNode;
+using ArithmeticDivision = ast::ArithmeticDivisionNode;
+using ArithmeticExponentiation = ast::ArithmeticExponentiationNode;
+using ArithmeticModulus = ast::ArithmeticModulusNode;
 
 /* -------------------------------------------------------------------------- */
 
@@ -66,6 +99,34 @@ using VariableSequence = ast::VariableSequenceNode;
 			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
 		);                                                                     \
 	}
+
+/* -------------------------------------------------------------------------- */
+
+[[nodiscard]] static std::unique_ptr<NAry> make_node(const token_type_e t)
+{
+	switch (t) {
+	case token_type_e::Equal:	  return std::make_unique<ComparisonEqual>();
+	case token_type_e::Not_Equal: return std::make_unique<ComparisonNotEqual>();
+	case token_type_e::Greater_Equal:
+		return std::make_unique<ComparisonGreaterEqual>();
+	case token_type_e::Greater_Than:
+		return std::make_unique<ComparisonGreaterThan>();
+	case token_type_e::Less_Equal:
+		return std::make_unique<ComparisonLessEqual>();
+	case token_type_e::Less_Than:	return std::make_unique<ComparisonLessThan>();
+	case token_type_e::Logical_And: return std::make_unique<LogicalAnd>();
+	case token_type_e::Logical_Or:	return std::make_unique<LogicalOr>();
+	case token_type_e::Plus:		return std::make_unique<ArithmeticAddition>();
+	case token_type_e::Dash:		return std::make_unique<ArithmeticSubtraction>();
+	case token_type_e::Asterisk:
+		return std::make_unique<ArithmeticMultiplication>();
+	case token_type_e::Slash: return std::make_unique<ArithmeticDivision>();
+	case token_type_e::Caret:
+		return std::make_unique<ArithmeticExponentiation>();
+	case token_type_e::Percentage: return std::make_unique<ArithmeticModulus>();
+	default:					   return nullptr;
+	}
+}
 
 /* -------------------------------------------------------------------------- */
 
@@ -110,7 +171,7 @@ Result parse_variable_sequence(
 	i = first_var.next_token;
 	UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_Variable_Sequence,
-		"Unexpected end of program after subscripted variable.\n"
+		"Unexpected end of program after subscripted variable."
 	);
 
 	/* ---------------------------------------------------------------------- */
@@ -142,9 +203,7 @@ Result parse_variable_sequence(
 			.errors = {error_e::Unexpected_Token, error_e::Expected_Dotdotdot},
 			.messages =
 				{found_unexpected_token(tokens[TokenType{i}]),
-				 expected_token(
-					 token_type_e::Dotdotdot, tokens[TokenType{i}]
-				 )},
+				 expected_token(token_type_e::Dotdotdot, tokens[TokenType{i}])},
 			.program_token_numbers = {i, i}
 		};
 	}
@@ -204,6 +263,9 @@ Result parse_variable_sequence(
 	var_seq->set_left_child(std::move(first_var.node));
 	var_seq->set_right_child(std::move(second_var.node));
 
+	auto operator_node = make_node(op);
+	var_seq->set_operator(std::move(operator_node));
+
 	const auto check = var_seq->check_range();
 	if (check != ast::variable_sequence_node::range_correctness_e::Ok) {
 
@@ -211,11 +273,7 @@ Result parse_variable_sequence(
 		return MatchError{
 			.rules = {rule_e::Parse_Variable_Sequence},
 			.errors = {error_e::Construction_Node_Variable_Sequence},
-			.messages = {std::format(
-				"The range from the first variable to the second variable is "
-				"incorrect {}.",
-				check
-			)},
+			.messages = {std::format("Error: '{}'.", check)},
 			.program_token_numbers = {i}
 		};
 	}
