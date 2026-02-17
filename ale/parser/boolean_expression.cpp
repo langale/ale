@@ -369,7 +369,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 #if defined ALE_LOGGING_MESSAGES
 	logger::println(
 		"Variable sequence with operator '{}' could not be matched.",
-		token_type_e::Op_Log_And
+		token_type_e::Logical_And
 	);
 #endif
 
