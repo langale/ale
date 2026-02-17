@@ -32,7 +32,6 @@
 #pragma once
 
 #include <variant>
-#include <format>
 #include <vector>
 
 #include <ale/lexer/TokenVector.hpp>
