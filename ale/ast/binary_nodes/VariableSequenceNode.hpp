@@ -72,9 +72,12 @@ range_correctness_to_string(const correctness_check_result_e e) noexcept
 /**
  * @brief Variable sequence node.
  *
- * This node represents the declaration of a series variable. The left child is
- * the first subscripted variable, and the right child is the last subscripted
- * variable in the range that the user wishes to refer to.
+ * This node represents the declaration of a series variable.
+ *
+ * The children of this node can either be both a subcripted variable, or both
+ * a @ref VariableSequenceNode. In either case, the order of the pasrse should make
+ * the left child be the first entity parsed, and the right child be the second
+ * entity parsed.
  */
 class VariableSequenceNode : public BinaryNode {
 public:
