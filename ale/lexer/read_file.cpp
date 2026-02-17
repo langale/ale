@@ -38,7 +38,7 @@
 #include <stack>
 
 #include <ale/lexer/utils/token_type_enum.hpp>
-#include <ale/lexer/utils/result.hpp>
+#include <ale/lexer/utils/LexerResult.hpp>
 
 namespace ale {
 namespace lexer {

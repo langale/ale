@@ -33,7 +33,7 @@
 
 #include <regex>
 
-#include <ale/lexer/utils/result.hpp>
+#include <ale/lexer/utils/LexerResult.hpp>
 
 namespace ale {
 namespace lexer {
