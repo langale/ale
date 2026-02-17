@@ -90,12 +90,28 @@ public:
 		return node_type_e::Variable_Sequence;
 	}
 
+	[[nodiscard]] const std::unique_ptr<Node>& get_operator() const noexcept
+	{
+		return m_operator;
+	}
+
+	/* SETTERS */
+
+	void set_operator(std::unique_ptr<Node> op) noexcept
+	{
+		m_operator = std::move(op);
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override
 	{
 		os << "Variable sequence (" << get_node_type() << ")";
 	}
+
+private:
+
+	std::unique_ptr<Node> m_operator;
 };
 
 /**
