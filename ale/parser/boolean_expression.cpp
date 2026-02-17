@@ -100,15 +100,15 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 [[nodiscard]] static error_e expected_var_sequence_error(const token_type_e t)
 {
 	switch (t) {
-	case token_type_e::Op_Equal:
+	case token_type_e::Equal:
 		return error_e::Expected_Variable_Sequence_Operator_Equal;
-	case token_type_e::Op_Less_Than:
+	case token_type_e::Less_Than:
 		return error_e::Expected_Variable_Sequence_Operator_Less_Than;
-	case token_type_e::Op_Less_Equal:
+	case token_type_e::Less_Equal:
 		return error_e::Expected_Variable_Sequence_Operator_Less_Equal;
-	case token_type_e::Op_Greater_Than:
+	case token_type_e::Greater_Than:
 		return error_e::Expected_Variable_Sequence_Operator_Greater_Than;
-	case token_type_e::Op_Greater_Equal:
+	case token_type_e::Greater_Equal:
 		return error_e::Expected_Variable_Sequence_Operator_Greater_Equal;
 	default: return error_e::Unknown_Error;
 	}
@@ -117,19 +117,19 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 [[nodiscard]] static std::unique_ptr<NAry> make_node(const token_type_e t)
 {
 	switch (t) {
-	case token_type_e::Op_Equal: return std::make_unique<ComparisonEqual>();
-	case token_type_e::Op_Not_Equal:
+	case token_type_e::Equal: return std::make_unique<ComparisonEqual>();
+	case token_type_e::Not_Equal:
 		return std::make_unique<ComparisonNotEqual>();
-	case token_type_e::Op_Greater_Equal:
+	case token_type_e::Greater_Equal:
 		return std::make_unique<ComparisonGreaterEqual>();
-	case token_type_e::Op_Greater_Than:
+	case token_type_e::Greater_Than:
 		return std::make_unique<ComparisonGreaterThan>();
-	case token_type_e::Op_Less_Equal:
+	case token_type_e::Less_Equal:
 		return std::make_unique<ComparisonLessEqual>();
-	case token_type_e::Op_Less_Than:
+	case token_type_e::Less_Than:
 		return std::make_unique<ComparisonLessThan>();
-	case token_type_e::Op_Log_And: return std::make_unique<LogicalAnd>();
-	case token_type_e::Op_Log_Or:  return std::make_unique<LogicalOr>();
+	case token_type_e::Logical_And: return std::make_unique<LogicalAnd>();
+	case token_type_e::Logical_Or:  return std::make_unique<LogicalOr>();
 	default:					   return nullptr;
 	}
 }
@@ -181,31 +181,31 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 
 	Result res;
 
-	res = check_op<ComparisonEqual>(tokens, i, token_type_e::Op_Equal);
+	res = check_op<ComparisonEqual>(tokens, i, token_type_e::Equal);
 	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
 	}
 
 	res = check_op<ComparisonGreaterEqual>(
-		tokens, i, token_type_e::Op_Greater_Equal
+		tokens, i, token_type_e::Greater_Equal
 	);
 	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
 	}
 
 	res = check_op<ComparisonGreaterThan>(
-		tokens, i, token_type_e::Op_Greater_Than
+		tokens, i, token_type_e::Greater_Than
 	);
 	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
 	}
 
-	res = check_op<ComparisonLessEqual>(tokens, i, token_type_e::Op_Less_Equal);
+	res = check_op<ComparisonLessEqual>(tokens, i, token_type_e::Less_Equal);
 	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
 	}
 
-	res = check_op<ComparisonLessThan>(tokens, i, token_type_e::Op_Less_Than);
+	res = check_op<ComparisonLessThan>(tokens, i, token_type_e::Less_Than);
 	if (result_is_match_error(res) or result_is_matched_rule(res)) {
 		return res;
 	}
@@ -266,11 +266,11 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 
 	const auto is_op = [](const token_type_e t)
 	{
-		return t == token_type_e::Op_Equal or t == token_type_e::Op_Not_Equal or
-			   t == token_type_e::Op_Greater_Equal or
-			   t == token_type_e::Op_Greater_Than or
-			   t == token_type_e::Op_Less_Equal or
-			   t == token_type_e::Op_Less_Than;
+		return t == token_type_e::Equal or t == token_type_e::Not_Equal or
+			   t == token_type_e::Greater_Equal or
+			   t == token_type_e::Greater_Than or
+			   t == token_type_e::Less_Equal or
+			   t == token_type_e::Less_Than;
 	};
 
 	std::unique_ptr<NAry> parent;
@@ -353,7 +353,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_2_1};
 	}
 
-	Result res_w = parse_variable_sequence(tokens, i, token_type_e::Op_Log_And);
+	Result res_w = parse_variable_sequence(tokens, i, token_type_e::Logical_And);
 	if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 		return append_error(
 			std::move(std::get<MatchError>(res_w)),
@@ -431,7 +431,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 
 	const auto is_op = [](const token_type_e t)
 	{
-		return t == token_type_e::Op_Log_And;
+		return t == token_type_e::Logical_And;
 	};
 
 	std::unique_ptr<NAry> parent;
@@ -514,7 +514,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1_1};
 	}
 
-	Result res_w = parse_variable_sequence(tokens, i, token_type_e::Op_Log_Or);
+	Result res_w = parse_variable_sequence(tokens, i, token_type_e::Logical_Or);
 	if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 		return append_error(
 			std::move(std::get<MatchError>(res_w)),
@@ -585,7 +585,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 
 	const auto is_op = [](const token_type_e t)
 	{
-		return t == token_type_e::Op_Log_Or;
+		return t == token_type_e::Logical_Or;
 	};
 
 	std::unique_ptr<NAry> parent;

@@ -29,6 +29,10 @@
  *
  ********************************************************************/
 
+#if defined ALE_LOGGING_MESSAGES
+#include <ale/logger/Logger.hpp>
+#include <ale/logger/AutomaticTab.hpp>
+#endif
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
 #include <ale/ast/utils/range_correctness_enum.hpp>
@@ -69,6 +73,10 @@ Result parse_variable_sequence(
 	lexer::TokenVector& tokens, size_t i, const token_type_e op
 )
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(ale::logger::println, i);
+#endif
+
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Variable_Sequence};
 	}
@@ -91,7 +99,7 @@ Result parse_variable_sequence(
 		);
 	}
 	if (result_is_unmatched_rule(first_var_w)) {
-		return UnmatchedRule{};
+		return UnmatchedRule{.rule = rule_e::Parse_Variable_Sequence};
 	}
 
 #if defined DEBUG
@@ -110,10 +118,14 @@ Result parse_variable_sequence(
 
 	if (tokens[TokenType{i}] != op) {
 		return MatchError{
-			.rules = {rule_e::Parse_Variable_Sequence},
-			.errors = {error_e::Expected_Operator},
-			.messages = {expected_token(op, tokens[TokenType{i}])},
-			.program_token_numbers = {i}
+			.rules =
+				{rule_e::Parse_Variable_Sequence,
+				 rule_e::Parse_Variable_Sequence},
+			.errors = {error_e::Unexpected_Token, error_e::Expected_Operator},
+			.messages =
+				{found_unexpected_token(tokens[TokenType{i}]),
+				 expected_token(op, tokens[TokenType{i}])},
+			.program_token_numbers = {i, i}
 		};
 	}
 	++i;
@@ -122,15 +134,18 @@ Result parse_variable_sequence(
 		std::format("Unexpected end of program after '{}'.", op)
 	);
 
-	if (tokens[TokenType{i}] != token_type_e::Sequence_Dotdotdot) {
-
+	if (tokens[TokenType{i}] != token_type_e::Dotdotdot) {
 		return MatchError{
-			.rules = {rule_e::Parse_Variable_Sequence},
-			.errors = {error_e::Expected_Dotdotdot},
-			.messages = {expected_token(
-				token_type_e::Sequence_Dotdotdot, tokens[TokenType{i}]
-			)},
-			.program_token_numbers = {i}
+			.rules =
+				{rule_e::Parse_Variable_Sequence,
+				 rule_e::Parse_Variable_Sequence},
+			.errors = {error_e::Unexpected_Token, error_e::Expected_Dotdotdot},
+			.messages =
+				{found_unexpected_token(tokens[TokenType{i}]),
+				 expected_token(
+					 token_type_e::Dotdotdot, tokens[TokenType{i}]
+				 )},
+			.program_token_numbers = {i, i}
 		};
 	}
 	++i;
@@ -141,10 +156,14 @@ Result parse_variable_sequence(
 
 	if (tokens[TokenType{i}] != op) {
 		return MatchError{
-			.rules = {rule_e::Parse_Variable_Sequence},
-			.errors = {error_e::Expected_Operator},
-			.messages = {expected_token(op, tokens[TokenType{i}])},
-			.program_token_numbers = {i}
+			.rules =
+				{rule_e::Parse_Variable_Sequence,
+				 rule_e::Parse_Variable_Sequence},
+			.errors = {error_e::Unexpected_Token, error_e::Expected_Operator},
+			.messages =
+				{found_unexpected_token(tokens[TokenType{i}]),
+				 expected_token(op, tokens[TokenType{i}])},
+			.program_token_numbers = {i, i}
 		};
 	}
 	++i;

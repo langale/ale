@@ -100,7 +100,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	}
 
 	Result res_w =
-		parse_variable_sequence(tokens, i, token_type_e::Delimiter_Comma);
+		parse_variable_sequence(tokens, i, token_type_e::Comma);
 	if (result_is_match_error(res_w)) {
 		return append_error(
 			std::move(std::get<MatchError>(res_w)),
@@ -193,14 +193,14 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	);
 
 	// check that the next tokens are part of an assignation
-	if (tokens[TokenType{i}] != token_type_e::Delimiter_Comma and
-		tokens[TokenType{i}] != token_type_e::Op_Assignation) {
+	if (tokens[TokenType{i}] != token_type_e::Comma and
+		tokens[TokenType{i}] != token_type_e::Assignation) {
 		return MatchError{
 			.rules = {rule_e::Parse_Assignation},
 			.errors = {error_e::Expected_Assignation},
 			.messages = {expected_token_either_or(
-				token_type_e::Delimiter_Comma,
-				token_type_e::Op_Assignation,
+				token_type_e::Comma,
+				token_type_e::Assignation,
 				tokens[TokenType{i}]
 			)},
 			.program_token_numbers = {i}
@@ -210,12 +210,12 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	// construct the node now
 	auto assign = std::make_unique<Assignation>();
 
-	if (tokens[TokenType{i}] == token_type_e::Delimiter_Comma) {
+	if (tokens[TokenType{i}] == token_type_e::Comma) {
 		auto group = std::make_unique<CommaSeparatedGroup>();
 		group->push_node(std::move(var.node), true);
 
 		while (i < tokens.size() and
-			   tokens[TokenType{i}] == token_type_e::Delimiter_Comma) {
+			   tokens[TokenType{i}] == token_type_e::Comma) {
 
 			++i;
 			UNEXPECTED_END_OF_INPUT(
@@ -284,12 +284,12 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	// Ensure that next comes an '=' operator. If it does not contain an '='
 	// operator, this may not be an Assignation. Returning an error state is
 	// not Ok here.
-	if (tokens[TokenType{i}] != token_type_e::Op_Assignation) {
+	if (tokens[TokenType{i}] != token_type_e::Assignation) {
 		return MatchError{
 			.rules = {rule_e::Parse_Assignation},
 			.errors = {error_e::Expected_Operator_Assignation},
 			.messages = {expected_token(
-				token_type_e::Op_Assignation, tokens[TokenType{i}]
+				token_type_e::Assignation, tokens[TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};
@@ -316,7 +316,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			.rules = {rule_e::Parse_Assignation},
 			.errors = {error_e::Expected_Expression_Boolean},
 			.messages = {expected_after_token(
-				"boolean expression", token_type_e::Op_Assignation
+				"boolean expression", token_type_e::Assignation
 			)},
 			.program_token_numbers = {i}
 		};
@@ -407,11 +407,11 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	auto decl = std::make_unique<Declaration>();
 	decl->set_is_constant(is_constant);
 
-	if (tokens[TokenType{i}] == token_type_e::Delimiter_Comma) {
+	if (tokens[TokenType{i}] == token_type_e::Comma) {
 		auto group = std::make_unique<CommaSeparatedGroup>();
 		group->push_node(std::move(varseq_or_var.node), true);
 
-		while (tokens[TokenType{i}] == token_type_e::Delimiter_Comma) {
+		while (tokens[TokenType{i}] == token_type_e::Comma) {
 			++i;
 			UNEXPECTED_END_OF_INPUT(
 				rule_e::Parse_Declaration,
@@ -473,14 +473,14 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	if (not is_initializer) {
 
 		// this is the case for 'declare'. Now we should not have a '='.
-		if (tokens[TokenType{i}] == token_type_e::Op_Assignation) {
+		if (tokens[TokenType{i}] == token_type_e::Assignation) {
 
 			return MatchError{
 				.rules = {rule_e::Parse_Declaration},
 				.errors = {error_e::Unexpected_Operator_Assignation},
 				.messages = {std::format(
 					"Found unexpected '{}' within 'declare'.",
-					token_type_e::Op_Assignation
+					token_type_e::Assignation
 				)},
 				.program_token_numbers = {i}
 			};
@@ -493,12 +493,12 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 	// ensure that next comes an '=' operator
 
-	if (tokens[TokenType{i}] != token_type_e::Op_Assignation) {
+	if (tokens[TokenType{i}] != token_type_e::Assignation) {
 		return MatchError{
 			.rules = {rule_e::Parse_Declaration},
 			.errors = {error_e::Expected_Identifier},
 			.messages = {expected_token(
-				token_type_e::Op_Assignation, tokens[TokenType{i}]
+				token_type_e::Assignation, tokens[TokenType{i}]
 			)},
 			.program_token_numbers = {i}
 		};

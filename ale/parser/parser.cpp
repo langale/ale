@@ -64,7 +64,7 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 	}
 
 	// ignore semicolons that separate nothing
-	while (tokens[TokenType{i}] == token_type_e::Delimiter_Semicolon) {
+	while (tokens[TokenType{i}] == token_type_e::Semicolon) {
 		++i;
 	}
 
@@ -119,12 +119,12 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 			auto res = std::move(std::get<MatchedRule>(res_w));
 
 			i = res.next_token;
-			if (tokens[TokenType{i}] != token_type_e::Delimiter_Semicolon) {
+			if (tokens[TokenType{i}] != token_type_e::Semicolon) {
 				return MatchError{
 					.rules = {rule_e::Parse_Program},
 					.errors = {error_e::Expected_Semicolon},
 					.messages = {expected_token(
-						token_type_e::Delimiter_Semicolon, tokens[TokenType{i}]
+						token_type_e::Semicolon, tokens[TokenType{i}]
 					)},
 					.program_token_numbers = {i}
 				};
@@ -153,12 +153,12 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 			auto res = std::move(std::get<MatchedRule>(res_w));
 
 			i = res.next_token;
-			if (tokens[TokenType{i}] != token_type_e::Delimiter_Semicolon) {
+			if (tokens[TokenType{i}] != token_type_e::Semicolon) {
 				return MatchError{
 					.rules = {rule_e::Parse_Program},
 					.errors = {error_e::Expected_Semicolon},
 					.messages = {expected_token(
-						token_type_e::Delimiter_Semicolon, tokens[TokenType{i}]
+						token_type_e::Semicolon, tokens[TokenType{i}]
 					)},
 					.program_token_numbers = {i}
 				};
