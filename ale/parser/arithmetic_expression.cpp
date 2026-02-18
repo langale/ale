@@ -32,6 +32,7 @@
 #if defined DEBUG
 #include <cassert>
 #endif
+
 #include <charconv>
 #include <optional>
 #include <string>
@@ -60,6 +61,7 @@
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/variables.hpp>
 #include <ale/parser/utils/messages.hpp>
+#include <ale/parser/utils/unexpected_token.hpp>
 
 namespace ale {
 namespace parser {
@@ -286,12 +288,9 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic_4},
 				.errors = {error_e::Expected_Expression_Arithmetic},
-				.messages =
-					{
-						EXPECTED_ARITHMETIC_EXPRESSION(
-							"4", token_type_e::Dash
-						),
-					},
+				.messages = {EXPECTED_ARITHMETIC_EXPRESSION(
+					"4", token_type_e::Dash
+				)},
 				.program_token_numbers = {i}
 			};
 		}
@@ -418,7 +417,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 				{rule_e::Parse_Expression_Arithmetic_4,
 				 rule_e::Parse_Expression_Arithmetic_3},
 			.errors =
-				{error_e::Unexpected_Token,
+				{unexpected_token_error((tokens[TokenType{i}])),
 				 error_e::Expected_Expression_Arithmetic},
 			.messages =
 				{found_unexpected_token(tokens[TokenType{i}]),
@@ -432,8 +431,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 
 	const auto is_op = [](const token_type_e t)
 	{
-		return t == token_type_e::Caret or
-			   t == token_type_e::Percentage;
+		return t == token_type_e::Caret or t == token_type_e::Percentage;
 	};
 
 	std::unique_ptr<NAry> parent;
@@ -469,7 +467,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 					{rule_e::Parse_Expression_Arithmetic_4,
 					 rule_e::Parse_Expression_Arithmetic_3},
 				.errors =
-					{error_e::Unexpected_Token,
+					{unexpected_token_error((tokens[TokenType{i + 1}])),
 					 error_e::Expected_Expression_Arithmetic},
 				.messages =
 					{found_unexpected_token(tokens[TokenType{i + 1}]),
@@ -545,7 +543,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 				{rule_e::Parse_Expression_Arithmetic_3,
 				 rule_e::Parse_Expression_Arithmetic_2},
 			.errors =
-				{error_e::Unexpected_Token,
+				{unexpected_token_error((tokens[TokenType{i}])),
 				 error_e::Expected_Expression_Arithmetic},
 			.messages =
 				{found_unexpected_token(tokens[TokenType{i}]),
@@ -595,7 +593,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 					{rule_e::Parse_Expression_Arithmetic_3,
 					 rule_e::Parse_Expression_Arithmetic_2},
 				.errors =
-					{error_e::Unexpected_Token,
+					{unexpected_token_error((tokens[TokenType{i + 1}])),
 					 error_e::Expected_Expression_Arithmetic},
 				.messages =
 					{found_unexpected_token(tokens[TokenType{i + 1}]),
@@ -671,7 +669,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 				{rule_e::Parse_Expression_Arithmetic_2,
 				 rule_e::Parse_Expression_Arithmetic_1},
 			.errors =
-				{error_e::Unexpected_Token,
+				{unexpected_token_error((tokens[TokenType{i}])),
 				 error_e::Expected_Expression_Arithmetic},
 			.messages =
 				{found_unexpected_token(tokens[TokenType{i}]),
@@ -721,7 +719,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 					{rule_e::Parse_Expression_Arithmetic_2,
 					 rule_e::Parse_Expression_Arithmetic_1},
 				.errors =
-					{error_e::Unexpected_Token,
+					{unexpected_token_error((tokens[TokenType{i + 1}])),
 					 error_e::Expected_Expression_Arithmetic},
 				.messages =
 					{found_unexpected_token(tokens[TokenType{i + 1}]),

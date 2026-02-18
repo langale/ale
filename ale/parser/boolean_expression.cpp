@@ -52,6 +52,7 @@
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/variable_sequence.hpp>
 #include <ale/parser/utils/messages.hpp>
+#include <ale/parser/utils/unexpected_token.hpp>
 
 namespace ale {
 namespace parser {
@@ -179,7 +180,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 				{rule_e::Parse_Expression_Boolean_3_1,
 				 rule_e::Parse_Expression_Boolean_3},
 			.errors =
-				{error_e::Unexpected_Token,
+				{unexpected_token_error((tokens[TokenType{i}])),
 				 error_e::Expected_Expression_Boolean},
 			.messages =
 				{found_unexpected_token(tokens[TokenType{i}]),
@@ -232,7 +233,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 					{rule_e::Parse_Expression_Boolean_3_1,
 					 rule_e::Parse_Expression_Boolean_3},
 				.errors =
-					{error_e::Unexpected_Token,
+					{unexpected_token_error(tokens[TokenType{i + 1}]),
 					 error_e::Expected_Expression_Boolean},
 				.messages =
 					{found_unexpected_token(tokens[TokenType{i + 1}]),
@@ -361,7 +362,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 				{rule_e::Parse_Expression_Boolean_2_1,
 				 rule_e::Parse_Expression_Boolean_2},
 			.errors =
-				{error_e::Unexpected_Token,
+				{unexpected_token_error(tokens[TokenType{i}]),
 				 error_e::Expected_Expression_Boolean},
 			.messages =
 				{found_unexpected_token(tokens[TokenType{i}]),
@@ -411,7 +412,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 					{rule_e::Parse_Expression_Boolean_2_1,
 					 rule_e::Parse_Expression_Boolean_2},
 				.errors =
-					{error_e::Unexpected_Token,
+					{unexpected_token_error(tokens[TokenType{i}]),
 					 error_e::Expected_Expression_Boolean},
 				.messages =
 					{found_unexpected_token(tokens[TokenType{i + 1}]),
@@ -540,7 +541,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 				{rule_e::Parse_Expression_Boolean_1_1,
 				 rule_e::Parse_Expression_Boolean_1},
 			.errors =
-				{error_e::Unexpected_Token,
+				{unexpected_token_error(tokens[TokenType{i + 1}]),
 				 error_e::Expected_Expression_Boolean},
 			.messages =
 				{found_unexpected_token(tokens[TokenType{i}]),
@@ -590,7 +591,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 					{rule_e::Parse_Expression_Boolean_1_1,
 					 rule_e::Parse_Expression_Boolean_1},
 				.errors =
-					{error_e::Unexpected_Token,
+					{unexpected_token_error(tokens[TokenType{i + 1}]),
 					 error_e::Expected_Expression_Boolean},
 				.messages =
 					{found_unexpected_token(tokens[TokenType{i + 1}]),
