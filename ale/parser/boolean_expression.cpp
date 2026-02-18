@@ -36,6 +36,7 @@
 #if defined ALE_LOGGING_MESSAGES
 #include <ale/logger/Logger.hpp>
 #include <ale/logger/AutomaticTab.hpp>
+#include <ale/logger/macros.hpp>
 #endif
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
@@ -122,7 +123,7 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
-	ALE_ENTER_FUNCTION(ale::logger::println, i);
+	ALE_ENTER_FUNCTION(logger::println, i);
 #endif
 
 	if (i == tokens.size()) {
@@ -139,7 +140,7 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 	}
 
 #if defined ALE_LOGGING_MESSAGES
-	logger::println(
+	ALE_PRINTLN_LOC(
 		"Could not match a variable sequence. Trying arithmetic expression."
 	);
 #endif
@@ -151,7 +152,7 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
-	ALE_ENTER_FUNCTION(ale::logger::println, i);
+	ALE_ENTER_FUNCTION(logger::println, i);
 #endif
 
 	if (i == tokens.size()) {
@@ -170,7 +171,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 	}
 	if (result_is_unmatched_rule(left_w)) {
 #if defined ALE_LOGGING_MESSAGES
-		logger::println(
+		ALE_PRINTLN_LOC2(
 			"Higher-priority rule '{}' could not be matched.",
 			rule_e::Parse_Expression_Boolean_3_1
 		);
@@ -205,7 +206,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		const size_t op_i = i;
 
 #if defined ALE_LOGGING_MESSAGES
-		logger::println(
+		ALE_PRINTLN_LOC2(
 			"Operator '{}' found at token {}.", tokens[TokenType{i}], i
 		);
 #endif
@@ -223,7 +224,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		}
 		if (result_is_unmatched_rule(right_w)) {
 #if defined ALE_LOGGING_MESSAGES
-			logger::println(
+			ALE_PRINTLN_LOC2(
 				"Higher-priority rule '{}' could not be matched. Error.",
 				rule_e::Parse_Expression_Boolean_3_1
 			);
@@ -273,7 +274,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
-	ALE_ENTER_FUNCTION(ale::logger::println, i);
+	ALE_ENTER_FUNCTION(logger::println, i);
 #endif
 
 	if (i == tokens.size()) {
@@ -320,7 +321,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 	}
 
 #if defined ALE_LOGGING_MESSAGES
-	logger::println(
+	ALE_PRINTLN_LOC2(
 		"Could not match variable sequence with operator '{}'.",
 		token_type_e::Logical_And
 	);
@@ -333,7 +334,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
-	ALE_ENTER_FUNCTION(ale::logger::println, i);
+	ALE_ENTER_FUNCTION(logger::println, i);
 #endif
 
 	if (i == tokens.size()) {
@@ -352,7 +353,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 	}
 	if (result_is_unmatched_rule(left_w)) {
 #if defined ALE_LOGGING_MESSAGES
-		logger::println(
+		ALE_PRINTLN_LOC2(
 			"Higher-priority rule '{}' could not be matched.",
 			rule_e::Parse_Expression_Boolean_2_1
 		);
@@ -384,7 +385,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		const size_t op_i = i;
 
 #if defined ALE_LOGGING_MESSAGES
-		logger::println(
+		ALE_PRINTLN_LOC2(
 			"Operator '{}' found at token {}.", tokens[TokenType{i}], i
 		);
 #endif
@@ -402,7 +403,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		}
 		if (result_is_unmatched_rule(right_w)) {
 #if defined ALE_LOGGING_MESSAGES
-			logger::println(
+			ALE_PRINTLN_LOC2(
 				"Higher-priority rule '{}' could not be matched.",
 				rule_e::Parse_Expression_Boolean_2_1
 			);
@@ -452,7 +453,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
-	ALE_ENTER_FUNCTION(ale::logger::println, i);
+	ALE_ENTER_FUNCTION(logger::println, i);
 #endif
 
 	if (i == tokens.size()) {
@@ -499,7 +500,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 	}
 
 #if defined ALE_LOGGING_MESSAGES
-	logger::println(
+	ALE_PRINTLN_LOC2(
 		"Could not match variable sequence with operator '{}'.",
 		token_type_e::Logical_Or
 	);
@@ -512,7 +513,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
-	ALE_ENTER_FUNCTION(ale::logger::println, i);
+	ALE_ENTER_FUNCTION(logger::println, i);
 #endif
 
 	if (i == tokens.size()) {
@@ -531,7 +532,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 	}
 	if (result_is_unmatched_rule(left_w)) {
 #if defined ALE_LOGGING_MESSAGES
-		logger::println(
+		ALE_PRINTLN_LOC2(
 			"Higher-priority rule '{}' could not be matched.",
 			rule_e::Parse_Expression_Boolean_1_1
 		);
@@ -563,7 +564,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		const size_t op_i = i;
 
 #if defined ALE_LOGGING_MESSAGES
-		logger::println(
+		ALE_PRINTLN_LOC2(
 			"Operator '{}' found at token {}.", tokens[TokenType{i}], i
 		);
 #endif
@@ -581,7 +582,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		}
 		if (result_is_unmatched_rule(right_w)) {
 #if defined ALE_LOGGING_MESSAGES
-			logger::println(
+			ALE_PRINTLN_LOC2(
 				"Higher-priority rule '{}' could not be matched.",
 				rule_e::Parse_Expression_Boolean_1_1
 			);
@@ -630,7 +631,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 Result parse_boolean_expression(lexer::TokenVector& tokens, const size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
-	ALE_ENTER_FUNCTION(ale::logger::println, i);
+	ALE_ENTER_FUNCTION(logger::println, i);
 #endif
 
 	return parse_boolean_expression_1(tokens, i);

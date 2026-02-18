@@ -32,6 +32,8 @@
 #if defined DEBUG
 #include <cassert>
 #endif
+#include "ale/logger/macros.hpp"
+
 #include <string>
 
 #if defined ALE_LOGGING_MESSAGES
@@ -78,7 +80,7 @@ using Variable = ast::VariableNode;
 Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
-	ALE_ENTER_FUNCTION(ale::logger::println, i);
+	ALE_ENTER_FUNCTION(logger::println, i);
 #endif
 
 	if (i == tokens.size()) {
@@ -92,7 +94,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 	const std::string& var_id = tokens[Token{i}];
 
 #if defined ALE_LOGGING_MESSAGES
-	logger::println("Found identifier '{}'.", var_id);
+	ALE_PRINTLN_LOC2("Found identifier '{}'.", var_id);
 #endif
 
 	++i;
@@ -106,7 +108,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 	}
 
 #if defined ALE_LOGGING_MESSAGES
-	logger::println("Past underscore");
+	ALE_PRINTLN_LOC2("Past underscore");
 #endif
 
 	// past the point of ambiguity
@@ -140,7 +142,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		}
 
 #if defined ALE_LOGGING_MESSAGES
-		logger::println("Found start of subscript at token {}.", i);
+		ALE_PRINTLN_LOC2("Found start of subscript at token {}.", i);
 #endif
 
 		++i;
@@ -175,7 +177,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 		if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Right) {
 #if defined ALE_LOGGING_MESSAGES
-			logger::println(
+			ALE_PRINTLN_LOC2(
 				"Found unexpected token '{}'.", tokens[TokenType{i}]
 			);
 #endif
@@ -197,7 +199,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		}
 
 #if defined ALE_LOGGING_MESSAGES
-		logger::println("Found end of subscript at token {}.", i);
+		ALE_PRINTLN_LOC2("Found end of subscript at token {}.", i);
 #endif
 
 		++i;
@@ -211,7 +213,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 Result parse_variable(lexer::TokenVector& tokens, const std::size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
-	ALE_ENTER_FUNCTION(ale::logger::println, i);
+	ALE_ENTER_FUNCTION(logger::println, i);
 #endif
 
 	if (i == tokens.size()) {
@@ -223,7 +225,7 @@ Result parse_variable(lexer::TokenVector& tokens, const std::size_t i)
 	}
 
 #if defined ALE_LOGGING_MESSAGES
-	logger::println("Found identifier '{}'.", tokens[Token{i}]);
+	ALE_PRINTLN_LOC2("Found identifier '{}'.", tokens[Token{i}]);
 #endif
 
 	auto var = ast::make_variable_node(tokens[Token{i}]);
@@ -237,7 +239,7 @@ Result parse_subscripted_variable_or_variable(
 )
 {
 #if defined ALE_LOGGING_MESSAGES
-	ALE_ENTER_FUNCTION(ale::logger::println, i);
+	ALE_ENTER_FUNCTION(logger::println, i);
 #endif
 
 	if (i == tokens.size()) {
