@@ -41,6 +41,36 @@ namespace parser {
 expected_token_error(const lexer::token_type_e t)
 {
 	switch (t) {
+	case lexer::token_type_e::Literal_Number:
+		return error_e::Expected_Literal_Number;
+	case lexer::token_type_e::Literal_String:
+		return error_e::Expected_Literal_String;
+	case lexer::token_type_e::Literal_True:
+		return error_e::Expected_Literal_True;
+	case lexer::token_type_e::Literal_False:
+		return error_e::Expected_Literal_False;
+	case lexer::token_type_e::Identifier:  return error_e::Expected_Identifier;
+	case lexer::token_type_e::Plus:		   return error_e::Expected_Plus;
+	case lexer::token_type_e::Dash:		   return error_e::Expected_Dash;
+	case lexer::token_type_e::Asterisk:	   return error_e::Expected_Asterisk;
+	case lexer::token_type_e::Slash:	   return error_e::Expected_Slash;
+	case lexer::token_type_e::Caret:	   return error_e::Expected_Caret;
+	case lexer::token_type_e::Percentage:  return error_e::Expected_Percentage;
+	case lexer::token_type_e::Not:		   return error_e::Expected_Not;
+	case lexer::token_type_e::Logical_Or:  return error_e::Expected_Logical_Or;
+	case lexer::token_type_e::Logical_And: return error_e::Expected_Logical_And;
+	case lexer::token_type_e::Bitwise_Or:  return error_e::Expected_Bitwise_Or;
+	case lexer::token_type_e::Bitwise_And: return error_e::Expected_Bitwise_And;
+	case lexer::token_type_e::Equal:	   return error_e::Expected_Equal;
+	case lexer::token_type_e::Not_Equal:   return error_e::Expected_Not_Equal;
+	case lexer::token_type_e::Less_Equal:  return error_e::Expected_Less_Equal;
+	case lexer::token_type_e::Less_Than:   return error_e::Expected_Less_Than;
+	case lexer::token_type_e::Greater_Equal:
+		return error_e::Expected_Greater_Equal;
+	case lexer::token_type_e::Greater_Than:
+		return error_e::Expected_Greater_Than;
+	case lexer::token_type_e::Assignation: return error_e::Expected_Assignation;
+	case lexer::token_type_e::Underscore:  return error_e::Expected_Underscore;
 	case lexer::token_type_e::Parenthesis_Left:
 		return error_e::Expected_Parenthesis_Left;
 	case lexer::token_type_e::Parenthesis_Right:
@@ -49,21 +79,20 @@ expected_token_error(const lexer::token_type_e t)
 		return error_e::Expected_Curly_Bracket_Left;
 	case lexer::token_type_e::Curly_Bracket_Right:
 		return error_e::Expected_Curly_Bracket_Right;
-	case lexer::token_type_e::Equal:	  return error_e::Expected_Equal;
-	case lexer::token_type_e::Not_Equal:  return error_e::Expected_Not_Equal;
-	case lexer::token_type_e::Less_Than:  return error_e::Expected_Less_Than;
-	case lexer::token_type_e::Less_Equal: return error_e::Expected_Less_Equal;
-	case lexer::token_type_e::Greater_Than:
-		return error_e::Expected_Greater_Than;
-	case lexer::token_type_e::Greater_Equal:
-		return error_e::Expected_Greater_Equal;
-	case lexer::token_type_e::Plus:		  return error_e::Expected_Plus;
-	case lexer::token_type_e::Dash:		  return error_e::Expected_Dash;
-	case lexer::token_type_e::Asterisk:	  return error_e::Expected_Asterisk;
-	case lexer::token_type_e::Slash:	  return error_e::Expected_Slash;
-	case lexer::token_type_e::Caret:	  return error_e::Expected_Caret;
-	case lexer::token_type_e::Percentage: return error_e::Expected_Percentage;
-	default:							  return error_e::Unknown_Error_Expected;
+	case lexer::token_type_e::Keyword_Let: return error_e::Expected_Keyword_Let;
+	case lexer::token_type_e::Keyword_Const:
+		return error_e::Expected_Keyword_Const;
+	case lexer::token_type_e::Keyword_Declare:
+		return error_e::Expected_Keyword_Declare;
+	case lexer::token_type_e::Keyword_If: return error_e::Expected_Keyword_If;
+	case lexer::token_type_e::Keyword_Else:
+		return error_e::Expected_Keyword_Else;
+	case lexer::token_type_e::Keyword_While:
+		return error_e::Expected_Keyword_While;
+	case lexer::token_type_e::Semicolon: return error_e::Expected_Semicolon;
+	case lexer::token_type_e::Comma:	 return error_e::Expected_Comma;
+	case lexer::token_type_e::Dotdotdot: return error_e::Expected_Dotdotdot;
+	default:							 return error_e::Unknown_Error_Unexpected;
 	}
 }
 

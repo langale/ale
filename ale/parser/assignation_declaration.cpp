@@ -312,7 +312,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	if (tokens[TokenType{i}] != token_type_e::Assignation) {
 		return MatchError{
 			.rules = {rule_e::Parse_Assignation},
-			.errors = {error_e::Expected_Operator_Assignation},
+			.errors = {error_e::Expected_Assignation},
 			.messages = {expected_token(
 				token_type_e::Assignation, tokens[TokenType{i}]
 			)},
@@ -502,7 +502,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 			return MatchError{
 				.rules = {rule_e::Parse_Declaration},
-				.errors = {error_e::Unexpected_Operator_Assignation},
+				.errors = {error_e::Unexpected_Assignation},
 				.messages = {std::format(
 					"Found unexpected '{}' within 'declare'.",
 					token_type_e::Assignation

@@ -222,7 +222,9 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 			.rules =
 				{rule_e::Parse_Variable_Sequence,
 				 rule_e::Parse_Variable_Sequence},
-			.errors = {error_e::Unexpected_Token, error_e::Expected_Operator},
+			.errors =
+				{unexpected_token_error(tokens[TokenType{i}]),
+				 expected_token_error(op)},
 			.messages =
 				{found_unexpected_token(tokens[TokenType{i}]),
 				 expected_token(op, tokens[TokenType{i}])},
@@ -271,17 +273,9 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	auto operator_node = make_node(op);
 	var_seq->set_operator(std::move(operator_node));
 
-	const auto check = var_seq->check_correctness();
-	if (check != ast::variable_sequence_node::correctness_check_result_e::Ok) {
-
-		/// TODO: Move this into a semantic check
-		return MatchError{
-			.rules = {rule_e::Parse_Variable_Sequence},
-			.errors = {error_e::Construction_Node_Variable_Sequence},
-			.messages = {std::format("Error: '{}'.", check)},
-			.program_token_numbers = {i}
-		};
-	}
+	/// TODO: Recall to write a semantic check that ensures correctness in
+	/// the node that has just been constructed. Do not check correcntess
+	/// in parsing.
 
 	return MatchedRule{
 		.node = std::move(var_seq), .next_token = i, .is_parenthesized = false
@@ -468,8 +462,9 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	node->set_right_child(std::move(m2.node));
 	node->set_operator(make_node(op));
 
-	/// TODO: check correctness of the variable sequences
-	// ensure that m1 and m2 were constructed using the same operator
+	/// TODO: Recall to write a semantic check that ensures correctness in
+	/// the nodes that have just been constructed. Do not check correcntess
+	/// in parsing.
 
 	return MatchedRule{
 		.node = std::move(node), .next_token = i, .is_parenthesized = false
