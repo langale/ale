@@ -32,6 +32,7 @@
 #if defined ALE_LOGGING_MESSAGES
 #include <ale/logger/Logger.hpp>
 #include <ale/logger/AutomaticTab.hpp>
+#include <ale/logger/macros.hpp>
 #endif
 #include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
@@ -136,7 +137,7 @@ Result parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i);
 Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
-	ALE_ENTER_FUNCTION(ale::logger::println, i);
+	ALE_ENTER_FUNCTION(logger::println, i);
 #endif
 
 	if (i == tokens.size()) {
@@ -179,13 +180,11 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	/* ---------------------------------------------------------------------- */
 	// parse:  op '...' op
 
-#if defined ALE_LOGGING_MESSAGES
-	logger::println(
-		"Matching operator {} with source token: {}.", op, tokens[TokenType{i}]
-	);
-#endif
-
 	const auto op = tokens[TokenType{i}];
+
+#if defined ALE_LOGGING_MESSAGES
+	ALE_PRINTLN_LOC2("Found operator {} for variable sequence.", op);
+#endif
 
 	++i;
 	UNEXPECTED_END_OF_INPUT(
@@ -212,12 +211,18 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	);
 
 #if defined ALE_LOGGING_MESSAGES
-	logger::println(
-		"Matching operator {} with source token: {}.", op, tokens[TokenType{i}]
-	);
+	ALE_PRINTLN_LOC("Ensuring that the operator is the same...");
 #endif
 
 	if (tokens[TokenType{i}] != op) {
+#if defined ALE_LOGGING_MESSAGES
+		ALE_PRINTLN_LOC2(
+			"Operator mismatch. Original is {}; found {}.",
+			op,
+			tokens[TokenType{i}]
+		);
+#endif
+
 		return MatchError{
 			.rules =
 				{rule_e::Parse_Variable_Sequence,
@@ -282,10 +287,14 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	};
 }
 
-[[nodiscard]] Result parse_nested_variable_sequence_simple(
+[[nodiscard]] Result parse_simple_nested_variable_sequence(
 	lexer::TokenVector& tokens, size_t i, Result&& res1_w
 )
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(logger::println, i);
+#endif
+
 	// The format to be parsed from here onwards is
 	// ')' op ... op '(' VARIABLE_SEQUENCE(op) ')'
 	// The parameter 'res1_w' contains a match for a variable sequence
@@ -295,13 +304,12 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	i = m1.next_token;
 	UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_Nested_Variable_Sequence,
-		std::format(
-			"Unexpected end of program after matching a variable sequence."
-		)
+		"Unexpected end of program after matching a variable sequence."
 	);
+
 	if (tokens[TokenType{i}] != token_type_e::Parenthesis_Right) {
 #if defined ALE_LOGGING_MESSAGES
-		logger::println("Found unexpected token '{}'.", tokens[TokenType{i}]);
+		ALE_PRINTLN_LOC2("Found unexpected token '{}'.", tokens[TokenType{i}]);
 #endif
 
 		return MatchError{
@@ -340,7 +348,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	if (tokens[TokenType{i}] != token_type_e::Dotdotdot) {
 #if defined ALE_LOGGING_MESSAGES
-		logger::println("Found unexpected token '{}'.", tokens[TokenType{i}]);
+		ALE_PRINTLN_LOC2("Found unexpected token '{}'.", tokens[TokenType{i}]);
 #endif
 
 		return MatchError{
@@ -366,6 +374,10 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	);
 
 	if (tokens[TokenType{i}] != op) {
+#if defined ALE_LOGGING_MESSAGES
+		ALE_PRINTLN_LOC2("Found unexpected token '{}'.", tokens[TokenType{i}]);
+#endif
+
 		return MatchError{
 			.rules =
 				{rule_e::Parse_Nested_Variable_Sequence,
@@ -380,9 +392,15 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 		};
 	}
 
+	++i;
+	UNEXPECTED_END_OF_INPUT(
+		rule_e::Parse_Nested_Variable_Sequence,
+		std::format("Unexpected end of program after '{}'.", op)
+	);
+
 	if (tokens[TokenType{i}] != token_type_e::Parenthesis_Left) {
 #if defined ALE_LOGGING_MESSAGES
-		logger::println("Found unexpected token '{}'.", tokens[TokenType{i}]);
+		ALE_PRINTLN_LOC2("Found unexpected token '{}'.", tokens[TokenType{i}]);
 #endif
 
 		return MatchError{
@@ -438,7 +456,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	);
 	if (tokens[TokenType{i}] != token_type_e::Parenthesis_Right) {
 #if defined ALE_LOGGING_MESSAGES
-		logger::println("Found unexpected token '{}'.", tokens[TokenType{i}]);
+		ALE_PRINTLN_LOC2("Found unexpected token '{}'.", tokens[TokenType{i}]);
 #endif
 
 		return MatchError{
@@ -472,8 +490,12 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 }
 
 [[nodiscard]] Result
-parse_nested_variable_sequence_recursive(lexer::TokenVector& tokens, size_t i)
+parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(logger::println, i);
+#endif
+
 	// The format to be parsed from here onwards is
 	// NESTED_VARIABLE_SEQUENCE(op) ')' op ... op '(' NESTED_VARIABLE_SEQUENCE(op) ')'
 	// where the first '(' has already been parsed.
@@ -506,7 +528,7 @@ parse_nested_variable_sequence_recursive(lexer::TokenVector& tokens, size_t i)
 	);
 	if (tokens[TokenType{i}] != token_type_e::Parenthesis_Right) {
 #if defined ALE_LOGGING_MESSAGES
-		logger::println("Found unexpected token '{}'.", tokens[TokenType{i}]);
+		ALE_PRINTLN_LOC2("Found unexpected token '{}'.", tokens[TokenType{i}]);
 #endif
 
 		return MatchError{
@@ -544,7 +566,7 @@ parse_nested_variable_sequence_recursive(lexer::TokenVector& tokens, size_t i)
 
 	if (tokens[TokenType{i}] != token_type_e::Dotdotdot) {
 #if defined ALE_LOGGING_MESSAGES
-		logger::println("Found unexpected token '{}'.", tokens[TokenType{i}]);
+		ALE_PRINTLN_LOC2("Found unexpected token '{}'.", tokens[TokenType{i}]);
 #endif
 
 		return MatchError{
@@ -571,7 +593,7 @@ parse_nested_variable_sequence_recursive(lexer::TokenVector& tokens, size_t i)
 
 	if (tokens[TokenType{i}] != op) {
 #if defined ALE_LOGGING_MESSAGES
-		logger::println("Found unexpected token '{}'.", tokens[TokenType{i}]);
+		ALE_PRINTLN_LOC2("Found unexpected token '{}'.", tokens[TokenType{i}]);
 #endif
 
 		return MatchError{
@@ -598,7 +620,7 @@ parse_nested_variable_sequence_recursive(lexer::TokenVector& tokens, size_t i)
 
 	if (tokens[TokenType{i}] != token_type_e::Parenthesis_Left) {
 #if defined ALE_LOGGING_MESSAGES
-		logger::println("Found unexpected token '{}'.", tokens[TokenType{i}]);
+		ALE_PRINTLN_LOC2("Found unexpected token '{}'.", tokens[TokenType{i}]);
 #endif
 
 		return MatchError{
@@ -654,7 +676,7 @@ parse_nested_variable_sequence_recursive(lexer::TokenVector& tokens, size_t i)
 	);
 	if (tokens[TokenType{i}] != token_type_e::Parenthesis_Right) {
 #if defined ALE_LOGGING_MESSAGES
-		logger::println("Found unexpected token '{}'.", tokens[TokenType{i}]);
+		ALE_PRINTLN_LOC2("Found unexpected token '{}'.", tokens[TokenType{i}]);
 #endif
 
 		return MatchError{
@@ -689,7 +711,7 @@ parse_nested_variable_sequence_recursive(lexer::TokenVector& tokens, size_t i)
 Result parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
-	ALE_ENTER_FUNCTION(ale::logger::println, i);
+	ALE_ENTER_FUNCTION(logger::println, i);
 #endif
 
 	if (i == tokens.size()) {
@@ -719,17 +741,32 @@ Result parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 			i
 		);
 	}
+
 	if (result_is_unmatched_rule(res1_w)) {
+#if defined ALE_LOGGING_MESSAGES
+		ALE_PRINTLN_LOC(
+			"Could not match a variable sequence -> going to match a "
+			"recursive-nested variable sequence."
+		);
+#endif
+
 		// A variable sequence could not be matched. The format is
 		// '(' NESTED_VARIABLE_SEQUENCE(op) ')' op ... op '(' NESTED_VARIABLE_SEQUENCE(op) ')'
 		// where the first '(' has already been parsed.
-		return parse_nested_variable_sequence_recursive(tokens, i);
+		return parse_recursive_nested_variable_sequence(tokens, i);
 	}
+
+#if defined ALE_LOGGING_MESSAGES
+	ALE_PRINTLN_LOC(
+		"Matched a variable sequence -> going to match a simple-nested "
+		"variable sequence."
+	);
+#endif
 
 	// A variable sequence has been matched. The format is
 	// '(' VARIABLE_SEQUENCE(op) ')' op ... op '(' VARIABLE_SEQUENCE(op) ')'
 	// where the first '(' has already been parsed.
-	return parse_nested_variable_sequence_simple(tokens, i, std::move(res1_w));
+	return parse_simple_nested_variable_sequence(tokens, i, std::move(res1_w));
 }
 
 } // namespace parser
