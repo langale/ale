@@ -31,9 +31,14 @@
 
 #pragma once
 
-#include <ale/logger/AutomaticTab.hpp>
+#include <ale/logger/Logger.hpp>
 
 #define ERROR_LOCATION                                                         \
 	"Error (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "):   "
 #define WARNING_LOCATION                                                       \
 	"Warning (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
+
+#define ALE_PRINTLN_LOC(fmt) ale::logger::printlnloc(__FILE__, __LINE__, fmt)
+
+#define ALE_PRINTLN_LOC2(fmt, ...)                                             \
+	ale::logger::printlnloc(__FILE__, __LINE__, fmt, __VA_ARGS__)

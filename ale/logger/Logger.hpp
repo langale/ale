@@ -244,5 +244,57 @@ void printlnerr(std::format_string<args_t...> fmt, args_t&&...args)
 	std::println(l.err(), fmt, std::forward<args_t>(args)...);
 }
 
+template <typename... args_t>
+void printloc(
+	const std::string_view filename,
+	const size_t line,
+	std::format_string<args_t...> fmt,
+	args_t&&...args
+)
+{
+	auto& l = get_instance();
+	std::print(l.out(), "{}({}::{}) ", l.tab(), filename, line);
+	std::print(l.out(), fmt, std::forward<args_t>(args)...);
+}
+
+template <typename... args_t>
+void printlnloc(
+	const std::string_view filename,
+	const size_t line,
+	std::format_string<args_t...> fmt,
+	args_t&&...args
+)
+{
+	auto& l = get_instance();
+	std::print(l.out(), "{}({}::{}) ", l.tab(), filename, line);
+	std::println(l.out(), fmt, std::forward<args_t>(args)...);
+}
+
+template <typename... args_t>
+void printlocerr(
+	const std::string_view filename,
+	const size_t line,
+	std::format_string<args_t...> fmt,
+	args_t&&...args
+)
+{
+	auto& l = get_instance();
+	std::print(l.err(), "{}({}::{}) ", l.tab(), filename, line);
+	std::print(l.err(), fmt, std::forward<args_t>(args)...);
+}
+
+template <typename... args_t>
+void printlnlocerr(
+	const std::string_view filename,
+	const size_t line,
+	std::format_string<args_t...> fmt,
+	args_t&&...args
+)
+{
+	auto& l = get_instance();
+	std::print(l.err(), "{}({}::{}) ", l.tab(), filename, line);
+	std::println(l.err(), fmt, std::forward<args_t>(args)...);
+}
+
 } // namespace logger
 } // namespace ale
