@@ -47,7 +47,7 @@ namespace logger {
 class Logger {
 public:
 
-	[[nodiscard]] static inline Logger& get_instance() noexcept
+	[[nodiscard]] static Logger& get_instance() noexcept
 	{
 		static Logger instance;
 		return instance;
