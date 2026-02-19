@@ -31,6 +31,8 @@
 
 #pragma once
 
+#include <filesystem>
+
 #include <ale/logger/Logger.hpp>
 
 #define ERROR_LOCATION                                                         \
@@ -38,7 +40,23 @@
 #define WARNING_LOCATION                                                       \
 	"Warning (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
 
-#define ALE_PRINTLN_LOC(fmt) ale::logger::printlnloc(__FILE__, __LINE__, fmt)
+#define ALE_FILENAME                                                           \
+	std::filesystem::relative(__FILE__, ALE_PROJECT_DIRECTORY).string()
+
+#define ALE_ENTER_FUNCTION(func, i)                                            \
+	ale::logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
+		ALE_FILENAME,                                                          \
+		__PRETTY_FUNCTION__,                                                   \
+		__LINE__,                                                              \
+		i,                                                                     \
+		[]<typename... T0>(std::format_string<T0...> fmt, T0&&...args)         \
+		{                                                                      \
+			func(fmt, std::forward<T0>(args)...);                              \
+		}                                                                      \
+	)
+
+#define ALE_PRINTLN_LOC(fmt)                                                   \
+	ale::logger::printlnloc(ALE_FILENAME, __LINE__, fmt)
 
 #define ALE_PRINTLN_LOC2(fmt, ...)                                             \
-	ale::logger::printlnloc(__FILE__, __LINE__, fmt, __VA_ARGS__)
+	ale::logger::printlnloc(ALE_FILENAME, __LINE__, fmt, __VA_ARGS__)

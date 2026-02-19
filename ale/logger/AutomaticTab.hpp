@@ -56,12 +56,14 @@ namespace logger {
 template <typename callable_t>
 struct AutomaticTab {
 	AutomaticTab(
+		const std::string& file_name,
 		const std::string_view func_name,
 		const size_t l,
 		const size_t token_num,
 		callable_t print
 	) noexcept
-		: function_name(func_name),
+		: source_file_name(file_name),
+		  function_name(func_name),
 		  file_line(l),
 		  token_number(token_num),
 		  print_function(print)
@@ -69,9 +71,10 @@ struct AutomaticTab {
 		print_function(
 			ITALICS(
 				CYAN
-			) "Entering function '{}', line {}, from token {}" END_COLOR,
-			function_name,
+			) "({}::{}) Entering function {}, at token {}" END_COLOR,
+			source_file_name,
 			file_line,
+			function_name,
 			token_number
 		);
 		get_instance().push_tab();
@@ -82,12 +85,14 @@ struct AutomaticTab {
 	{
 		get_instance().pop_tab();
 		print_function(
-			DIM(CYAN) "Leaving function {}, started at line {}" END_COLOR,
-			function_name,
-			file_line
+			DIM(CYAN) "({}::{}) Leaving function {}" END_COLOR,
+			source_file_name,
+			file_line,
+			function_name
 		);
 	}
 
+	const std::string source_file_name;
 	const std::string_view function_name;
 	const size_t file_line;
 	const size_t token_number;
@@ -96,14 +101,3 @@ struct AutomaticTab {
 
 } // namespace logger
 } // namespace ale
-
-#define ALE_ENTER_FUNCTION(func, i)                                            \
-	ale::logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
-		__PRETTY_FUNCTION__,                                                   \
-		__LINE__,                                                              \
-		i,                                                                     \
-		[]<typename... T0>(std::format_string<T0...> fmt, T0&&...args)         \
-		{                                                                      \
-			func(fmt, std::forward<T0>(args)...);                              \
-		}                                                                      \
-	)
