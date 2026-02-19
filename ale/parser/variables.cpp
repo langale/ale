@@ -108,7 +108,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 	}
 
 #if defined ALE_LOGGING_MESSAGES
-	ALE_PRINTLN_LOC2("Past underscore");
+	ALE_PRINTLN_LOC("Past underscore");
 #endif
 
 	// past the point of ambiguity

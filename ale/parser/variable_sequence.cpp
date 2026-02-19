@@ -296,7 +296,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 #endif
 
 	// The format to be parsed from here onwards is
-	// ')' op ... op '(' VARIABLE_SEQUENCE(op) ')'
+	// ')' op ... op '(' VARIABLE_SEQUENCE ')'
 	// The parameter 'res1_w' contains a match for a variable sequence
 
 	MatchedRule m1 = std::move(std::get<MatchedRule>(res1_w));
@@ -306,6 +306,12 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_Nested_Variable_Sequence,
 		"Unexpected end of program after matching a variable sequence."
 	);
+
+#if defined ALE_LOGGING_MESSAGES
+	ALE_PRINTLN_LOC2(
+		"Going to test existence of {}.", token_type_e::Parenthesis_Right
+	);
+#endif
 
 	if (tokens[TokenType{i}] != token_type_e::Parenthesis_Right) {
 #if defined ALE_LOGGING_MESSAGES
@@ -339,6 +345,10 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	// the first inferred operator
 	const auto op = tokens[TokenType{i}];
+
+#if defined ALE_LOGGING_MESSAGES
+	ALE_PRINTLN_LOC2("Found operator '{}'.", op);
+#endif
 
 	++i;
 	UNEXPECTED_END_OF_INPUT(
@@ -429,12 +439,12 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	);
 
 	Result res2_w = parse_variable_sequence(tokens, i);
-	if (result_is_end_of_program(res2_w)) {
+	if (result_is_match_error(res2_w) or result_is_end_of_program(res2_w)) {
 		return append_error(
 			std::move(res2_w),
 			rule_e::Parse_Nested_Variable_Sequence,
 			error_e::Expected_Variable_Sequence,
-			"Error when parsing a nested variable sequence.",
+			"Error when parsing a variable sequence.",
 			i
 		);
 	}
@@ -732,7 +742,7 @@ Result parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	);
 
 	Result res1_w = parse_variable_sequence(tokens, i);
-	if (result_is_end_of_program(res1_w)) {
+	if (result_is_match_error(res1_w) or result_is_end_of_program(res1_w)) {
 		return append_error(
 			std::move(res1_w),
 			rule_e::Parse_Nested_Variable_Sequence,
@@ -741,7 +751,6 @@ Result parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 			i
 		);
 	}
-
 	if (result_is_unmatched_rule(res1_w)) {
 #if defined ALE_LOGGING_MESSAGES
 		ALE_PRINTLN_LOC(
