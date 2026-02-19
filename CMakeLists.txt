@@ -33,6 +33,11 @@ function(define_symbol executable symbol)
 	target_compile_options(${executable} PRIVATE ${symbol})
 endfunction(define_symbol)
 
+function(add_sanitize_option executable option)
+	target_compile_options(${executable} PRIVATE -fsanitize=${option})
+	target_link_options(${executable} PRIVATE -fsanitize=${option})
+endfunction(add_sanitize_option)
+
 function(configure_executable executable)
 	# executable's properties
 	set_target_properties(${executable} PROPERTIES SOVERSION 1)
@@ -93,8 +98,11 @@ function(configure_executable executable)
 
 	if (ENABLE_ASAN)
 		add_compile_flag(${executable} -fno-omit-frame-pointer)
-		target_compile_options(${executable} PRIVATE -fsanitize=address)
-		target_link_options(${executable} PRIVATE -fsanitize=address)
+		add_sanitize_option(${executable} address)
+		add_sanitize_option(${executable} undefined)
+		add_sanitize_option(${executable} leak)
+		add_sanitize_option(${executable} unreachable)
+		add_sanitize_option(${executable} null)
 	endif()
 
 	# Include paths
