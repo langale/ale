@@ -32,9 +32,6 @@
 #if defined DEBUG
 #include <cassert>
 #endif
-
-#include "ale/logger/macros.hpp"
-
 #include <charconv>
 #include <optional>
 #include <string>
@@ -56,7 +53,9 @@
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
 #include <ale/ast/unary_nodes/NegationNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/ast/zero_ary_nodes/TrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/FalseNode.hpp>
@@ -96,7 +95,9 @@ using Negative = ast::NegativeNode;
 using Positive = ast::PositiveNode;
 
 using ZeroAry = ast::ZeroAryNode;
-using Literal = ast::LiteralNode;
+using LiteralUnsignedInteger = ast::LiteralUnsignedIntegerNode;
+using LiteralSignedInteger = ast::LiteralSignedIntegerNode;
+using LiteralDecimal = ast::LiteralDecimalNode;
 using Variable = ast::VariableNode;
 using True = ast::TrueNode;
 using False = ast::FalseNode;
@@ -131,31 +132,59 @@ template <typename type_t>
 	return {value};
 }
 
-[[nodiscard]] static std::optional<std::unique_ptr<Literal>>
-parse_value(const std::string& s)
+[[nodiscard]] static ast::node_type_e value_type(const std::string& s)
 {
 	if (s.find('.') == std::string::npos) {
 		if (s.find('-') == std::string::npos) {
-			// this is a positive number
-			if (const auto r = parse_value<uint64_t>(s); r.has_value()) {
-				return ast::make_literal_node(*r);
-			}
-			return {};
+			return ast::node_type_e::Literal_Unsigned_Integer;
 		}
-
-		// this is a negative number
-		if (const auto r = parse_value<int64_t>(s); r.has_value()) {
-			return ast::make_literal_node(*r);
-		}
-		return {};
+		return ast::node_type_e::Literal_Signed_Integer;
 	}
+	return ast::node_type_e::Literal_Decimal;
+}
 
-	// this is a decimal number
-	const auto r = parse_value<double>(s);
-	if (r.has_value()) {
-		return ast::make_literal_node(*r);
+[[nodiscard]] static std::unique_ptr<LiteralUnsignedInteger>
+parse_value_unsigned_integer(const std::string& s)
+{
+#if defined DEBUG
+	assert(s.find('.') == std::string::npos);
+	assert(s.find('-') == std::string::npos);
+#endif
+	if (const auto r = parse_value<uint64_t>(s); r.has_value()) {
+		auto value = std::make_unique<LiteralUnsignedInteger>();
+		value->set_value(*r);
+		return value;
 	}
-	return {};
+	return nullptr;
+}
+
+[[nodiscard]] static std::unique_ptr<LiteralSignedInteger>
+parse_value_signed_integer(const std::string& s)
+{
+#if defined DEBUG
+	assert(s.find('.') == std::string::npos);
+	assert(s.find('-') != std::string::npos);
+#endif
+	if (const auto r = parse_value<int64_t>(s); r.has_value()) {
+		auto value = std::make_unique<LiteralSignedInteger>();
+		value->set_value(*r);
+		return value;
+	}
+	return nullptr;
+}
+
+[[nodiscard]] static std::unique_ptr<LiteralDecimal>
+parse_value_decimal(const std::string& s)
+{
+#if defined DEBUG
+	assert(s.find('.') != std::string::npos);
+#endif
+	if (const auto r = parse_value<double>(s); r.has_value()) {
+		auto value = std::make_unique<LiteralDecimal>();
+		value->set_value(*r);
+		return value;
+	}
+	return nullptr;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -180,17 +209,46 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		ALE_PRINTLN_LOC2("Found literal number: {}", tokens[Token{i}]);
 #endif
 
-		auto val = parse_value(tokens[Token{i}]);
-
+		const auto type = value_type(tokens[Token{i}]);
+		if (type == ast::node_type_e::Literal_Unsigned_Integer) {
+			auto val = parse_value_unsigned_integer(tokens[Token{i}]);
 #if defined DEBUG
-		assert(val.has_value());
-		assert(*val != nullptr);
+			assert(val != nullptr);
 #endif
+			return MatchedRule{
+				.node = std::move(val),
+				.next_token = i + 1,
+				.is_parenthesized = false
+			};
+		}
+		if (type == ast::node_type_e::Literal_Signed_Integer) {
+			auto val = parse_value_signed_integer(tokens[Token{i}]);
+#if defined DEBUG
+			assert(val != nullptr);
+#endif
+			return MatchedRule{
+				.node = std::move(val),
+				.next_token = i + 1,
+				.is_parenthesized = false
+			};
+		}
+		if (type == ast::node_type_e::Literal_Decimal) {
+			auto val = parse_value_decimal(tokens[Token{i}]);
+#if defined DEBUG
+			assert(val != nullptr);
+#endif
+			return MatchedRule{
+				.node = std::move(val),
+				.next_token = i + 1,
+				.is_parenthesized = false
+			};
+		}
 
-		return MatchedRule{
-			.node = std::move(*val),
-			.next_token = i + 1,
-			.is_parenthesized = false
+		return MatchError{
+			.rules = {rule_e::Parse_Expression_Arithmetic_4},
+			.errors = {error_e::Expected_Literal_Number},
+			.messages = {"Could not infer number type."},
+			.program_token_numbers = {i}
 		};
 	}
 
