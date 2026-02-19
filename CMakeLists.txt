@@ -64,6 +64,7 @@ function(configure_executable executable)
 
 	# Compile-mode dependent flags
 
+	define_symbol(${executable} -DALE_PROJECT_DIRECTORY="${ALE_DIR}")
 	if ("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
 		add_compile_flag(${executable} -g)
 		add_compile_flag(${executable} -Og)
