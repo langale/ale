@@ -32,13 +32,12 @@
 #if defined DEBUG
 #include <cassert>
 #endif
-#include "ale/logger/macros.hpp"
-
 #include <string>
 
 #if defined ALE_LOGGING_MESSAGES
 #include <ale/logger/Logger.hpp>
 #include <ale/logger/AutomaticTab.hpp>
+#include <ale/logger/macros.hpp>
 #endif
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
