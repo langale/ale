@@ -114,10 +114,16 @@ enum class node_type_e : std::uint8_t {
 	Literal_True,
 	/// False node @ref ale::ast::FalseNode.
 	Literal_False,
+	/// Literal signed integer node @ref ale::ast::LiteralSignedIntegerNode.
+	Literal_Signed_Integer,
+	/// Literal unsigned integer node @ref ale::ast::LiteralUnsignedIntegerNode.
+	Literal_Unsigned_Integer,
+	/// Literal decimal node @ref ale::ast::LiteralDecimalNode.
+	Literal_Decimal,
+	/// Literal decimal node @ref ale::ast::LiteralStringNode.
+	Literal_String,
 	/// Variable node @ref ale::ast::VariableNode.
 	Variable,
-	/// Literal value (integer or decimal) node @ref ale::ast::LiteralNode.
-	Literal,
 
 	/* invalid type */
 
@@ -126,8 +132,8 @@ enum class node_type_e : std::uint8_t {
 };
 
 /// Converts a node type to a string.
-[[nodiscard]] inline std::string_view node_type_to_string(node_type_e t
-) noexcept
+[[nodiscard]] inline std::string_view
+node_type_to_string(const node_type_e t) noexcept
 {
 	switch (t) {
 	/* n-ary nodes */
@@ -182,18 +188,21 @@ enum class node_type_e : std::uint8_t {
 
 		/* zero-ary nodes */
 
-	case node_type_e::Literal_True:	 return "true (logical)";
-	case node_type_e::Literal_False: return "false (logical)";
-	case node_type_e::Variable:		 return "variable";
-	case node_type_e::Literal:
-		return "literal";
+	case node_type_e::Literal_True:			  return "true (logical)";
+	case node_type_e::Literal_False:		  return "false (logical)";
+	case node_type_e::Variable:				  return "variable";
+	case node_type_e::Literal_Decimal:		  return "literal decimal";
+	case node_type_e::Literal_Signed_Integer: return "literal signed integer";
+	case node_type_e::Literal_Unsigned_Integer:
+		return "literal unsigned integer";
+	case node_type_e::Literal_String:
+		return "literal string";
 
 		/* invalid values */
 
 	case node_type_e::None:
 	default:				return "None";
 	}
-	return "?";
 }
 
 } // namespace ast
@@ -203,7 +212,9 @@ template <>
 struct std::formatter<ale::ast::node_type_e> : std::formatter<std::string> {
 	auto format(const ale::ast::node_type_e t, std::format_context& ctx) const
 	{
-		return std::format_to(ctx.out(), "{}", ale::ast::node_type_to_string(t));
+		return std::format_to(
+			ctx.out(), "{}", ale::ast::node_type_to_string(t)
+		);
 	}
 };
 

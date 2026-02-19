@@ -31,18 +31,18 @@
 
 #pragma once
 
-#include <optional>
-#include <ostream>
-#include <memory>
-#include <any>
-
-#include <ale/ast/node_type_enum.hpp>
 #include <ale/ast/ZeroAryNode.hpp>
 
 namespace ale {
 namespace ast {
 
+template <typename type_t>
+concept is_literal_c =
+	std::is_integral_v<type_t> or std::is_floating_point_v<type_t> or
+	std::is_same_v<type_t, std::string>;
+
 /// Node containing a literal value.
+template <is_literal_c type_t>
 class LiteralNode : public ZeroAryNode {
 public:
 
@@ -67,43 +67,31 @@ public:
 
 	/* SETTERS */
 
-	/// Sets an integer value to this node.
-	template <typename type_t>
-	void set_value(type_t&& v) noexcept
+	void set_value(const type_t v) noexcept
 	{
-		m_value = std::forward<type_t>(v);
+		m_value = v;
 	}
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_e get_node_type() const noexcept override
-	{
-		return node_type_e::Literal;
-	}
-
-	[[nodiscard]] const std::any& get_value() const noexcept
+	[[nodiscard]] type_t get_value() const noexcept
 	{
 		return m_value;
 	}
 
 	/* OTHERS */
 
-	void print_tree_id(std::ostream& os) const override;
+	void print_tree_id(std::ostream& os) const override
+	{
+		os << "(terminal node)\\n"
+		   << "(type: " << get_node_type() << ")\\n"
+		   << "value: " << m_value;
+	}
 
-private:
+protected:
 
-	/// The value held in this node.
-	std::any m_value;
+	type_t m_value;
 };
-
-/// Factory method to create a literal node.
-[[nodiscard]] inline std::unique_ptr<LiteralNode> make_literal_node(std::any&& v
-) noexcept
-{
-	auto n = std::make_unique<LiteralNode>();
-	n->set_value(std::move(v));
-	return n;
-}
 
 } // namespace ast
 } // namespace ale

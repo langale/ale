@@ -29,21 +29,38 @@
  *
  ********************************************************************/
 
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
+#pragma once
 
-#include <ale/detail/any_output.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/LiteralNumericNode.hpp>
 
 namespace ale {
 namespace ast {
 
-/* OTHERS */
+class LiteralDecimalNode : public LiteralNumericNode<double> {
+public:
 
-void LiteralNode::print_tree_id(std::ostream& os) const
-{
-	using detail::operator<<;
+	/// Constructor.
+	LiteralDecimalNode() noexcept
+		: LiteralNumericNode<double>()
+	{ }
+	/// Deleted copy constructor.
+	LiteralDecimalNode(const LiteralDecimalNode&) noexcept = delete;
+	/// Deleted move constructor.
+	LiteralDecimalNode(LiteralDecimalNode&&) noexcept = delete;
+	/// Deleted copy assignment operator.
+	LiteralDecimalNode& operator= (const LiteralDecimalNode&) noexcept = delete;
+	/// Deleted move assignment operator.
+	LiteralDecimalNode& operator= (LiteralDecimalNode&&) noexcept = delete;
+	/// Default destructor.
+	~LiteralDecimalNode() noexcept override = default;
 
-	os << "(terminal node)\\nvalue: literal: " << m_value;
-}
+	/* GETTERS */
+
+	[[nodiscard]] node_type_e get_node_type() const noexcept override
+	{
+		return node_type_e::Literal_Decimal;
+	}
+};
 
 } // namespace ast
 } // namespace ale
