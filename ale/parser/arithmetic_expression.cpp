@@ -204,12 +204,16 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 #if defined ALE_LOGGING_MESSAGES
-	ALE_PRINTLN_LOC2("Found '{}' at token {}.", tokens[TokenType{i}], i);
+	ALE_PRINT_LOC2(
+		logger::println, "Found '{}' at token {}.", tokens[TokenType{i}], i
+	);
 #endif
 
 	if (tokens[TokenType{i}] == token_type_e::Literal_Number) {
 #if defined ALE_LOGGING_MESSAGES
-		ALE_PRINTLN_LOC2("Found literal number: {}", tokens[Token{i}]);
+		ALE_PRINT_LOC2(
+			logger::println, "Found literal number: {}", tokens[Token{i}]
+		);
 #endif
 
 		const auto type = value_type(tokens[Token{i}]);
@@ -429,8 +433,10 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 #if defined ALE_LOGGING_MESSAGES
-	ALE_PRINTLN_LOC2(
-		"Rule '{}' could not be matched.", rule_e::Parse_Expression_Arithmetic_4
+	ALE_PRINT_LOC2(
+		logger::println,
+		"Rule '{}' could not be matched.",
+		rule_e::Parse_Expression_Arithmetic_4
 	);
 #endif
 
@@ -446,7 +452,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 
 	if (i == tokens.size()) {
 #if defined ALE_LOGGING_MESSAGES
-		ALE_PRINTLN_LOC("Reached end of program.");
+		ALE_PRINT_LOC(logger::println, "Reached end of program.");
 #endif
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic_3};
 	}
@@ -463,7 +469,8 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 	}
 	if (result_is_unmatched_rule(left_w)) {
 #if defined ALE_LOGGING_MESSAGES
-		ALE_PRINTLN_LOC2(
+		ALE_PRINT_LOC2(
+			logger::println,
 			"Higher-priority rule '{}' could not be matched.",
 			rule_e::Parse_Expression_Arithmetic_4
 		);
@@ -495,8 +502,11 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 		const size_t op_i = i;
 
 #if defined ALE_LOGGING_MESSAGES
-		ALE_PRINTLN_LOC2(
-			"Operator '{}' found at token {}.", tokens[TokenType{i}], i
+		ALE_PRINT_LOC2(
+			logger::println,
+			"Operator '{}' found at token {}.",
+			tokens[TokenType{i}],
+			i
 		);
 #endif
 
@@ -513,7 +523,8 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 		}
 		if (result_is_unmatched_rule(right_w)) {
 #if defined ALE_LOGGING_MESSAGES
-			ALE_PRINTLN_LOC2(
+			ALE_PRINT_LOC2(
+				logger::println,
 				"Higher-priority rule '{}' could not be matched. Error.",
 				rule_e::Parse_Expression_Arithmetic_4
 			);
@@ -589,7 +600,8 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 	}
 	if (result_is_unmatched_rule(left_w)) {
 #if defined ALE_LOGGING_MESSAGES
-		ALE_PRINTLN_LOC2(
+		ALE_PRINT_LOC2(
+			logger::println,
 			"Higher-priority rule '{}' could not be matched. Error.",
 			rule_e::Parse_Expression_Arithmetic_3
 		);
@@ -621,8 +633,11 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		const size_t op_i = i;
 
 #if defined ALE_LOGGING_MESSAGES
-		ALE_PRINTLN_LOC2(
-			"Operator '{}' found at token {}.", tokens[TokenType{i}], i
+		ALE_PRINT_LOC2(
+			logger::println,
+			"Operator '{}' found at token {}.",
+			tokens[TokenType{i}],
+			i
 		);
 #endif
 
@@ -639,7 +654,8 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		}
 		if (result_is_unmatched_rule(right_w)) {
 #if defined ALE_LOGGING_MESSAGES
-			ALE_PRINTLN_LOC2(
+			ALE_PRINT_LOC2(
+				logger::println,
 				"Higher-priority rule '{}' could not be matched. Error.",
 				rule_e::Parse_Expression_Arithmetic_3
 			);
@@ -715,7 +731,8 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 	}
 	if (result_is_unmatched_rule(left_w)) {
 #if defined ALE_LOGGING_MESSAGES
-		ALE_PRINTLN_LOC2(
+		ALE_PRINT_LOC2(
+			logger::println,
 			"Higher-priority rule '{}' could not be matched. Error.",
 			rule_e::Parse_Expression_Arithmetic_2
 		);
@@ -747,8 +764,11 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		const size_t op_i = i;
 
 #if defined ALE_LOGGING_MESSAGES
-		ALE_PRINTLN_LOC2(
-			"Operator '{}' found at token {}.", tokens[TokenType{i}], i
+		ALE_PRINT_LOC2(
+			logger::println,
+			"Operator '{}' found at token {}.",
+			tokens[TokenType{i}],
+			i
 		);
 #endif
 
@@ -765,7 +785,8 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		}
 		if (result_is_unmatched_rule(right_w)) {
 #if defined ALE_LOGGING_MESSAGES
-			ALE_PRINTLN_LOC2(
+			ALE_PRINT_LOC2(
+				logger::println,
 				"Higher-priority rule '{}' could not be matched. Error.",
 				rule_e::Parse_Expression_Arithmetic_2
 			);

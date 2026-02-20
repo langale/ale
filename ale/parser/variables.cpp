@@ -93,7 +93,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 	const std::string& var_id = tokens[Token{i}];
 
 #if defined ALE_LOGGING_MESSAGES
-	ALE_PRINTLN_LOC2("Found identifier '{}'.", var_id);
+	ALE_PRINT_LOC2(logger::println, "Found identifier '{}'.", var_id);
 #endif
 
 	++i;
@@ -107,7 +107,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 	}
 
 #if defined ALE_LOGGING_MESSAGES
-	ALE_PRINTLN_LOC("Past underscore");
+	ALE_PRINT_LOC(logger::println, "Past underscore");
 #endif
 
 	// past the point of ambiguity
@@ -141,7 +141,9 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		}
 
 #if defined ALE_LOGGING_MESSAGES
-		ALE_PRINTLN_LOC2("Found start of subscript at token {}.", i);
+		ALE_PRINT_LOC2(
+			logger::println, "Found start of subscript at token {}.", i
+		);
 #endif
 
 		++i;
@@ -176,8 +178,10 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 		if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Right) {
 #if defined ALE_LOGGING_MESSAGES
-			ALE_PRINTLN_LOC2(
-				"Found unexpected token '{}'.", tokens[TokenType{i}]
+			ALE_PRINT_LOC2(
+				logger::println,
+				"Found unexpected token '{}'.",
+				tokens[TokenType{i}]
 			);
 #endif
 
@@ -198,7 +202,9 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		}
 
 #if defined ALE_LOGGING_MESSAGES
-		ALE_PRINTLN_LOC2("Found end of subscript at token {}.", i);
+		ALE_PRINT_LOC2(
+			logger::println, "Found end of subscript at token {}.", i
+		);
 #endif
 
 		++i;
@@ -224,7 +230,7 @@ Result parse_variable(lexer::TokenVector& tokens, const std::size_t i)
 	}
 
 #if defined ALE_LOGGING_MESSAGES
-	ALE_PRINTLN_LOC2("Found identifier '{}'.", tokens[Token{i}]);
+	ALE_PRINT_LOC2(logger::println, "Found identifier '{}'.", tokens[Token{i}]);
 #endif
 
 	auto var = ast::make_variable_node(tokens[Token{i}]);
