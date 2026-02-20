@@ -102,9 +102,9 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	}
 
 	Result res_w = parse_variable_sequence(tokens, i);
-	if (result_is_match_error(res_w)) {
+	if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 		return append_error(
-			std::move(std::get<MatchError>(res_w)),
+			std::move(res_w),
 			rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 			error_e::Expected_Variable_Sequence,
 			"Error when parsing a variable sequence.",
@@ -136,13 +136,13 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 			};
 		}
 
-		return std::move(std::get<MatchedRule>(res_w));
+		return res;
 	}
 
 	res_w = parse_subscripted_variable(tokens, i);
-	if (result_is_match_error(res_w)) {
+	if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 		return append_error(
-			std::move(std::get<MatchError>(res_w)),
+			std::move(res_w),
 			rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 			error_e::Expected_Variable_Subscripted,
 			"Error when parsing a subscripted variable.",
@@ -150,13 +150,13 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		);
 	}
 	if (result_is_matched_rule(res_w)) {
-		return std::move(std::get<MatchedRule>(res_w));
+		return res_w;
 	}
 
 	res_w = parse_variable(tokens, i);
-	if (result_is_match_error(res_w)) {
+	if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 		return append_error(
-			std::move(std::get<MatchError>(res_w)),
+			std::move(res_w),
 			rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 			error_e::Expected_Variable,
 			"Error when parsing a variable.",
@@ -164,7 +164,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		);
 	}
 	if (result_is_matched_rule(res_w)) {
-		return std::move(std::get<MatchedRule>(res_w));
+		return res_w;
 	}
 
 	return UnmatchedRule{
@@ -186,7 +186,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 	Result var_w =
 		parse_variable_sequence_or_subscripted_variable_or_variable(tokens, i);
-	if (result_is_match_error(var_w)) {
+	if (result_is_match_error(var_w) or result_is_end_of_program(var_w)) {
 		return append_error(
 			std::move(var_w),
 			rule_e::Parse_Assignation,
@@ -248,8 +248,20 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				"Unexpected end of program after comma delimiter."
 			);
 
-			if (tokens[TokenType{i}] != token_type_e::Identifier) {
-
+			var_w = parse_variable_sequence_or_subscripted_variable_or_variable(
+				tokens, i
+			);
+			if (result_is_match_error(var_w) or
+				result_is_end_of_program(var_w)) {
+				return append_error(
+					std::move(var_w),
+					rule_e::Parse_Assignation,
+					error_e::Expected_Identifier,
+					expected_token("identifier", tokens[TokenType{i}]),
+					i
+				);
+			}
+			if (result_is_unmatched_rule(var_w)) {
 				return MatchError{
 					.rules = {rule_e::Parse_Assignation},
 					.errors = {error_e::Expected_Identifier},
@@ -260,42 +272,16 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				};
 			}
 
-			var_w = parse_variable_sequence_or_subscripted_variable_or_variable(
-				tokens, i
-			);
-			if (result_is_match_error(var_w)) {
-				return append_error(
-					std::move(var_w),
-					rule_e::Parse_Assignation,
-					error_e::
-						Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
-					"Error when parsing a variable sequence, a subscripted "
-					"variable, or a variable.",
-					i
-				);
-			}
-			if (result_is_unmatched_rule(var_w)) {
-				return MatchError{
-					.rules = {rule_e::Parse_Assignation},
-					.errors =
-						{
-							error_e::
-								Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
-						},
-					.messages =
-						{"Expected a variable sequence, or a subscripted "
-						 "variable, or a variable."},
-					.program_token_numbers = {i}
-				};
-			}
-
 			var = std::move(std::get<MatchedRule>(var_w));
 			group->push_node(std::move(var.node), true);
 
 			i = var.next_token;
 			UNEXPECTED_END_OF_INPUT(
 				rule_e::Parse_Assignation,
-				"Unexpected end of program after identifier."
+				std::format(
+					"Unexpected end of program after comma {}.",
+					token_type_e::Comma
+				)
 			);
 		}
 
@@ -327,7 +313,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	);
 
 	Result value_to_assign_w = parse_boolean_expression(tokens, i);
-	if (result_is_match_error(value_to_assign_w)) {
+	if (result_is_match_error(value_to_assign_w) or
+		result_is_end_of_program(value_to_assign_w)) {
 		return append_error(
 			std::move(value_to_assign_w),
 			rule_e::Parse_Assignation,
@@ -401,9 +388,10 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 	Result varseq_or_var_w =
 		parse_variable_sequence_or_subscripted_variable_or_variable(tokens, i);
-	if (result_is_match_error(varseq_or_var_w)) {
+	if (result_is_match_error(varseq_or_var_w) or
+		result_is_end_of_program(varseq_or_var_w)) {
 		return append_error(
-			std::move(std::get<MatchError>(varseq_or_var_w)),
+			std::move(varseq_or_var_w),
 			rule_e::Parse_Declaration,
 			error_e::
 				Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
@@ -425,7 +413,9 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	auto varseq_or_var = std::move(std::get<MatchedRule>(varseq_or_var_w));
 	i = varseq_or_var.next_token;
 	UNEXPECTED_END_OF_INPUT(
-		rule_e::Parse_Declaration, "Unexpected end of program after identifier."
+		rule_e::Parse_Declaration,
+		"Unexpected end of program after variable sequence, or subscripted "
+		"variable, or variable."
 	);
 
 	// construct the node now
@@ -458,9 +448,10 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				parse_variable_sequence_or_subscripted_variable_or_variable(
 					tokens, i
 				);
-			if (result_is_match_error(varseq_or_var_w)) {
+			if (result_is_match_error(varseq_or_var_w) or
+				result_is_end_of_program(varseq_or_var_w)) {
 				return append_error(
-					std::move(std::get<MatchError>(varseq_or_var_w)),
+					std::move(varseq_or_var_w),
 					rule_e::Parse_Declaration,
 					error_e::
 						Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
@@ -529,11 +520,11 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		};
 	}
 
-	++i;
-	Result value_to_assign_w = parse_boolean_expression(tokens, i);
-	if (result_is_match_error(value_to_assign_w)) {
+	Result value_to_assign_w = parse_boolean_expression(tokens, i + 1);
+	if (result_is_match_error(value_to_assign_w) or
+		result_is_end_of_program(value_to_assign_w)) {
 		return append_error(
-			std::move(std::get<MatchError>(value_to_assign_w)),
+			std::move(value_to_assign_w),
 			rule_e::Parse_Declaration,
 			error_e::Expected_Expression_Boolean,
 			"Error when parsing Boolean expression.",
@@ -571,34 +562,34 @@ Result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	{
-		Result res = parse_declaration(tokens, i);
-		if (result_is_match_error(res)) {
+		Result res_w = parse_declaration(tokens, i);
+		if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 			return append_error(
-				std::move(std::get<MatchError>(res)),
+				std::move(res_w),
 				rule_e::Parse_Declaration,
 				error_e::Expected_Declaration,
 				"Error when parsing declaration.",
 				i
 			);
 		}
-		if (result_is_matched_rule(res)) {
-			return std::move(std::get<MatchedRule>(res));
+		if (result_is_matched_rule(res_w)) {
+			return res_w;
 		}
 	}
 
 	{
-		Result res = parse_assignation(tokens, i);
-		if (result_is_match_error(res)) {
+		Result res_w = parse_assignation(tokens, i);
+		if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
 			return append_error(
-				std::move(std::get<MatchError>(res)),
+				std::move(res_w),
 				rule_e::Parse_Assignation,
 				error_e::Expected_Assignation,
 				"Error when parsing assignation.",
 				i
 			);
 		}
-		if (result_is_matched_rule(res)) {
-			return std::move(std::get<MatchedRule>(res));
+		if (result_is_matched_rule(res_w)) {
+			return res_w;
 		}
 	}
 
