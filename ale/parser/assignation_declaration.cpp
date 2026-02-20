@@ -42,7 +42,9 @@
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
-#include <ale/ast/binary_nodes/DeclarationNode.hpp>
+#include <ale/ast/binary_nodes/declaration_nodes/DeclarationLetNode.hpp>
+#include <ale/ast/binary_nodes/declaration_nodes/DeclarationConstNode.hpp>
+#include <ale/ast/binary_nodes/declaration_nodes/DeclarationDeclareNode.hpp>
 #include <ale/ast/binary_nodes/AssignationNode.hpp>
 #include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
@@ -70,11 +72,21 @@ using CommaSeparatedGroup = ast::CommaSeparatedGroupNode;
 using SubscriptedVariable = ast::SubscriptedVariableNode;
 
 using Binary = ast::BinaryNode;
-using Declaration = ast::DeclarationNode;
+using DeclarationLet = ast::DeclarationLetNode;
+using DeclarationConst = ast::DeclarationConstNode;
+using DeclarationDeclare = ast::DeclarationDeclareNode;
 using Assignation = ast::AssignationNode;
 
 using ZeroAry = ast::ZeroAryNode;
 using Variable = ast::VariableNode;
+
+static constexpr auto EXPECTED_VARIABLE =
+	error_e::Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable;
+static constexpr auto PARSE_VARIABLE =
+	rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable;
+
+static constexpr auto EXPECTED_VARIABLE_MSG =
+	"Expected a variable sequence, or a subscripted variable, or a variable.";
 
 /* -------------------------------------------------------------------------- */
 
@@ -97,29 +109,45 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 #endif
 
 	if (i == tokens.size()) {
-		return EndOfProgram{
-			.rule = rule_e::
-				Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
-		};
+		return EndOfProgram{.rule = PARSE_VARIABLE};
 	}
 
 	if (tokens[TokenType{i}] != token_type_e::Identifier) {
-		return UnmatchedRule{
-			.rule = rule_e::
-				Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
-		};
+		return UnmatchedRule{.rule = PARSE_VARIABLE};
 	}
 
 	Result res_w = parse_variable_sequence(tokens, i);
-	if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
+	if (result_is_match_error(res_w)) {
+		const auto& error = std::get<MatchError>(res_w);
+		if (error.errors.front() !=
+			error_e::Expected_Variable_Sequence_Valid_Operator) {
+#if defined ALE_LOGGING_MESSAGES
+			ALE_PRINT_LOC(
+				logger::println,
+				"The operator for the variable sequence is not valid; the "
+				"construct is probably a subcripted variable."
+			);
+#endif
+
+			return append_error(
+				std::move(res_w),
+				PARSE_VARIABLE,
+				error_e::Expected_Variable_Sequence,
+				"Error when parsing a variable sequence.",
+				i
+			);
+		}
+	}
+	else if (result_is_end_of_program(res_w)) {
 		return append_error(
 			std::move(res_w),
-			rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
+			PARSE_VARIABLE,
 			error_e::Expected_Variable_Sequence,
 			"Error when parsing a variable sequence.",
 			i
 		);
 	}
+
 	if (result_is_matched_rule(res_w)) {
 		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
 		const auto n = dynamic_cast<const ast::VariableSequenceNode * const>(
@@ -129,18 +157,20 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		assert(n != nullptr);
 #endif
 		if (n->get_operator() != nullptr) {
+#if defined ALE_LOGGING_MESSAGES
+			ALE_PRINT_LOC(
+				logger::println,
+				"The operator for the variable sequence is not null."
+			);
+#endif
+
 			return MatchError{
-				.rules =
-					{
-						rule_e::
-							Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
-					},
+				.rules = {PARSE_VARIABLE},
 				.errors = {error_e::Expected_Variable_Sequence_Comma},
-				.messages = {std::format(
-					"A variable sequence was matched, but its operator is not "
-					"null (which is what you get when you parse with '{}').",
-					token_type_e::Comma
-				)},
+				.messages =
+					{"A variable sequence was matched, but its operator is not "
+					 "null (which is what you get when you parse a declared "
+					 "variable sequence)."},
 				.program_token_numbers = {i, i}
 			};
 		}
@@ -150,9 +180,16 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 	res_w = parse_subscripted_variable(tokens, i);
 	if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
+#if defined ALE_LOGGING_MESSAGES
+		ALE_PRINT_LOC(
+			logger::println,
+			"An error happened during parsing of a subscripted variable."
+		);
+#endif
+
 		return append_error(
 			std::move(res_w),
-			rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
+			PARSE_VARIABLE,
 			error_e::Expected_Variable_Subscripted,
 			"Error when parsing a subscripted variable.",
 			i
@@ -164,9 +201,15 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 	res_w = parse_variable(tokens, i);
 	if (result_is_match_error(res_w) or result_is_end_of_program(res_w)) {
+#if defined ALE_LOGGING_MESSAGES
+		ALE_PRINT_LOC(
+			logger::println, "An error happened during parsing of a variable."
+		);
+#endif
+
 		return append_error(
 			std::move(res_w),
-			rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
+			PARSE_VARIABLE,
 			error_e::Expected_Variable,
 			"Error when parsing a variable.",
 			i
@@ -176,13 +219,14 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return res_w;
 	}
 
-	return UnmatchedRule{
-		.rule =
-			rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
-	};
+#if defined ALE_LOGGING_MESSAGES
+	ALE_PRINT_LOC(logger::println, "Could not match any type of variable.");
+#endif
+
+	return UnmatchedRule{.rule = PARSE_VARIABLE};
 }
 
-[[nodiscard]] Result parse_assignation(lexer::TokenVector& tokens, size_t i)
+Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -203,23 +247,16 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return append_error(
 			std::move(var_w),
 			rule_e::Parse_Assignation,
-			error_e::
-				Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
-			"Error when parsing a variable sequence, a subscripted variable, "
-			"or a variable.",
+			EXPECTED_VARIABLE,
+			EXPECTED_VARIABLE_MSG,
 			i
 		);
 	}
 	if (result_is_unmatched_rule(var_w)) {
 		return MatchError{
 			.rules = {rule_e::Parse_Assignation},
-			.errors =
-				{
-					error_e::
-						Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable
-				},
-			.messages = {"Expected a variable sequence, or a subscripted "
-						 "variable, or a variable."},
+			.errors = {EXPECTED_VARIABLE},
+			.messages = {EXPECTED_VARIABLE_MSG},
 			.program_token_numbers = {i}
 		};
 	}
@@ -361,7 +398,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	};
 }
 
-[[nodiscard]] Result parse_declaration(lexer::TokenVector& tokens, size_t i)
+Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 {
 #if defined ALE_LOGGING_MESSAGES
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -371,17 +408,15 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		return EndOfProgram{.rule = rule_e::Parse_Declaration};
 	}
 
+	const auto declaration_token = tokens[TokenType{i}];
 	const bool is_declaration =
-		tokens[TokenType{i}] == token_type_e::Keyword_Const or
-		tokens[TokenType{i}] == token_type_e::Keyword_Let or
-		tokens[TokenType{i}] == token_type_e::Keyword_Declare;
+		declaration_token == token_type_e::Keyword_Const or
+		declaration_token == token_type_e::Keyword_Let or
+		declaration_token == token_type_e::Keyword_Declare;
 
 	const bool is_initializer =
-		tokens[TokenType{i}] == token_type_e::Keyword_Const or
-		tokens[TokenType{i}] == token_type_e::Keyword_Let;
-
-	const bool is_constant =
-		tokens[TokenType{i}] == token_type_e::Keyword_Const;
+		declaration_token == token_type_e::Keyword_Const or
+		declaration_token == token_type_e::Keyword_Let;
 
 	// this is not a declaration
 	if (not is_declaration) {
@@ -407,22 +442,35 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 		parse_variable_sequence_or_subscripted_variable_or_variable(tokens, i);
 	if (result_is_match_error(varseq_or_var_w) or
 		result_is_end_of_program(varseq_or_var_w)) {
+#if defined ALE_LOGGING_MESSAGES
+		ALE_PRINT_LOC(
+			logger::println,
+			"An error happened during parsing of a variable sequence, "
+			"subscripted variable or variable."
+		);
+#endif
+
 		return append_error(
 			std::move(varseq_or_var_w),
 			rule_e::Parse_Declaration,
-			error_e::
-				Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
-			"Error when parsing a variable sequence, a subscripted variable, "
-			"or a variable.",
+			EXPECTED_VARIABLE,
+			EXPECTED_VARIABLE_MSG,
 			i
 		);
 	}
 	if (result_is_unmatched_rule(varseq_or_var_w)) {
+#if defined ALE_LOGGING_MESSAGES
+		ALE_PRINT_LOC(
+			logger::println,
+			"An error happened during parsing of a variable sequence, "
+			"subscripted variable or variable."
+		);
+#endif
+
 		return MatchError{
 			.rules = {rule_e::Parse_Declaration},
-			.errors = {error_e::Expected_Identifier},
-			.messages = {"Expected a variable sequence, or a subscripted "
-						 "variable, or a variable."},
+			.errors = {EXPECTED_VARIABLE},
+			.messages = {EXPECTED_VARIABLE_MSG},
 			.program_token_numbers = {i}
 		};
 	}
@@ -436,8 +484,20 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	);
 
 	// construct the node now
-	auto decl = std::make_unique<Declaration>();
-	decl->set_is_constant(is_constant);
+	auto decl =
+		[](const token_type_e t) -> std::unique_ptr<ast::DeclarationNode>
+	{
+		if (t == token_type_e::Keyword_Const) {
+			return std::make_unique<DeclarationConst>();
+		}
+		if (t == token_type_e::Keyword_Let) {
+			return std::make_unique<DeclarationLet>();
+		}
+		if (t == token_type_e::Keyword_Declare) {
+			return std::make_unique<DeclarationDeclare>();
+		}
+		return nullptr;
+	}(declaration_token);
 
 	if (tokens[TokenType{i}] == token_type_e::Comma) {
 		auto group = std::make_unique<CommaSeparatedGroup>();
@@ -470,10 +530,8 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				return append_error(
 					std::move(varseq_or_var_w),
 					rule_e::Parse_Declaration,
-					error_e::
-						Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
-					"Error when parsing a variable sequence, a subscripted "
-					"variable, or a variable.",
+					EXPECTED_VARIABLE,
+					EXPECTED_VARIABLE_MSG,
 					i
 				);
 			}
@@ -481,8 +539,7 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 				return MatchError{
 					.rules = {rule_e::Parse_Declaration},
 					.errors = {error_e::Expected_Identifier},
-					.messages = {"Expected a variable sequence, or a "
-								 "subscripted variable, or a variable."},
+					.messages = {EXPECTED_VARIABLE_MSG},
 					.program_token_numbers = {i}
 				};
 			}
