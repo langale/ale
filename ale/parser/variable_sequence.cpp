@@ -35,6 +35,7 @@
 #include <ale/logger/macros.hpp>
 #endif
 #include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonEqualNode.hpp>
@@ -116,6 +117,8 @@ using VariableSequence = ast::VariableSequenceNode;
 	case token_type_e::Logical_Or:
 	case token_type_e::Bitwise_And:
 	case token_type_e::Bitwise_Or:
+	case token_type_e::Equal:
+	case token_type_e::Not_Equal:
 	case token_type_e::Less_Than:
 	case token_type_e::Less_Equal:
 	case token_type_e::Greater_Than:
@@ -128,6 +131,11 @@ Result parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i);
 
 [[nodiscard]] static std::unique_ptr<NAry> make_node(const token_type_e t)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(logger::println, 0);
+	ALE_PRINT_LOC2(logger::println, "Make node for operator {}.", t);
+#endif
+
 	switch (t) {
 	case token_type_e::Equal:	  return std::make_unique<ComparisonEqual>();
 	case token_type_e::Not_Equal: return std::make_unique<ComparisonNotEqual>();
@@ -150,7 +158,9 @@ Result parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i);
 	case token_type_e::Caret:
 		return std::make_unique<ArithmeticExponentiation>();
 	case token_type_e::Percentage: return std::make_unique<ArithmeticModulus>();
-	default:					   return nullptr;
+	case token_type_e::Comma:
+		return std::make_unique<ast::CommaSeparatedGroupNode>();
+	default: return nullptr;
 	}
 }
 
