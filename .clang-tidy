@@ -67,4 +67,4 @@ CheckOptions:
   - { key: readability-identifier-naming.ConstCase, value: UPPER_CASE }
 
   # Allowed macros
-  - { key: cppcoreguidelines-macro-usage.AllowedRegexp, value: "UNEXPECTED_END_OF_INPUT"}
+  - { key: cppcoreguidelines-macro-usage.AllowedRegexp, value: "ALE_UNEXPECTED_END_OF_INPUT"}
