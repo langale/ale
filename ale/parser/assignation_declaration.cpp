@@ -33,6 +33,11 @@
 #include <cassert>
 #endif
 
+#if defined ALE_LOGGING_MESSAGES
+#include <ale/logger/Logger.hpp>
+#include <ale/logger/AutomaticTab.hpp>
+#include <ale/logger/macros.hpp>
+#endif
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
@@ -87,6 +92,10 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 	lexer::TokenVector& tokens, const size_t i
 )
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(logger::println, i);
+#endif
+
 	if (i == tokens.size()) {
 		return EndOfProgram{
 			.rule = rule_e::
@@ -175,6 +184,10 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 [[nodiscard]] Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(logger::println, i);
+#endif
+
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Assignation};
 	}
@@ -350,6 +363,10 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 [[nodiscard]] Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(logger::println, i);
+#endif
+
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Declaration};
 	}
@@ -557,6 +574,10 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 
 Result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 {
+#if defined ALE_LOGGING_MESSAGES
+	ALE_ENTER_FUNCTION(logger::println, i);
+#endif
+
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Assignation_Declaration};
 	}
