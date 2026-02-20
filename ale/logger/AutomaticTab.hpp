@@ -56,26 +56,24 @@ namespace logger {
 template <typename callable_t>
 struct AutomaticTab {
 	AutomaticTab(
-		const std::string& file_name,
+		std::string&& file_name,
 		const std::string_view func_name,
-		const size_t l,
+		const size_t line_number,
 		const size_t token_num,
-		callable_t print
+		callable_t&& print
 	) noexcept
-		: source_file_name(file_name),
+		: source_file_name(std::move(file_name)),
 		  function_name(func_name),
-		  file_line(l),
+		  file_line_number(line_number),
 		  token_number(token_num),
-		  print_function(print)
+		  print_function(std::forward<callable_t>(print))
 	{
 		print_function(
-			ITALICS(
-				CYAN
-			) "({}::{}) Entering function {}, at token {}" END_COLOR,
+			ITALICS(CYAN) "({}::{} [{}]) Func {}" END_COLOR,
 			source_file_name,
-			file_line,
-			function_name,
-			token_number
+			file_line_number,
+			token_number,
+			function_name
 		);
 		get_instance().push_tab();
 	}
@@ -85,16 +83,20 @@ struct AutomaticTab {
 	{
 		get_instance().pop_tab();
 		print_function(
-			DIM(CYAN) "({}::{}) Leaving function {}" END_COLOR,
+			DIM(CYAN) "({}::{} [{}]) Func {}" END_COLOR,
 			source_file_name,
-			file_line,
+			file_line_number,
+			token_number,
 			function_name
 		);
 	}
 
+	AutomaticTab& operator= (const AutomaticTab&) noexcept = delete;
+	AutomaticTab& operator= (AutomaticTab&&) noexcept = default;
+
 	const std::string source_file_name;
 	const std::string_view function_name;
-	const size_t file_line;
+	const size_t file_line_number;
 	const size_t token_number;
 	const callable_t print_function;
 };

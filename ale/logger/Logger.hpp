@@ -271,7 +271,7 @@ void printlnloc(
 }
 
 template <typename... args_t>
-void printlocerr(
+void printerrloc(
 	const std::string_view filename,
 	const size_t line,
 	std::format_string<args_t...> fmt,
@@ -284,7 +284,7 @@ void printlocerr(
 }
 
 template <typename... args_t>
-void printlnlocerr(
+void printlnerrloc(
 	const std::string_view filename,
 	const size_t line,
 	std::format_string<args_t...> fmt,
