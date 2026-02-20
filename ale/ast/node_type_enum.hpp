@@ -93,7 +93,11 @@ enum class node_type_e : std::uint8_t {
 	/// Assignation node @ref ale::ast::AssignationNode.
 	Assignation,
 	/// Declaration node @ref ale::ast::DeclarationNode.
-	Declaration,
+	Declaration_Declare,
+	/// Declaration node @ref ale::ast::DeclarationNode.
+	Declaration_Const,
+	/// Declaration node @ref ale::ast::DeclarationNode.
+	Declaration_Let,
 	/// Variable sequence node @ref ale::ast::VariableSequenceNode.
 	Variable_Sequence,
 	/// While loop node @ref ale::ast::WhileLoopNode.
@@ -173,8 +177,11 @@ node_type_to_string(const node_type_e t) noexcept
 
 		/* binary nodes */
 
-	case node_type_e::Assignation:		 return "variable assignation (=)";
-	case node_type_e::Declaration:		 return "variable declaration (=)";
+	case node_type_e::Assignation: return "variable assignation (=)";
+	case node_type_e::Declaration_Declare:
+		return "variable declaration (declare)";
+	case node_type_e::Declaration_Let:	 return "variable declaration (let)";
+	case node_type_e::Declaration_Const: return "variable declaration (const)";
 	case node_type_e::Variable_Sequence: return "variable sequence (...)";
 	case node_type_e::While_Loop:
 		return "while loop";

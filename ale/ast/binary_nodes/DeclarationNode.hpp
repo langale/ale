@@ -61,51 +61,18 @@ public:
 	/// Deleted move assignment operator.
 	DeclarationNode& operator= (DeclarationNode&&) noexcept = delete;
 	/// Default destructor.
-	~DeclarationNode() noexcept override = default;
-
-	/* SETTERS */
-
-	/// Sets whether this declares a constant variable or not.
-	void set_is_constant(const bool v) noexcept
-	{
-		m_is_constant = v;
-	}
-
-	/* GETTERS */
-
-	[[nodiscard]] node_type_e get_node_type() const noexcept override
-	{
-		return node_type_e::Declaration;
-	}
+	virtual ~DeclarationNode() noexcept = default;
 
 	/// Returns whether this declaration node is constant or not.
-	[[nodiscard]] bool is_constant() const noexcept
-	{
-		return m_is_constant;
-	}
+	[[nodiscard]] virtual bool is_constant() const noexcept = 0;
 
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override
 	{
-		if (m_right == nullptr) {
-			os << "Non-initializer declare";
-			return;
-		}
-
-		if (m_is_constant) {
-			os << "Constant (const) declaration";
-		}
-		else {
-			os << "Non-constant (let) declaration";
-		}
 		os << " (" << get_node_type() << ")";
 	}
 
-private:
-
-	/// Does this declaration define a constant variable?
-	bool m_is_constant = false;
 };
 
 } // namespace ast
