@@ -151,9 +151,10 @@ parse_value_unsigned_integer(const std::string& s)
 	assert(s.find('-') == std::string::npos);
 #endif
 	if (const auto r = parse_value<uint64_t>(s); r.has_value()) {
-		auto value = std::make_unique<LiteralUnsignedInteger>();
-		value->set_value(*r);
-		return value;
+		auto n = std::make_unique<LiteralUnsignedInteger>();
+		n->set_value(*r);
+		n->set_num_bits(ast::bits_e::b64);
+		return n;
 	}
 	return nullptr;
 }
@@ -166,9 +167,10 @@ parse_value_signed_integer(const std::string& s)
 	assert(s.find('-') != std::string::npos);
 #endif
 	if (const auto r = parse_value<int64_t>(s); r.has_value()) {
-		auto value = std::make_unique<LiteralSignedInteger>();
-		value->set_value(*r);
-		return value;
+		auto n = std::make_unique<LiteralSignedInteger>();
+		n->set_value(*r);
+		n->set_num_bits(ast::bits_e::b64);
+		return n;
 	}
 	return nullptr;
 }
@@ -180,9 +182,10 @@ parse_value_decimal(const std::string& s)
 	assert(s.find('.') != std::string::npos);
 #endif
 	if (const auto r = parse_value<double>(s); r.has_value()) {
-		auto value = std::make_unique<LiteralDecimal>();
-		value->set_value(*r);
-		return value;
+		auto n = std::make_unique<LiteralDecimal>();
+		n->set_value(*r);
+		n->set_num_bits(ast::bits_e::b64);
+		return n;
 	}
 	return nullptr;
 }
@@ -232,23 +235,15 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 				.is_parenthesized = false
 			};
 		}
-		if (type == ast::node_type_e::Literal_Decimal) {
-			auto val = parse_value_decimal(tokens[Token{i}]);
-#if defined DEBUG
-			assert(val != nullptr);
-#endif
-			return MatchedRule{
-				.node = std::move(val),
-				.next_token = i + 1,
-				.is_parenthesized = false
-			};
-		}
 
-		return MatchError{
-			.rules = {rule_e::Parse_Expression_Arithmetic_4},
-			.errors = {error_e::Expected_Literal_Number},
-			.messages = {"Could not infer number type."},
-			.program_token_numbers = {i}
+		auto val = parse_value_decimal(tokens[Token{i}]);
+#if defined DEBUG
+		assert(val != nullptr);
+#endif
+		return MatchedRule{
+			.node = std::move(val),
+			.next_token = i + 1,
+			.is_parenthesized = false
 		};
 	}
 
