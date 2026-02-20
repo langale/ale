@@ -149,6 +149,7 @@ enum class error_e : std::uint8_t {
 	Expected_Variable_Sequence_Slash,
 	Expected_Variable_Sequence_Caret,
 	Expected_Variable_Sequence_Percentage,
+	Expected_Variable_Sequence_Valid_Operator,
 
 	Expected_Nested_Variable_Sequence,
 	Expected_Nested_Variable_Sequence_Comma,

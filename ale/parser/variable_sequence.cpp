@@ -102,7 +102,27 @@ using VariableSequence = ast::VariableSequenceNode;
 		);                                                                     \
 	}
 
-/* -------------------------------------------------------------------------- */
+[[nodiscard]] static bool is_operator_valid(const token_type_e t)
+{
+	switch (t) {
+	case token_type_e::Comma:
+	case token_type_e::Plus:
+	case token_type_e::Dash:
+	case token_type_e::Asterisk:
+	case token_type_e::Slash:
+	case token_type_e::Caret:
+	case token_type_e::Percentage:
+	case token_type_e::Logical_And:
+	case token_type_e::Logical_Or:
+	case token_type_e::Bitwise_And:
+	case token_type_e::Bitwise_Or:
+	case token_type_e::Less_Than:
+	case token_type_e::Less_Equal:
+	case token_type_e::Greater_Than:
+	case token_type_e::Greater_Equal: return true;
+	default:						  return false;
+	}
+}
 
 Result parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i);
 
@@ -120,6 +140,8 @@ Result parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i);
 	case token_type_e::Less_Than:	return std::make_unique<ComparisonLessThan>();
 	case token_type_e::Logical_And: return std::make_unique<LogicalAnd>();
 	case token_type_e::Logical_Or:	return std::make_unique<LogicalOr>();
+	case token_type_e::Bitwise_And:
+	case token_type_e::Bitwise_Or:	return nullptr;
 	case token_type_e::Plus:		return std::make_unique<ArithmeticAddition>();
 	case token_type_e::Dash:		return std::make_unique<ArithmeticSubtraction>();
 	case token_type_e::Asterisk:
@@ -187,6 +209,24 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 		logger::println, "Found operator {} for variable sequence.", op
 	);
 #endif
+
+	if (not is_operator_valid(op)) {
+#if defined ALE_LOGGING_MESSAGES
+		ALE_PRINT_LOC2(logger::println, "Operator {} is not valid", op);
+#endif
+		return MatchError{
+			.rules =
+				{rule_e::Parse_Variable_Sequence,
+				 rule_e::Parse_Variable_Sequence},
+			.errors =
+				{error_e::Expected_Variable_Sequence_Valid_Operator,
+				 unexpected_token_error(op)},
+			.messages =
+				{"Expected valid operator for variable sequence.",
+				 found_unexpected_token(op)},
+			.program_token_numbers = {i, i}
+		};
+	}
 
 	++i;
 	UNEXPECTED_END_OF_INPUT(
@@ -358,6 +398,24 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 #if defined ALE_LOGGING_MESSAGES
 	ALE_PRINT_LOC2(logger::println, "Found operator '{}'.", op);
 #endif
+
+	if (not is_operator_valid(op)) {
+#if defined ALE_LOGGING_MESSAGES
+		ALE_PRINT_LOC2(logger::println, "Operator {} is not valid", op);
+#endif
+		return MatchError{
+			.rules =
+				{rule_e::Parse_Variable_Sequence,
+				 rule_e::Parse_Variable_Sequence},
+			.errors =
+				{error_e::Expected_Variable_Sequence_Valid_Operator,
+				 unexpected_token_error(op)},
+			.messages =
+				{"Expected valid operator for variable sequence.",
+				 found_unexpected_token(op)},
+			.program_token_numbers = {i, i}
+		};
+	}
 
 	++i;
 	UNEXPECTED_END_OF_INPUT(
@@ -596,6 +654,24 @@ parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	);
 
 	const auto op = tokens[TokenType{i}];
+
+	if (not is_operator_valid(op)) {
+#if defined ALE_LOGGING_MESSAGES
+		ALE_PRINT_LOC2(logger::println, "Operator {} is not valid", op);
+#endif
+		return MatchError{
+			.rules =
+				{rule_e::Parse_Variable_Sequence,
+				 rule_e::Parse_Variable_Sequence},
+			.errors =
+				{error_e::Expected_Variable_Sequence_Valid_Operator,
+				 unexpected_token_error(op)},
+			.messages =
+				{"Expected valid operator for variable sequence.",
+				 found_unexpected_token(op)},
+			.program_token_numbers = {i, i}
+		};
+	}
 
 	++i;
 	UNEXPECTED_END_OF_INPUT(
