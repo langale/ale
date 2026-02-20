@@ -74,7 +74,7 @@ public:
 	/// Returns whether this declaration node is constant or not.
 	[[nodiscard]] bool is_constant() const noexcept override
 	{
-		return true;
+		return false;
 	}
 };
 
