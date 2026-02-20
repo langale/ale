@@ -84,16 +84,16 @@ public:
 	/* MODIFIERS */
 
 	/// Adds a token and its type.
-	void add_token(std::string&& s, const token_type_e& tt, const size_t l)
+	void add_token(std::string&& s, const token_type_e tt, const size_t l)
 	{
 		m_tokens.push_back(std::move(s));
 		m_token_types.push_back(tt);
 		m_line_numbers.push_back(l);
 	}
 	/// Adds a token and its type.
-	void add_token(const token_type_e& tt, const size_t l)
+	void add_token(const token_type_e tt, const size_t l)
 	{
-		m_tokens.push_back("");
+		m_tokens.emplace_back("");
 		m_token_types.push_back(tt);
 		m_line_numbers.push_back(l);
 	}
@@ -106,7 +106,7 @@ public:
 	 * @param i Index to an array of data.
 	 */
 	template <Indexer_c ind_t>
-	[[nodiscard]] const auto& operator[] (const ind_t& i) const noexcept
+	[[nodiscard]] const auto& operator[] (const ind_t i) const noexcept
 	{
 #if defined DEBUG
 		assert(m_tokens.size() == m_token_types.size());
@@ -134,7 +134,7 @@ public:
 	 * @param i Index to an array of data.
 	 */
 	template <Indexer_c ind_t>
-	[[nodiscard]] auto& operator[] (const ind_t& i) noexcept
+	[[nodiscard]] auto& operator[] (const ind_t i) noexcept
 	{
 #if defined DEBUG
 		assert(m_tokens.size() == m_token_types.size());
