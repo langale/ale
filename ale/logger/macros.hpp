@@ -55,8 +55,10 @@
 		}                                                                      \
 	)
 
-#define ALE_PRINTLN_LOC(fmt)                                                   \
-	ale::logger::printlnloc(ALE_FILENAME, __LINE__, fmt)
+#define ALE_FUNC_LOCATION_NAME(func) func##loc
 
-#define ALE_PRINTLN_LOC2(fmt, ...)                                             \
-	ale::logger::printlnloc(ALE_FILENAME, __LINE__, fmt, __VA_ARGS__)
+#define ALE_PRINT_LOC(func, fmt)                                               \
+	ALE_FUNC_LOCATION_NAME(func)(ALE_FILENAME, __LINE__, fmt)
+
+#define ALE_PRINT_LOC2(func, fmt, ...)                                         \
+	ALE_FUNC_LOCATION_NAME(func)(ALE_FILENAME, __LINE__, fmt, __VA_ARGS__)
