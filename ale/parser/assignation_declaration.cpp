@@ -156,21 +156,16 @@ parse_variable_sequence_or_subscripted_variable_or_variable(
 #if defined DEBUG
 		assert(n != nullptr);
 #endif
-		if (n->get_operator() != nullptr) {
+
+		if (n->get_operator() == nullptr) {
 #if defined ALE_LOGGING_MESSAGES
-			ALE_PRINT_LOC(
-				logger::println,
-				"The operator for the variable sequence is not null."
-			);
+			ALE_PRINT_LOC(logger::println, "The operator should exist.");
 #endif
 
 			return MatchError{
 				.rules = {PARSE_VARIABLE},
 				.errors = {error_e::Expected_Variable_Sequence_Comma},
-				.messages =
-					{"A variable sequence was matched, but its operator is not "
-					 "null (which is what you get when you parse a declared "
-					 "variable sequence)."},
+				.messages = {"Operator node was not created."},
 				.program_token_numbers = {i, i}
 			};
 		}
