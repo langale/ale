@@ -1,5 +1,5 @@
 /*********************************************************************
-*
+ *
  * ALE language -- an interpreted programming language
  * Copyright (C) 2024 - 2026 Lluís Alemany Puig
  *
