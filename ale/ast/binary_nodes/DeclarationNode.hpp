@@ -42,7 +42,7 @@ namespace ast {
  * @brief Declaration node.
  *
  * This node represents the declaration of a variable. The left child is the
- * left handside of the declaration, and the right child is the right hand
+ * left-hand side of the declaration, and the right child is the right hand
  * side of the declaration.
  */
 class DeclarationNode : public BinaryNode {
@@ -50,8 +50,7 @@ public:
 
 	/// Constructor.
 	DeclarationNode() noexcept
-		: BinaryNode(),
-		  m_is_constant(false)
+		: BinaryNode()
 	{ }
 	/// Deleted copy constructor.
 	DeclarationNode(const DeclarationNode&) noexcept = delete;
@@ -66,7 +65,7 @@ public:
 
 	/* SETTERS */
 
-	/// Sets whether or not this declares a constant variable.
+	/// Sets whether this declares a constant variable or not.
 	void set_is_constant(const bool v) noexcept
 	{
 		m_is_constant = v;
@@ -106,7 +105,7 @@ public:
 private:
 
 	/// Does this declaration define a constant variable?
-	bool m_is_constant;
+	bool m_is_constant = false;
 };
 
 } // namespace ast
