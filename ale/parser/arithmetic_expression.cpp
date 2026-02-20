@@ -64,6 +64,7 @@
 #include <ale/parser/variables.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
+#include <ale/parser/utils/macros.hpp>
 
 namespace ale {
 namespace parser {
@@ -103,13 +104,6 @@ using True = ast::TrueNode;
 using False = ast::FalseNode;
 
 /* -------------------------------------------------------------------------- */
-
-#define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size()) {                                                  \
-		return unexpected_end_of_program_error(                                \
-			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
-		);                                                                     \
-	}
 
 #define ERROR_PARSING_ARITHMETIC_EXPRESSION(type)                              \
 	"Error when parsing an arithmetic expression (" type ")."
@@ -310,7 +304,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 
 		auto res = std::move(std::get<MatchedRule>(res_w));
 		i = res.next_token;
-		UNEXPECTED_END_OF_INPUT(
+		ALE_UNEXPECTED_END_OF_INPUT(
 			rule_e::Parse_Expression_Arithmetic_4,
 			"Expected more arithmetic expression (4)."
 		);

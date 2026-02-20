@@ -54,6 +54,7 @@
 #include <ale/parser/variable_sequence.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
+#include <ale/parser/utils/macros.hpp>
 
 namespace ale {
 namespace parser {
@@ -85,13 +86,6 @@ using ComparisonLessEqual = ast::ComparisonLessEqualNode;
 using ComparisonLessThan = ast::ComparisonLessThanNode;
 
 /* -------------------------------------------------------------------------- */
-
-#define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size()) {                                                  \
-		return unexpected_end_of_program_error(                                \
-			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
-		);                                                                     \
-	}
 
 #define ERROR_PARSING_BOOLEAN_EXPRESSION(type)                                 \
 	"Error when parsing a Boolean expression (" type ")."

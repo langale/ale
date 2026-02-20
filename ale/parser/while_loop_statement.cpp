@@ -29,11 +29,17 @@
  *
  ********************************************************************/
 
+#if defined ALE_LOGGING_MESSAGES
+#include <ale/logger/Logger.hpp>
+#include <ale/logger/AutomaticTab.hpp>
+#include <ale/logger/macros.hpp>
+#endif
 #include <ale/ast/binary_nodes/WhileLoopNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/parser.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/utils/messages.hpp>
+#include <ale/parser/utils/macros.hpp>
 
 namespace ale {
 namespace parser {
@@ -52,15 +58,6 @@ using WhileLoop = ast::WhileLoopNode;
 
 /* -------------------------------------------------------------------------- */
 
-#define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size()) {                                                  \
-		return unexpected_end_of_program_error(                                \
-			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
-		);                                                                     \
-	}
-
-/* -------------------------------------------------------------------------- */
-
 Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
@@ -72,7 +69,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	}
 
 	++i;
-	UNEXPECTED_END_OF_INPUT(
+	ALE_UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_While_Statement,
 		"Unexpected end of program at 'while' keyword."
 	);
@@ -89,7 +86,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	}
 
 	++i;
-	UNEXPECTED_END_OF_INPUT(
+	ALE_UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_While_Statement,
 		"Unexpected end of program after 'while ('."
 	);
@@ -117,7 +114,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 
 	auto condition = std::move(std::get<MatchedRule>(condition_w));
 	i = condition.next_token;
-	UNEXPECTED_END_OF_INPUT(
+	ALE_UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_While_Statement,
 		"Unexpected end of program when trying to match a ')' after 'while "
 		"(...'."
@@ -135,7 +132,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	}
 
 	++i;
-	UNEXPECTED_END_OF_INPUT(
+	ALE_UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_While_Statement,
 		"Unexpected end of program after 'while (...)'."
 	);
@@ -173,7 +170,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 
 	auto body = std::move(std::get<MatchedRule>(body_w));
 	i = body.next_token;
-	UNEXPECTED_END_OF_INPUT(
+	ALE_UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_While_Statement,
 		"Unexpected end of program when trying to match a '}' after while "
 		"(...) {...'."

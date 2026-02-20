@@ -29,6 +29,11 @@
  *
  ********************************************************************/
 
+#if defined ALE_LOGGING_MESSAGES
+#include <ale/logger/Logger.hpp>
+#include <ale/logger/AutomaticTab.hpp>
+#include <ale/logger/macros.hpp>
+#endif
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/ternary_nodes/IfElseNode.hpp>
@@ -36,6 +41,7 @@
 #include <ale/parser/parser.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/utils/messages.hpp>
+#include <ale/parser/utils/macros.hpp>
 
 namespace ale {
 namespace parser {
@@ -54,15 +60,6 @@ using IfElse = ast::IfElseNode;
 
 /* -------------------------------------------------------------------------- */
 
-#define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size()) {                                                  \
-		return unexpected_end_of_program_error(                                \
-			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
-		);                                                                     \
-	}
-
-/* -------------------------------------------------------------------------- */
-
 Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
@@ -74,7 +71,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	}
 
 	++i;
-	UNEXPECTED_END_OF_INPUT(
+	ALE_UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_If_Statement, "Unexpected end of program at 'if' keyword."
 	);
 
@@ -90,7 +87,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	}
 
 	++i;
-	UNEXPECTED_END_OF_INPUT(
+	ALE_UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_If_Statement, "Unexpected end of program after 'if ('."
 	);
 
@@ -115,7 +112,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 	auto condition = std::move(std::get<MatchedRule>(condition_w));
 	i = condition.next_token;
-	UNEXPECTED_END_OF_INPUT(
+	ALE_UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_If_Statement,
 		"Unexpected end of program when trying to match a ')' after 'if (...'."
 	);
@@ -132,7 +129,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	}
 
 	++i;
-	UNEXPECTED_END_OF_INPUT(
+	ALE_UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_If_Statement,
 		"Unexpected end of program after 'if (...)'."
 	);
@@ -173,7 +170,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 	auto first_body = std::move(std::get<MatchedRule>(first_body_w));
 	i = first_body.next_token;
-	UNEXPECTED_END_OF_INPUT(
+	ALE_UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_If_Statement,
 		"Unexpected end of program when trying to match a '}' after 'if (...) "
 		"{...'."
@@ -208,7 +205,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	if (tokens[TokenType{i}] == token_type_e::Keyword_Else) {
 
 		++i;
-		UNEXPECTED_END_OF_INPUT(
+		ALE_UNEXPECTED_END_OF_INPUT(
 			rule_e::Parse_If_Statement,
 			"Unexpected end of program at 'else' keyword."
 		);
@@ -241,7 +238,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			conditional_if_else->set_third_child(std::move(second_body.node));
 
 			i = second_body.next_token;
-			UNEXPECTED_END_OF_INPUT(
+			ALE_UNEXPECTED_END_OF_INPUT(
 				rule_e::Parse_If_Statement,
 				"Unexpected end of program when trying to "
 				"match left curly bracket '{'."

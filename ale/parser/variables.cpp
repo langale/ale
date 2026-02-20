@@ -46,6 +46,7 @@
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/utils/messages.hpp>
+#include <ale/parser/utils/macros.hpp>
 
 namespace ale {
 namespace parser {
@@ -64,15 +65,6 @@ using SubscriptedVariable = ast::SubscriptedVariableNode;
 
 using ZeroAry = ast::ZeroAryNode;
 using Variable = ast::VariableNode;
-
-/* -------------------------------------------------------------------------- */
-
-#define UNEXPECTED_END_OF_INPUT(rule, message)                                 \
-	if (i == tokens.size()) {                                                  \
-		return unexpected_end_of_program_error(                                \
-			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
-		);                                                                     \
-	}
 
 /* -------------------------------------------------------------------------- */
 
@@ -117,8 +109,9 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 	while (i < tokens.size() and
 		   tokens[TokenType{i}] == token_type_e::Underscore) {
+
 		++i;
-		UNEXPECTED_END_OF_INPUT(
+		ALE_UNEXPECTED_END_OF_INPUT(
 			rule_e::Parse_Subscripted_Variable,
 			"Unexpected end of program after underscore '_'."
 		);
@@ -147,7 +140,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 #endif
 
 		++i;
-		UNEXPECTED_END_OF_INPUT(
+		ALE_UNEXPECTED_END_OF_INPUT(
 			rule_e::Parse_Subscripted_Variable,
 			"Unexpected end of program after '{'."
 		);
@@ -169,7 +162,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 		MatchedRule expr = std::move(std::get<MatchedRule>(expr_w));
 		i = expr.next_token;
-		UNEXPECTED_END_OF_INPUT(
+		ALE_UNEXPECTED_END_OF_INPUT(
 			rule_e::Parse_Subscripted_Variable,
 			"Unexpected end of program after arithmetic expression."
 		);
