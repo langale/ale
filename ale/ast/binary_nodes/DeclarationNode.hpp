@@ -66,6 +66,20 @@ public:
 	/// Returns whether this declaration node is constant or not.
 	[[nodiscard]] virtual bool is_constant() const noexcept = 0;
 
+	/* SETTERS */
+
+	void set_type(std::string t)
+	{
+		m_type = std::move(t);
+	}
+
+	/* GETTERS */
+
+	[[nodiscard]] const std::string& get_type() const noexcept
+	{
+		return m_type;
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override
@@ -73,6 +87,9 @@ public:
 		os << " (" << get_node_type() << ")";
 	}
 
+protected:
+
+	std::string m_type;
 };
 
 } // namespace ast
