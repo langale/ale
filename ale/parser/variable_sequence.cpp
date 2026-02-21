@@ -121,10 +121,8 @@ Result parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i);
 
 [[nodiscard]] static std::unique_ptr<NAry> make_node(const token_type_e t)
 {
-#if defined ALE_LOGGING_MESSAGES
 	ALE_ENTER_FUNCTION(logger::println, 0);
 	ALE_PRINT_LOC2(logger::println, "Make node for operator {}.", t);
-#endif
 
 	switch (t) {
 	case token_type_e::Equal:	  return std::make_unique<ComparisonEqual>();
