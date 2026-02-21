@@ -223,7 +223,7 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		var_w,
-		"",
+		rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 		MatchError{
 			.rules = {rule_e::Parse_Assignation},
 			.errors = {EXPECTED_VARIABLE},
@@ -280,7 +280,8 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
 				var_w,
-				"",
+				rule_e::
+					Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 				MatchError{
 					.rules = {rule_e::Parse_Assignation},
 					.errors = {error_e::Expected_Identifier},
