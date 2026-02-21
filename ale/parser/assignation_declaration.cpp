@@ -85,6 +85,8 @@ static constexpr auto PARSE_VARIABLE =
 
 static constexpr auto EXPECTED_VARIABLE_MSG =
 	"Expected a variable sequence, or a subscripted variable, or a variable.";
+static constexpr auto ERROR_PARSING_VARIABLE_TYPES_MSG =
+	"Error when parsing a variable sequence, or a subscripted variable, or a variable.";
 
 /* -------------------------------------------------------------------------- */
 
@@ -171,7 +173,6 @@ parse_variable_types(lexer::TokenVector& tokens, const size_t i)
 	res_w = parse_subscripted_variable(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		res_w,
-		"An error happened during parsing of a subscripted variable.",
 		PARSE_VARIABLE,
 		error_e::Expected_Variable_Subscripted,
 		"Error when parsing a subscripted variable."
@@ -186,7 +187,6 @@ parse_variable_types(lexer::TokenVector& tokens, const size_t i)
 	res_w = parse_variable(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		res_w,
-		"An error happened during parsing of a variable.",
 		PARSE_VARIABLE,
 		error_e::Expected_Variable_Subscripted,
 		"Error when parsing a subscripted variable."
@@ -216,10 +216,9 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 	Result var_w = parse_variable_types(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		var_w,
-		EXPECTED_VARIABLE_MSG,
 		rule_e::Parse_Assignation,
 		EXPECTED_VARIABLE,
-		EXPECTED_VARIABLE_MSG
+		ERROR_PARSING_VARIABLE_TYPES_MSG
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		var_w,
@@ -244,7 +243,7 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 		return MatchError{
 			.rules = {rule_e::Parse_Assignation},
 			.errors = {error_e::Expected_Assignation},
-			.messages = {expected_token_either_or(
+			.messages = {msg_expected_either_token_t_or_token_t_found_t(
 				token_type_e::Comma,
 				token_type_e::Assignation,
 				tokens[TokenType{i}]
@@ -272,10 +271,9 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 			var_w = parse_variable_types(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				var_w,
-				expected_token("identifier", tokens[TokenType{i}]),
 				rule_e::Parse_Assignation,
 				error_e::Expected_Identifier,
-				expected_token("identifier", tokens[TokenType{i}])
+				msg_expected_x_found_token_t("identifier", tokens[TokenType{i}])
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
 				var_w,
@@ -283,8 +281,9 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 				MatchError{
 					.rules = {rule_e::Parse_Assignation},
 					.errors = {error_e::Expected_Identifier},
-					.messages =
-						{expected_token("identifier", tokens[TokenType{i}])},
+					.messages = {msg_expected_x_found_token_t(
+						"identifier", tokens[TokenType{i}]
+					)},
 					.program_token_numbers = {i}
 				}
 			);
@@ -312,11 +311,7 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 	// Ensure that next comes an '=' operator. If it does not contain an '='
 	// operator, this may not be an Assignation. Returning an error state is
 	// not Ok here.
-	ALE_ENFORCE_TOKEN(
-		token_type_e::Assignation,
-		rule_e::Parse_Assignation,
-		"after declaration"
-	);
+	ALE_ENFORCE_TOKEN(token_type_e::Assignation, rule_e::Parse_Assignation);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
@@ -327,18 +322,17 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 	Result value_to_assign_w = parse_boolean_expression(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		value_to_assign_w,
-		"Error when parsing a Boolean expression.",
 		rule_e::Parse_Assignation,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		value_to_assign_w,
-		"",
+		rule_e::Parse_Expression_Boolean,
 		MatchError{
 			.rules = {rule_e::Parse_Assignation},
 			.errors = {error_e::Expected_Expression_Boolean},
-			.messages = {expected_after_token(
+			.messages = {msg_expected_x_after_token_t(
 				"boolean expression", token_type_e::Assignation
 			)},
 			.program_token_numbers = {i}
@@ -384,20 +378,18 @@ Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program at 'const/let/declare' keyword."
 	);
 
-	ALE_ENFORCE_TOKEN(token_type_e::Identifier, rule_e::Parse_Declaration, "");
+	ALE_ENFORCE_TOKEN(token_type_e::Identifier, rule_e::Parse_Declaration);
 
 	Result varseq_or_var_w = parse_variable_types(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		varseq_or_var_w,
-		"An error happened during parsing of a variable sequence, "
-		"subscripted variable or variable.",
 		rule_e::Parse_Declaration,
 		EXPECTED_VARIABLE,
-		EXPECTED_VARIABLE_MSG
+		ERROR_PARSING_VARIABLE_TYPES_MSG
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		varseq_or_var_w,
-		"An error happened during parsing of some variable type.",
+		rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 		MatchError{
 			.rules = {rule_e::Parse_Declaration},
 			.errors = {EXPECTED_VARIABLE},
@@ -429,17 +421,15 @@ Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 				"Unexpected end of program after comma delimiter."
 			);
 			ALE_ENFORCE_TOKEN(
-				token_type_e::Identifier, rule_e::Parse_Declaration, ""
+				token_type_e::Identifier, rule_e::Parse_Declaration
 			);
 
 			varseq_or_var_w = parse_variable_types(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				varseq_or_var_w,
-				"An error happened during parsing of a variable sequence, "
-				"subscripted variable or variable.",
 				rule_e::Parse_Declaration,
 				EXPECTED_VARIABLE,
-				EXPECTED_VARIABLE_MSG
+				ERROR_PARSING_VARIABLE_TYPES_MSG
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
 				varseq_or_var_w,
@@ -473,20 +463,14 @@ Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program after variable sequence, or subscripted "
 		"variable, or variable."
 	);
-	ALE_ENFORCE_TOKEN(
-		token_type_e::Colon, rule_e::Parse_Declaration, "after variable list"
-	);
+	ALE_ENFORCE_TOKEN(token_type_e::Colon, rule_e::Parse_Declaration);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_Declaration,
 		"Unexpected end of program. Expected type identifier."
 	);
-	ALE_ENFORCE_TOKEN(
-		token_type_e::Identifier,
-		rule_e::Parse_Declaration,
-		"after type indicator"
-	);
+	ALE_ENFORCE_TOKEN(token_type_e::Identifier, rule_e::Parse_Declaration);
 
 	const auto& type = tokens[Token{i}];
 	decl->set_type(type);
@@ -498,11 +482,7 @@ Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 	);
 
 	if (declaration_token == token_type_e::Keyword_Declare) {
-		ALE_ENFORCE_TOKEN(
-			token_type_e::Semicolon,
-			rule_e::Parse_Declaration,
-			"after type identifier"
-		);
+		ALE_ENFORCE_TOKEN(token_type_e::Semicolon, rule_e::Parse_Declaration);
 		return MatchedRule{
 			.node = std::move(decl), .next_token = i, .is_parenthesized = false
 		};
@@ -510,23 +490,18 @@ Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 
 	// ensure that next comes an '=' operator
 
-	ALE_ENFORCE_TOKEN(
-		token_type_e::Assignation,
-		rule_e::Parse_Declaration,
-		"after variable list"
-	);
+	ALE_ENFORCE_TOKEN(token_type_e::Assignation, rule_e::Parse_Declaration);
 
 	Result value_to_assign_w = parse_boolean_expression(tokens, i + 1);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		varseq_or_var_w,
-		"Error when parsing Boolean expression.",
 		rule_e::Parse_Declaration,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		varseq_or_var_w,
-		"An error happened during parsing of some variable type.",
+		rule_e::Parse_Expression_Boolean,
 		MatchError{
 			.rules = {rule_e::Parse_Declaration},
 			.errors = {error_e::Expected_Expression_Boolean},
@@ -549,11 +524,7 @@ Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_Declaration,
 		"Unexpected end of program after value initializer."
 	);
-	ALE_ENFORCE_TOKEN(
-		token_type_e::Semicolon,
-		rule_e::Parse_Declaration,
-		"after value initializer"
-	);
+	ALE_ENFORCE_TOKEN(token_type_e::Semicolon, rule_e::Parse_Declaration);
 
 	return MatchedRule{
 		.node = std::move(decl), .next_token = i + 1, .is_parenthesized = false
@@ -572,7 +543,6 @@ Result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 		Result res_w = parse_declaration(tokens, i);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			res_w,
-			"Error when parsing declaration.",
 			rule_e::Parse_Declaration,
 			error_e::Expected_Declaration,
 			"Error when parsing declaration."
@@ -586,7 +556,6 @@ Result parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i)
 		Result res_w = parse_assignation(tokens, i);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			res_w,
-			"Error when parsing assignation.",
 			rule_e::Parse_Declaration,
 			error_e::Expected_Assignation,
 			"Error when parsing assignation."

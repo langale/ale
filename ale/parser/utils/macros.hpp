@@ -48,7 +48,7 @@
 		);                                                                     \
 	}
 
-#define ALE_ENFORCE_TOKEN(expected, rule, after_msg)                           \
+#define ALE_ENFORCE_TOKEN(expected, rule)                                      \
 	if (tokens[TokenType{i}] != expected) {                                    \
 		ALE_PRINT_LOC2(                                                        \
 			logger::println,                                                   \
@@ -63,8 +63,8 @@
 				{expected_token_error(expected),                               \
 				 unexpected_token_error(tokens[TokenType{i}])},                \
 			.messages =                                                        \
-				{expected_token(expected, after_msg, tokens[TokenType{i}]),    \
-				 std::format("Unexpected token '{}'.", tokens[TokenType{i}])}, \
+				{msg_expected_token_t_found_t(expected, tokens[TokenType{i}]), \
+				 msg_found_unexpected_token_t(tokens[TokenType{i}])},          \
 			.program_token_numbers = {i, i}                                    \
 		};                                                                     \
 	}                                                                          \
@@ -77,7 +77,7 @@
 		);                                                                     \
 	}
 
-#define ALE_FORBID_TOKEN(forbidden, rule, after_msg)                           \
+#define ALE_FORBID_TOKEN(forbidden, rule)                                      \
 	if (tokens[TokenType{i}] == forbidden) {                                   \
 		ALE_PRINT_LOC2(                                                        \
 			logger::println,                                                   \
@@ -89,7 +89,7 @@
 		return MatchError{                                                     \
 			.rules = {rule},                                                   \
 			.errors = {unexpected_token_error(forbidden)},                     \
-			.messages = {msg},                                                 \
+			.messages = {msg_found_unexpected_token_t(forbidden)},             \
 			.program_token_numbers = {i}                                       \
 		};                                                                     \
 	}                                                                          \
@@ -102,24 +102,22 @@
 		);                                                                     \
 	}
 
-#define ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(                           \
-	result, message, rule, error, msg                                          \
-)                                                                              \
+#define ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(result, rule, error, msg)  \
 	if (result_is_match_error(result) or result_is_end_of_program(result)) {   \
 		ALE_PRINT_LOC2(                                                        \
 			logger::println,                                                   \
 			"Match error or end of program at token number {}.",               \
 			i                                                                  \
 		);                                                                     \
-		ALE_PRINT_LOC(logger::println, message);                               \
+		ALE_PRINT_LOC(logger::println, msg);                                   \
 		return append_error(std::move(result), rule, error, msg, i);           \
 	}
 
-#define ALE_RESULT_IS_UNMATCHED_RULE(result, msg, ...)                         \
+#define ALE_RESULT_IS_UNMATCHED_RULE(result, try_rule, ...)                    \
 	if (result_is_unmatched_rule(result)) {                                    \
 		ALE_PRINT_LOC2(                                                        \
 			logger::println, "Unmatched rule at token number {}.", i           \
 		);                                                                     \
-		ALE_PRINT_LOC(logger::println, msg);                                   \
+		ALE_PRINT_LOC2(logger::println, "Could not match rule {}.", try_rule); \
 		return __VA_ARGS__;                                                    \
 	}

@@ -89,7 +89,7 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 			return MatchError{
 				.rules = {rule_e::Parse_Program},
 				.errors = {error_e::Expected_Curly_Bracket_Right},
-				.messages = {expected_token(
+				.messages = {msg_expected_token_t_found_t(
 					token_type_e::Curly_Bracket_Right, tokens[TokenType{i}]
 				)},
 				.program_token_numbers = {i}
@@ -123,7 +123,7 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 				return MatchError{
 					.rules = {rule_e::Parse_Program},
 					.errors = {error_e::Expected_Semicolon},
-					.messages = {expected_token(
+					.messages = {msg_expected_token_t_found_t(
 						token_type_e::Semicolon, tokens[TokenType{i}]
 					)},
 					.program_token_numbers = {i}
@@ -157,7 +157,7 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 				return MatchError{
 					.rules = {rule_e::Parse_Program},
 					.errors = {error_e::Expected_Semicolon},
-					.messages = {expected_token(
+					.messages = {msg_expected_token_t_found_t(
 						token_type_e::Semicolon, tokens[TokenType{i}]
 					)},
 					.program_token_numbers = {i}

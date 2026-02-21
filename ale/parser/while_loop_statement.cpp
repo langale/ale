@@ -71,9 +71,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Parenthesis_Left,
-		rule_e::Parse_While_Statement,
-		expected_token_after(token_type_e::Parenthesis_Left, "")
+		token_type_e::Parenthesis_Left, rule_e::Parse_While_Statement
 	);
 
 	++i;
@@ -85,8 +83,6 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	Result condition_w = parse_boolean_expression(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		condition_w,
-		"Error when parsing a Boolean expression in the condition of a "
-		"while loop.",
 		rule_e::Parse_While_Statement,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a Boolean expression in the condition of a "
@@ -113,9 +109,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Parenthesis_Right,
-		rule_e::Parse_While_Statement,
-		expected_token_after(token_type_e::Parenthesis_Right, "")
+		token_type_e::Parenthesis_Right, rule_e::Parse_While_Statement
 	);
 
 	++i;
@@ -125,9 +119,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Curly_Bracket_Left,
-		rule_e::Parse_While_Statement,
-		expected_token_after(token_type_e::Curly_Bracket_Left, "")
+		token_type_e::Curly_Bracket_Left, rule_e::Parse_While_Statement
 	);
 
 	++i;
@@ -159,9 +151,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Curly_Bracket_Right,
-		rule_e::Parse_While_Statement,
-		expected_token_after(token_type_e::Curly_Bracket_Right, "")
+		token_type_e::Curly_Bracket_Right, rule_e::Parse_While_Statement
 	);
 
 	auto n = std::make_unique<WhileLoop>();

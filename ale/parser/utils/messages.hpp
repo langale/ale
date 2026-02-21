@@ -1,5 +1,5 @@
 /*********************************************************************
-*
+ *
  * ALE language -- an interpreted programming language
  * Copyright (C) 2024 - 2026 Lluís Alemany Puig
  *
@@ -36,39 +36,42 @@
 namespace ale {
 namespace parser {
 
-[[nodiscard]] std::string unexpected_token(const lexer::token_type_e t);
-
 [[nodiscard]] std::string
-unexpected_token_after(const lexer::token_type_e t, const std::string_view msg);
+msg_found_unexpected_token_t(const lexer::token_type_e t);
 
-[[nodiscard]] std::string expected_after_token(
+[[nodiscard]] std::string msg_found_unexpected_token_t_after_x(
+	const lexer::token_type_e t, const std::string_view msg
+);
+
+[[nodiscard]] std::string msg_expected_x_after_token_t(
 	const std::string_view msg, const lexer::token_type_e after
 );
 
-[[nodiscard]] std::string expected_token(
+[[nodiscard]] std::string msg_expected_token_t_found_t(
 	const lexer::token_type_e expected, const lexer::token_type_e found
 );
 
-[[nodiscard]] std::string
-expected_token(const std::string_view msg, const lexer::token_type_e found);
+[[nodiscard]] std::string msg_expected_x_found_token_t(
+	const std::string_view msg, const lexer::token_type_e found
+);
 
-[[nodiscard]] std::string expected_token_after(
+[[nodiscard]] std::string msg_expected_token_t_after_x(
 	const lexer::token_type_e expected, const std::string_view msg
 );
 
-[[nodiscard]] std::string expected_token(
+[[nodiscard]] std::string msg_expected_token_tx_found_t(
 	const lexer::token_type_e expected,
 	const std::string_view msg,
 	const lexer::token_type_e found
 );
 
-[[nodiscard]] std::string expected_token_either_or(
+[[nodiscard]] std::string msg_expected_either_token_t_or_token_t_found_t(
 	const lexer::token_type_e expected1,
 	const lexer::token_type_e expected2,
 	const lexer::token_type_e found
 );
 
-[[nodiscard]] std::string expected_token_either_or(
+[[nodiscard]] std::string msg_expected_either_token_t_or_token_t_found_t(
 	const lexer::token_type_e expected1,
 	const lexer::token_type_e expected2,
 	const std::string_view msg,

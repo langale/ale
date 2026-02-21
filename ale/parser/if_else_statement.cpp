@@ -72,12 +72,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Parenthesis_Left,
-		rule_e::Parse_If_Statement,
-		expected_token_after(
-			token_type_e::Parenthesis_Left,
-			std::format("token {}", token_type_e::Keyword_If)
-		)
+		token_type_e::Parenthesis_Left, rule_e::Parse_If_Statement
 	);
 
 	++i;
@@ -88,7 +83,6 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	Result condition_w = parse_boolean_expression(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		condition_w,
-		"Error when parsing a Boolean expression.",
 		rule_e::Parse_If_Statement,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a Boolean expression."
@@ -112,11 +106,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Parenthesis_Right,
-		rule_e::Parse_If_Statement,
-		expected_token_after(
-			token_type_e::Parenthesis_Right, "boolean expression"
-		)
+		token_type_e::Parenthesis_Right, rule_e::Parse_If_Statement
 	);
 
 	++i;
@@ -126,31 +116,25 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Curly_Bracket_Left,
-		rule_e::Parse_If_Statement,
-		expected_token_after(
-			token_type_e::Curly_Bracket_Left,
-			std::format("token {}", token_type_e::Parenthesis_Right)
-		)
+		token_type_e::Curly_Bracket_Left, rule_e::Parse_If_Statement
 	);
 
 	++i;
 	Result first_body_w = parse_instruction_block(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		first_body_w,
-		"Error when parsing a block of instructions after '{'.",
 		rule_e::Parse_If_Statement,
 		error_e::Expected_Program,
 		"Error when parsing a block of instructions after '{'."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		first_body_w,
-		"",
+		rule_e::Parse_Instruction_Block,
 		MatchError{
 			.rules = {rule_e::Parse_If_Statement},
 			.errors = {error_e::Expected_Program},
-			.messages = {expected_after_token(
-				"program", token_type_e::Curly_Bracket_Left
+			.messages = {msg_expected_x_after_token_t(
+				"instruction block", token_type_e::Curly_Bracket_Left
 			)},
 			.program_token_numbers = {i}
 		}
@@ -165,9 +149,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Curly_Bracket_Right,
-		rule_e::Parse_If_Statement,
-		expected_token_after(token_type_e::Curly_Bracket_Right, "program")
+		token_type_e::Curly_Bracket_Right, rule_e::Parse_If_Statement
 	);
 
 	++i;
@@ -199,18 +181,17 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			Result second_body_w = parse_instruction_block(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				second_body_w,
-				"Error when parsing a program after else '{'.",
 				rule_e::Parse_If_Statement,
 				error_e::Expected_Program,
 				"Error when parsing a program after else '{'."
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
 				second_body_w,
-				"",
+				rule_e::Parse_Instruction_Block,
 				MatchError{
 					.rules = {rule_e::Parse_If_Statement},
 					.errors = {error_e::Expected_Program},
-					.messages = {expected_after_token(
+					.messages = {msg_expected_x_after_token_t(
 						"program", token_type_e::Curly_Bracket_Left
 					)},
 					.program_token_numbers = {i}
@@ -228,11 +209,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			);
 
 			ALE_ENFORCE_TOKEN(
-				token_type_e::Curly_Bracket_Right,
-				rule_e::Parse_If_Statement,
-				expected_token_after(
-					token_type_e::Curly_Bracket_Right, "program"
-				)
+				token_type_e::Curly_Bracket_Right, rule_e::Parse_If_Statement
 			);
 
 			++i;
@@ -242,18 +219,17 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			Result second_body_w = parse_if_else_statement(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				second_body_w,
-				"Error when parsing an if statement.",
 				rule_e::Parse_If_Statement,
 				error_e::Expected_Program,
 				"Error when parsing an if statement."
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
 				second_body_w,
-				"",
+				rule_e::Parse_If_Statement,
 				MatchError{
 					.rules = {rule_e::Parse_If_Statement},
 					.errors = {error_e::Expected_Program},
-					.messages = {expected_after_token(
+					.messages = {msg_expected_x_after_token_t(
 						"if statement", token_type_e::Keyword_If
 					)},
 					.program_token_numbers = {i}
@@ -267,7 +243,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			return MatchError{
 				.rules = {rule_e::Parse_If_Statement},
 				.errors = {error_e::Expected_Program},
-				.messages = {expected_token_either_or(
+				.messages = {msg_expected_either_token_t_or_token_t_found_t(
 					token_type_e::Keyword_If,
 					token_type_e::Curly_Bracket_Left,
 					token_type_e::Keyword_Else

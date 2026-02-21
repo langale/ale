@@ -34,71 +34,77 @@
 namespace ale {
 namespace parser {
 
-std::string unexpected_token(const lexer::token_type_e t)
+std::string msg_found_unexpected_token_t(const lexer::token_type_e t)
 {
 	return std::format("Found unexpected token '{}'.", t);
 }
 
-std::string
-unexpected_token_after(const lexer::token_type_e t, const std::string_view msg)
+std::string msg_found_unexpected_token_t_after_x(
+	const lexer::token_type_e t, const std::string_view msg
+)
 {
 	return std::format("Found unexpected token '{}' after {}.", t, msg);
 }
 
-std::string expected_after_token(
+std::string msg_expected_x_after_token_t(
 	const std::string_view msg, const lexer::token_type_e after
 )
 {
 	return std::format("Expected {} after token '{}'.", msg, after);
 }
 
-std::string expected_token(
+std::string msg_expected_token_t_found_t(
 	const lexer::token_type_e expected, const lexer::token_type_e found
 )
 {
 	return std::format(
-		"Expected token '{}'. Instead found '{}'.", expected, found
+		"Expected token '{}'. Instead found token '{}'.", expected, found
 	);
 }
 
-std::string
-expected_token(const std::string_view msg, const lexer::token_type_e found)
+std::string msg_expected_x_found_token_t(
+	const std::string_view msg, const lexer::token_type_e found
+)
 {
-	return std::format("Expected token '{}'. Instead found '{}'.", msg, found);
+	return std::format("Expected {}. Instead found token '{}'.", msg, found);
 }
 
-std::string expected_token_after(
+std::string msg_expected_token_t_after_x(
 	const lexer::token_type_e expected, const std::string_view msg
 )
 {
 	return std::format("Expected token '{}' after {}.", expected, msg);
 }
 
-std::string expected_token(
+std::string msg_expected_token_tx_found_t(
 	const lexer::token_type_e expected,
 	const std::string_view msg,
 	const lexer::token_type_e found
 )
 {
 	return std::format(
-		"Expected token '{}' {}. Instead found '{}'.", expected, msg, found
+		"Expected token '{}' {}. Instead found token '{}'.",
+		expected,
+		msg,
+		found
 	);
 }
 
-std::string expected_token_either_or(
+std::string msg_expected_either_token_t_or_token_t_found_t(
 	const lexer::token_type_e expected1,
 	const lexer::token_type_e expected2,
 	const lexer::token_type_e found
 )
 {
 	return std::format(
-		"Expected either '{}' or '{}'. Instead found '{}'.",
+		"Expected either token '{}' or token '{}'. Instead found token '{}'.",
 		expected1,
 		expected2,
 		found
 	);
 }
-std::string expected_token_either_or(
+
+std::string msg_expected_either_token_t_or_token_t_found_t(
 	const lexer::token_type_e expected1,
 	const lexer::token_type_e expected2,
 	const std::string_view msg,
@@ -106,7 +112,8 @@ std::string expected_token_either_or(
 )
 {
 	return std::format(
-		"Expected either '{}' or '{}' {}. Instead found '{}'.",
+		"Expected either token '{}' or token '{}' {}. Instead found token "
+		"'{}'.",
 		expected1,
 		expected2,
 		msg,

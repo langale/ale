@@ -107,9 +107,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		);
 
 		ALE_ENFORCE_TOKEN(
-			token_type_e::Curly_Bracket_Left,
-			rule_e::Parse_Subscripted_Variable,
-			expected_token_after(token_type_e::Curly_Bracket_Left, "")
+			token_type_e::Curly_Bracket_Left, rule_e::Parse_Subscripted_Variable
 		);
 
 		ALE_PRINT_LOC2(
@@ -125,7 +123,6 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		Result expr_w = parse_arithmetic_expression(tokens, i);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			expr_w,
-			"Error when parsing an arithmetic expression.",
 			rule_e::Parse_Subscripted_Variable,
 			error_e::Expected_Expression_Arithmetic,
 			"Error when parsing an arithmetic expression."
@@ -146,8 +143,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 		ALE_ENFORCE_TOKEN(
 			token_type_e::Curly_Bracket_Right,
-			rule_e::Parse_Subscripted_Variable,
-			expected_token_after(token_type_e::Curly_Bracket_Right, "")
+			rule_e::Parse_Subscripted_Variable
 		);
 
 		ALE_PRINT_LOC2(
@@ -204,7 +200,6 @@ Result parse_subscripted_variable_or_variable(
 	Result subscript_w = parse_subscripted_variable(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		subscript_w,
-		"Error when parsing a subscripted variable.",
 		rule_e::Parse_Subscripted_Variable_Or_Variable,
 		error_e::Expected_Variable_Subscripted,
 		"Error when parsing a subscripted variable."
@@ -217,7 +212,6 @@ Result parse_subscripted_variable_or_variable(
 	Result variable_w = parse_variable(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		subscript_w,
-		"Error when parsing a variable.",
 		rule_e::Parse_Subscripted_Variable_Or_Variable,
 		error_e::Expected_Variable,
 		"Error when parsing a variable."

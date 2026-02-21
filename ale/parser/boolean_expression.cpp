@@ -84,11 +84,18 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 
 /* -------------------------------------------------------------------------- */
 
-#define ERROR_PARSING_BOOLEAN_EXPRESSION(type)                                 \
+#define ERROR_PARSING_BOOLEAN_EXPR(type)                                       \
 	"Error when parsing a Boolean expression (" type ")."
 
-#define EXPECTED_BOOLEAN_EXPRESSION(type, token)                               \
-	expected_after_token("boolean expression (" type ")", token)
+#define EXPECTED_BOOLEAN_EXPR(type, token)                                     \
+	msg_expected_x_after_token_t("boolean expression (" type ")", token)
+
+static constexpr auto EXPECTED_VARIABLE_MSG =
+	"Expected a variable sequence, or a subscripted variable, or a variable.";
+
+static constexpr auto ERROR_PARSING_VARIABLE_TYPES_MSG =
+	"Error when parsing a variable sequence, or a subscripted variable, or a "
+	"variable.";
 
 /* -------------------------------------------------------------------------- */
 
@@ -122,10 +129,9 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 	Result res_w = parse_variable_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		res_w,
-		"",
 		rule_e::Parse_Expression_Boolean_3_1,
 		error_e::Expected_Expression_Boolean,
-		""
+		"Error when parsing"
 	);
 
 	if (result_is_matched_rule(res_w)) {
@@ -152,24 +158,17 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 	Result left_w = parse_boolean_expression_3_1(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		left_w,
-		ERROR_PARSING_BOOLEAN_EXPRESSION("4_1"),
 		rule_e::Parse_Expression_Boolean_3,
 		error_e::Expected_Expression_Boolean,
-		ERROR_PARSING_BOOLEAN_EXPRESSION("4_1")
+		ERROR_PARSING_BOOLEAN_EXPR("4_1")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		left_w,
-		"",
+		rule_e::Parse_Expression_Boolean_3_1,
 		MatchError{
-			.rules =
-				{rule_e::Parse_Expression_Boolean_3_1,
-				 rule_e::Parse_Expression_Boolean_3},
-			.errors =
-				{unexpected_token_error((tokens[TokenType{i}])),
-				 error_e::Expected_Expression_Boolean},
-			.messages =
-				{unexpected_token(tokens[TokenType{i}]),
-				 EXPECTED_BOOLEAN_EXPRESSION("4_1", tokens[TokenType{i}])},
+			.rules = {rule_e::Parse_Expression_Boolean_3},
+			.errors = {error_e::Expected_Expression_Boolean},
+			.messages = {EXPECTED_BOOLEAN_EXPR("4_1", tokens[TokenType{i}])},
 			.program_token_numbers = {i, i}
 		}
 	);
@@ -198,25 +197,19 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		Result right_w = parse_boolean_expression_3_1(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			right_w,
-			ERROR_PARSING_BOOLEAN_EXPRESSION("4_1"),
 			rule_e::Parse_Expression_Boolean_3,
 			error_e::Expected_Expression_Boolean,
-			ERROR_PARSING_BOOLEAN_EXPRESSION("4_1")
+			ERROR_PARSING_BOOLEAN_EXPR("4_1")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
 			right_w,
-			"",
+			rule_e::Parse_Expression_Boolean_3_1,
 			MatchError{
-				.rules =
-					{rule_e::Parse_Expression_Boolean_3_1,
-					 rule_e::Parse_Expression_Boolean_3},
-				.errors =
-					{unexpected_token_error(tokens[TokenType{i + 1}]),
-					 error_e::Expected_Expression_Boolean},
+				.rules = {rule_e::Parse_Expression_Boolean_3},
+				.errors = {error_e::Expected_Expression_Boolean},
 				.messages =
-					{unexpected_token(tokens[TokenType{i + 1}]),
-					 EXPECTED_BOOLEAN_EXPRESSION("4_1", tokens[TokenType{i}])},
-				.program_token_numbers = {i + 1, i}
+					{EXPECTED_BOOLEAN_EXPR("4_1", tokens[TokenType{i}])},
+				.program_token_numbers = {i}
 			}
 		);
 
@@ -259,7 +252,6 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 	Result res_w = parse_variable_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		res_w,
-		"Error when parsing a variable sequence.",
 		rule_e::Parse_Expression_Boolean_2_1,
 		error_e::Expected_Variable_Sequence_And,
 		"Error when parsing a variable sequence."
@@ -315,24 +307,17 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 	Result left_w = parse_boolean_expression_2_1(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		left_w,
-		ERROR_PARSING_BOOLEAN_EXPRESSION("2_1"),
 		rule_e::Parse_Expression_Boolean_2,
 		error_e::Expected_Expression_Boolean,
-		ERROR_PARSING_BOOLEAN_EXPRESSION("2_1")
+		ERROR_PARSING_BOOLEAN_EXPR("2_1")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		left_w,
-		"",
+		rule_e::Parse_Expression_Boolean_2_1,
 		MatchError{
-			.rules =
-				{rule_e::Parse_Expression_Boolean_2_1,
-				 rule_e::Parse_Expression_Boolean_2},
-			.errors =
-				{unexpected_token_error(tokens[TokenType{i}]),
-				 error_e::Expected_Expression_Boolean},
-			.messages =
-				{unexpected_token(tokens[TokenType{i}]),
-				 EXPECTED_BOOLEAN_EXPRESSION("4", tokens[TokenType{i}])},
+			.rules = {rule_e::Parse_Expression_Boolean_2},
+			.errors = {error_e::Expected_Expression_Boolean},
+			.messages = {EXPECTED_BOOLEAN_EXPR("4", tokens[TokenType{i}])},
 			.program_token_numbers = {i, i}
 		}
 	);
@@ -358,24 +343,18 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		Result right_w = parse_boolean_expression_2_1(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			right_w,
-			ERROR_PARSING_BOOLEAN_EXPRESSION("2_1"),
 			rule_e::Parse_Expression_Boolean_2,
 			error_e::Expected_Expression_Boolean,
-			ERROR_PARSING_BOOLEAN_EXPRESSION("2_1")
+			ERROR_PARSING_BOOLEAN_EXPR("2_1")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
 			right_w,
-			"",
+			rule_e::Parse_Expression_Boolean_2_1,
 			MatchError{
-				.rules =
-					{rule_e::Parse_Expression_Boolean_2_1,
-					 rule_e::Parse_Expression_Boolean_2},
-				.errors =
-					{unexpected_token_error(tokens[TokenType{i}]),
-					 error_e::Expected_Expression_Boolean},
+				.rules = {rule_e::Parse_Expression_Boolean_2},
+				.errors = {error_e::Expected_Expression_Boolean},
 				.messages =
-					{unexpected_token(tokens[TokenType{i + 1}]),
-					 EXPECTED_BOOLEAN_EXPRESSION("2_1", tokens[TokenType{i}])},
+					{EXPECTED_BOOLEAN_EXPR("2_1", tokens[TokenType{i}])},
 				.program_token_numbers = {i + 1, i}
 			}
 		);
@@ -419,7 +398,6 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 	Result res_w = parse_variable_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		res_w,
-		"Error when parsing a variable sequence.",
 		rule_e::Parse_Expression_Boolean_1_1,
 		error_e::Expected_Variable_Sequence_And,
 		"Error when parsing a variable sequence."
@@ -474,24 +452,17 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 	Result left_w = parse_boolean_expression_1_1(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		left_w,
-		ERROR_PARSING_BOOLEAN_EXPRESSION("1_1"),
 		rule_e::Parse_Expression_Boolean_1,
 		error_e::Expected_Expression_Boolean,
-		ERROR_PARSING_BOOLEAN_EXPRESSION("1_1")
+		ERROR_PARSING_BOOLEAN_EXPR("1_1")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		left_w,
 		"",
 		MatchError{
-			.rules =
-				{rule_e::Parse_Expression_Boolean_1_1,
-				 rule_e::Parse_Expression_Boolean_1},
-			.errors =
-				{unexpected_token_error(tokens[TokenType{i + 1}]),
-				 error_e::Expected_Expression_Boolean},
-			.messages =
-				{unexpected_token(tokens[TokenType{i}]),
-				 EXPECTED_BOOLEAN_EXPRESSION("1_1", tokens[TokenType{i}])},
+			.rules = {rule_e::Parse_Expression_Boolean_1},
+			.errors = {error_e::Expected_Expression_Boolean},
+			.messages = {EXPECTED_BOOLEAN_EXPR("1_1", tokens[TokenType{i}])},
 			.program_token_numbers = {i, i}
 		}
 	);
@@ -517,24 +488,18 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		Result right_w = parse_boolean_expression_1_1(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			right_w,
-			ERROR_PARSING_BOOLEAN_EXPRESSION("1_1"),
 			rule_e::Parse_Expression_Boolean_1,
 			error_e::Expected_Expression_Boolean,
-			ERROR_PARSING_BOOLEAN_EXPRESSION("1_1")
+			ERROR_PARSING_BOOLEAN_EXPR("1_1")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
 			right_w,
-			"",
+			rule_e::Parse_Expression_Boolean_1_1,
 			MatchError{
-				.rules =
-					{rule_e::Parse_Expression_Boolean_1_1,
-					 rule_e::Parse_Expression_Boolean_1},
-				.errors =
-					{unexpected_token_error(tokens[TokenType{i + 1}]),
-					 error_e::Expected_Expression_Boolean},
+				.rules = {rule_e::Parse_Expression_Boolean_1},
+				.errors = {error_e::Expected_Expression_Boolean},
 				.messages =
-					{unexpected_token(tokens[TokenType{i + 1}]),
-					 EXPECTED_BOOLEAN_EXPRESSION("1_1", tokens[TokenType{i}])},
+					{EXPECTED_BOOLEAN_EXPR("1_1", tokens[TokenType{i}])},
 				.program_token_numbers = {i + 1, i}
 			}
 		);
