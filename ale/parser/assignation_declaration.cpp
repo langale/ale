@@ -214,6 +214,8 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 		return UnmatchedRule{.rule = rule_e::Parse_Assignation};
 	}
 
+	ALE_PRINT_LOC(logger::println, "Going to parse a variable.");
+
 	Result var_w = parse_variable_types(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		var_w,
@@ -233,6 +235,13 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 	);
 
 	auto var = std::move(std::get<MatchedRule>(var_w));
+
+	ALE_PRINT_LOC2(
+		logger::println,
+		"Successfully parsed a variable '{}'.",
+		var.node->get_node_type()
+	);
+
 	i = var.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_Assignation, "Unexpected end of program after identifier."
@@ -252,6 +261,8 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 			.program_token_numbers = {i}
 		};
 	}
+
+	ALE_PRINT_LOC(logger::println, "Past comma and assignation.");
 
 	// construct the node now
 	auto assign = std::make_unique<Assignation>();
@@ -308,7 +319,12 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 		assign->set_left_child(std::move(group));
 	}
 	else {
-		var = std::move(std::get<MatchedRule>(var_w));
+		ALE_PRINT_LOC(logger::println, "Assign only variable to node.");
+
+#if defined DEBUG
+		assert(var.node != nullptr);
+#endif
+
 		assign->set_left_child(std::move(var.node));
 	}
 
@@ -321,6 +337,10 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 	ALE_UNEXPECTED_END_OF_INPUT(
 		rule_e::Parse_Assignation,
 		"Unexpected end of program after Assignation operator."
+	);
+
+	ALE_PRINT_LOC2(
+		logger::println, "Going to parse a Boolean expression at token {}.", i
 	);
 
 	Result value_to_assign_w = parse_boolean_expression(tokens, i);
@@ -347,12 +367,21 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 #if defined DEBUG
 	assert(value_to_assign.node != nullptr);
 #endif
-
 	assign->set_right_child(std::move(value_to_assign.node));
 
+	ALE_PRINT_LOC(logger::println, "Matched a Boolean expression.");
+
+	++i;
+	ALE_UNEXPECTED_END_OF_INPUT(
+		rule_e::Parse_Assignation,
+		"Unexpected end of program after boolean expression."
+	);
+
+	ALE_ENFORCE_TOKEN(token_type_e::Semicolon, rule_e::Parse_Assignation);
+
 	return MatchedRule{
-		.node = std::move(value_to_assign.node),
-		.next_token = value_to_assign.next_token,
+		.node = std::move(assign),
+		.next_token = i,
 		.is_parenthesized = false
 	};
 }
