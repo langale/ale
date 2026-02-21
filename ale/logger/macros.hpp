@@ -31,13 +31,16 @@
 
 #pragma once
 
+#if defined ALE_LOGGING_MESSAGES
+
 #include <filesystem>
 
 #include <ale/logger/Logger.hpp>
+#include <ale/logger/AutomaticTab.hpp>
 
-#define ERROR_LOCATION                                                         \
+#define ALE_ERROR_LOCATION                                                     \
 	"Error (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "):   "
-#define WARNING_LOCATION                                                       \
+#define WALE_ARNING_LOCATION                                                   \
 	"Warning (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
 
 #define ALE_FILENAME                                                           \
@@ -64,3 +67,19 @@
 
 #define ALE_PRINT_LOC2(func, fmt, ...)                                         \
 	ALE_FUNC_LOCATION_NAME(func)(ALE_FILENAME, __LINE__, fmt, __VA_ARGS__)
+
+#else
+
+#define ALE_ERROR_LOCATION
+
+#define ALE_WARNING_LOCATION
+
+#define ALE_FILENAME
+
+#define ALE_ENTER_FUNCTION(func, i)
+
+#define ALE_PRINT_LOC(func, fmt)
+
+#define ALE_PRINT_LOC2(func, fmt, ...)
+
+#endif
