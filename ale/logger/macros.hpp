@@ -49,9 +49,11 @@
 		__PRETTY_FUNCTION__,                                                   \
 		__LINE__,                                                              \
 		i,                                                                     \
-		[]<typename... T0>(std::format_string<T0...> fmt, T0&&...args)         \
+		[]<typename... types_t>(                                               \
+			std::format_string<types_t...> fmt, types_t&&...args               \
+		)                                                                      \
 		{                                                                      \
-			func(fmt, std::forward<T0>(args)...);                              \
+			func(fmt, std::forward<types_t>(args)...);                         \
 		}                                                                      \
 	)
 
