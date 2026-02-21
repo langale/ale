@@ -36,7 +36,10 @@
 namespace ale {
 namespace parser {
 
-[[nodiscard]] std::string found_unexpected_token(const lexer::token_type_e t);
+[[nodiscard]] std::string unexpected_token(const lexer::token_type_e t);
+
+[[nodiscard]] std::string
+unexpected_token_after(const lexer::token_type_e t, const std::string_view msg);
 
 [[nodiscard]] std::string expected_after_token(
 	const std::string_view msg, const lexer::token_type_e after

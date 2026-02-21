@@ -227,7 +227,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				 unexpected_token_error(op)},
 			.messages =
 				{"Expected valid operator for variable sequence.",
-				 found_unexpected_token(op)},
+				 unexpected_token(op)},
 			.program_token_numbers = {i, i}
 		};
 	}
@@ -245,7 +245,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				 rule_e::Parse_Variable_Sequence},
 			.errors = {error_e::Unexpected_Token, error_e::Expected_Dotdotdot},
 			.messages =
-				{found_unexpected_token(tokens[TokenType{i}]),
+				{unexpected_token(tokens[TokenType{i}]),
 				 expected_token(token_type_e::Dotdotdot, tokens[TokenType{i}])},
 			.program_token_numbers = {i, i}
 		};
@@ -278,7 +278,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				{unexpected_token_error(tokens[TokenType{i}]),
 				 expected_token_error(op)},
 			.messages =
-				{found_unexpected_token(tokens[TokenType{i}]),
+				{unexpected_token(tokens[TokenType{i}]),
 				 expected_token(op, tokens[TokenType{i}])},
 			.program_token_numbers = {i, i}
 		};
@@ -379,7 +379,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				{unexpected_token_error(tokens[TokenType{i}]),
 				 error_e::Expected_Parenthesis_Right},
 			.messages =
-				{found_unexpected_token(tokens[TokenType{i}]),
+				{unexpected_token(tokens[TokenType{i}]),
 				 expected_token(
 					 token_type_e::Parenthesis_Right, tokens[TokenType{i}]
 				 )},
@@ -416,7 +416,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				 unexpected_token_error(op)},
 			.messages =
 				{"Expected valid operator for variable sequence.",
-				 found_unexpected_token(op)},
+				 unexpected_token(op)},
 			.program_token_numbers = {i, i}
 		};
 	}
@@ -444,7 +444,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				{unexpected_token_error(tokens[TokenType{i}]),
 				 error_e::Expected_Dotdotdot},
 			.messages =
-				{found_unexpected_token(tokens[TokenType{i}]),
+				{unexpected_token(tokens[TokenType{i}]),
 				 expected_token(token_type_e::Dotdotdot, tokens[TokenType{i}])},
 			.program_token_numbers = {i, i}
 		};
@@ -475,7 +475,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				{unexpected_token_error(tokens[TokenType{i}]),
 				 expected_token_error(op)},
 			.messages =
-				{found_unexpected_token(tokens[TokenType{i}]),
+				{unexpected_token(tokens[TokenType{i}]),
 				 expected_token(op, tokens[TokenType{i}])},
 			.program_token_numbers = {i, i}
 		};
@@ -504,7 +504,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				{unexpected_token_error(tokens[TokenType{i}]),
 				 error_e::Expected_Parenthesis_Left},
 			.messages =
-				{found_unexpected_token(tokens[TokenType{i}]),
+				{unexpected_token(tokens[TokenType{i}]),
 				 expected_token(
 					 token_type_e::Parenthesis_Left, tokens[TokenType{i}]
 				 )},
@@ -564,7 +564,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				{unexpected_token_error(tokens[TokenType{i}]),
 				 error_e::Expected_Parenthesis_Right},
 			.messages =
-				{found_unexpected_token(tokens[TokenType{i}]),
+				{unexpected_token(tokens[TokenType{i}]),
 				 expected_token(
 					 token_type_e::Parenthesis_Right, tokens[TokenType{i}]
 				 )},
@@ -640,7 +640,7 @@ parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				{unexpected_token_error(tokens[TokenType{i}]),
 				 error_e::Expected_Parenthesis_Right},
 			.messages =
-				{found_unexpected_token(tokens[TokenType{i}]),
+				{unexpected_token(tokens[TokenType{i}]),
 				 expected_token(
 					 token_type_e::Parenthesis_Right, tokens[TokenType{i}]
 				 )},
@@ -672,7 +672,7 @@ parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				 unexpected_token_error(op)},
 			.messages =
 				{"Expected valid operator for variable sequence.",
-				 found_unexpected_token(op)},
+				 unexpected_token(op)},
 			.program_token_numbers = {i, i}
 		};
 	}
@@ -700,7 +700,7 @@ parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				{unexpected_token_error(tokens[TokenType{i}]),
 				 error_e::Expected_Dotdotdot},
 			.messages =
-				{found_unexpected_token(tokens[TokenType{i}]),
+				{unexpected_token(tokens[TokenType{i}]),
 				 expected_token(token_type_e::Dotdotdot, tokens[TokenType{i}])},
 			.program_token_numbers = {i, i}
 		};
@@ -731,7 +731,7 @@ parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				{unexpected_token_error(tokens[TokenType{i}]),
 				 expected_token_error(op)},
 			.messages =
-				{found_unexpected_token(tokens[TokenType{i}]),
+				{unexpected_token(tokens[TokenType{i}]),
 				 expected_token(op, tokens[TokenType{i}])},
 			.program_token_numbers = {i, i}
 		};
@@ -762,7 +762,7 @@ parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				{unexpected_token_error(tokens[TokenType{i}]),
 				 error_e::Expected_Parenthesis_Left},
 			.messages =
-				{found_unexpected_token(tokens[TokenType{i}]),
+				{unexpected_token(tokens[TokenType{i}]),
 				 expected_token(
 					 token_type_e::Parenthesis_Left, tokens[TokenType{i}]
 				 )},
@@ -822,7 +822,7 @@ parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 				{unexpected_token_error(tokens[TokenType{i}]),
 				 error_e::Expected_Parenthesis_Right},
 			.messages =
-				{found_unexpected_token(tokens[TokenType{i}]),
+				{unexpected_token(tokens[TokenType{i}]),
 				 expected_token(
 					 token_type_e::Parenthesis_Right, tokens[TokenType{i}]
 				 )},
