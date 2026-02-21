@@ -118,8 +118,13 @@
 #define ALE_RESULT_IS_UNMATCHED_RULE(result, try_rule, ...)                    \
 	if (result_is_unmatched_rule(result)) {                                    \
 		ALE_PRINT_LOC2(                                                        \
-			logger::println, "Unmatched rule at token number {}.", i           \
+			logger::println,                                                   \
+			"Unmatched rule '{}' at token number {}.",                         \
+			try_rule,                                                          \
+			i                                                                  \
 		);                                                                     \
-		ALE_PRINT_LOC2(logger::println, "Could not match rule {}.", try_rule); \
+		ALE_PRINT_LOC2(                                                        \
+			logger::println, "Could not match rule '{}'.", try_rule            \
+		);                                                                     \
 		return __VA_ARGS__;                                                    \
 	}
