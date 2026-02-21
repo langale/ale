@@ -53,7 +53,7 @@ std::string msg_expected_x_after_token_t(
 	return std::format("Expected {} after token '{}'.", msg, after);
 }
 
-std::string msg_expected_token_t_found_t(
+std::string msg_expected_token_t_found_token_t(
 	const lexer::token_type_e expected, const lexer::token_type_e found
 )
 {

@@ -63,7 +63,9 @@
 				{expected_token_error(expected),                               \
 				 unexpected_token_error(tokens[TokenType{i}])},                \
 			.messages =                                                        \
-				{msg_expected_token_t_found_t(expected, tokens[TokenType{i}]), \
+				{msg_expected_token_t_found_token_t(                           \
+					 expected, tokens[TokenType{i}]                            \
+				 ),                                                            \
 				 msg_found_unexpected_token_t(tokens[TokenType{i}])},          \
 			.program_token_numbers = {i, i}                                    \
 		};                                                                     \
@@ -109,7 +111,7 @@
 			"Match error or end of program at token number {}.",               \
 			i                                                                  \
 		);                                                                     \
-		ALE_PRINT_LOC(logger::println, msg);                                   \
+		ALE_PRINT_LOC2(logger::println, "{}", msg);                            \
 		return append_error(std::move(result), rule, error, msg, i);           \
 	}
 

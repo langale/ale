@@ -169,7 +169,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 			.rules = {rule_e::Parse_Expression_Boolean_3},
 			.errors = {error_e::Expected_Expression_Boolean},
 			.messages = {EXPECTED_BOOLEAN_EXPR("4_1", tokens[TokenType{i}])},
-			.program_token_numbers = {i, i}
+			.program_token_numbers = {i}
 		}
 	);
 
@@ -276,7 +276,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 					"either non-existent or different from '{}'.",
 					token_type_e::Logical_And
 				)},
-				.program_token_numbers = {i, i}
+				.program_token_numbers = {i}
 			};
 		}
 
@@ -318,7 +318,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 			.rules = {rule_e::Parse_Expression_Boolean_2},
 			.errors = {error_e::Expected_Expression_Boolean},
 			.messages = {EXPECTED_BOOLEAN_EXPR("4", tokens[TokenType{i}])},
-			.program_token_numbers = {i, i}
+			.program_token_numbers = {i}
 		}
 	);
 
@@ -355,7 +355,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 				.errors = {error_e::Expected_Expression_Boolean},
 				.messages =
 					{EXPECTED_BOOLEAN_EXPR("2_1", tokens[TokenType{i}])},
-				.program_token_numbers = {i + 1, i}
+				.program_token_numbers = {i}
 			}
 		);
 
@@ -421,7 +421,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 					"either non-existent or different from '{}'.",
 					token_type_e::Logical_Or
 				)},
-				.program_token_numbers = {i, i}
+				.program_token_numbers = {i}
 			};
 		}
 
@@ -463,7 +463,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 			.rules = {rule_e::Parse_Expression_Boolean_1},
 			.errors = {error_e::Expected_Expression_Boolean},
 			.messages = {EXPECTED_BOOLEAN_EXPR("1_1", tokens[TokenType{i}])},
-			.program_token_numbers = {i, i}
+			.program_token_numbers = {i}
 		}
 	);
 
@@ -500,7 +500,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 				.errors = {error_e::Expected_Expression_Boolean},
 				.messages =
 					{EXPECTED_BOOLEAN_EXPR("1_1", tokens[TokenType{i}])},
-				.program_token_numbers = {i + 1, i}
+				.program_token_numbers = {i}
 			}
 		);
 

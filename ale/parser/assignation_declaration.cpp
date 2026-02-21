@@ -86,7 +86,8 @@ static constexpr auto PARSE_VARIABLE =
 static constexpr auto EXPECTED_VARIABLE_MSG =
 	"Expected a variable sequence, or a subscripted variable, or a variable.";
 static constexpr auto ERROR_PARSING_VARIABLE_TYPES_MSG =
-	"Error when parsing a variable sequence, or a subscripted variable, or a variable.";
+	"Error when parsing a variable sequence, or a subscripted variable, or a "
+	"variable.";
 
 /* -------------------------------------------------------------------------- */
 
@@ -273,7 +274,9 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 				var_w,
 				rule_e::Parse_Assignation,
 				error_e::Expected_Identifier,
-				msg_expected_x_found_token_t("identifier", tokens[TokenType{i}])
+				msg_expected_x_found_token_t(
+					"variable of some type", tokens[TokenType{i}]
+				)
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
 				var_w,
