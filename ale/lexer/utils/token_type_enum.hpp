@@ -122,6 +122,8 @@ enum class token_type_e : std::uint8_t {
 	/// @verbatim while @endverbatim
 	Keyword_While,
 
+	/// @verbatim : @endverbatim
+	Colon,
 	/// @verbatim ; @endverbatim
 	Semicolon,
 	/// @verbatim , @endverbatim
@@ -167,6 +169,7 @@ token_type_to_string(const token_type_e& t) noexcept
 	case token_type_e::Keyword_If:			return "keyword 'if'";
 	case token_type_e::Keyword_Else:		return "keyword 'else'";
 	case token_type_e::Keyword_While:		return "keyword 'while'";
+	case token_type_e::Colon:				return "Colon (:)";
 	case token_type_e::Semicolon:			return "semicolon (;)";
 	case token_type_e::Comma:				return "comma (,)";
 	case token_type_e::Dotdotdot:			return "sequence (...)";
