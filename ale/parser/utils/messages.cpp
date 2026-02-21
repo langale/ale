@@ -67,6 +67,13 @@ expected_token(const std::string_view msg, const lexer::token_type_e found)
 	return std::format("Expected token '{}'. Instead found '{}'.", msg, found);
 }
 
+std::string expected_token_after(
+	const lexer::token_type_e expected, const std::string_view msg
+)
+{
+	return std::format("Expected token '{}' after {}.", expected, msg);
+}
+
 std::string expected_token(
 	const lexer::token_type_e expected,
 	const std::string_view msg,

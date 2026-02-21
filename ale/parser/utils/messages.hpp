@@ -52,6 +52,10 @@ unexpected_token_after(const lexer::token_type_e t, const std::string_view msg);
 [[nodiscard]] std::string
 expected_token(const std::string_view msg, const lexer::token_type_e found);
 
+[[nodiscard]] std::string expected_token_after(
+	const lexer::token_type_e expected, const std::string_view msg
+);
+
 [[nodiscard]] std::string expected_token(
 	const lexer::token_type_e expected,
 	const std::string_view msg,

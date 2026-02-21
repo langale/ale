@@ -106,22 +106,11 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 			"Unexpected end of program after underscore '_'."
 		);
 
-		if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Left) {
-			return MatchError{
-				.rules =
-					{rule_e::Parse_Subscripted_Variable,
-					 rule_e::Parse_Subscripted_Variable},
-				.errors =
-					{error_e::Unexpected_Token,
-					 error_e::Expected_Curly_Bracket_Left},
-				.messages =
-					{unexpected_token(tokens[TokenType{i}]),
-					 expected_token(
-						 token_type_e::Curly_Bracket_Left, tokens[TokenType{i}]
-					 )},
-				.program_token_numbers = {i, i}
-			};
-		}
+		ALE_ENFORCE_TOKEN(
+			token_type_e::Curly_Bracket_Left,
+			rule_e::Parse_Subscripted_Variable,
+			expected_token_after(token_type_e::Curly_Bracket_Left, "")
+		);
 
 		ALE_PRINT_LOC2(
 			logger::println, "Found start of subscript at token {}.", i
@@ -134,15 +123,13 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		);
 
 		Result expr_w = parse_arithmetic_expression(tokens, i);
-		if (result_is_match_error(expr_w)) {
-			return append_error(
-				std::move(expr_w),
-				rule_e::Parse_Subscripted_Variable,
-				error_e::Expected_Expression_Arithmetic,
-				"Error when parsing an arithmetic expression.",
-				i
-			);
-		}
+		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			expr_w,
+			"Error when parsing an arithmetic expression.",
+			rule_e::Parse_Subscripted_Variable,
+			error_e::Expected_Expression_Arithmetic,
+			"Error when parsing an arithmetic expression."
+		);
 
 #if defined DEBUG
 		assert(result_is_matched_rule(expr_w));
@@ -157,28 +144,11 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 		var->push_node(std::move(expr.node), true);
 
-		if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Right) {
-			ALE_PRINT_LOC2(
-				logger::println,
-				"Found unexpected token '{}'.",
-				tokens[TokenType{i}]
-			);
-
-			return MatchError{
-				.rules =
-					{rule_e::Parse_Subscripted_Variable,
-					 rule_e::Parse_Subscripted_Variable},
-				.errors =
-					{error_e::Unexpected_Token,
-					 error_e::Expected_Curly_Bracket_Right},
-				.messages =
-					{unexpected_token(tokens[TokenType{i}]),
-					 expected_token(
-						 token_type_e::Curly_Bracket_Right, tokens[TokenType{i}]
-					 )},
-				.program_token_numbers = {i, i}
-			};
-		}
+		ALE_ENFORCE_TOKEN(
+			token_type_e::Curly_Bracket_Right,
+			rule_e::Parse_Subscripted_Variable,
+			expected_token_after(token_type_e::Curly_Bracket_Right, "")
+		);
 
 		ALE_PRINT_LOC2(
 			logger::println, "Found end of subscript at token {}.", i
@@ -232,30 +202,26 @@ Result parse_subscripted_variable_or_variable(
 
 	// Try parsing a subscripted variable first.
 	Result subscript_w = parse_subscripted_variable(tokens, i);
-	if (result_is_match_error(subscript_w)) {
-		return append_error(
-			std::move(subscript_w),
-			rule_e::Parse_Subscripted_Variable_Or_Variable,
-			error_e::Expected_Variable_Subscripted,
-			"Error when parsing a subscripted variable.",
-			i
-		);
-	}
+	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		subscript_w,
+		"Error when parsing a subscripted variable.",
+		rule_e::Parse_Subscripted_Variable_Or_Variable,
+		error_e::Expected_Variable_Subscripted,
+		"Error when parsing a subscripted variable."
+	);
 	if (result_is_matched_rule(subscript_w)) {
 		return subscript_w;
 	}
 
 	// Try parsing a regular variable next.
 	Result variable_w = parse_variable(tokens, i);
-	if (result_is_match_error(variable_w)) {
-		return append_error(
-			std::move(variable_w),
-			rule_e::Parse_Subscripted_Variable_Or_Variable,
-			error_e::Expected_Variable,
-			"Error when parsing a variable.",
-			i
-		);
-	}
+	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		subscript_w,
+		"Error when parsing a variable.",
+		rule_e::Parse_Subscripted_Variable_Or_Variable,
+		error_e::Expected_Variable,
+		"Error when parsing a variable."
+	);
 	if (result_is_matched_rule(variable_w)) {
 		return variable_w;
 	}

@@ -70,16 +70,11 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program at 'while' keyword."
 	);
 
-	if (tokens[TokenType{i}] != token_type_e::Parenthesis_Left) {
-		return MatchError{
-			.rules = {rule_e::Parse_While_Statement},
-			.errors = {error_e::Expected_Parenthesis_Left},
-			.messages = {expected_token(
-				token_type_e::Parenthesis_Left, tokens[TokenType{i}]
-			)},
-			.program_token_numbers = {i}
-		};
-	}
+	ALE_ENFORCE_TOKEN(
+		token_type_e::Parenthesis_Left,
+		rule_e::Parse_While_Statement,
+		expected_token_after(token_type_e::Parenthesis_Left, "")
+	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
@@ -88,25 +83,26 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	);
 
 	Result condition_w = parse_boolean_expression(tokens, i);
-	if (result_is_match_error(condition_w)) {
-		return append_error(
-			std::move(condition_w),
-			rule_e::Parse_While_Statement,
-			error_e::Expected_Expression_Boolean,
-			"Error when parsing a Boolean expression in the condition of a "
-			"while loop.",
-			i
-		);
-	}
-	if (result_is_unmatched_rule(condition_w)) {
-		return MatchError{
+	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		condition_w,
+		"Error when parsing a Boolean expression in the condition of a "
+		"while loop.",
+		rule_e::Parse_While_Statement,
+		error_e::Expected_Expression_Boolean,
+		"Error when parsing a Boolean expression in the condition of a "
+		"while loop."
+	);
+	ALE_RESULT_IS_UNMATCHED_RULE(
+		condition_w,
+		"",
+		MatchError{
 			.rules = {rule_e::Parse_While_Statement},
 			.errors = {error_e::Expected_Expression_Boolean},
 			.messages = {"Expected Boolean expression in the condition of a "
 						 "while loop."},
 			.program_token_numbers = {i}
-		};
-	}
+		}
+	);
 
 	auto condition = std::move(std::get<MatchedRule>(condition_w));
 	i = condition.next_token;
@@ -116,16 +112,11 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"(...'."
 	);
 
-	if (tokens[TokenType{i}] != token_type_e::Parenthesis_Right) {
-		return MatchError{
-			.rules = {rule_e::Parse_While_Statement},
-			.errors = {error_e::Expected_Parenthesis_Right},
-			.messages = {expected_token(
-				token_type_e::Parenthesis_Right, tokens[TokenType{i}]
-			)},
-			.program_token_numbers = {i}
-		};
-	}
+	ALE_ENFORCE_TOKEN(
+		token_type_e::Parenthesis_Right,
+		rule_e::Parse_While_Statement,
+		expected_token_after(token_type_e::Parenthesis_Right, "")
+	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
@@ -133,16 +124,11 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program after 'while (...)'."
 	);
 
-	if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Left) {
-		return MatchError{
-			.rules = {rule_e::Parse_While_Statement},
-			.errors = {error_e::Expected_Curly_Bracket_Left},
-			.messages = {expected_token(
-				token_type_e::Parenthesis_Left, tokens[TokenType{i}]
-			)},
-			.program_token_numbers = {i}
-		};
-	}
+	ALE_ENFORCE_TOKEN(
+		token_type_e::Curly_Bracket_Left,
+		rule_e::Parse_While_Statement,
+		expected_token_after(token_type_e::Curly_Bracket_Left, "")
+	);
 
 	++i;
 	Result body_w = parse_instruction_block(tokens, i);
@@ -172,16 +158,11 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"(...) {...'."
 	);
 
-	if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Right) {
-		return MatchError{
-			.rules = {rule_e::Parse_While_Statement},
-			.errors = {error_e::Expected_Curly_Bracket_Right},
-			.messages = {expected_token(
-				token_type_e::Curly_Bracket_Right, tokens[TokenType{i}]
-			)},
-			.program_token_numbers = {i}
-		};
-	}
+	ALE_ENFORCE_TOKEN(
+		token_type_e::Curly_Bracket_Right,
+		rule_e::Parse_While_Statement,
+		expected_token_after(token_type_e::Curly_Bracket_Right, "")
+	);
 
 	auto n = std::make_unique<WhileLoop>();
 	n->set_left_child(std::move(condition.node));

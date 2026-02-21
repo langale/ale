@@ -48,7 +48,7 @@
 		);                                                                     \
 	}
 
-#define ALE_ENFORCE_TOKEN(i, rule, expected, after_msg)                        \
+#define ALE_ENFORCE_TOKEN(expected, rule, after_msg)                           \
 	if (tokens[TokenType{i}] != expected) {                                    \
 		ALE_PRINT_LOC2(                                                        \
 			logger::println,                                                   \
@@ -77,7 +77,7 @@
 		);                                                                     \
 	}
 
-#define ALE_FORBID_TOKEN(i, rule, forbidden, after_msg)                        \
+#define ALE_FORBID_TOKEN(forbidden, rule, after_msg)                           \
 	if (tokens[TokenType{i}] == forbidden) {                                   \
 		ALE_PRINT_LOC2(                                                        \
 			logger::println,                                                   \
@@ -100,4 +100,26 @@
 			tokens[TokenType{i}],                                              \
 			i                                                                  \
 		);                                                                     \
+	}
+
+#define ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(                           \
+	result, message, rule, error, msg                                          \
+)                                                                              \
+	if (result_is_match_error(result) or result_is_end_of_program(result)) {   \
+		ALE_PRINT_LOC2(                                                        \
+			logger::println,                                                   \
+			"Match error or end of program at token number {}.",               \
+			i                                                                  \
+		);                                                                     \
+		ALE_PRINT_LOC(logger::println, message);                               \
+		return append_error(std::move(result), rule, error, msg, i);           \
+	}
+
+#define ALE_RESULT_IS_UNMATCHED_RULE(result, msg, ...)                         \
+	if (result_is_unmatched_rule(result)) {                                    \
+		ALE_PRINT_LOC2(                                                        \
+			logger::println, "Unmatched rule at token number {}.", i           \
+		);                                                                     \
+		ALE_PRINT_LOC(logger::println, msg);                                   \
+		return __VA_ARGS__;                                                    \
 	}
