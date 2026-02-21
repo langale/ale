@@ -80,6 +80,7 @@ enum class error_e : std::uint8_t {
 	Expected_Keyword_If,
 	Expected_Keyword_Else,
 	Expected_Keyword_While,
+	Expected_Colon,
 	Expected_Semicolon,
 	Expected_Comma,
 	Expected_Dotdotdot,
@@ -122,6 +123,7 @@ enum class error_e : std::uint8_t {
 	Unexpected_Keyword_If,
 	Unexpected_Keyword_Else,
 	Unexpected_Keyword_While,
+	Unexpected_Colon,
 	Unexpected_Semicolon,
 	Unexpected_Comma,
 	Unexpected_Dotdotdot,
@@ -226,6 +228,7 @@ error_to_string(const error_e e) noexcept
 	case error_e::Expected_Keyword_If:		 return "Expected_Keyword_If";
 	case error_e::Expected_Keyword_Else:	 return "Expected_Keyword_Else";
 	case error_e::Expected_Keyword_While:	 return "Expected_Keyword_While";
+	case error_e::Expected_Colon:			 return "Expected_Colon";
 	case error_e::Expected_Semicolon:		 return "Expected_Semicolon";
 	case error_e::Expected_Comma:			 return "Expected_Comma";
 	case error_e::Expected_Dotdotdot:		 return "Expected_Dotdotdot";
@@ -273,6 +276,7 @@ error_to_string(const error_e e) noexcept
 	case error_e::Unexpected_Keyword_If:	return "Unexpected_Keyword_If";
 	case error_e::Unexpected_Keyword_Else:	return "Unexpected_Keyword_Else";
 	case error_e::Unexpected_Keyword_While: return "Unexpected_Keyword_While";
+	case error_e::Unexpected_Colon:			return "Unexpected_Colon";
 	case error_e::Unexpected_Semicolon:		return "Unexpected_Semicolon";
 	case error_e::Unexpected_Comma:			return "Unexpected_Comma";
 	case error_e::Unexpected_Dotdotdot:		return "Unexpected_Dotdotdot";

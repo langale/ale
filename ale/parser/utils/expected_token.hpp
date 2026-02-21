@@ -89,6 +89,7 @@ expected_token_error(const lexer::token_type_e t)
 		return error_e::Expected_Keyword_Else;
 	case lexer::token_type_e::Keyword_While:
 		return error_e::Expected_Keyword_While;
+	case lexer::token_type_e::Colon:	 return error_e::Expected_Colon;
 	case lexer::token_type_e::Semicolon: return error_e::Expected_Semicolon;
 	case lexer::token_type_e::Comma:	 return error_e::Expected_Comma;
 	case lexer::token_type_e::Dotdotdot: return error_e::Expected_Dotdotdot;
