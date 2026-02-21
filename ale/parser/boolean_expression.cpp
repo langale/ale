@@ -33,11 +33,7 @@
 #include <cassert>
 #endif
 
-#if defined ALE_LOGGING_MESSAGES
-#include <ale/logger/Logger.hpp>
-#include <ale/logger/AutomaticTab.hpp>
 #include <ale/logger/macros.hpp>
-#endif
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
@@ -54,7 +50,6 @@
 #include <ale/parser/variable_sequence.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
-#include <ale/parser/utils/macros.hpp>
 
 namespace ale {
 namespace parser {
@@ -116,9 +111,7 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 [[nodiscard]] static Result
 parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 {
-#if defined ALE_LOGGING_MESSAGES
 	ALE_ENTER_FUNCTION(logger::println, i);
-#endif
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_3_1};
@@ -146,9 +139,7 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 [[nodiscard]] static Result
 parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 {
-#if defined ALE_LOGGING_MESSAGES
 	ALE_ENTER_FUNCTION(logger::println, i);
-#endif
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_3};
@@ -273,9 +264,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] static Result
 parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 {
-#if defined ALE_LOGGING_MESSAGES
 	ALE_ENTER_FUNCTION(logger::println, i);
-#endif
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_2_1};
@@ -334,9 +323,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 [[nodiscard]] static Result
 parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 {
-#if defined ALE_LOGGING_MESSAGES
 	ALE_ENTER_FUNCTION(logger::println, i);
-#endif
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_2};
@@ -458,9 +445,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] static Result
 parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 {
-#if defined ALE_LOGGING_MESSAGES
 	ALE_ENTER_FUNCTION(logger::println, i);
-#endif
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1_1};
@@ -519,9 +504,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 [[nodiscard]] static Result
 parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 {
-#if defined ALE_LOGGING_MESSAGES
 	ALE_ENTER_FUNCTION(logger::println, i);
-#endif
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1};
@@ -642,9 +625,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 
 Result parse_boolean_expression(lexer::TokenVector& tokens, const size_t i)
 {
-#if defined ALE_LOGGING_MESSAGES
 	ALE_ENTER_FUNCTION(logger::println, i);
-#endif
 
 	return parse_boolean_expression_1(tokens, i);
 }

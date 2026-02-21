@@ -34,14 +34,15 @@
 #include <ale/parser/utils/unexpected_token.hpp>
 #include <ale/parser/utils/expected_token.hpp>
 
-#if defined ALE_LOGGING_MESSAGES
-
-#include <ale/logger/Logger.hpp>
 #include <ale/logger/macros.hpp>
 
 #define ALE_UNEXPECTED_END_OF_INPUT(rule, message)                             \
 	if (i == tokens.size()) {                                                  \
-		ALE_PRINT_LOC(logger::println, "End of token stream.");                \
+		ALE_PRINT_LOC2(                                                        \
+			logger::println,                                                   \
+			"Unexpected end of token stream at token number {}.",              \
+			i                                                                  \
+		);                                                                     \
 		return unexpected_end_of_program_error(                                \
 			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
 		);                                                                     \
@@ -51,9 +52,10 @@
 	if (tokens[TokenType{i}] != expected) {                                    \
 		ALE_PRINT_LOC2(                                                        \
 			logger::println,                                                   \
-			"Expected token '{}'. Found '{}'.",                                \
+			"Expected token '{}'. Found '{}'. At token number {}.",            \
 			expected,                                                          \
-			tokens[TokenType{i}]                                               \
+			tokens[TokenType{i}],                                              \
+			i                                                                  \
 		);                                                                     \
 		return MatchError{                                                     \
 			.rules = {rule, rule},                                             \
@@ -62,18 +64,27 @@
 				 unexpected_token_error(tokens[TokenType{i}])},                \
 			.messages =                                                        \
 				{expected_token(expected, after_msg, tokens[TokenType{i}]),    \
-				 std::format("Unexpected token '{}'", tokens[TokenType{i}])},  \
+				 std::format("Unexpected token '{}'.", tokens[TokenType{i}])}, \
 			.program_token_numbers = {i, i}                                    \
 		};                                                                     \
+	}                                                                          \
+	else {                                                                     \
+		ALE_PRINT_LOC2(                                                        \
+			logger::println,                                                   \
+			"Found expected token '{}'. At token number {}.",                  \
+			expected,                                                          \
+			i                                                                  \
+		);                                                                     \
 	}
 
 #define ALE_FORBID_TOKEN(i, rule, forbidden, after_msg)                        \
 	if (tokens[TokenType{i}] == forbidden) {                                   \
 		ALE_PRINT_LOC2(                                                        \
 			logger::println,                                                   \
-			"Unexpected token '{}'. Found '{}'.",                              \
+			"Unexpected token '{}'. Found '{}'. At token number {}.",          \
 			forbidden,                                                         \
-			tokens[TokenType{i}]                                               \
+			tokens[TokenType{i}],                                              \
+			i                                                                  \
 		);                                                                     \
 		return MatchError{                                                     \
 			.rules = {rule},                                                   \
@@ -81,39 +92,12 @@
 			.messages = {msg},                                                 \
 			.program_token_numbers = {i}                                       \
 		};                                                                     \
-	}
-
-#else
-
-#define ALE_UNEXPECTED_END_OF_INPUT(rule, message)                             \
-	if (i == tokens.size()) {                                                  \
-		return unexpected_end_of_program_error(                                \
-			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
+	}                                                                          \
+	else {                                                                     \
+		ALE_PRINT_LOC2(                                                        \
+			logger::println,                                                   \
+			"Found other token '{}'. At token number {}.",                     \
+			tokens[TokenType{i}],                                              \
+			i                                                                  \
 		);                                                                     \
 	}
-
-#define ALE_ENFORCE_TOKEN(i, rule, expected, after_msg)                        \
-	if (tokens[TokenType{i}] != expected) {                                    \
-		return MatchError{                                                     \
-			.rules = {rule, rule},                                             \
-			.errors =                                                          \
-				{expected_token_error(expected),                               \
-				 unexpected_token_error(tokens[TokenType{i}])},                \
-			.messages =                                                        \
-				{expected_token(expected, after_msg, tokens[TokenType{i}]),    \
-				 std::format("Unexpected token '{}'", tokens[TokenType{i}])},  \
-			.program_token_numbers = {i, i}                                    \
-		};                                                                     \
-	}
-
-#define ALE_FORBID_TOKEN(i, rule, forbidden, msg)                              \
-	if (tokens[TokenType{i}] == forbidden) {                                   \
-		return MatchError{                                                     \
-			.rules = {rule},                                                   \
-			.errors = {unexpected_token_error(forbidden)},                     \
-			.messages = {msg},                                                 \
-			.program_token_numbers = {i}                                       \
-		};                                                                     \
-	}
-
-#endif

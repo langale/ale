@@ -29,11 +29,7 @@
  *
  ********************************************************************/
 
-#if defined ALE_LOGGING_MESSAGES
-#include <ale/logger/Logger.hpp>
-#include <ale/logger/AutomaticTab.hpp>
 #include <ale/logger/macros.hpp>
-#endif
 #include <ale/ast/binary_nodes/WhileLoopNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/parser.hpp>
