@@ -29,11 +29,11 @@
  *
  ********************************************************************/
 
-#include <ale/lexer/lexer.hpp>
-
 #include <regex>
 
+#include <ale/logger/macros.hpp>
 #include <ale/lexer/utils/LexerResult.hpp>
+#include <ale/lexer/lexer.hpp>
 
 namespace ale {
 namespace lexer {
@@ -147,6 +147,7 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 
 	static const std::regex assignation(R"(=)");
 
+	static const std::regex colon(R"(:)");
 	static const std::regex semicolon(R"(;)");
 	static const std::regex comma(R"(,)");
 	static const std::regex dotdotdot(R"(...)");
@@ -282,6 +283,10 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 
 		// ; , ...
 
+		else if (match_simple(stream.begin() + ii, ':', 1, colon)) {
+			tokens.add_token(token_type_e::Colon, line_num);
+			i += 1;
+		}
 		else if (match_simple(stream.begin() + ii, ';', 1, semicolon)) {
 			tokens.add_token(token_type_e::Semicolon, line_num);
 			i += 1;
@@ -418,10 +423,18 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 			}
 		}
 		else {
+			ALE_PRINT_LOC2(
+				logger::println,
+				"Could not match string '{}' starting at character {} (# {}).",
+				stream.substr(i, i + 20),
+				stream[i],
+				i
+			);
+
 			return std::unexpected(
 				TokenizeError{
 					.error = tokenize_error_e::No_Rule_Matched,
-					.line = 0,
+					.line = line_num,
 					.character = stream[i],
 					.unmatched_text = stream.substr(i, i + 20)
 				}
