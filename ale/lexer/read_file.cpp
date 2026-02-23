@@ -34,6 +34,7 @@
 #endif
 #include <filesystem>
 #include <iostream>
+#include <sstream>
 #include <fstream>
 #include <stack>
 
@@ -43,27 +44,10 @@
 namespace ale {
 namespace lexer {
 
-using diff_t = std::vector<size_t>::difference_type;
+using Diff = std::vector<size_t>::difference_type;
 
-ReadResult read_file(const std::string& filename)
+ReadResult read_chars(std::istream& fin)
 {
-	if (not std::filesystem::exists(filename)) {
-		return ReadError{
-			.error = read_error_e::File_Does_Not_Exist,
-			.line = 0,
-			.character_number = 0
-		};
-	}
-
-	std::ifstream fin(filename);
-	if (not fin.is_open()) {
-		return ReadError{
-			.error = read_error_e::Could_Not_Open_File,
-			.line = 0,
-			.character_number = 0
-		};
-	}
-
 	std::string s;
 	std::vector<size_t> line_numbers;
 
@@ -87,8 +71,8 @@ ReadResult read_file(const std::string& filename)
 			line = line.substr(0, comment);
 		}
 
-		const diff_t s_size = static_cast<diff_t>(s.size());
-		const diff_t line_size = static_cast<diff_t>(line.size());
+		const Diff s_size = static_cast<Diff>(s.size());
+		const Diff line_size = static_cast<Diff>(line.size());
 		std::fill(
 			line_numbers.begin() + s_size,
 			line_numbers.begin() + s_size + line_size,
@@ -99,7 +83,7 @@ ReadResult read_file(const std::string& filename)
 	}
 
 	{
-		const diff_t s_size = static_cast<diff_t>(s.size());
+		const Diff s_size = static_cast<Diff>(s.size());
 		line_numbers.erase(line_numbers.begin() + s_size, line_numbers.end());
 	}
 
@@ -126,8 +110,8 @@ ReadResult read_file(const std::string& filename)
 
 			s = s.substr(0, previous_open) + s.substr(current_close + 2);
 
-			const diff_t start = static_cast<diff_t>(previous_open);
-			const diff_t end = static_cast<diff_t>(current_close);
+			const Diff start = static_cast<Diff>(previous_open);
+			const Diff end = static_cast<Diff>(current_close);
 			line_numbers.erase(
 				line_numbers.begin() + start, line_numbers.begin() + end + 2
 			);
@@ -149,6 +133,34 @@ ReadResult read_file(const std::string& filename)
 	return SuccessfulRead{
 		.characters = std::move(s), .line_numbers = std::move(line_numbers)
 	};
+}
+
+ReadResult read_chars(const std::string& str)
+{
+	std::istringstream s(str);
+	return read_chars(s);
+}
+
+ReadResult read_file(const std::string& filename)
+{
+	if (not std::filesystem::exists(filename)) {
+		return ReadError{
+			.error = read_error_e::File_Does_Not_Exist,
+			.line = 0,
+			.character_number = 0
+		};
+	}
+
+	std::ifstream fin(filename);
+	if (not fin.is_open()) {
+		return ReadError{
+			.error = read_error_e::Could_Not_Open_File,
+			.line = 0,
+			.character_number = 0
+		};
+	}
+
+	return read_chars(fin);
 }
 
 } // namespace lexer

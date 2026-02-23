@@ -32,12 +32,34 @@
 #pragma once
 
 #include <string>
+#include <istream>
 
-#include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/utils/LexerResult.hpp>
 
 namespace ale {
 namespace lexer {
+
+/**
+ * @brief Reads the contents of a stream and stores its contents including
+ * whitespaces.
+ *
+ * Whitespace characters include blank spaces (' ') and tabulators ('\\t') but
+ * not end line characters ('\\n').
+ * @param fin The input stream.
+ * @returns If successful, a string with the contents of all the file.
+ */
+[[nodiscard]] ReadResult read_chars(std::istream& fin);
+
+/**
+ * @brief Reads the characters of a string and stores its contents including
+ * whitespaces.
+ *
+ * Whitespace characters include blank spaces (' ') and tabulators ('\\t') but
+ * not end line characters ('\\n').
+ * @param str The input string.
+ * @returns If successful, a string with the contents of all the file.
+ */
+[[nodiscard]] ReadResult read_chars(const std::string& str);
 
 /**
  * @brief Reads a whole file line by line and stores its contents including
@@ -46,7 +68,7 @@ namespace lexer {
  * Whitespace characters include blank spaces (' ') and tabulators ('\\t') but
  * not end line characters ('\\n').
  * @param filename The name of the file.
- * @returns A string with the contents of all the file.
+ * @returns If successful, a string with the contents of all the file.
  */
 [[nodiscard]] ReadResult read_file(const std::string& filename);
 

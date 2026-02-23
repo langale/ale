@@ -89,7 +89,7 @@ inline void skip_blank_spaces(const std::string& s, size_t& i) noexcept
 		   );
 }
 
-TokenizeResult tokenize(SuccessfulRead& chars)
+TokenizeResult tokenize(const SuccessfulRead& chars)
 {
 	const std::string& stream = chars.characters;
 	const std::vector<size_t>& lines = chars.line_numbers;
@@ -365,10 +365,11 @@ TokenizeResult tokenize(SuccessfulRead& chars)
 					 m
 				 )) {
 
+			const auto line_num = lines[i];
 			std::string str = m.str();
 			i += str.length();
 			tokens.add_token(
-				std::move(str), token_type_e::Literal_Number, lines[i]
+				std::move(str), token_type_e::Literal_Number, line_num
 			);
 		}
 		else if (match(
