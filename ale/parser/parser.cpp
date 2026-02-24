@@ -35,7 +35,8 @@
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/parser.hpp>
 #include <ale/parser/boolean_expression.hpp>
-#include <ale/parser/assignation_declaration.hpp>
+#include <ale/parser/assignation.hpp>
+#include <ale/parser/declaration.hpp>
 #include <ale/parser/if_else_statement.hpp>
 #include <ale/parser/while_loop_statement.hpp>
 #include <ale/parser/utils/messages.hpp>
@@ -105,34 +106,42 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 	}
 
 	{
-		Result res_w = parse_assignation_declaration(tokens, i);
+		Result res_w = parse_assignation(tokens, i);
 		if (result_is_match_error(res_w)) {
 			return append_error(
 				std::move(res_w),
 				rule_e::Parse_Program,
 				error_e::Expected_Assignation,
-				"Error when parsing an assignation or a declaration.",
+				"Error when parsing an assignation.",
 				i
 			);
 		}
 		if (result_is_matched_rule(res_w)) {
 			auto res = std::move(std::get<MatchedRule>(res_w));
-
-			i = res.next_token;
-			if (tokens[TokenType{i}] != token_type_e::Semicolon) {
-				return MatchError{
-					.rules = {rule_e::Parse_Program},
-					.errors = {error_e::Expected_Semicolon},
-					.messages = {msg_expected_token_t_found_token_t(
-						token_type_e::Semicolon, tokens[TokenType{i}]
-					)},
-					.program_token_numbers = {i}
-				};
-			}
-
 			return MatchedRule{
 				.node = std::move(res.node),
-				.next_token = i + 1,
+				.next_token = res.next_token + 1,
+				.is_parenthesized = false
+			};
+		}
+	}
+
+	{
+		Result res_w = parse_declaration(tokens, i);
+		if (result_is_match_error(res_w)) {
+			return append_error(
+				std::move(res_w),
+				rule_e::Parse_Program,
+				error_e::Expected_Declaration,
+				"Error when parsing a declaration.",
+				i
+			);
+		}
+		if (result_is_matched_rule(res_w)) {
+			auto res = std::move(std::get<MatchedRule>(res_w));
+			return MatchedRule{
+				.node = std::move(res.node),
+				.next_token = res.next_token + 1,
 				.is_parenthesized = false
 			};
 		}

@@ -43,26 +43,6 @@ namespace parser {
  *
  * Grammar:
 @verbatim
-ASSIGNATION : VAR '=' bool1
-VAR : SUBSCRIPTED_VARIABLE | VARIABLE
-@endverbatim
- * where
- * - 'bool1' is an @ref ale::parser::parse_boolean_expression,
- * - VARIABLE is an @ref ale::parser::parse_variable,
- *
- * This method links all nodes created to the program's memory pointed by @e mem.
- * @param tokens List of tokens.
- * @param i Where to start parsing tokens.
- * @returns Whether parsing starting at @e i resulted in a match for an assignation
- * or a declaration.
- */
-[[nodiscard]] Result parse_assignation(lexer::TokenVector& tokens, size_t i);
-
-/**
- * @brief Parses an assignation or a declaration of variables.
- *
- * Grammar:
-@verbatim
 DECLARATION :
 	('let' | 'const') VARIABLE_LIST ':' TYPE '=' bool1 ';' |
 	'declare' VARIABLE_LIST ':' TYPE ';'
@@ -84,9 +64,6 @@ VAR : SUBSCRIPTED_VARIABLE | VARIABLE
  * or a declaration.
  */
 [[nodiscard]] Result parse_declaration(lexer::TokenVector& tokens, size_t i);
-
-[[nodiscard]] Result
-parse_assignation_declaration(lexer::TokenVector& tokens, const size_t i);
 
 } // namespace parser
 } // namespace ale

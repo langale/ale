@@ -48,6 +48,26 @@
 		);                                                                     \
 	}
 
+#define ALE_EXPECT_TOKEN(expected, rule_)                                      \
+	if (tokens[TokenType{i}] != expected) {                                    \
+		ALE_PRINT_LOC2(                                                        \
+			logger::println,                                                   \
+			"Expected token '{}'. Found '{}'. At token number {}.",            \
+			expected,                                                          \
+			tokens[TokenType{i}],                                              \
+			i                                                                  \
+		);                                                                     \
+		return UnmatchedRule{.rule = rule_};                                   \
+	}                                                                          \
+	else {                                                                     \
+		ALE_PRINT_LOC2(                                                        \
+			logger::println,                                                   \
+			"Found expected token '{}'. At token number {}.",                  \
+			expected,                                                          \
+			i                                                                  \
+		);                                                                     \
+	}
+
 #define ALE_ENFORCE_TOKEN(expected, rule)                                      \
 	if (tokens[TokenType{i}] != expected) {                                    \
 		ALE_PRINT_LOC2(                                                        \
