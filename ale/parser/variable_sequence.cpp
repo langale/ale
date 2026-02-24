@@ -222,7 +222,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 		std::format("Unexpected end of program after '{}'.", op)
 	);
 
-	ALE_ENFORCE_TOKEN(token_type_e::Dotdotdot, rule_e::Parse_Variable_Sequence);
+	ALE_EXPECT_TOKEN(token_type_e::Dotdotdot, rule_e::Parse_Variable_Sequence);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
