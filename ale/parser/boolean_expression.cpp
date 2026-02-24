@@ -449,6 +449,8 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1};
 	}
 
+	ALE_PRINT_LOC(logger::println, "Going to parse a Boolean expression.");
+
 	Result left_w = parse_boolean_expression_1_1(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		left_w,

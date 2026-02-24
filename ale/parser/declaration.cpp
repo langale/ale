@@ -338,17 +338,24 @@ Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 
 	// ensure that next comes an '=' operator
 
+	ALE_PRINT_LOC2(
+		logger::println, "Expect token '{}'.", token_type_e::Assignation
+	);
+
 	ALE_ENFORCE_TOKEN(token_type_e::Assignation, rule_e::Parse_Declaration);
 
+	ALE_PRINT_LOC(logger::println, "Expect a Boolean expression.");
+
 	Result value_to_assign_w = parse_boolean_expression(tokens, i + 1);
+
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		varseq_or_var_w,
+		value_to_assign_w,
 		rule_e::Parse_Declaration,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		varseq_or_var_w,
+		value_to_assign_w,
 		rule_e::Parse_Expression_Boolean,
 		MatchError{
 			.rules = {rule_e::Parse_Declaration},
