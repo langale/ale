@@ -32,6 +32,8 @@
 #if defined DEBUG
 #include <cassert>
 #endif
+#include "variables.hpp"
+
 #include <charconv>
 #include <optional>
 #include <string>
@@ -56,11 +58,11 @@
 #include <ale/ast/zero_ary_nodes/TrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/FalseNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/boolean_expression.hpp>
-#include <ale/parser/variables.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
 #include <ale/parser/utils/macros.hpp>
+#include <ale/parser/boolean_expression.hpp>
+#include <ale/parser/compounds.hpp>
 
 namespace ale {
 namespace parser {
@@ -258,7 +260,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Identifier) {
-		Result res_w = parse_subscripted_variable_or_variable(tokens, i);
+		Result res_w = parse_variable_types(tokens, i);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
@@ -277,7 +279,15 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Parenthesis_Left) {
+		ALE_PRINT_LOC(logger::println, "Going to parse a Boolean expression.");
+
 		Result res_w = parse_boolean_expression(tokens, i + 1);
+
+		ALE_PRINT_LOC(
+			logger::println,
+			"Coming back from attempting to parse a Boolean expression."
+		);
+
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
@@ -297,6 +307,10 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 
 		auto res = std::move(std::get<MatchedRule>(res_w));
 		i = res.next_token;
+		ALE_PRINT_LOC2(logger::println, "Next token number to inspect: {}.", i);
+		ALE_PRINT_LOC2(
+			logger::println, "Next token to inspect: {}.", tokens[TokenType{i}]
+		);
 
 		ALE_UNEXPECTED_END_OF_INPUT(
 			rule_e::Parse_Expression_Arithmetic_4,
