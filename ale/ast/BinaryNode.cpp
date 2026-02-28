@@ -50,15 +50,6 @@ void BinaryNode::clear() noexcept
 	}
 }
 
-void BinaryNode::set_left_child(std::unique_ptr<Node> v) noexcept
-{
-	m_left = std::move(v);
-}
-void BinaryNode::set_right_child(std::unique_ptr<Node> v) noexcept
-{
-	m_right = std::move(v);
-}
-
 /* OTHERS */
 
 void BinaryNode::print_tree(std::ostream& os, const std::string& tab) const

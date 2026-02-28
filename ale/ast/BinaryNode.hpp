@@ -66,12 +66,19 @@ public:
 	 * @brief Sets the left child of this node.
 	 * @param v Input node.
 	 */
-	void set_left_child(std::unique_ptr<Node> v) noexcept;
+	void set_left_child(std::unique_ptr<Node> v) noexcept
+	{
+		m_left = std::move(v);
+	}
+	
 	/**
 	 * @brief Sets the right child of this node.
 	 * @param v Input node.
 	 */
-	void set_right_child(std::unique_ptr<Node> v) noexcept;
+	void set_right_child(std::unique_ptr<Node> v) noexcept
+	{
+		m_right = std::move(v);
+	}
 
 	/* GETTERS */
 
