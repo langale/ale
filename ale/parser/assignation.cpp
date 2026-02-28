@@ -46,8 +46,7 @@
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
-#include <ale/parser/variable_sequence.hpp>
-#include <ale/parser/variables.hpp>
+#include <ale/parser/compounds.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
@@ -80,8 +79,6 @@ using Variable = ast::VariableNode;
 
 static constexpr auto EXPECTED_VARIABLE =
 	error_e::Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable;
-static constexpr auto PARSE_VARIABLE =
-	rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable;
 
 static constexpr auto EXPECTED_VARIABLE_MSG =
 	"Expected a variable sequence, or a subscripted variable, or a variable.";
@@ -90,99 +87,6 @@ static constexpr auto ERROR_PARSING_VARIABLE_TYPES_MSG =
 	"variable.";
 
 /* -------------------------------------------------------------------------- */
-
-[[nodiscard]] static Result
-parse_variable_types(lexer::TokenVector& tokens, const size_t i)
-{
-	ALE_ENTER_FUNCTION(logger::println, i);
-
-	if (i == tokens.size()) {
-		return EndOfProgram{.rule = PARSE_VARIABLE};
-	}
-
-	if (tokens[TokenType{i}] != token_type_e::Identifier) {
-		return UnmatchedRule{.rule = PARSE_VARIABLE};
-	}
-
-	ALE_PRINT_LOC(logger::println, "Trying variable sequence.");
-
-	Result res_w = parse_variable_sequence(tokens, i);
-	if (result_is_match_error(res_w)) {
-		const auto& error = std::get<MatchError>(res_w);
-
-		const auto err = error.errors.front();
-		if (not(err == error_e::Expected_Variable_Sequence_Valid_Operator or
-				err == error_e::Unexpected_End_Of_Program)) {
-
-			ALE_PRINT_LOC2(
-				logger::println,
-				"Error '{}' occurred during parsing of a variable.",
-				error.errors.front()
-			);
-			return append_error(
-				std::move(res_w),
-				PARSE_VARIABLE,
-				error_e::Expected_Variable_Sequence,
-				"Error when parsing a variable sequence.",
-				i
-			);
-		}
-	}
-
-	if (result_is_matched_rule(res_w)) {
-		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
-		const auto n = dynamic_cast<const ast::VariableSequenceNode * const>(
-			res.node.get()
-		);
-#if defined DEBUG
-		assert(n != nullptr);
-#endif
-
-		if (n->get_operator() == nullptr) {
-			ALE_PRINT_LOC(logger::println, "The operator should exist.");
-			return MatchError{
-				.rules = {PARSE_VARIABLE},
-				.errors = {error_e::Expected_Variable_Sequence_Comma},
-				.messages = {"Operator node was not created."},
-				.program_token_numbers = {i, i}
-			};
-		}
-
-		ALE_PRINT_LOC(logger::println, "Variable sequence matched.");
-		return res;
-	}
-
-	ALE_PRINT_LOC(logger::println, "Trying subscripted variable.");
-
-	res_w = parse_subscripted_variable(tokens, i);
-	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		res_w,
-		PARSE_VARIABLE,
-		error_e::Expected_Variable_Subscripted,
-		"Error when parsing a subscripted variable."
-	);
-	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Subscripted variable matched.");
-		return res_w;
-	}
-
-	ALE_PRINT_LOC(logger::println, "Trying variable.");
-
-	res_w = parse_variable(tokens, i);
-	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		res_w,
-		PARSE_VARIABLE,
-		error_e::Expected_Variable_Subscripted,
-		"Error when parsing a subscripted variable."
-	);
-	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Variable matched.");
-		return res_w;
-	}
-
-	ALE_PRINT_LOC(logger::println, "Could not match any type of variable.");
-	return UnmatchedRule{.rule = PARSE_VARIABLE};
-}
 
 Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 {
