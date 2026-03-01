@@ -384,9 +384,15 @@ struct std::formatter<ale::parser::error_e> : std::formatter<std::string> {
 	}
 };
 
+namespace ale {
+namespace parser {
+
 template <typename stream_t>
-stream_t& operator<< (stream_t& os, const ale::parser::error_e t)
+stream_t& operator<< (stream_t& os, const error_e t)
 {
-	os << ale::parser::error_to_string(t);
+	os << error_to_string(t);
 	return os;
 }
+
+} // namespace parser
+} // namespace ale

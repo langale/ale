@@ -133,9 +133,15 @@ struct std::formatter<ale::parser::rule_e> : std::formatter<std::string> {
 	}
 };
 
+namespace ale {
+namespace parser {
+
 template <typename stream_t>
-stream_t& operator<< (stream_t& os, const ale::parser::rule_e t)
+stream_t& operator<< (stream_t& os, const rule_e t)
 {
-	os << ale::parser::rule_to_string(t);
+	os << rule_to_string(t);
 	return os;
 }
+
+} // namespace parser
+} // namespace ale
