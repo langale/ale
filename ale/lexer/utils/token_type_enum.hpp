@@ -192,9 +192,15 @@ struct std::formatter<ale::lexer::token_type_e> : std::formatter<std::string> {
 	}
 };
 
+namespace ale {
+namespace lexer {
+
 template <typename stream_t>
-stream_t& operator<< (stream_t& os, const ale::lexer::token_type_e t)
+stream_t& operator<< (stream_t& os, const token_type_e t)
 {
-	os << ale::lexer::token_type_to_string(t);
+	os << token_type_to_string(t);
 	return os;
 }
+
+} // namespace lexer
+} // namespace ale
