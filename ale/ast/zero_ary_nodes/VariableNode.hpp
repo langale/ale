@@ -34,7 +34,7 @@
 #include <memory>
 #include <string>
 
-#include <ale/ast/node_type_enum.hpp>
+#include <ale/ast/utils/node_type_enum.hpp>
 #include <ale/ast/ZeroAryNode.hpp>
 
 namespace ale {

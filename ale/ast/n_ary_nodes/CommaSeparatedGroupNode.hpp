@@ -33,7 +33,7 @@
 
 #include <memory>
 
-#include <ale/ast/node_type_enum.hpp>
+#include <ale/ast/utils/node_type_enum.hpp>
 #include <ale/ast/NAryNode.hpp>
 
 namespace ale {

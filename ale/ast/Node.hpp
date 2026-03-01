@@ -33,7 +33,7 @@
 
 #include <ostream>
 
-#include <ale/ast/node_type_enum.hpp>
+#include <ale/ast/utils/node_type_enum.hpp>
 
 namespace ale {
 namespace ast {
