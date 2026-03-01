@@ -225,9 +225,15 @@ struct std::formatter<ale::ast::node_type_e> : std::formatter<std::string> {
 	}
 };
 
+namespace ale {
+namespace ast {
+
 template <typename stream_t>
-stream_t& operator<< (stream_t& os, const ale::ast::node_type_e t)
+stream_t& operator<< (stream_t& os, const node_type_e t)
 {
-	os << ale::ast::node_type_to_string(t);
+	os << node_type_to_string(t);
 	return os;
 }
+
+} // namespace ast
+} // namespace ale
