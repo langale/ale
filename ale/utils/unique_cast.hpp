@@ -1,5 +1,5 @@
 /*********************************************************************
-*
+ *
  * ALE language -- an interpreted programming language
  * Copyright (C) 2024 - 2026 Lluís Alemany Puig
  *
@@ -39,7 +39,7 @@ template <typename convert_to_t, typename from_t, typename deleter_t>
 std::unique_ptr<convert_to_t, deleter_t>
 dynamic_unique_cast(std::unique_ptr<from_t, deleter_t>&& p)
 {
-	convert_to_t *cast = dynamic_cast<convert_to_t *>(p.get());
+	auto *cast = dynamic_cast<convert_to_t *>(p.get());
 	if (cast != nullptr) {
 		std::unique_ptr<convert_to_t, deleter_t> result(
 			cast, std::move(p.get_deleter())
