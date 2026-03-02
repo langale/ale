@@ -105,12 +105,14 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 
 	Result var_w = parse_variable_types(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		var_w,
 		rule_e::Parse_Assignation,
 		EXPECTED_VARIABLE,
 		ERROR_PARSING_VARIABLE_TYPES_MSG
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
 		var_w,
 		rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
 		MatchError{
@@ -131,7 +133,9 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 
 	i = var.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		rule_e::Parse_Assignation, "Unexpected end of program after identifier."
+		logger::println,
+		rule_e::Parse_Assignation,
+		"Unexpected end of program after identifier."
 	);
 
 	// check that the next tokens are part of an assignation
@@ -163,12 +167,14 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 
 			++i;
 			ALE_UNEXPECTED_END_OF_INPUT(
+				logger::println,
 				rule_e::Parse_Assignation,
 				"Unexpected end of program after comma delimiter."
 			);
 
 			var_w = parse_variable_types(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+				logger::println,
 				var_w,
 				rule_e::Parse_Assignation,
 				error_e::Expected_Identifier,
@@ -177,6 +183,7 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 				)
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
+				logger::println,
 				var_w,
 				rule_e::
 					Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
@@ -195,6 +202,7 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 
 			i = var.next_token;
 			ALE_UNEXPECTED_END_OF_INPUT(
+				logger::println,
 				rule_e::Parse_Assignation,
 				std::format(
 					"Unexpected end of program after comma {}.",
@@ -218,10 +226,13 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 	// Ensure that next comes an '=' operator. If it does not contain an '='
 	// operator, this may not be an Assignation. Returning an error state is
 	// not Ok here.
-	ALE_ENFORCE_TOKEN(token_type_e::Assignation, rule_e::Parse_Assignation);
+	ALE_ENFORCE_TOKEN(
+		logger::println, token_type_e::Assignation, rule_e::Parse_Assignation
+	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Assignation,
 		"Unexpected end of program after Assignation operator."
 	);
@@ -232,12 +243,14 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 
 	Result value_to_assign_w = parse_boolean_expression(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		value_to_assign_w,
 		rule_e::Parse_Assignation,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
 		value_to_assign_w,
 		rule_e::Parse_Expression_Boolean,
 		MatchError{
@@ -260,16 +273,17 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Assignation,
 		"Unexpected end of program after boolean expression."
 	);
 
-	ALE_ENFORCE_TOKEN(token_type_e::Semicolon, rule_e::Parse_Assignation);
+	ALE_ENFORCE_TOKEN(
+		logger::println, token_type_e::Semicolon, rule_e::Parse_Assignation
+	);
 
 	return MatchedRule{
-		.node = std::move(assign),
-		.next_token = i,
-		.is_parenthesized = false
+		.node = std::move(assign), .next_token = i, .is_parenthesized = false
 	};
 }
 

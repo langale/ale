@@ -66,22 +66,27 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_While_Statement,
 		"Unexpected end of program at 'while' keyword."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Parenthesis_Left, rule_e::Parse_While_Statement
+		logger::println,
+		token_type_e::Parenthesis_Left,
+		rule_e::Parse_While_Statement
 	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_While_Statement,
 		"Unexpected end of program after 'while ('."
 	);
 
 	Result condition_w = parse_boolean_expression(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		condition_w,
 		rule_e::Parse_While_Statement,
 		error_e::Expected_Expression_Boolean,
@@ -89,6 +94,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"while loop."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
 		condition_w,
 		"",
 		MatchError{
@@ -103,23 +109,29 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	auto condition = std::move(std::get<MatchedRule>(condition_w));
 	i = condition.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_While_Statement,
 		"Unexpected end of program when trying to match a ')' after 'while "
 		"(...'."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Parenthesis_Right, rule_e::Parse_While_Statement
+		logger::println,
+		token_type_e::Parenthesis_Right,
+		rule_e::Parse_While_Statement
 	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_While_Statement,
 		"Unexpected end of program after 'while (...)'."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Curly_Bracket_Left, rule_e::Parse_While_Statement
+		logger::println,
+		token_type_e::Curly_Bracket_Left,
+		rule_e::Parse_While_Statement
 	);
 
 	++i;
@@ -145,13 +157,16 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	auto body = std::move(std::get<MatchedRule>(body_w));
 	i = body.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_While_Statement,
 		"Unexpected end of program when trying to match a '}' after while "
 		"(...) {...'."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Curly_Bracket_Right, rule_e::Parse_While_Statement
+		logger::println,
+		token_type_e::Curly_Bracket_Right,
+		rule_e::Parse_While_Statement
 	);
 
 	auto n = std::make_unique<WhileLoop>();

@@ -36,22 +36,20 @@
 
 #include <ale/logger/macros.hpp>
 
-#define ALE_UNEXPECTED_END_OF_INPUT(rule, message)                             \
+#define ALE_UNEXPECTED_END_OF_INPUT(func, rule, message)                       \
 	if (i == tokens.size()) {                                                  \
 		ALE_PRINT_LOC2(                                                        \
-			logger::println,                                                   \
-			"Unexpected end of token stream at token number {}.",              \
-			i                                                                  \
+			func, "Unexpected end of token stream at token number {}.", i      \
 		);                                                                     \
 		return unexpected_end_of_program_error(                                \
 			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
 		);                                                                     \
 	}
 
-#define ALE_EXPECT_TOKEN(expected, rule_)                                      \
+#define ALE_EXPECT_TOKEN(func, expected, rule_)                                \
 	if (tokens[TokenType{i}] != expected) {                                    \
 		ALE_PRINT_LOC2(                                                        \
-			logger::println,                                                   \
+			func,                                                              \
 			"Expected token '{}'. Found '{}'. At token number {}.",            \
 			expected,                                                          \
 			tokens[TokenType{i}],                                              \
@@ -61,17 +59,17 @@
 	}                                                                          \
 	else {                                                                     \
 		ALE_PRINT_LOC2(                                                        \
-			logger::println,                                                   \
+			func,                                                              \
 			"Found expected token '{}'. At token number {}.",                  \
 			expected,                                                          \
 			i                                                                  \
 		);                                                                     \
 	}
 
-#define ALE_ENFORCE_TOKEN(expected, rule)                                      \
+#define ALE_ENFORCE_TOKEN(func, expected, rule)                                \
 	if (tokens[TokenType{i}] != expected) {                                    \
 		ALE_PRINT_LOC2(                                                        \
-			logger::println,                                                   \
+			func,                                                              \
 			"Expected token '{}'. Found '{}'. At token number {}.",            \
 			expected,                                                          \
 			tokens[TokenType{i}],                                              \
@@ -92,17 +90,17 @@
 	}                                                                          \
 	else {                                                                     \
 		ALE_PRINT_LOC2(                                                        \
-			logger::println,                                                   \
+			func,                                                              \
 			"Found expected token '{}'. At token number {}.",                  \
 			expected,                                                          \
 			i                                                                  \
 		);                                                                     \
 	}
 
-#define ALE_FORBID_TOKEN(forbidden, rule)                                      \
+#define ALE_FORBID_TOKEN(func, forbidden, rule)                                \
 	if (tokens[TokenType{i}] == forbidden) {                                   \
 		ALE_PRINT_LOC2(                                                        \
-			logger::println,                                                   \
+			func,                                                              \
 			"Unexpected token '{}'. Found '{}'. At token number {}.",          \
 			forbidden,                                                         \
 			tokens[TokenType{i}],                                              \
@@ -117,34 +115,29 @@
 	}                                                                          \
 	else {                                                                     \
 		ALE_PRINT_LOC2(                                                        \
-			logger::println,                                                   \
+			func,                                                              \
 			"Found other token '{}'. At token number {}.",                     \
 			tokens[TokenType{i}],                                              \
 			i                                                                  \
 		);                                                                     \
 	}
 
-#define ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(result, rule, error, msg)  \
+#define ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(                           \
+	func, result, rule, error, msg                                             \
+)                                                                              \
 	if (result_is_match_error(result) or result_is_end_of_program(result)) {   \
 		ALE_PRINT_LOC2(                                                        \
-			logger::println,                                                   \
-			"Match error or end of program at token number {}.",               \
-			i                                                                  \
+			func, "Match error or end of program at token number {}.", i       \
 		);                                                                     \
-		ALE_PRINT_LOC2(logger::println, "{}", msg);                            \
+		ALE_PRINT_LOC2(func, "{}", msg);                                       \
 		return append_error(std::move(result), rule, error, msg, i);           \
 	}
 
-#define ALE_RESULT_IS_UNMATCHED_RULE(result, try_rule, ...)                    \
+#define ALE_RESULT_IS_UNMATCHED_RULE(func, result, try_rule, ...)              \
 	if (result_is_unmatched_rule(result)) {                                    \
 		ALE_PRINT_LOC2(                                                        \
-			logger::println,                                                   \
-			"Unmatched rule '{}' at token number {}.",                         \
-			try_rule,                                                          \
-			i                                                                  \
+			func, "Unmatched rule '{}' at token number {}.", try_rule, i       \
 		);                                                                     \
-		ALE_PRINT_LOC2(                                                        \
-			logger::println, "Could not match rule '{}'.", try_rule            \
-		);                                                                     \
+		ALE_PRINT_LOC2(func, "Could not match rule '{}'.", try_rule);          \
 		return __VA_ARGS__;                                                    \
 	}

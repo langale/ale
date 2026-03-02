@@ -262,6 +262,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	if (tokens[TokenType{i}] == token_type_e::Identifier) {
 		Result res_w = parse_variable_types(tokens, i);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			error_e::Expected_Variable_Subscripted_Or_Variable,
@@ -289,12 +290,14 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		);
 
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			error_e::Expected_Expression_Boolean,
 			"Error when parsing a Boolean expression."
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
+			logger::println,
 			res_w,
 			rule_e::Parse_Expression_Boolean,
 			MatchError{
@@ -313,11 +316,13 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		);
 
 		ALE_UNEXPECTED_END_OF_INPUT(
+			logger::println,
 			rule_e::Parse_Expression_Arithmetic_4,
 			"Expected more arithmetic expression (4)."
 		);
 
 		ALE_ENFORCE_TOKEN(
+			logger::println,
 			token_type_e::Parenthesis_Right,
 			rule_e::Parse_Expression_Arithmetic_4
 		);
@@ -332,12 +337,14 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	if (tokens[TokenType{i}] == token_type_e::Dash) {
 		Result res_w = parse_boolean_expression(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			error_e::Expected_Expression_Arithmetic,
 			ERROR_PARSING_BOOLEAN_EXPR
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
+			logger::println,
 			res_w,
 			rule_e::Parse_Expression_Boolean,
 			MatchError{
@@ -362,12 +369,14 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	if (tokens[TokenType{i}] == token_type_e::Plus) {
 		Result res_w = parse_boolean_expression(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			error_e::Expected_Expression_Boolean,
 			ERROR_PARSING_BOOLEAN_EXPR
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
+			logger::println,
 			res_w,
 			rule_e::Parse_Expression_Boolean,
 			MatchError{
@@ -392,12 +401,14 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	if (tokens[TokenType{i}] == token_type_e::Not) {
 		Result res_w = parse_boolean_expression(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			error_e::Expected_Expression_Boolean,
 			ERROR_PARSING_BOOLEAN_EXPR
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
+			logger::println,
 			res_w,
 			rule_e::Parse_Expression_Boolean,
 			MatchError{
@@ -441,12 +452,14 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 
 	Result left_w = parse_arithmetic_expression_4(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_3,
 		error_e::Expected_Expression_Arithmetic,
 		ERROR_PARSING_ARITHMETIC_EXPR("4")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_4,
 		MatchError{
@@ -484,12 +497,14 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 
 		Result right_w = parse_arithmetic_expression_4(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_3,
 			error_e::Expected_Expression_Arithmetic,
 			ERROR_PARSING_ARITHMETIC_EXPR("4")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
+			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			MatchError{
@@ -551,12 +566,14 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 
 	Result left_w = parse_arithmetic_expression_3(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_2,
 		error_e::Expected_Expression_Arithmetic,
 		ERROR_PARSING_ARITHMETIC_EXPR("3")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_3,
 		MatchError{
@@ -594,12 +611,14 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 
 		Result right_w = parse_arithmetic_expression_3(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_2,
 			error_e::Expected_Expression_Arithmetic,
 			ERROR_PARSING_ARITHMETIC_EXPR("3")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
+			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_3,
 			MatchError{
@@ -661,12 +680,14 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 
 	Result left_w = parse_arithmetic_expression_2(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_1,
 		error_e::Expected_Expression_Arithmetic,
 		ERROR_PARSING_ARITHMETIC_EXPR("2")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_2,
 		MatchError{
@@ -704,12 +725,14 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 
 		Result right_w = parse_arithmetic_expression_2(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_1,
 			error_e::Expected_Expression_Arithmetic,
 			ERROR_PARSING_ARITHMETIC_EXPR("2")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
+			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_2,
 			MatchError{

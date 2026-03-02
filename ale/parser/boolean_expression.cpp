@@ -128,6 +128,7 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 
 	Result res_w = parse_variable_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		res_w,
 		rule_e::Parse_Expression_Boolean_3_1,
 		error_e::Expected_Expression_Boolean,
@@ -157,12 +158,14 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 
 	Result left_w = parse_boolean_expression_3_1(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		left_w,
 		rule_e::Parse_Expression_Boolean_3,
 		error_e::Expected_Expression_Boolean,
 		ERROR_PARSING_BOOLEAN_EXPR("4_1")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
 		left_w,
 		rule_e::Parse_Expression_Boolean_3_1,
 		MatchError{
@@ -196,12 +199,14 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		);
 		Result right_w = parse_boolean_expression_3_1(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Boolean_3,
 			error_e::Expected_Expression_Boolean,
 			ERROR_PARSING_BOOLEAN_EXPR("4_1")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
+			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Boolean_3_1,
 			MatchError{
@@ -256,6 +261,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 	);
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		res_w,
 		rule_e::Parse_Expression_Boolean_2_1,
 		error_e::Expected_Variable_Sequence_And,
@@ -302,12 +308,14 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 
 	Result left_w = parse_boolean_expression_2_1(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		left_w,
 		rule_e::Parse_Expression_Boolean_2,
 		error_e::Expected_Expression_Boolean,
 		ERROR_PARSING_BOOLEAN_EXPR("2_1")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
 		left_w,
 		rule_e::Parse_Expression_Boolean_2_1,
 		MatchError{
@@ -338,12 +346,14 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		);
 		Result right_w = parse_boolean_expression_2_1(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Boolean_2,
 			error_e::Expected_Expression_Boolean,
 			ERROR_PARSING_BOOLEAN_EXPR("2_1")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
+			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Boolean_2_1,
 			MatchError{
@@ -398,6 +408,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 	);
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		res_w,
 		rule_e::Parse_Expression_Boolean_1_1,
 		error_e::Expected_Variable_Sequence_And,
@@ -447,12 +458,14 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 
 	Result left_w = parse_boolean_expression_1_1(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		left_w,
 		rule_e::Parse_Expression_Boolean_1,
 		error_e::Expected_Expression_Boolean,
 		ERROR_PARSING_BOOLEAN_EXPR("1_1")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
 		left_w,
 		"",
 		MatchError{
@@ -483,12 +496,14 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		);
 		Result right_w = parse_boolean_expression_1_1(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Boolean_1,
 			error_e::Expected_Expression_Boolean,
 			ERROR_PARSING_BOOLEAN_EXPR("1_1")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
+			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Boolean_1_1,
 			MatchError{

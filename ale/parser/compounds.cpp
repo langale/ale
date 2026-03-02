@@ -122,6 +122,7 @@ Result parse_variable_types(lexer::TokenVector& tokens, const size_t i)
 
 	res_w = parse_subscripted_variable(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		res_w,
 		PARSE_VARIABLE,
 		error_e::Expected_Variable_Subscripted,
@@ -136,6 +137,7 @@ Result parse_variable_types(lexer::TokenVector& tokens, const size_t i)
 
 	res_w = parse_variable(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		res_w,
 		PARSE_VARIABLE,
 		error_e::Expected_Variable_Subscripted,

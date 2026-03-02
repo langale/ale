@@ -102,12 +102,15 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 		++i;
 		ALE_UNEXPECTED_END_OF_INPUT(
+			logger::println,
 			rule_e::Parse_Subscripted_Variable,
 			"Unexpected end of program after underscore '_'."
 		);
 
 		ALE_ENFORCE_TOKEN(
-			token_type_e::Curly_Bracket_Left, rule_e::Parse_Subscripted_Variable
+			logger::println,
+			token_type_e::Curly_Bracket_Left,
+			rule_e::Parse_Subscripted_Variable
 		);
 
 		ALE_PRINT_LOC2(
@@ -116,12 +119,14 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 
 		++i;
 		ALE_UNEXPECTED_END_OF_INPUT(
+			logger::println,
 			rule_e::Parse_Subscripted_Variable,
 			"Unexpected end of program after '{'."
 		);
 
 		Result expr_w = parse_arithmetic_expression(tokens, i);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
 			expr_w,
 			rule_e::Parse_Subscripted_Variable,
 			error_e::Expected_Expression_Arithmetic,
@@ -135,6 +140,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		MatchedRule expr = std::move(std::get<MatchedRule>(expr_w));
 		i = expr.next_token;
 		ALE_UNEXPECTED_END_OF_INPUT(
+			logger::println,
 			rule_e::Parse_Subscripted_Variable,
 			"Unexpected end of program after arithmetic expression."
 		);
@@ -142,6 +148,7 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		var->push_node(std::move(expr.node), true);
 
 		ALE_ENFORCE_TOKEN(
+			logger::println,
 			token_type_e::Curly_Bracket_Right,
 			rule_e::Parse_Subscripted_Variable
 		);
@@ -199,6 +206,7 @@ Result parse_subscripted_variable_or_variable(
 	// Try parsing a subscripted variable first.
 	Result subscript_w = parse_subscripted_variable(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		subscript_w,
 		rule_e::Parse_Subscripted_Variable_Or_Variable,
 		error_e::Expected_Variable_Subscripted,
@@ -211,6 +219,7 @@ Result parse_subscripted_variable_or_variable(
 	// Try parsing a regular variable next.
 	Result variable_w = parse_variable(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		subscript_w,
 		rule_e::Parse_Subscripted_Variable_Or_Variable,
 		error_e::Expected_Variable,

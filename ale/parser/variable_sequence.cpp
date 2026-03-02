@@ -171,6 +171,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	Result first_var_w = parse_subscripted_variable(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		first_var_w,
 		rule_e::Parse_Variable_Sequence,
 		error_e::Expected_Variable_Subscripted,
@@ -187,6 +188,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	auto first_var = std::move(std::get<MatchedRule>(first_var_w));
 	i = first_var.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Variable_Sequence,
 		"Unexpected end of program after subscripted variable."
 	);
@@ -218,24 +220,31 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Variable_Sequence,
 		std::format("Unexpected end of program after '{}'.", op)
 	);
 
-	ALE_EXPECT_TOKEN(token_type_e::Dotdotdot, rule_e::Parse_Variable_Sequence);
+	ALE_EXPECT_TOKEN(
+		logger::println,
+		token_type_e::Dotdotdot,
+		rule_e::Parse_Variable_Sequence
+	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Variable_Sequence,
 		"Unexpected end of program after '...'."
 	);
 
 	ALE_PRINT_LOC(logger::println, "Ensuring that the operator is the same...");
 
-	ALE_ENFORCE_TOKEN(op, rule_e::Parse_Variable_Sequence);
+	ALE_ENFORCE_TOKEN(logger::println, op, rule_e::Parse_Variable_Sequence);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Variable_Sequence,
 		std::format("Unexpected end of program after '{}'.", op)
 	);
@@ -244,12 +253,14 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	Result second_var_w = parse_subscripted_variable(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		second_var_w,
 		rule_e::Parse_Variable_Sequence,
 		error_e::Expected_Variable_Subscripted,
 		"Error when parsing a subscripted variable."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
 		second_var_w,
 		rule_e::Parse_Subscripted_Variable,
 		MatchError{
@@ -297,6 +308,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	i = m1.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		"Unexpected end of program after matching a variable sequence."
 	);
@@ -308,11 +320,14 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Parenthesis_Right, rule_e::Parse_Variable_Sequence
+		logger::println,
+		token_type_e::Parenthesis_Right,
+		rule_e::Parse_Variable_Sequence
 	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		std::format(
 			"Unexpected end of program after '{}'.",
@@ -343,34 +358,44 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		std::format("Unexpected end of program after token '{}'.", op)
 	);
 
-	ALE_ENFORCE_TOKEN(token_type_e::Dotdotdot, rule_e::Parse_Variable_Sequence);
+	ALE_ENFORCE_TOKEN(
+		logger::println,
+		token_type_e::Dotdotdot,
+		rule_e::Parse_Variable_Sequence
+	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		std::format(
 			"Unexpected end of program after '{}'.", token_type_e::Dotdotdot
 		)
 	);
 
-	ALE_ENFORCE_TOKEN(op, rule_e::Parse_Variable_Sequence);
+	ALE_ENFORCE_TOKEN(logger::println, op, rule_e::Parse_Variable_Sequence);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		std::format("Unexpected end of program after '{}'.", op)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Parenthesis_Left, rule_e::Parse_Variable_Sequence
+		logger::println,
+		token_type_e::Parenthesis_Left,
+		rule_e::Parse_Variable_Sequence
 	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		std::format(
 			"Unexpected end of program after '{}'.",
@@ -380,12 +405,14 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	Result res2_w = parse_variable_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		res2_w,
 		rule_e::Parse_Nested_Variable_Sequence,
 		error_e::Expected_Variable_Sequence,
 		"Error when parsing a variable sequence."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
 		res2_w,
 		rule_e::Parse_Variable_Sequence,
 		MatchError{
@@ -400,12 +427,15 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	i = m2.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		"Unexpected end of program after matching a variable sequence."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Parenthesis_Right, rule_e::Parse_Variable_Sequence
+		logger::println,
+		token_type_e::Parenthesis_Right,
+		rule_e::Parse_Variable_Sequence
 	);
 
 	auto node = std::make_unique<ast::VariableSequenceNode>();
@@ -433,12 +463,14 @@ parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	Result res1_w = parse_nested_variable_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		res1_w,
 		rule_e::Parse_Nested_Variable_Sequence,
 		error_e::Expected_Nested_Variable_Sequence,
 		"Error when parsing a nested variable sequence."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
 		res1_w,
 		rule_e::Parse_Nested_Variable_Sequence,
 		MatchError{
@@ -453,16 +485,20 @@ parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	i = m1.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		"Unexpected end of program after matching a nested variable sequence."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Parenthesis_Right, rule_e::Parse_Variable_Sequence
+		logger::println,
+		token_type_e::Parenthesis_Right,
+		rule_e::Parse_Variable_Sequence
 	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		std::format(
 			"Unexpected end of program after '{}'.",
@@ -490,24 +526,31 @@ parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		std::format("Unexpected end of program after '{}'.", op)
 	);
 
-	ALE_ENFORCE_TOKEN(token_type_e::Dotdotdot, rule_e::Parse_Variable_Sequence);
+	ALE_ENFORCE_TOKEN(
+		logger::println,
+		token_type_e::Dotdotdot,
+		rule_e::Parse_Variable_Sequence
+	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		std::format(
 			"Unexpected end of program after '{}'.", token_type_e::Dotdotdot
 		)
 	);
 
-	ALE_ENFORCE_TOKEN(op, rule_e::Parse_Variable_Sequence);
+	ALE_ENFORCE_TOKEN(logger::println, op, rule_e::Parse_Variable_Sequence);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		std::format(
 			"Unexpected end of program after '{}'.", token_type_e::Dotdotdot
@@ -515,11 +558,14 @@ parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Parenthesis_Left, rule_e::Parse_Variable_Sequence
+		logger::println,
+		token_type_e::Parenthesis_Left,
+		rule_e::Parse_Variable_Sequence
 	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		std::format(
 			"Unexpected end of program after '{}'.",
@@ -529,12 +575,14 @@ parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	Result res2_w = parse_variable_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		res2_w,
 		rule_e::Parse_Nested_Variable_Sequence,
 		error_e::Expected_Nested_Variable_Sequence,
 		"Error when parsing a nested variable sequence"
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
 		res2_w,
 		rule_e::Parse_Variable_Sequence,
 		MatchError{
@@ -549,12 +597,15 @@ parse_recursive_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	i = m2.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		std::format("Unexpected end of program after '{}'.", op)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		token_type_e::Parenthesis_Right, rule_e::Parse_Variable_Sequence
+		logger::println,
+		token_type_e::Parenthesis_Right,
+		rule_e::Parse_Variable_Sequence
 	);
 
 	auto node = std::make_unique<ast::VariableSequenceNode>();
@@ -584,6 +635,7 @@ Result parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
+		logger::println,
 		rule_e::Parse_Nested_Variable_Sequence,
 		std::format(
 			"Unexpected end of program after '{}'.",
@@ -593,6 +645,7 @@ Result parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	Result res1_w = parse_variable_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
 		res1_w,
 		rule_e::Parse_Nested_Variable_Sequence,
 		error_e::Expected_Nested_Variable_Sequence,
