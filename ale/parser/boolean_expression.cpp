@@ -278,14 +278,17 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 #if defined DEBUG
 		assert(n != nullptr);
 #endif
-		if (n->get_operator() != nullptr and
-			n->get_operator()->get_node_type() == node_type_e::Logical_And) {
 
-			return MatchedRule{
-				.node = std::move(res.node),
-				.next_token = res.next_token,
-				.is_parenthesized = res.is_parenthesized
-			};
+		if (n->get_operator() != nullptr) {
+			const auto op_type = n->get_operator()->get_node_type();
+			ALE_PRINT_LOC2(logger::println, "Operator type: {}.", op_type);
+			if (op_type == node_type_e::Logical_And) {
+				return MatchedRule{
+					.node = std::move(res.node),
+					.next_token = res.next_token,
+					.is_parenthesized = res.is_parenthesized
+				};
+			}
 		}
 	}
 
@@ -426,14 +429,16 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 		assert(n != nullptr);
 #endif
 
-		if (n->get_operator() != nullptr and
-			n->get_operator()->get_node_type() == node_type_e::Logical_Or) {
-
-			return MatchedRule{
-				.node = std::move(res.node),
-				.next_token = res.next_token,
-				.is_parenthesized = res.is_parenthesized
-			};
+		if (n->get_operator() != nullptr) {
+			const auto op_type = n->get_operator()->get_node_type();
+			ALE_PRINT_LOC2(logger::println, "Operator type: {}.", op_type);
+			if (op_type == node_type_e::Logical_Or) {
+				return MatchedRule{
+					.node = std::move(res.node),
+					.next_token = res.next_token,
+					.is_parenthesized = res.is_parenthesized
+				};
+			}
 		}
 	}
 
