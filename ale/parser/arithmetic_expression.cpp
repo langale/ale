@@ -32,8 +32,6 @@
 #if defined DEBUG
 #include <cassert>
 #endif
-#include "variables.hpp"
-
 #include <charconv>
 #include <optional>
 #include <string>
@@ -260,7 +258,17 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Identifier) {
+		ALE_PRINT_LOC(
+			logger::println,
+			"Found an identifier. Try matching a variable compound."
+		);
+
 		Result res_w = parse_variable_types(tokens, i);
+
+		ALE_PRINT_LOC(
+			logger::println, "After trying to matching a variable compound."
+		);
+
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			res_w,
