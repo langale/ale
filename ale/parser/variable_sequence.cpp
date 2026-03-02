@@ -187,11 +187,9 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 
 	auto first_var = std::move(std::get<MatchedRule>(first_var_w));
 	i = first_var.next_token;
-	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
-		rule_e::Parse_Variable_Sequence,
-		"Unexpected end of program after subscripted variable."
-	);
+	if (i == tokens.size()) {
+		return UnmatchedRule{.rule = rule_e::Parse_Variable_Sequence};
+	}
 
 	/* ---------------------------------------------------------------------- */
 	// parse:  op '...' op
@@ -632,14 +630,9 @@ Result parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	}
 
 	++i;
-	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
-		rule_e::Parse_Nested_Variable_Sequence,
-		std::format(
-			"Unexpected end of program after '{}'.",
-			token_type_e::Parenthesis_Left
-		)
-	);
+	if (i == tokens.size()) {
+		return UnmatchedRule{.rule = rule_e::Parse_Variable_Sequence};
+	}
 
 	Result res1_w = parse_variable_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
