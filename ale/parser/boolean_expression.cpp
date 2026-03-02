@@ -136,8 +136,36 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 	);
 
 	if (result_is_matched_rule(res_w)) {
-		/// TODO: write a check that ensures that the operator used is a Boolean operator
-		return res_w;
+		ALE_PRINT_LOC(logger::println, "Variable sequence matched.");
+
+		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
+		const auto n = dynamic_cast<const ast::VariableSequenceNode * const>(
+			res.node.get()
+		);
+#if defined DEBUG
+		assert(n != nullptr);
+#endif
+
+		if (n->get_operator() != nullptr) {
+			const auto op_type = n->get_operator()->get_node_type();
+			ALE_PRINT_LOC2(logger::println, "Operator type: {}.", op_type);
+
+			const bool is_valid =
+				op_type == node_type_e::Comparison_Equal or
+				op_type == node_type_e::Comparison_Not_Equal or
+				op_type == node_type_e::Comparison_Less_Equal or
+				op_type == node_type_e::Comparison_Less_Than or
+				op_type == node_type_e::Comparison_Greater_Equal or
+				op_type == node_type_e::Comparison_Greater_Than;
+
+			if (is_valid) {
+				return MatchedRule{
+					.node = std::move(res.node),
+					.next_token = res.next_token,
+					.is_parenthesized = res.is_parenthesized
+				};
+			}
+		}
 	}
 
 	ALE_PRINT_LOC(
