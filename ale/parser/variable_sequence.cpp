@@ -202,22 +202,6 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 		logger::println, "Found operator {} for variable sequence.", op
 	);
 
-	if (not is_operator_valid(op)) {
-		ALE_PRINT_LOC2(logger::println, "Operator '{}' is not valid.", op);
-		return MatchError{
-			.rules =
-				{rule_e::Parse_Variable_Sequence,
-				 rule_e::Parse_Variable_Sequence},
-			.errors =
-				{error_e::Expected_Variable_Sequence_Valid_Operator,
-				 unexpected_token_error(op)},
-			.messages =
-				{"Expected valid operator for variable sequence.",
-				 msg_found_unexpected_token_t(op)},
-			.program_token_numbers = {i, i}
-		};
-	}
-
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
 		logger::println,
@@ -241,6 +225,22 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	ALE_PRINT_LOC(logger::println, "Ensuring that the operator is the same...");
 
 	ALE_ENFORCE_TOKEN(logger::println, op, rule_e::Parse_Variable_Sequence);
+
+	if (not is_operator_valid(op)) {
+		ALE_PRINT_LOC2(logger::println, "Operator '{}' is not valid.", op);
+		return MatchError{
+			.rules =
+				{rule_e::Parse_Variable_Sequence,
+				 rule_e::Parse_Variable_Sequence},
+			.errors =
+				{error_e::Expected_Variable_Sequence_Valid_Operator,
+				 unexpected_token_error(op)},
+			.messages =
+				{"Expected valid operator for variable sequence.",
+				 msg_found_unexpected_token_t(op)},
+			.program_token_numbers = {i, i}
+		};
+	}
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
