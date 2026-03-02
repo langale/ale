@@ -160,6 +160,10 @@ Result parse_subscripted_variable(lexer::TokenVector& tokens, std::size_t i)
 		++i;
 	}
 
+	ALE_PRINT_LOC(
+		logger::println, "Sucessfully created a variable sequence node."
+	);
+
 	return MatchedRule{
 		.node = std::move(var), .next_token = i, .is_parenthesized = false
 	};
