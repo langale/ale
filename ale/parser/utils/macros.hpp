@@ -126,9 +126,30 @@
 	func, result, rule, error, msg                                             \
 )                                                                              \
 	if (result_is_match_error(result) or result_is_end_of_program(result)) {   \
+		if (result_is_match_error(result)) {                                   \
+			ALE_PRINT_LOC2(func, "Match error at token number {}.", i);        \
+		}                                                                      \
+		if (result_is_end_of_program(result)) {                                \
+			ALE_PRINT_LOC2(                                                    \
+				func, "Unexpected end of program at token number {}.", i       \
+			);                                                                 \
+		}                                                                      \
+		ALE_PRINT_LOC2(func, "{}", msg);                                       \
+		return append_error(std::move(result), rule, error, msg, i);           \
+	}
+
+#define ALE_RESULT_IS_END_OF_PROGRAM(func, result, rule, error, msg)           \
+	if (result_is_end_of_program(result)) {                                    \
 		ALE_PRINT_LOC2(                                                        \
-			func, "Match error or end of program at token number {}.", i       \
+			func, "Unexpected end of program at token number {}.", i           \
 		);                                                                     \
+		ALE_PRINT_LOC2(func, "{}", msg);                                       \
+		return append_error(std::move(result), rule, error, msg, i);           \
+	}
+
+#define ALE_RESULT_IS_MATCH_ERROR(func, result, rule, error, msg)              \
+	if (result_is_match_error(result)) {                                       \
+		ALE_PRINT_LOC2(func, "Match error at token number {}.", i);            \
 		ALE_PRINT_LOC2(func, "{}", msg);                                       \
 		return append_error(std::move(result), rule, error, msg, i);           \
 	}
