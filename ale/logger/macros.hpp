@@ -49,7 +49,7 @@
 #define ALE_ENTER_FUNCTION(func, i)                                            \
 	ale::logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
 		ALE_FILENAME,                                                          \
-		__PRETTY_FUNCTION__,                                                   \
+		__FUNCTION__,                                                   \
 		__LINE__,                                                              \
 		i,                                                                     \
 		[]<typename... types_t>(                                               \

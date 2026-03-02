@@ -69,7 +69,7 @@ struct AutomaticTab {
 		  print_function(std::forward<callable_t>(print))
 	{
 		print_function(
-			ITALICS(CYAN) "({}::{} [{}]) Func {}" END_COLOR,
+			ITALICS(CYAN) "({}::{} [{}]) Function {}" END_COLOR,
 			source_file_name,
 			file_line_number,
 			token_number,
@@ -83,7 +83,7 @@ struct AutomaticTab {
 	{
 		get_instance().pop_tab();
 		print_function(
-			DIM(CYAN) "({}::{} [{}]) Func {}" END_COLOR,
+			DIM(CYAN) "({}::{} [{}]) Function {}" END_COLOR,
 			source_file_name,
 			file_line_number,
 			token_number,
