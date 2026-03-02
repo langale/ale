@@ -203,11 +203,9 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 	);
 
 	++i;
-	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
-		rule_e::Parse_Variable_Sequence,
-		std::format("Unexpected end of program after '{}'.", op)
-	);
+	if (i == tokens.size()) {
+		return UnmatchedRule{.rule = rule_e::Parse_Variable_Sequence};
+	}
 
 	ALE_EXPECT_TOKEN(
 		logger::println,
