@@ -77,7 +77,7 @@ NESTED_VARIABLE_SEQUENCE :
  * sequence.
  */
 [[nodiscard]] Result
-parse_nested_variable_sequence(lexer::TokenVector& tokens, size_t i);
+parse_variable_sequence_nested(lexer::TokenVector& tokens, size_t i);
 
 } // namespace parser
 } // namespace ale

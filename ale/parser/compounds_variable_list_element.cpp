@@ -55,30 +55,27 @@ using LineNum = lexer::LineNum;
 
 /* -------------------------------------------------------------------------- */
 
-static constexpr auto PARSE_VARIABLE =
-	rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable;
-
-Result parse_variable_types(lexer::TokenVector& tokens, const size_t i)
+Result parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = PARSE_VARIABLE};
+		return EndOfProgram{.rule = rule_e::Parse_Variable_List_Element};
 	}
 
 	if (tokens[TokenType{i}] != token_type_e::Identifier) {
-		return UnmatchedRule{.rule = PARSE_VARIABLE};
+		return UnmatchedRule{.rule = rule_e::Parse_Variable_List_Element};
 	}
 
-	ALE_PRINT_LOC(logger::println, "Trying variable sequence.");
+	ALE_PRINT_LOC(logger::println, "Try parsing variable sequence.");
 
 	Result res_w = parse_variable_sequence(tokens, i);
 	if (result_is_match_error(res_w)) {
 		const auto& error = std::get<MatchError>(res_w);
 
 		const auto err = error.errors.front();
-		if (not(err == error_e::Expected_Variable_Sequence_Valid_Operator or
-				err == error_e::Unexpected_End_Of_Program)) {
+		if (err != error_e::Expected_Variable_Sequence_Valid_Operator and
+			err != error_e::Unexpected_End_Of_Program) {
 
 			ALE_PRINT_LOC2(
 				logger::println,
@@ -87,7 +84,7 @@ Result parse_variable_types(lexer::TokenVector& tokens, const size_t i)
 			);
 			return append_error(
 				std::move(res_w),
-				PARSE_VARIABLE,
+				rule_e::Parse_Variable_List_Element,
 				error_e::Expected_Variable_Sequence,
 				"Error when parsing a variable sequence.",
 				i
@@ -107,7 +104,7 @@ Result parse_variable_types(lexer::TokenVector& tokens, const size_t i)
 		if (n->get_operator() == nullptr) {
 			ALE_PRINT_LOC(logger::println, "The operator should exist.");
 			return MatchError{
-				.rules = {PARSE_VARIABLE},
+				.rules = {rule_e::Parse_Variable_List_Element},
 				.errors = {error_e::Expected_Variable_Sequence_Comma},
 				.messages = {"Operator node was not created."},
 				.program_token_numbers = {i, i}
@@ -118,14 +115,14 @@ Result parse_variable_types(lexer::TokenVector& tokens, const size_t i)
 		return res;
 	}
 
-	ALE_PRINT_LOC(logger::println, "Trying subscripted variable.");
+	ALE_PRINT_LOC(logger::println, "Try parsing subscripted variable.");
 
-	res_w = parse_subscripted_variable(tokens, i);
+	res_w = parse_variable_literal_subscripted(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res_w,
-		PARSE_VARIABLE,
-		error_e::Expected_Variable_Subscripted,
+		rule_e::Parse_Variable_List_Element,
+		error_e::Expected_Variable_Literal_Subscripted,
 		"Error when parsing a subscripted variable."
 	);
 	if (result_is_matched_rule(res_w)) {
@@ -133,14 +130,14 @@ Result parse_variable_types(lexer::TokenVector& tokens, const size_t i)
 		return res_w;
 	}
 
-	ALE_PRINT_LOC(logger::println, "Trying variable.");
+	ALE_PRINT_LOC(logger::println, "Try parsing variable.");
 
-	res_w = parse_variable(tokens, i);
+	res_w = parse_variable_literal(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res_w,
-		PARSE_VARIABLE,
-		error_e::Expected_Variable_Subscripted,
+		rule_e::Parse_Variable_List_Element,
+		error_e::Expected_Variable_Literal_Subscripted,
 		"Error when parsing a subscripted variable."
 	);
 	if (result_is_matched_rule(res_w)) {
@@ -149,7 +146,7 @@ Result parse_variable_types(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	ALE_PRINT_LOC(logger::println, "Could not match any type of variable.");
-	return UnmatchedRule{.rule = PARSE_VARIABLE};
+	return UnmatchedRule{.rule = rule_e::Parse_Variable_List_Element};
 }
 
 } // namespace parser

@@ -77,9 +77,6 @@ using Assignation = ast::AssignationNode;
 using ZeroAry = ast::ZeroAryNode;
 using Variable = ast::VariableNode;
 
-static constexpr auto EXPECTED_VARIABLE =
-	error_e::Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable;
-
 static constexpr auto EXPECTED_VARIABLE_MSG =
 	"Expected a variable sequence, or a subscripted variable, or a variable.";
 static constexpr auto ERROR_PARSING_VARIABLE_TYPES_MSG =
@@ -103,21 +100,21 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 
 	ALE_PRINT_LOC(logger::println, "Going to parse a variable.");
 
-	Result var_w = parse_variable_types(tokens, i);
+	Result var_w = parse_variable_list_element(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		var_w,
 		rule_e::Parse_Assignation,
-		EXPECTED_VARIABLE,
+		error_e::Expected_Variable_Literal_Type,
 		ERROR_PARSING_VARIABLE_TYPES_MSG
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		logger::println,
 		var_w,
-		rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
+		rule_e::Parse_Variable_Literal_Types,
 		MatchError{
 			.rules = {rule_e::Parse_Assignation},
-			.errors = {EXPECTED_VARIABLE},
+			.errors = {error_e::Expected_Variable_Literal_Type},
 			.messages = {EXPECTED_VARIABLE_MSG},
 			.program_token_numbers = {i}
 		}
@@ -172,7 +169,7 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 				"Unexpected end of program after comma delimiter."
 			);
 
-			var_w = parse_variable_types(tokens, i);
+			var_w = parse_variable_list_element(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				logger::println,
 				var_w,
@@ -185,8 +182,7 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 			ALE_RESULT_IS_UNMATCHED_RULE(
 				logger::println,
 				var_w,
-				rule_e::
-					Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
+				rule_e::Parse_Variable_Literal_Types,
 				MatchError{
 					.rules = {rule_e::Parse_Assignation},
 					.errors = {error_e::Expected_Identifier},

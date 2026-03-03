@@ -40,15 +40,17 @@ namespace parser {
 
 /// All the rules existing in this parser.
 enum class rule_e : std::uint8_t {
-	Parse_Subscripted_Variable,
-	Parse_Variable,
-	Parse_Subscripted_Variable_Or_Variable,
+	Parse_Variable_Literal_Subscripted,
+	Parse_Variable_Literal,
+	Parse_Variable_Literal_Types,
 
-	Parse_Nested_Variable_Sequence,
 	Parse_Variable_Sequence,
-	Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
+	Parse_Variable_Sequence_Nested_Simple,
+	Parse_Variable_Sequence_Nested_Recursive,
+	Parse_Variable_Sequence_Nested,
+	Parse_Variable_Sequence_Types,
 
-	Parse_If_Statement,
+	Parse_Variable_List_Element,
 
 	Parse_Expression_Arithmetic_4,
 	Parse_Expression_Arithmetic_3,
@@ -64,9 +66,10 @@ enum class rule_e : std::uint8_t {
 	Parse_Expression_Boolean_1,
 	Parse_Expression_Boolean,
 
+	Parse_If_Statement,
+
 	Parse_While_Statement,
 
-	Parse_Assignation_Declaration,
 	Parse_Declaration,
 	Parse_Assignation,
 
@@ -78,15 +81,24 @@ enum class rule_e : std::uint8_t {
 [[nodiscard]] constexpr std::string_view rule_to_string(const rule_e r) noexcept
 {
 	switch (r) {
-	case rule_e::Parse_Subscripted_Variable:
-		return "Parse_Subscripted_Variable";
-	case rule_e::Parse_Variable: return "Parse_Variable";
-	case rule_e::Parse_Subscripted_Variable_Or_Variable:
-		return "Parse_Subscripted_Variable_Or_Variable";
-	case rule_e::Parse_Variable_Sequence: return "Parse_Variable_Sequence";
-	case rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable:
-		return "Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable";
-	case rule_e::Parse_If_Statement: return "Parse_If_Statement";
+	case rule_e::Parse_Variable_Literal: return "Parse_Variable_Literal";
+	case rule_e::Parse_Variable_Literal_Subscripted:
+		return "Parse_Variable_Subscripted";
+	case rule_e::Parse_Variable_Literal_Types: return "Parse_Variable_Types";
+
+	case rule_e::Parse_Variable_Sequence:	   return "Parse_Variable_Subscripted";
+	case rule_e::Parse_Variable_Sequence_Nested_Simple:
+		return "Parse_Variable_Sequence_Nested_Simple";
+	case rule_e::Parse_Variable_Sequence_Nested_Recursive:
+		return "Parse_Variable_Sequence_Nested_Recursive";
+	case rule_e::Parse_Variable_Sequence_Nested:
+		return "Parse_Variable_Sequence_Nested";
+	case rule_e::Parse_Variable_Sequence_Types:
+		return "Parse_Variable_Sequence_Types";
+
+	case rule_e::Parse_Variable_List_Element:
+		return "Parse_Variable_List_Element";
+
 	case rule_e::Parse_Expression_Arithmetic_4:
 		return "Parse_Expression_Arithmetic_4";
 	case rule_e::Parse_Expression_Arithmetic_3:
@@ -110,15 +122,14 @@ enum class rule_e : std::uint8_t {
 	case rule_e::Parse_Expression_Boolean_1:
 		return "Parse_Expression_Boolean_1";
 	case rule_e::Parse_Expression_Boolean: return "Parse_Expression_Boolean";
+	case rule_e::Parse_If_Statement:	   return "Parse_If_Statement";
 	case rule_e::Parse_While_Statement:	   return "Parse_While_Statement";
-	case rule_e::Parse_Assignation_Declaration:
-		return "Parse_Assignation_Declaration";
-	case rule_e::Parse_Declaration:		  return "Parse_Declaration";
-	case rule_e::Parse_Assignation:		  return "Parse_Assignation";
-	case rule_e::Parse_Instruction_Block: return "Parse_Instruction_Block";
-	case rule_e::Parse_Element:			  return "Parse_Element";
-	case rule_e::Parse_Program:			  return "Parse_Program";
-	default:							  return "?";
+	case rule_e::Parse_Declaration:		   return "Parse_Declaration";
+	case rule_e::Parse_Assignation:		   return "Parse_Assignation";
+	case rule_e::Parse_Instruction_Block:  return "Parse_Instruction_Block";
+	case rule_e::Parse_Element:			   return "Parse_Element";
+	case rule_e::Parse_Program:			   return "Parse_Program";
+	default:							   return "?";
 	}
 }
 

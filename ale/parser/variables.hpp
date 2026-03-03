@@ -54,7 +54,7 @@ SUBSCRIPTED_VARIABLE : ID ('_' '{' expr1 '}' )*
  * @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
  */
 [[nodiscard]] Result
-parse_subscripted_variable(lexer::TokenVector& tokens, size_t i);
+parse_variable_literal_subscripted(lexer::TokenVector& tokens, size_t i);
 
 /**
  * @brief Parses a variable.
@@ -62,18 +62,7 @@ parse_subscripted_variable(lexer::TokenVector& tokens, size_t i);
  * @param i Where to start parsing tokens.
  * @pre The @e i-th token is an @ref ale::lexer::token_type::identifier.
  */
-[[nodiscard]] Result parse_variable(lexer::TokenVector& tokens, size_t i);
-
-/**
- * @brief Parses a subscripted variable or a variable.
- * @param tokens List of tokens.
- * @param i Where to start parsing tokens.
- * @returns Whether parsing starting at @e i resulted in a match for a subscripted
- * variable or a variable.
- */
-[[nodiscard]] Result parse_subscripted_variable_or_variable(
-	lexer::TokenVector& tokens, size_t i
-);
+[[nodiscard]] Result parse_variable_literal(lexer::TokenVector& tokens, size_t i);
 
 } // namespace parser
 } // namespace ale

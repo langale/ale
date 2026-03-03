@@ -38,12 +38,26 @@ namespace ale {
 namespace parser {
 
 // Parses either:
-// - a variable sequence
 // - a subscripted variable
 // - a variable
 // If none of these are matched, returns UnmatchedRule
 [[nodiscard]] Result
-parse_variable_types(lexer::TokenVector& tokens, const size_t i);
+parse_variable_literal_types(lexer::TokenVector& tokens, const size_t i);
 
-}
+// Parses either:
+// - a simple variable sequence
+// - a nested variable sequence
+// If none of these are matched, returns UnmatchedRule
+[[nodiscard]] Result
+parse_variable_sequence_types(lexer::TokenVector& tokens, const size_t i);
+
+// Parses either:
+// - a subscripted variable
+// - a variable
+// - a simple variable sequence
+// If none of these are matched, returns UnmatchedRule
+[[nodiscard]] Result
+parse_variable_list_element(lexer::TokenVector& tokens, const size_t i);
+
+} // namespace parser
 } // namespace ale

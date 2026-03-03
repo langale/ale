@@ -260,21 +260,45 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	if (tokens[TokenType{i}] == token_type_e::Identifier) {
 		ALE_PRINT_LOC(
 			logger::println,
-			"Found an identifier. Try matching a variable compound."
+			"Found an identifier. Try matching a variable literal type."
 		);
 
-		Result res_w = parse_variable_types(tokens, i);
+		Result res_w = parse_variable_sequence_types(tokens, i);
 
 		ALE_PRINT_LOC(
-			logger::println, "After trying to matching a variable compound."
+			logger::println,
+			"After trying to matching a variable sequence type."
 		);
 
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
-			error_e::Expected_Variable_Subscripted_Or_Variable,
-			"Error when parsing a subscripted variable or a variable."
+			error_e::Expected_Variable_Sequence_Type,
+			"Error when parsing a variable sequence type."
+		);
+
+		if (result_is_matched_rule(res_w)) {
+			auto res = std::move(std::get<MatchedRule>(res_w));
+			return MatchedRule{
+				.node = std::move(res.node),
+				.next_token = res.next_token,
+				.is_parenthesized = false
+			};
+		}
+
+		res_w = parse_variable_literal_types(tokens, i);
+
+		ALE_PRINT_LOC(
+			logger::println, "After trying to matching a variable literal type."
+		);
+
+		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
+			res_w,
+			rule_e::Parse_Expression_Arithmetic_4,
+			error_e::Expected_Variable_Literal_Type,
+			"Error when parsing a variable literal type."
 		);
 
 		if (result_is_matched_rule(res_w)) {
@@ -318,15 +342,16 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 
 		auto res = std::move(std::get<MatchedRule>(res_w));
 		i = res.next_token;
-		ALE_PRINT_LOC2(logger::println, "Next token number to inspect: {}.", i);
-		ALE_PRINT_LOC2(
-			logger::println, "Next token to inspect: {}.", tokens[TokenType{i}]
-		);
 
 		ALE_UNEXPECTED_END_OF_INPUT(
 			logger::println,
 			rule_e::Parse_Expression_Arithmetic_4,
 			"Expected more arithmetic expression (4)."
+		);
+
+		ALE_PRINT_LOC2(logger::println, "Next token number to inspect: {}.", i);
+		ALE_PRINT_LOC2(
+			logger::println, "Next token to inspect: {}.", tokens[TokenType{i}]
 		);
 
 		ALE_ENFORCE_TOKEN(

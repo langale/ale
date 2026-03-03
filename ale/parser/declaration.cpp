@@ -77,9 +77,6 @@ using Assignation = ast::AssignationNode;
 using ZeroAry = ast::ZeroAryNode;
 using Variable = ast::VariableNode;
 
-static constexpr auto EXPECTED_VARIABLE =
-	error_e::Expected_Variable_Sequence_Or_Subscripted_Variable_Or_Variable;
-
 static constexpr auto EXPECTED_VARIABLE_MSG =
 	"Expected a variable sequence, or a subscripted variable, or a variable.";
 static constexpr auto ERROR_PARSING_VARIABLE_TYPES_MSG =
@@ -135,28 +132,28 @@ Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 		logger::println, token_type_e::Identifier, rule_e::Parse_Declaration
 	);
 
-	Result varseq_or_var_w = parse_variable_types(tokens, i);
+	Result var_list_elem_w = parse_variable_list_element(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
-		varseq_or_var_w,
+		var_list_elem_w,
 		rule_e::Parse_Declaration,
-		EXPECTED_VARIABLE,
+		error_e::Expected_Variable_Literal_Type,
 		ERROR_PARSING_VARIABLE_TYPES_MSG
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		logger::println,
-		varseq_or_var_w,
-		rule_e::Parse_Variable_Sequence_Or_Subscripted_Variable_Or_Variable,
+		var_list_elem_w,
+		rule_e::Parse_Variable_Literal_Types,
 		MatchError{
 			.rules = {rule_e::Parse_Declaration},
-			.errors = {EXPECTED_VARIABLE},
+			.errors = {error_e::Expected_Variable_Literal_Type},
 			.messages = {EXPECTED_VARIABLE_MSG},
 			.program_token_numbers = {i}
 		}
 	);
 
-	auto varseq_or_var = std::move(std::get<MatchedRule>(varseq_or_var_w));
-	i = varseq_or_var.next_token;
+	auto var_list_elem = std::move(std::get<MatchedRule>(var_list_elem_w));
+	i = var_list_elem.next_token;
 
 	// construct the node now
 	auto decl = make_node(declaration_token);
@@ -170,7 +167,7 @@ Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 
 	if (tokens[TokenType{i}] == token_type_e::Comma) {
 		auto group = std::make_unique<CommaSeparatedGroup>();
-		group->push_node(std::move(varseq_or_var.node), true);
+		group->push_node(std::move(var_list_elem.node), true);
 
 		while (tokens[TokenType{i}] == token_type_e::Comma) {
 			++i;
@@ -185,17 +182,17 @@ Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 				rule_e::Parse_Declaration
 			);
 
-			varseq_or_var_w = parse_variable_types(tokens, i);
+			var_list_elem_w = parse_variable_list_element(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				logger::println,
-				varseq_or_var_w,
+				var_list_elem_w,
 				rule_e::Parse_Declaration,
-				EXPECTED_VARIABLE,
+				error_e::Expected_Variable_Literal_Type,
 				ERROR_PARSING_VARIABLE_TYPES_MSG
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
 				logger::println,
-				varseq_or_var_w,
+				var_list_elem_w,
 				"An error happened during parsing of some variable type.",
 				MatchError{
 					.rules = {rule_e::Parse_Declaration},
@@ -205,21 +202,21 @@ Result parse_declaration(lexer::TokenVector& tokens, size_t i)
 				}
 			);
 
-			varseq_or_var = std::move(std::get<MatchedRule>(varseq_or_var_w));
-			i = varseq_or_var.next_token;
+			var_list_elem = std::move(std::get<MatchedRule>(var_list_elem_w));
+			i = var_list_elem.next_token;
 			ALE_UNEXPECTED_END_OF_INPUT(
 				logger::println,
 				rule_e::Parse_Declaration,
 				"Unexpected end of program after identifier."
 			);
 
-			group->push_node(std::move(varseq_or_var.node), true);
+			group->push_node(std::move(var_list_elem.node), true);
 		}
 
 		decl->set_left_child(std::move(group));
 	}
 	else {
-		decl->set_left_child(std::move(varseq_or_var.node));
+		decl->set_left_child(std::move(var_list_elem.node));
 	}
 
 	ALE_UNEXPECTED_END_OF_INPUT(
