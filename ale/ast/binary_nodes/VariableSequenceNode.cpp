@@ -39,13 +39,6 @@
 namespace ale {
 namespace ast {
 
-variable_sequence_node::correctness_check_result_e
-VariableSequenceNode::check_correctness() const noexcept
-{
-	/// TODO: reimplement taking into account the new definition of VariableSequenceNodes
-	return variable_sequence_node::correctness_check_result_e::Ok;
-}
-
 std::string VariableSequenceNode::make_variable_name(
 	const std::vector<int64_t>& indices
 ) const noexcept
