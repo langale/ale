@@ -67,7 +67,7 @@ Result parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 		return UnmatchedRule{.rule = rule_e::Parse_Variable_List_Element};
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try parsing variable sequence.");
+	ALE_PRINT_LOC(logger::println, "Try matching a variable sequence.");
 
 	Result res_w = parse_sequence(tokens, i);
 	if (result_is_match_error(res_w)) {
@@ -115,7 +115,7 @@ Result parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 		return res;
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try parsing subscripted variable.");
+	ALE_PRINT_LOC(logger::println, "Try matching a subscripted variable.");
 
 	res_w = parse_variable_literal_subscripted(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -130,7 +130,7 @@ Result parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 		return res_w;
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try parsing variable.");
+	ALE_PRINT_LOC(logger::println, "Try matching a variable.");
 
 	res_w = parse_variable_literal(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
