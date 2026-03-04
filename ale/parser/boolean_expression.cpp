@@ -32,9 +32,6 @@
 #if defined DEBUG
 #include <cassert>
 #endif
-
-#include "utils/macros.hpp"
-
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
@@ -47,9 +44,11 @@
 #include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterThanNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonLessEqualNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonLessThanNode.hpp>
+#include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/sequence.hpp>
+#include <ale/parser/compounds.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
 
@@ -90,13 +89,6 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 #define EXPECTED_BOOLEAN_EXPR(type, token)                                     \
 	msg_expected_x_after_token_t("boolean expression (" type ")", token)
 
-static constexpr auto EXPECTED_VARIABLE_MSG =
-	"Expected a variable sequence, or a subscripted variable, or a variable.";
-
-static constexpr auto ERROR_PARSING_VARIABLE_TYPES_MSG =
-	"Error when parsing a variable sequence, or a subscripted variable, or a "
-	"variable.";
-
 /* -------------------------------------------------------------------------- */
 
 [[nodiscard]] static std::unique_ptr<NAry> make_node(const token_type_e t)
@@ -126,22 +118,24 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_3_1};
 	}
 
-	Result res_w = parse_sequence(tokens, i);
+	ALE_PRINT_LOC(logger::println, "Try matching a sequence type.");
+	Result res_w = parse_sequence_types(tokens, i);
+	ALE_PRINT_LOC(logger::println, "After trying to match a sequence type.");
+
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res_w,
 		rule_e::Parse_Expression_Boolean_3_1,
 		error_e::Expected_Expression_Boolean,
-		"Error when parsing"
+		"Error when parsing a sequence."
 	);
 
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Variable sequence matched.");
+		ALE_PRINT_LOC(logger::println, "Sequence matched.");
 
 		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
-		const auto n = dynamic_cast<const ast::SequenceNode * const>(
-			res.node.get()
-		);
+		const auto n =
+			dynamic_cast<const ast::SequenceNode * const>(res.node.get());
 #if defined DEBUG
 		assert(n != nullptr);
 #endif
@@ -170,7 +164,7 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 
 	ALE_PRINT_LOC(
 		logger::println,
-		"Could not match a variable sequence. Trying arithmetic expression."
+		"Could not match a sequence. Trying arithmetic expression."
 	);
 	return parse_arithmetic_expression(tokens, i);
 }
@@ -282,27 +276,24 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_2_1};
 	}
 
-	Result res_w = parse_sequence(tokens, i);
-
-	ALE_PRINT_LOC(
-		logger::println, "After trying to match a variable sequence."
-	);
+	ALE_PRINT_LOC(logger::println, "Try matching a sequence type.");
+	Result res_w = parse_sequence_types(tokens, i);
+	ALE_PRINT_LOC(logger::println, "After trying to match a sequence type.");
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res_w,
 		rule_e::Parse_Expression_Boolean_2_1,
 		error_e::Expected_Sequence_And,
-		"Error when parsing a variable sequence."
+		"Error when parsing a sequence."
 	);
 
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Variable sequence matched.");
+		ALE_PRINT_LOC(logger::println, "Sequence matched.");
 
 		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
-		const auto n = dynamic_cast<const ast::SequenceNode * const>(
-			res.node.get()
-		);
+		const auto n =
+			dynamic_cast<const ast::SequenceNode * const>(res.node.get());
 #if defined DEBUG
 		assert(n != nullptr);
 #endif
@@ -432,27 +423,24 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1_1};
 	}
 
-	Result res_w = parse_sequence(tokens, i);
-
-	ALE_PRINT_LOC(
-		logger::println, "After trying to match a variable sequence."
-	);
+	ALE_PRINT_LOC(logger::println, "Try matching a sequence type.");
+	Result res_w = parse_sequence_types(tokens, i);
+	ALE_PRINT_LOC(logger::println, "After trying to match a sequence type.");
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res_w,
 		rule_e::Parse_Expression_Boolean_1_1,
 		error_e::Expected_Sequence_And,
-		"Error when parsing a variable sequence."
+		"Error when parsing a sequence."
 	);
 
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Variable sequence matched.");
+		ALE_PRINT_LOC(logger::println, "Sequence matched.");
 
 		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
-		const auto n = dynamic_cast<const ast::SequenceNode * const>(
-			res.node.get()
-		);
+		const auto n =
+			dynamic_cast<const ast::SequenceNode * const>(res.node.get());
 #if defined DEBUG
 		assert(n != nullptr);
 #endif
@@ -487,7 +475,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1};
 	}
 
-	ALE_PRINT_LOC(logger::println, "Going to parse a Boolean expression.");
+	ALE_PRINT_LOC(logger::println, "Try matching a Boolean expression.");
 
 	Result left_w = parse_boolean_expression_1_1(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
