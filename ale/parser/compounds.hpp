@@ -45,8 +45,8 @@ namespace parser {
 parse_variable_literal_types(lexer::TokenVector& tokens, const size_t i);
 
 // Parses either:
-// - a simple variable sequence
-// - a nested variable sequence
+// - a simple sequence
+// - a nested sequence
 // If none of these are matched, returns UnmatchedRule
 [[nodiscard]] Result
 parse_sequence_types(lexer::TokenVector& tokens, const size_t i);
