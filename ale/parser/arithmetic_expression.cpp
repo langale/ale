@@ -60,6 +60,7 @@
 #include <ale/parser/utils/unexpected_token.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/boolean_expression.hpp>
+#include <ale/parser/sequence.hpp>
 #include <ale/parser/compounds.hpp>
 
 namespace ale {
@@ -260,14 +261,13 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	if (tokens[TokenType{i}] == token_type_e::Identifier) {
 		ALE_PRINT_LOC(
 			logger::println,
-			"Found an identifier. Try matching a variable literal type."
+			"Found an identifier. Try matching a variable list element."
 		);
 
-		Result res_w = parse_sequence_types(tokens, i);
+		Result res_w = parse_variable_list_element(tokens, i);
 
 		ALE_PRINT_LOC(
-			logger::println,
-			"After trying to matching a variable sequence type."
+			logger::println, "After trying to matching a variable list element."
 		);
 
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -275,30 +275,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			error_e::Expected_Sequence_Type,
-			"Error when parsing a variable sequence type."
-		);
-
-		if (result_is_matched_rule(res_w)) {
-			auto res = std::move(std::get<MatchedRule>(res_w));
-			return MatchedRule{
-				.node = std::move(res.node),
-				.next_token = res.next_token,
-				.is_parenthesized = false
-			};
-		}
-
-		res_w = parse_variable_literal_types(tokens, i);
-
-		ALE_PRINT_LOC(
-			logger::println, "After trying to matching a variable literal type."
-		);
-
-		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
-			res_w,
-			rule_e::Parse_Expression_Arithmetic_4,
-			error_e::Expected_Variable_Literal_Type,
-			"Error when parsing a variable literal type."
+			"Error when parsing a sequence."
 		);
 
 		if (result_is_matched_rule(res_w)) {
@@ -312,13 +289,11 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Parenthesis_Left) {
-		ALE_PRINT_LOC(logger::println, "Going to parse a Boolean expression.");
 
+		ALE_PRINT_LOC(logger::println, "Try matching a Boolean expression.");
 		Result res_w = parse_boolean_expression(tokens, i + 1);
-
 		ALE_PRINT_LOC(
-			logger::println,
-			"Coming back from attempting to parse a Boolean expression."
+			logger::println, "After trying to match a Boolean expression."
 		);
 
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -365,6 +340,32 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			.next_token = i + 1,
 			.is_parenthesized = true
 		};
+	}
+
+	if (tokens[TokenType{i}] == token_type_e::Square_Bracket_Left) {
+		ALE_PRINT_LOC(logger::println, "Try matching a nested sequence.");
+		Result res_w = parse_sequence_nested(tokens, i);
+		ALE_PRINT_LOC(
+			logger::println, "After trying to match a nested sequence."
+		);
+
+		if (result_is_match_error(res_w)) {
+			const auto& res = std::get<MatchError>(res_w);
+			if (res.errors.front() != error_e::Unexpected_End_Of_Program) {
+				ALE_RESULT_IS_MATCH_ERROR(
+					logger::println,
+					res_w,
+					rule_e::Parse_Expression_Arithmetic_4,
+					error_e::Expected_Sequence_Nested,
+					"Error when parsing a nested sequence."
+				);
+			}
+		}
+
+		if (result_is_matched_rule(res_w)) {
+			ALE_PRINT_LOC(logger::println, "A nested sequence matched.");
+			return res_w;
+		}
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Dash) {
@@ -711,7 +712,12 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic_1};
 	}
 
+	ALE_PRINT_LOC(logger::println, "Try matching an arithmetic expression 2");
 	Result left_w = parse_arithmetic_expression_2(tokens, i);
+	ALE_PRINT_LOC(
+		logger::println, "After trying to match an arithmetic expression 2"
+	);
+
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		left_w,
@@ -737,6 +743,10 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		}
 	);
 
+	ALE_PRINT_LOC(
+		logger::println, "Successfully matched an arithmetic expression 2"
+	);
+
 	auto left = std::move(std::get<MatchedRule>(left_w));
 	i = left.next_token;
 
@@ -744,6 +754,13 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 	{
 		return t == token_type_e::Plus or t == token_type_e::Dash;
 	};
+
+	ALE_PRINT_LOC2(
+		logger::println,
+		"Is the next token '{}' an operator? {}.",
+		tokens[TokenType{i}],
+		is_op(tokens[TokenType{i}])
+	);
 
 	std::unique_ptr<NAry> parent;
 	while (i < tokens.size() and is_op(tokens[TokenType{i}])) {
