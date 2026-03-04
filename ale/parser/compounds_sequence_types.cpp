@@ -63,9 +63,10 @@ Result parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 		return UnmatchedRule{.rule = rule_e::Parse_Sequence_Types};
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try parsing a variable sequence.");
+	ALE_PRINT_LOC(logger::println, "Try matching a nested sequence.");
+	Result res_w = parse_sequence_nested(tokens, i);
+	ALE_PRINT_LOC(logger::println, "After trying to match a nested sequence.");
 
-	Result res_w = parse_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res_w,
@@ -75,11 +76,14 @@ Result parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 	);
 
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Variable sequence matched.");
+		ALE_PRINT_LOC(logger::println, "Sequence matched.");
 		return res_w;
 	}
 
-	res_w = parse_sequence_nested(tokens, i);
+	ALE_PRINT_LOC(logger::println, "Try matching a nested sequence.");
+	res_w = parse_sequence(tokens, i);
+	ALE_PRINT_LOC(logger::println, "After trying to match a nested sequence.");
+
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res_w,
@@ -89,11 +93,11 @@ Result parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 	);
 
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Variable sequence matched.");
+		ALE_PRINT_LOC(logger::println, "Sequence matched.");
 		return res_w;
 	}
 
-	ALE_PRINT_LOC(logger::println, "Could not match any type of variable.");
+	ALE_PRINT_LOC(logger::println, "Could not match any type of sequence.");
 	return UnmatchedRule{.rule = rule_e::Parse_Sequence_Types};
 }
 
