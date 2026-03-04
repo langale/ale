@@ -79,6 +79,10 @@ expected_token_error(const lexer::token_type_e t)
 		return error_e::Expected_Curly_Bracket_Left;
 	case lexer::token_type_e::Curly_Bracket_Right:
 		return error_e::Expected_Curly_Bracket_Right;
+	case lexer::token_type_e::Square_Bracket_Left:
+		return error_e::Expected_Square_Bracket_Left;
+	case lexer::token_type_e::Square_Bracket_Right:
+		return error_e::Expected_Square_Bracket_Right;
 	case lexer::token_type_e::Keyword_Let: return error_e::Expected_Keyword_Let;
 	case lexer::token_type_e::Keyword_Const:
 		return error_e::Expected_Keyword_Const;

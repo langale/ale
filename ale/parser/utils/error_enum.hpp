@@ -74,6 +74,8 @@ enum class error_e : std::uint8_t {
 	Expected_Parenthesis_Right,
 	Expected_Curly_Bracket_Left,
 	Expected_Curly_Bracket_Right,
+	Expected_Square_Bracket_Left,
+	Expected_Square_Bracket_Right,
 	Expected_Keyword_Let,
 	Expected_Keyword_Const,
 	Expected_Keyword_Declare,
@@ -117,6 +119,8 @@ enum class error_e : std::uint8_t {
 	Unexpected_Parenthesis_Right,
 	Unexpected_Curly_Bracket_Left,
 	Unexpected_Curly_Bracket_Right,
+	Unexpected_Square_Bracket_Left,
+	Unexpected_Square_Bracket_Right,
 	Unexpected_Keyword_Let,
 	Unexpected_Keyword_Const,
 	Unexpected_Keyword_Declare,
@@ -223,6 +227,10 @@ error_to_string(const error_e e) noexcept
 		return "Expected_Curly_Bracket_Left";
 	case error_e::Expected_Curly_Bracket_Right:
 		return "Expected_Curly_Bracket_Right";
+	case error_e::Expected_Square_Bracket_Left:
+		return "Expected_Square_Bracket_Left";
+	case error_e::Expected_Square_Bracket_Right:
+		return "Expected_Square_Bracket_Right";
 	case error_e::Expected_Keyword_Let:		 return "Expected_Keyword_Let";
 	case error_e::Expected_Keyword_Const:	 return "Expected_Keyword_Const";
 	case error_e::Expected_Keyword_Declare:	 return "Expected_Keyword_Declare";
@@ -270,6 +278,10 @@ error_to_string(const error_e e) noexcept
 		return "Unexpected_Curly_Bracket_Left";
 	case error_e::Unexpected_Curly_Bracket_Right:
 		return "Unexpected_Curly_Bracket_Right";
+	case error_e::Unexpected_Square_Bracket_Left:
+		return "Unexpected_Square_Bracket_Left";
+	case error_e::Unexpected_Square_Bracket_Right:
+		return "Unexpected_Square_Bracket_Right";
 	case error_e::Unexpected_Keyword_Let:	return "Unexpected_Keyword_Let";
 	case error_e::Unexpected_Keyword_Const: return "Unexpected_Keyword_Const";
 	case error_e::Unexpected_Keyword_Declare:
