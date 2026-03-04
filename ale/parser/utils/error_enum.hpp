@@ -134,42 +134,42 @@ enum class error_e : std::uint8_t {
 	Expected_Variable_Literal_Subscripted,
 	Expected_Variable_Literal_Type,
 
-	Expected_Variable_Sequence,
-	Expected_Variable_Sequence_Comma,
-	Expected_Variable_Sequence_Or,
-	Expected_Variable_Sequence_And,
-	Expected_Variable_Sequence_Equal,
-	Expected_Variable_Sequence_Not_Equal,
-	Expected_Variable_Sequence_Less_Than,
-	Expected_Variable_Sequence_Less_Equal,
-	Expected_Variable_Sequence_Greater_Than,
-	Expected_Variable_Sequence_Greater_Equal,
-	Expected_Variable_Sequence_Plus,
-	Expected_Variable_Sequence_Dash,
-	Expected_Variable_Sequence_Asterisk,
-	Expected_Variable_Sequence_Slash,
-	Expected_Variable_Sequence_Caret,
-	Expected_Variable_Sequence_Percentage,
-	Expected_Variable_Sequence_Valid_Operator,
+	Expected_Sequence,
+	Expected_Sequence_Comma,
+	Expected_Sequence_Or,
+	Expected_Sequence_And,
+	Expected_Sequence_Equal,
+	Expected_Sequence_Not_Equal,
+	Expected_Sequence_Less_Than,
+	Expected_Sequence_Less_Equal,
+	Expected_Sequence_Greater_Than,
+	Expected_Sequence_Greater_Equal,
+	Expected_Sequence_Plus,
+	Expected_Sequence_Dash,
+	Expected_Sequence_Asterisk,
+	Expected_Sequence_Slash,
+	Expected_Sequence_Caret,
+	Expected_Sequence_Percentage,
+	Expected_Sequence_Valid_Operator,
 
-	Expected_Variable_Sequence_Nested,
-	Expected_Variable_Sequence_Nested_Comma,
-	Expected_Variable_Sequence_Nested_Or,
-	Expected_Variable_Sequence_Nested_And,
-	Expected_Variable_Sequence_Nested_Equal,
-	Expected_Variable_Sequence_Nested_Not_Equal,
-	Expected_Variable_Sequence_Nested_Less_Than,
-	Expected_Variable_Sequence_Nested_Less_Equal,
-	Expected_Variable_Sequence_Nested_Greater_Than,
-	Expected_Variable_Sequence_Nested_Greater_Equal,
-	Expected_Variable_Sequence_Nested_Plus,
-	Expected_Variable_Sequence_Nested_Dash,
-	Expected_Variable_Sequence_Nested_Asterisk,
-	Expected_Variable_Sequence_Nested_Slash,
-	Expected_Variable_Sequence_Nested_Caret,
-	Expected_Variable_Sequence_Nested_Percentage,
+	Expected_Sequence_Nested,
+	Expected_Sequence_Nested_Comma,
+	Expected_Sequence_Nested_Or,
+	Expected_Sequence_Nested_And,
+	Expected_Sequence_Nested_Equal,
+	Expected_Sequence_Nested_Not_Equal,
+	Expected_Sequence_Nested_Less_Than,
+	Expected_Sequence_Nested_Less_Equal,
+	Expected_Sequence_Nested_Greater_Than,
+	Expected_Sequence_Nested_Greater_Equal,
+	Expected_Sequence_Nested_Plus,
+	Expected_Sequence_Nested_Dash,
+	Expected_Sequence_Nested_Asterisk,
+	Expected_Sequence_Nested_Slash,
+	Expected_Sequence_Nested_Caret,
+	Expected_Sequence_Nested_Percentage,
 
-	Expected_Variable_Sequence_Type,
+	Expected_Sequence_Type,
 
 	Expected_Expression_Boolean,
 	Expected_Expression_Arithmetic,
@@ -290,74 +290,63 @@ error_to_string(const error_e e) noexcept
 	case error_e::Expected_Variable_Literal_Type:
 		return "Expected_Variable_Type";
 
-	case error_e::Expected_Variable_Sequence:
-		return "Expected_Variable_Sequence";
-	case error_e::Expected_Variable_Sequence_Comma:
-		return "Expected_Variable_Sequence_Comma";
-	case error_e::Expected_Variable_Sequence_Or:
-		return "Expected_Variable_Sequence_Or";
-	case error_e::Expected_Variable_Sequence_And:
-		return "Expected_Variable_Sequence_And";
-	case error_e::Expected_Variable_Sequence_Equal:
-		return "Expected_Variable_Sequence_Equal";
-	case error_e::Expected_Variable_Sequence_Not_Equal:
-		return "Expected_Variable_Sequence_Not_Equal";
-	case error_e::Expected_Variable_Sequence_Less_Than:
-		return "Expected_Variable_Sequence_Less_Than";
-	case error_e::Expected_Variable_Sequence_Less_Equal:
-		return "Expected_Variable_Sequence_Less_Equal";
-	case error_e::Expected_Variable_Sequence_Greater_Than:
-		return "Expected_Variable_Sequence_Greater_Than";
-	case error_e::Expected_Variable_Sequence_Greater_Equal:
-		return "Expected_Variable_Sequence_Greater_Equal";
-	case error_e::Expected_Variable_Sequence_Plus:
-		return "Expected_Variable_Sequence_Plus";
-	case error_e::Expected_Variable_Sequence_Dash:
-		return "Expected_Variable_Sequence_Dash";
-	case error_e::Expected_Variable_Sequence_Asterisk:
-		return "Expected_Variable_Sequence_Asterisk";
-	case error_e::Expected_Variable_Sequence_Slash:
-		return "Expected_Variable_Sequence_Slash";
-	case error_e::Expected_Variable_Sequence_Caret:
-		return "Expected_Variable_Sequence_Caret";
-	case error_e::Expected_Variable_Sequence_Percentage:
-		return "Expected_Variable_Sequence_Percentage";
+	case error_e::Expected_Sequence:	   return "Expected_Variable_Sequence";
+	case error_e::Expected_Sequence_Comma: return "Expected_Sequence_Comma";
+	case error_e::Expected_Sequence_Or:	   return "Expected_Sequence_Or";
+	case error_e::Expected_Sequence_And:   return "Expected_Sequence_And";
+	case error_e::Expected_Sequence_Equal: return "Expected_Sequence_Equal";
+	case error_e::Expected_Sequence_Not_Equal:
+		return "Expected_Sequence_Not_Equal";
+	case error_e::Expected_Sequence_Less_Than:
+		return "Expected_Sequence_Less_Than";
+	case error_e::Expected_Sequence_Less_Equal:
+		return "Expected_Sequence_Less_Equal";
+	case error_e::Expected_Sequence_Greater_Than:
+		return "Expected_Sequence_Greater_Than";
+	case error_e::Expected_Sequence_Greater_Equal:
+		return "Expected_Sequence_Greater_Equal";
+	case error_e::Expected_Sequence_Plus: return "Expected_Sequence_Plus";
+	case error_e::Expected_Sequence_Dash: return "Expected_Sequence_Dash";
+	case error_e::Expected_Sequence_Asterisk:
+		return "Expected_Sequence_Asterisk";
+	case error_e::Expected_Sequence_Slash: return "Expected_Sequence_Slash";
+	case error_e::Expected_Sequence_Caret: return "Expected_Sequence_Caret";
+	case error_e::Expected_Sequence_Percentage:
+		return "Expected_Sequence_Percentage";
 
-	case error_e::Expected_Variable_Sequence_Nested:
-		return "Expected_Variable_Sequence_Nested";
-	case error_e::Expected_Variable_Sequence_Nested_Comma:
-		return "Expected_Variable_Sequence_Nested_Comma";
-	case error_e::Expected_Variable_Sequence_Nested_Or:
-		return "Expected_Variable_Sequence_Nested_Or";
-	case error_e::Expected_Variable_Sequence_Nested_And:
-		return "Expected_Variable_Sequence_Nested_And";
-	case error_e::Expected_Variable_Sequence_Nested_Equal:
-		return "Expected_Variable_Sequence_Nested_Equal";
-	case error_e::Expected_Variable_Sequence_Nested_Not_Equal:
-		return "Expected_Variable_Sequence_Nested_Not_Equal";
-	case error_e::Expected_Variable_Sequence_Nested_Less_Than:
-		return "Expected_Variable_Sequence_Nested_Less_Than";
-	case error_e::Expected_Variable_Sequence_Nested_Less_Equal:
-		return "Expected_Variable_Sequence_Nested_Less_Equal";
-	case error_e::Expected_Variable_Sequence_Nested_Greater_Than:
-		return "Expected_Variable_Sequence_Nested_Greater_Than";
-	case error_e::Expected_Variable_Sequence_Nested_Greater_Equal:
-		return "Expected_Variable_Sequence_Nested_Greater_Equal";
-	case error_e::Expected_Variable_Sequence_Nested_Plus:
-		return "Expected_Variable_Sequence_Nested_Plus";
-	case error_e::Expected_Variable_Sequence_Nested_Dash:
-		return "Expected_Variable_Sequence_Nested_Dash";
-	case error_e::Expected_Variable_Sequence_Nested_Asterisk:
-		return "Expected_Variable_Sequence_Nested_Asterisk";
-	case error_e::Expected_Variable_Sequence_Nested_Slash:
-		return "Expected_Variable_Sequence_Nested_Slash";
-	case error_e::Expected_Variable_Sequence_Nested_Caret:
-		return "Expected_Variable_Sequence_Nested_Caret";
-	case error_e::Expected_Variable_Sequence_Nested_Percentage:
-		return "Expected_Variable_Sequence_Nested_Percentage";
+	case error_e::Expected_Sequence_Nested: return "Expected_Sequence_Nested";
+	case error_e::Expected_Sequence_Nested_Comma:
+		return "Expected_Sequence_Nested_Comma";
+	case error_e::Expected_Sequence_Nested_Or:
+		return "Expected_Sequence_Nested_Or";
+	case error_e::Expected_Sequence_Nested_And:
+		return "Expected_Sequence_Nested_And";
+	case error_e::Expected_Sequence_Nested_Equal:
+		return "Expected_Sequence_Nested_Equal";
+	case error_e::Expected_Sequence_Nested_Not_Equal:
+		return "Expected_Sequence_Nested_Not_Equal";
+	case error_e::Expected_Sequence_Nested_Less_Than:
+		return "Expected_Sequence_Nested_Less_Than";
+	case error_e::Expected_Sequence_Nested_Less_Equal:
+		return "Expected_Sequence_Nested_Less_Equal";
+	case error_e::Expected_Sequence_Nested_Greater_Than:
+		return "Expected_Sequence_Nested_Greater_Than";
+	case error_e::Expected_Sequence_Nested_Greater_Equal:
+		return "Expected_Sequence_Nested_Greater_Equal";
+	case error_e::Expected_Sequence_Nested_Plus:
+		return "Expected_Sequence_Nested_Plus";
+	case error_e::Expected_Sequence_Nested_Dash:
+		return "Expected_Sequence_Nested_Dash";
+	case error_e::Expected_Sequence_Nested_Asterisk:
+		return "Expected_Sequence_Nested_Asterisk";
+	case error_e::Expected_Sequence_Nested_Slash:
+		return "Expected_Sequence_Nested_Slash";
+	case error_e::Expected_Sequence_Nested_Caret:
+		return "Expected_Sequence_Nested_Caret";
+	case error_e::Expected_Sequence_Nested_Percentage:
+		return "Expected_Sequence_Nested_Percentage";
 
-	case error_e::Expected_Variable_Sequence_Type:
-		return "Expected_Variable_Sequence_Type";
+	case error_e::Expected_Sequence_Type: return "Expected_Sequence_Type";
 
 	case error_e::Expected_Expression_Boolean:
 		return "Expected_Expression_Boolean";

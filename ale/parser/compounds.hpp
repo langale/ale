@@ -49,7 +49,7 @@ parse_variable_literal_types(lexer::TokenVector& tokens, const size_t i);
 // - a nested variable sequence
 // If none of these are matched, returns UnmatchedRule
 [[nodiscard]] Result
-parse_variable_sequence_types(lexer::TokenVector& tokens, const size_t i);
+parse_sequence_types(lexer::TokenVector& tokens, const size_t i);
 
 // Parses either:
 // - a subscripted variable

@@ -42,7 +42,7 @@ namespace parser {
  *
  * Grammar:
 @verbatim
-VARIABLE_SEQUENCE :
+SEQUENCE :
 	SUBSCRIPTED_VARIABLE op '...' op SUBSCRIPTED_VARIABLE
 @endverbatim
  * where
@@ -54,18 +54,17 @@ VARIABLE_SEQUENCE :
  * @returns Whether parsing starting at @e i resulted in a match for a variable
  * sequence.
  */
-[[nodiscard]] Result
-parse_variable_sequence(lexer::TokenVector& tokens, size_t i);
+[[nodiscard]] Result parse_sequence(lexer::TokenVector& tokens, size_t i);
 
 /**
  * @brief Parses a nested variable sequence.
  *
  * Grammar:
 @verbatim
-NESTED_VARIABLE_SEQUENCE :
-	'(' NESTED_VARIABLE_SEQUENCE_1 ')' op '...' op '(' NESTED_VARIABLE_SEQUENCE_2 ')'
+NESTED_SEQUENCE :
+	'(' NESTED_SEQUENCE_1 ')' op '...' op '(' NESTED_SEQUENCE_2 ')'
 	|
-	VARIABLE_SEQUENCE
+	SEQUENCE
 @endverbatim
  * where
  * - 'SUBSCRIPTED_VARIABLE' is a @ref ale::parser::parse_subscripted_variable.
@@ -77,7 +76,7 @@ NESTED_VARIABLE_SEQUENCE :
  * sequence.
  */
 [[nodiscard]] Result
-parse_variable_sequence_nested(lexer::TokenVector& tokens, size_t i);
+parse_sequence_nested(lexer::TokenVector& tokens, size_t i);
 
 } // namespace parser
 } // namespace ale

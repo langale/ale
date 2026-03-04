@@ -49,7 +49,7 @@
 #include <ale/ast/n_ary_nodes/comparison/ComparisonLessThanNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
-#include <ale/parser/variable_sequence.hpp>
+#include <ale/parser/sequence.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
 
@@ -126,7 +126,7 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_3_1};
 	}
 
-	Result res_w = parse_variable_sequence(tokens, i);
+	Result res_w = parse_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res_w,
@@ -282,7 +282,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_2_1};
 	}
 
-	Result res_w = parse_variable_sequence(tokens, i);
+	Result res_w = parse_sequence(tokens, i);
 
 	ALE_PRINT_LOC(
 		logger::println, "After trying to match a variable sequence."
@@ -292,7 +292,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 		logger::println,
 		res_w,
 		rule_e::Parse_Expression_Boolean_2_1,
-		error_e::Expected_Variable_Sequence_And,
+		error_e::Expected_Sequence_And,
 		"Error when parsing a variable sequence."
 	);
 
@@ -432,7 +432,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1_1};
 	}
 
-	Result res_w = parse_variable_sequence(tokens, i);
+	Result res_w = parse_sequence(tokens, i);
 
 	ALE_PRINT_LOC(
 		logger::println, "After trying to match a variable sequence."
@@ -442,7 +442,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 		logger::println,
 		res_w,
 		rule_e::Parse_Expression_Boolean_1_1,
-		error_e::Expected_Variable_Sequence_And,
+		error_e::Expected_Sequence_And,
 		"Error when parsing a variable sequence."
 	);
 

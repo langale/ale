@@ -263,7 +263,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			"Found an identifier. Try matching a variable literal type."
 		);
 
-		Result res_w = parse_variable_sequence_types(tokens, i);
+		Result res_w = parse_sequence_types(tokens, i);
 
 		ALE_PRINT_LOC(
 			logger::println,
@@ -274,7 +274,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			logger::println,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
-			error_e::Expected_Variable_Sequence_Type,
+			error_e::Expected_Sequence_Type,
 			"Error when parsing a variable sequence type."
 		);
 

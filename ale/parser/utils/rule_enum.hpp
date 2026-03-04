@@ -44,11 +44,11 @@ enum class rule_e : std::uint8_t {
 	Parse_Variable_Literal,
 	Parse_Variable_Literal_Types,
 
-	Parse_Variable_Sequence,
-	Parse_Variable_Sequence_Nested_Simple,
-	Parse_Variable_Sequence_Nested_Recursive,
-	Parse_Variable_Sequence_Nested,
-	Parse_Variable_Sequence_Types,
+	Parse_Sequence,
+	Parse_Sequence_Nested_Simple,
+	Parse_Sequence_Nested_Recursive,
+	Parse_Sequence_Nested,
+	Parse_Sequence_Types,
 
 	Parse_Variable_List_Element,
 
@@ -86,15 +86,13 @@ enum class rule_e : std::uint8_t {
 		return "Parse_Variable_Subscripted";
 	case rule_e::Parse_Variable_Literal_Types: return "Parse_Variable_Types";
 
-	case rule_e::Parse_Variable_Sequence:	   return "Parse_Variable_Subscripted";
-	case rule_e::Parse_Variable_Sequence_Nested_Simple:
-		return "Parse_Variable_Sequence_Nested_Simple";
-	case rule_e::Parse_Variable_Sequence_Nested_Recursive:
-		return "Parse_Variable_Sequence_Nested_Recursive";
-	case rule_e::Parse_Variable_Sequence_Nested:
-		return "Parse_Variable_Sequence_Nested";
-	case rule_e::Parse_Variable_Sequence_Types:
-		return "Parse_Variable_Sequence_Types";
+	case rule_e::Parse_Sequence:			   return "Parse_Sequence";
+	case rule_e::Parse_Sequence_Nested_Simple:
+		return "Parse_Sequence_Nested_Simple";
+	case rule_e::Parse_Sequence_Nested_Recursive:
+		return "Parse_Sequence_Nested_Recursive";
+	case rule_e::Parse_Sequence_Nested: return "Parse_Sequence_Nested";
+	case rule_e::Parse_Sequence_Types:	return "Parse_Sequence_Types";
 
 	case rule_e::Parse_Variable_List_Element:
 		return "Parse_Variable_List_Element";

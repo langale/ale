@@ -32,7 +32,7 @@
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/variable_sequence.hpp>
+#include <ale/parser/sequence.hpp>
 #include <ale/parser/variables.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
@@ -51,26 +51,26 @@ using LineNum = lexer::LineNum;
 
 /* -------------------------------------------------------------------------- */
 
-Result parse_variable_sequence_types(lexer::TokenVector& tokens, const size_t i)
+Result parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Variable_Sequence_Types};
+		return EndOfProgram{.rule = rule_e::Parse_Sequence_Types};
 	}
 
 	if (tokens[TokenType{i}] != token_type_e::Identifier) {
-		return UnmatchedRule{.rule = rule_e::Parse_Variable_Sequence_Types};
+		return UnmatchedRule{.rule = rule_e::Parse_Sequence_Types};
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try parsing a variable sequence.");
 
-	Result res_w = parse_variable_sequence(tokens, i);
+	Result res_w = parse_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res_w,
-		rule_e::Parse_Variable_Sequence_Types,
-		error_e::Expected_Variable_Sequence,
+		rule_e::Parse_Sequence_Types,
+		error_e::Expected_Sequence,
 		"Error when parsing a nested variable sequence."
 	);
 
@@ -79,12 +79,12 @@ Result parse_variable_sequence_types(lexer::TokenVector& tokens, const size_t i)
 		return res_w;
 	}
 
-	res_w = parse_variable_sequence_nested(tokens, i);
+	res_w = parse_sequence_nested(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res_w,
-		rule_e::Parse_Variable_Sequence_Types,
-		error_e::Expected_Variable_Sequence,
+		rule_e::Parse_Sequence_Types,
+		error_e::Expected_Sequence,
 		"Error when parsing a nested variable sequence."
 	);
 
@@ -94,7 +94,7 @@ Result parse_variable_sequence_types(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	ALE_PRINT_LOC(logger::println, "Could not match any type of variable.");
-	return UnmatchedRule{.rule = rule_e::Parse_Variable_Sequence_Types};
+	return UnmatchedRule{.rule = rule_e::Parse_Sequence_Types};
 }
 
 } // namespace parser

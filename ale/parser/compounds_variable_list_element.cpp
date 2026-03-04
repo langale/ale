@@ -36,7 +36,7 @@
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/variable_sequence.hpp>
+#include <ale/parser/sequence.hpp>
 #include <ale/parser/variables.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
@@ -69,12 +69,12 @@ Result parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 
 	ALE_PRINT_LOC(logger::println, "Try parsing variable sequence.");
 
-	Result res_w = parse_variable_sequence(tokens, i);
+	Result res_w = parse_sequence(tokens, i);
 	if (result_is_match_error(res_w)) {
 		const auto& error = std::get<MatchError>(res_w);
 
 		const auto err = error.errors.front();
-		if (err != error_e::Expected_Variable_Sequence_Valid_Operator and
+		if (err != error_e::Expected_Sequence_Valid_Operator and
 			err != error_e::Unexpected_End_Of_Program) {
 
 			ALE_PRINT_LOC2(
@@ -85,7 +85,7 @@ Result parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 			return append_error(
 				std::move(res_w),
 				rule_e::Parse_Variable_List_Element,
-				error_e::Expected_Variable_Sequence,
+				error_e::Expected_Sequence,
 				"Error when parsing a variable sequence.",
 				i
 			);
@@ -105,7 +105,7 @@ Result parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 			ALE_PRINT_LOC(logger::println, "The operator should exist.");
 			return MatchError{
 				.rules = {rule_e::Parse_Variable_List_Element},
-				.errors = {error_e::Expected_Variable_Sequence_Comma},
+				.errors = {error_e::Expected_Sequence_Comma},
 				.messages = {"Operator node was not created."},
 				.program_token_numbers = {i, i}
 			};

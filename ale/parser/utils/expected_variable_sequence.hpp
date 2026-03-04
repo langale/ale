@@ -42,27 +42,27 @@ expected_var_sequence_error(const lexer::token_type_e t)
 {
 	switch (t) {
 	case lexer::token_type_e::Equal:
-		return error_e::Expected_Variable_Sequence_Equal;
+		return error_e::Expected_Sequence_Equal;
 	case lexer::token_type_e::Less_Than:
-		return error_e::Expected_Variable_Sequence_Less_Than;
+		return error_e::Expected_Sequence_Less_Than;
 	case lexer::token_type_e::Less_Equal:
-		return error_e::Expected_Variable_Sequence_Less_Equal;
+		return error_e::Expected_Sequence_Less_Equal;
 	case lexer::token_type_e::Greater_Than:
-		return error_e::Expected_Variable_Sequence_Greater_Than;
+		return error_e::Expected_Sequence_Greater_Than;
 	case lexer::token_type_e::Greater_Equal:
-		return error_e::Expected_Variable_Sequence_Greater_Equal;
+		return error_e::Expected_Sequence_Greater_Equal;
 	case lexer::token_type_e::Plus:
-		return error_e::Expected_Variable_Sequence_Plus;
+		return error_e::Expected_Sequence_Plus;
 	case lexer::token_type_e::Dash:
-		return error_e::Expected_Variable_Sequence_Dash;
+		return error_e::Expected_Sequence_Dash;
 	case lexer::token_type_e::Asterisk:
-		return error_e::Expected_Variable_Sequence_Asterisk;
+		return error_e::Expected_Sequence_Asterisk;
 	case lexer::token_type_e::Slash:
-		return error_e::Expected_Variable_Sequence_Slash;
+		return error_e::Expected_Sequence_Slash;
 	case lexer::token_type_e::Caret:
-		return error_e::Expected_Variable_Sequence_Caret;
+		return error_e::Expected_Sequence_Caret;
 	case lexer::token_type_e::Percentage:
-		return error_e::Expected_Variable_Sequence_Percentage;
+		return error_e::Expected_Sequence_Percentage;
 	default: return error_e::Unknown_Error;
 	}
 }
