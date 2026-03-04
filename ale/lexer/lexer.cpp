@@ -137,6 +137,8 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 	static const std::regex paren_right(R"(\))");
 	static const std::regex curly_bracket_left(R"(\{)");
 	static const std::regex curly_bracket_right(R"(\})");
+	static const std::regex square_bracket_left(R"(\[)");
+	static const std::regex square_bracket_right(R"(\])");
 
 	static const std::regex compare_eq(R"(==)");
 	static const std::regex compare_ne(R"(!=)");
@@ -247,7 +249,7 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 			i += 1;
 		}
 
-		// (, ), {, }
+		// (, ), {, }, [, ]
 
 		else if (match_simple(stream.begin() + ii, '(', 1, paren_left)) {
 			tokens.add_token(token_type_e::Parenthesis_Left, line_num);
@@ -267,6 +269,18 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 					 stream.begin() + ii, '}', 1, curly_bracket_right
 				 )) {
 			tokens.add_token(token_type_e::Curly_Bracket_Right, line_num);
+			i += 1;
+		}
+		else if (match_simple(
+					 stream.begin() + ii, '[', 1, square_bracket_left
+				 )) {
+			tokens.add_token(token_type_e::Square_Bracket_Left, line_num);
+			i += 1;
+		}
+		else if (match_simple(
+					 stream.begin() + ii, ']', 1, square_bracket_right
+				 )) {
+			tokens.add_token(token_type_e::Square_Bracket_Right, line_num);
 			i += 1;
 		}
 
