@@ -30,7 +30,7 @@
  ********************************************************************/
 
 #include <ale/logger/macros.hpp>
-#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
@@ -89,7 +89,7 @@ using NAry = ast::NAryNode;
 using SubscriptedVariable = ast::SubscriptedVariableNode;
 
 using Binary = ast::BinaryNode;
-using VariableSequence = ast::VariableSequenceNode;
+using VariableSequence = ast::SequenceNode;
 
 /* -------------------------------------------------------------------------- */
 
@@ -434,7 +434,7 @@ Result parse_variable_sequence(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_Variable_Sequence
 	);
 
-	auto node = std::make_unique<ast::VariableSequenceNode>();
+	auto node = std::make_unique<ast::SequenceNode>();
 	node->set_left_child(std::move(m1.node));
 	node->set_right_child(std::move(m2.node));
 	node->set_operator(make_node(op));
@@ -604,7 +604,7 @@ parse_variable_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_Variable_Sequence
 	);
 
-	auto node = std::make_unique<ast::VariableSequenceNode>();
+	auto node = std::make_unique<ast::SequenceNode>();
 	node->set_left_child(std::move(m1.node));
 	node->set_right_child(std::move(m2.node));
 	node->set_operator(make_node(op));

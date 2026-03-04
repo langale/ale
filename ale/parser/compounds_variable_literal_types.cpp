@@ -40,7 +40,7 @@
 #include <ale/parser/variables.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
-#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
 
 namespace ale {
 namespace parser {

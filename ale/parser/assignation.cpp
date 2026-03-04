@@ -42,7 +42,7 @@
 #include <ale/ast/binary_nodes/declaration_nodes/DeclarationConstNode.hpp>
 #include <ale/ast/binary_nodes/declaration_nodes/DeclarationDeclareNode.hpp>
 #include <ale/ast/binary_nodes/AssignationNode.hpp>
-#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>

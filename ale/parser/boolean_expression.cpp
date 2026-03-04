@@ -38,7 +38,7 @@
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonEqualNode.hpp>
@@ -139,7 +139,7 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 		ALE_PRINT_LOC(logger::println, "Variable sequence matched.");
 
 		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
-		const auto n = dynamic_cast<const ast::VariableSequenceNode * const>(
+		const auto n = dynamic_cast<const ast::SequenceNode * const>(
 			res.node.get()
 		);
 #if defined DEBUG
@@ -300,7 +300,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 		ALE_PRINT_LOC(logger::println, "Variable sequence matched.");
 
 		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
-		const auto n = dynamic_cast<const ast::VariableSequenceNode * const>(
+		const auto n = dynamic_cast<const ast::SequenceNode * const>(
 			res.node.get()
 		);
 #if defined DEBUG
@@ -450,7 +450,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 		ALE_PRINT_LOC(logger::println, "Variable sequence matched.");
 
 		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
-		const auto n = dynamic_cast<const ast::VariableSequenceNode * const>(
+		const auto n = dynamic_cast<const ast::SequenceNode * const>(
 			res.node.get()
 		);
 #if defined DEBUG

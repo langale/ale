@@ -40,7 +40,7 @@
 #include <ale/parser/variables.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
-#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
 
 namespace ale {
 namespace parser {
@@ -94,7 +94,7 @@ Result parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 
 	if (result_is_matched_rule(res_w)) {
 		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
-		const auto n = dynamic_cast<const ast::VariableSequenceNode * const>(
+		const auto n = dynamic_cast<const ast::SequenceNode * const>(
 			res.node.get()
 		);
 #if defined DEBUG
