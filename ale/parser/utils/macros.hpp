@@ -36,11 +36,19 @@
 
 #include <ale/logger/macros.hpp>
 
+#define PRINT_TOKENS(func)                                                     \
+	for (size_t j_ = 0; j_ < tokens.size(); ++j_) {                            \
+		ALE_PRINT_LOC2(                                                        \
+			func, "    Token at {}: {}.", j_, tokens[TokenType{j_}]            \
+		);                                                                     \
+	}
+
 #define ALE_UNEXPECTED_END_OF_INPUT(func, rule, message)                       \
 	if (i == tokens.size()) {                                                  \
 		ALE_PRINT_LOC2(                                                        \
 			func, "Unexpected end of token stream at token number {}.", i      \
 		);                                                                     \
+		PRINT_TOKENS(func);                                                    \
 		return unexpected_end_of_program_error(                                \
 			rule, message, tokens[TokenType{i - 1}], tokens[LineNum{i - 1}], i \
 		);                                                                     \
