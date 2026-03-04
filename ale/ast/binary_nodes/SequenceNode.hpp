@@ -42,33 +42,33 @@ namespace ale {
 namespace ast {
 
 /**
- * @brief Variable sequence node.
+ * @brief Sequence node.
  *
- * This node represents the declaration of a series variable.
+ * This node represents a series of variables operated via an operator.
  *
- * The children of this node can either be both a subcripted variable, or both
- * a @ref VariableSequenceNode. In either case, the order of the pasrse should make
+ * The children of this node can either be both a subscripted variable, or both
+ * a @ref SequenceNode. In either case, the order of the parse should make
  * the left child be the first entity parsed, and the right child be the second
  * entity parsed.
  */
-class VariableSequenceNode : public BinaryNode {
+class SequenceNode : public BinaryNode {
 public:
 
 	/// Constructor.
-	VariableSequenceNode() noexcept
+	SequenceNode() noexcept
 		: BinaryNode()
 	{ }
 	/// Deleted copy constructor.
-	VariableSequenceNode(const VariableSequenceNode&) noexcept = delete;
+	SequenceNode(const SequenceNode&) noexcept = delete;
 	/// Deleted move constructor.
-	VariableSequenceNode(VariableSequenceNode&&) noexcept = delete;
+	SequenceNode(SequenceNode&&) noexcept = delete;
 	/// Deleted copy assignment operator.
-	VariableSequenceNode&
-	operator= (const VariableSequenceNode&) noexcept = delete;
+	SequenceNode&
+	operator= (const SequenceNode&) noexcept = delete;
 	/// Deleted move assignment operator.
-	VariableSequenceNode& operator= (VariableSequenceNode&&) noexcept = delete;
+	SequenceNode& operator= (SequenceNode&&) noexcept = delete;
 	/// Default destructor.
-	~VariableSequenceNode() noexcept override = default;
+	~SequenceNode() noexcept override = default;
 
 	/* GETTERS */
 
@@ -83,7 +83,7 @@ public:
 
 	[[nodiscard]] node_type_e get_node_type() const noexcept override
 	{
-		return node_type_e::Variable_Sequence;
+		return node_type_e::Sequence;
 	}
 
 	[[nodiscard]] const std::unique_ptr<Node>& get_operator() const noexcept
@@ -117,17 +117,23 @@ private:
  *
  * TODO: try to replace with C++23 std::generator
  */
-class VariableSequenceNodeIterator {
+class SequenceNodeIterator {
 public:
 
+	SequenceNodeIterator() = delete;
+	SequenceNodeIterator(const SequenceNodeIterator&) = default;
+	SequenceNodeIterator(SequenceNodeIterator&&) noexcept = default;
+	SequenceNodeIterator& operator= (const SequenceNodeIterator&) = default;
+	SequenceNodeIterator& operator= (SequenceNodeIterator&&) noexcept = default;
+
 	/// Constructor
-	VariableSequenceNodeIterator(
+	SequenceNodeIterator(
 		std::vector<int64_t>&& first_indices,
 		std::vector<int64_t>&& last_indices
 	) noexcept;
 
 	/// Default destructor.
-	~VariableSequenceNodeIterator() noexcept = default;
+	~SequenceNodeIterator() noexcept = default;
 
 	/* GETTERS */
 

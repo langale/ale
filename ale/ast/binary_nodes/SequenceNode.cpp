@@ -32,14 +32,14 @@
 #include <vector>
 #include <string>
 
-#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/detail/macros.hpp>
 
 namespace ale {
 namespace ast {
 
-std::string VariableSequenceNode::make_variable_name(
+std::string SequenceNode::make_variable_name(
 	const std::vector<int64_t>& indices
 ) const noexcept
 {
@@ -57,7 +57,7 @@ std::string VariableSequenceNode::make_variable_name(
 
 // -------------------------------------------------------------------------- //
 
-VariableSequenceNodeIterator::VariableSequenceNodeIterator(
+SequenceNodeIterator::SequenceNodeIterator(
 	std::vector<int64_t>&& first_indices, std::vector<int64_t>&& last_indices
 ) noexcept
 	: m_reached_end(false),
@@ -66,7 +66,7 @@ VariableSequenceNodeIterator::VariableSequenceNodeIterator(
 	  m_last_indices(std::move(last_indices))
 { }
 
-size_t VariableSequenceNodeIterator::size() const noexcept
+size_t SequenceNodeIterator::size() const noexcept
 {
 	size_t s = 1;
 	for (size_t i = 0; i < m_first_indices.size(); ++i) {
@@ -79,7 +79,7 @@ size_t VariableSequenceNodeIterator::size() const noexcept
 	return s;
 }
 
-void VariableSequenceNodeIterator::next_indices() noexcept
+void SequenceNodeIterator::next_indices() noexcept
 {
 	size_t i = 0;
 	if (m_current_indices[i] < m_last_indices[i]) {
