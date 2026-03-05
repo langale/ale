@@ -34,7 +34,8 @@
 #include <string>
 #include <istream>
 
-#include <ale/lexer/utils/LexerResult.hpp>
+#include <ale/lexer/utils/ReadResult.hpp>
+#include <ale/lexer/utils/TokenizeResult.hpp>
 
 namespace ale {
 namespace lexer {

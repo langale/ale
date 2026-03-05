@@ -31,22 +31,32 @@
 
 #pragma once
 
-#include <cstdint>
+#include <expected>
+#include <vector>
+
+#include <ale/lexer/TokenVector.hpp>
+#include <ale/lexer/utils/read_error_enum.hpp>
 
 namespace ale {
 namespace lexer {
 
-/// The different types of parsing errors that are detected.
-enum class read_error_e : std::uint8_t {
-	Unmatched_Comments,
-	File_Does_Not_Exist,
-	Could_Not_Open_File,
+/// The file was successfully read
+struct SuccessfulRead {
+	std::string characters;
+	std::vector<size_t> line_numbers;
 };
 
-/// The different types of parsing errors that are detected.
-enum class tokenize_error_e : std::uint8_t {
-	No_Rule_Matched,
+/**
+ * @brief Unsuccessful read of a file.
+ */
+struct ReadError {
+	read_error_e error;
+	size_t line;
+	size_t character_number;
 };
+
+/// Result of trying to read a file.
+using ReadResult = std::expected<SuccessfulRead, ReadError>;
 
 } // namespace lexer
 } // namespace ale

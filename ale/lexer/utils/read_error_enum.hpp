@@ -31,43 +31,53 @@
 
 #pragma once
 
-#include <expected>
-#include <variant>
-#include <vector>
-
-#include <ale/lexer/TokenVector.hpp>
-#include <ale/lexer/utils/error_enum.hpp>
+#include <format>
+#include <cstdint>
 
 namespace ale {
 namespace lexer {
 
-/// The file was successfully read
-struct SuccessfulRead {
-	std::string characters;
-	std::vector<size_t> line_numbers;
+/// The different types of parsing errors that are detected.
+enum class read_error_e : std::uint8_t {
+	Unmatched_Comments,
+	File_Does_Not_Exist,
+	Could_Not_Open_File,
 };
 
-/**
- * @brief Unsuccessful read of a file.
- */
-struct ReadError {
-	read_error_e error;
-	size_t line;
-	size_t character_number;
+[[nodiscard]] constexpr std::string_view
+read_error_to_string(const read_error_e e) noexcept
+{
+	switch (e) {
+	case read_error_e::Unmatched_Comments:	return "Unmatched_Comments";
+	case read_error_e::File_Does_Not_Exist: return "File_Does_Not_Exist";
+	case read_error_e::Could_Not_Open_File: return "Could_Not_Open_File";
+	default:								return "?";
+	}
+}
+
+} // namespace lexer
+} // namespace ale
+
+template <>
+struct std::formatter<ale::lexer::read_error_e> : std::formatter<std::string> {
+	auto
+	format(const ale::lexer::read_error_e t, std::format_context& ctx) const
+	{
+		return std::format_to(
+			ctx.out(), "{}", ale::lexer::read_error_to_string(t)
+		);
+	}
 };
 
-struct TokenizeError {
-	tokenize_error_e error;
-	size_t line;
-	char character;
-	// The next 20 characters
-	std::string unmatched_text;
-};
+namespace ale {
+namespace lexer {
 
-/// Result of trying to read a file.
-using ReadResult = std::variant<SuccessfulRead, ReadError>;
-/// Result of trying to tokenize a file.
-using TokenizeResult = std::expected<TokenVector, TokenizeError>;
+template <typename stream_t>
+stream_t& operator<< (stream_t& os, const read_error_e t)
+{
+	os << read_error_to_string(t);
+	return os;
+}
 
 } // namespace lexer
 } // namespace ale

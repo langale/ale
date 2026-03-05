@@ -32,13 +32,13 @@
 #include <regex>
 
 #include <ale/logger/macros.hpp>
-#include <ale/lexer/utils/LexerResult.hpp>
+#include <ale/lexer/utils/TokenizeResult.hpp>
 #include <ale/lexer/lexer.hpp>
 
 namespace ale {
 namespace lexer {
 
-inline void skip_blank_spaces(const std::string& s, size_t& i) noexcept
+static void skip_blank_spaces(const std::string& s, size_t& i) noexcept
 {
 	while (i < s.length() and (s[i] == ' ' or s[i] == '\t' or s[i] == '\\')) {
 		i += s[i] == '\\';
@@ -46,7 +46,7 @@ inline void skip_blank_spaces(const std::string& s, size_t& i) noexcept
 	}
 }
 
-[[nodiscard]] inline bool match(
+[[nodiscard]] static bool match(
 	const std::string::const_iterator begin,
 	const std::string::const_iterator end,
 	const std::regex& start,
@@ -59,7 +59,7 @@ inline void skip_blank_spaces(const std::string& s, size_t& i) noexcept
 			   : false;
 }
 
-[[nodiscard]] inline bool match_simple(
+[[nodiscard]] static bool match_simple(
 	const std::string::const_iterator begin,
 	const char start,
 	const size_t size,
@@ -71,7 +71,7 @@ inline void skip_blank_spaces(const std::string& s, size_t& i) noexcept
 						   : false;
 }
 
-[[nodiscard]] inline bool match_simple(
+[[nodiscard]] static bool match_simple(
 	const std::string::const_iterator begin,
 	const char start,
 	const size_t size,
