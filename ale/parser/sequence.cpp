@@ -117,7 +117,7 @@ using VariableSequence = ast::SequenceNode;
 	}
 }
 
-Result parse_sequence_nested(lexer::TokenVector& tokens, size_t i);
+ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i);
 
 [[nodiscard]] static std::unique_ptr<NAry> make_node(const token_type_e t)
 {
@@ -154,7 +154,7 @@ Result parse_sequence_nested(lexer::TokenVector& tokens, size_t i);
 
 /* -------------------------------------------------------------------------- */
 
-Result parse_sequence(lexer::TokenVector& tokens, size_t i)
+ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
 
@@ -169,7 +169,7 @@ Result parse_sequence(lexer::TokenVector& tokens, size_t i)
 	/* ---------------------------------------------------------------------- */
 	// parse subscripted variable
 
-	Result first_var_w = parse_variable_literal_subscripted(tokens, i);
+	ParseResult first_var_w = parse_variable_literal_subscripted(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		first_var_w,
@@ -243,7 +243,7 @@ Result parse_sequence(lexer::TokenVector& tokens, size_t i)
 
 	/* ---------------------------------------------------------------------- */
 
-	Result second_var_w = parse_variable_literal_subscripted(tokens, i);
+	ParseResult second_var_w = parse_variable_literal_subscripted(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		second_var_w,
@@ -286,8 +286,8 @@ Result parse_sequence(lexer::TokenVector& tokens, size_t i)
 	};
 }
 
-[[nodiscard]] Result parse_sequence_nested_simple(
-	lexer::TokenVector& tokens, size_t i, Result&& res1_w
+[[nodiscard]] ParseResult parse_sequence_nested_simple(
+	lexer::TokenVector& tokens, size_t i, ParseResult&& res1_w
 )
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -385,7 +385,7 @@ Result parse_sequence(lexer::TokenVector& tokens, size_t i)
 		)
 	);
 
-	Result res2_w = parse_sequence(tokens, i);
+	ParseResult res2_w = parse_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res2_w,
@@ -434,7 +434,7 @@ Result parse_sequence(lexer::TokenVector& tokens, size_t i)
 	};
 }
 
-[[nodiscard]] Result
+[[nodiscard]] ParseResult
 parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -443,7 +443,7 @@ parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
 	// NESTED_VARIABLE_SEQUENCE(op) ')' op ... op '(' NESTED_VARIABLE_SEQUENCE(op) ')'
 	// where the first '(' has already been parsed.
 
-	Result res1_w = parse_sequence_nested(tokens, i);
+	ParseResult res1_w = parse_sequence_nested(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res1_w,
@@ -551,7 +551,7 @@ parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
 		)
 	);
 
-	Result res2_w = parse_sequence(tokens, i);
+	ParseResult res2_w = parse_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res2_w,
@@ -599,7 +599,7 @@ parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
 	};
 }
 
-Result parse_sequence_nested(lexer::TokenVector& tokens, size_t i)
+ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
 
@@ -622,7 +622,7 @@ Result parse_sequence_nested(lexer::TokenVector& tokens, size_t i)
 		return UnmatchedRule{.rule = rule_e::Parse_Sequence};
 	}
 
-	Result res1_w = parse_sequence(tokens, i);
+	ParseResult res1_w = parse_sequence(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res1_w,

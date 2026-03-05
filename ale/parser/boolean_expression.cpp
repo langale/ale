@@ -109,7 +109,7 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 	}
 }
 
-[[nodiscard]] static Result
+[[nodiscard]] static ParseResult
 parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -119,7 +119,7 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a sequence type.");
-	Result res_w = parse_sequence_types(tokens, i);
+	ParseResult res_w = parse_sequence_types(tokens, i);
 	ALE_PRINT_LOC(logger::println, "After trying to match a sequence type.");
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -169,7 +169,7 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 	return parse_arithmetic_expression(tokens, i);
 }
 
-[[nodiscard]] static Result
+[[nodiscard]] static ParseResult
 parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -178,7 +178,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_3};
 	}
 
-	Result left_w = parse_boolean_expression_3_1(tokens, i);
+	ParseResult left_w = parse_boolean_expression_3_1(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		left_w,
@@ -219,7 +219,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 			tokens[TokenType{i}],
 			i
 		);
-		Result right_w = parse_boolean_expression_3_1(tokens, i + 1);
+		ParseResult right_w = parse_boolean_expression_3_1(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			right_w,
@@ -267,7 +267,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 	};
 }
 
-[[nodiscard]] static Result
+[[nodiscard]] static ParseResult
 parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -277,7 +277,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a sequence type.");
-	Result res_w = parse_sequence_types(tokens, i);
+	ParseResult res_w = parse_sequence_types(tokens, i);
 	ALE_PRINT_LOC(logger::println, "After trying to match a sequence type.");
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -319,7 +319,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 	return parse_boolean_expression_3(tokens, i);
 }
 
-[[nodiscard]] static Result
+[[nodiscard]] static ParseResult
 parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -328,7 +328,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_2};
 	}
 
-	Result left_w = parse_boolean_expression_2_1(tokens, i);
+	ParseResult left_w = parse_boolean_expression_2_1(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		left_w,
@@ -366,7 +366,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 			tokens[TokenType{i}],
 			i
 		);
-		Result right_w = parse_boolean_expression_2_1(tokens, i + 1);
+		ParseResult right_w = parse_boolean_expression_2_1(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			right_w,
@@ -414,7 +414,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 	};
 }
 
-[[nodiscard]] static Result
+[[nodiscard]] static ParseResult
 parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -424,7 +424,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a sequence type.");
-	Result res_w = parse_sequence_types(tokens, i);
+	ParseResult res_w = parse_sequence_types(tokens, i);
 	ALE_PRINT_LOC(logger::println, "After trying to match a sequence type.");
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -466,7 +466,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 	return parse_boolean_expression_2(tokens, i);
 }
 
-[[nodiscard]] static Result
+[[nodiscard]] static ParseResult
 parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -477,7 +477,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 
 	ALE_PRINT_LOC(logger::println, "Try matching a Boolean expression.");
 
-	Result left_w = parse_boolean_expression_1_1(tokens, i);
+	ParseResult left_w = parse_boolean_expression_1_1(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		left_w,
@@ -515,7 +515,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 			tokens[TokenType{i}],
 			i
 		);
-		Result right_w = parse_boolean_expression_1_1(tokens, i + 1);
+		ParseResult right_w = parse_boolean_expression_1_1(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			right_w,
@@ -563,7 +563,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 	};
 }
 
-Result parse_boolean_expression(lexer::TokenVector& tokens, const size_t i)
+ParseResult parse_boolean_expression(lexer::TokenVector& tokens, const size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
 	return parse_boolean_expression_1(tokens, i);

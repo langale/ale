@@ -51,7 +51,7 @@ using LineNum = lexer::LineNum;
 
 /* -------------------------------------------------------------------------- */
 
-Result parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
+ParseResult parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
 
@@ -64,7 +64,7 @@ Result parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a nested sequence.");
-	Result res_w = parse_sequence_nested(tokens, i);
+	ParseResult res_w = parse_sequence_nested(tokens, i);
 	ALE_PRINT_LOC(logger::println, "After trying to match a nested sequence.");
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(

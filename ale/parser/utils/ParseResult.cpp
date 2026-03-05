@@ -80,7 +80,7 @@ MatchError append_error(
 }
 
 MatchError append_error(
-	Result&& err,
+	ParseResult&& err,
 	const rule_e rule,
 	const error_e error,
 	std::string&& message,

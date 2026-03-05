@@ -56,7 +56,7 @@ using IfElse = ast::IfElseNode;
 
 /* -------------------------------------------------------------------------- */
 
-Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
+ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_If_Statement};
@@ -86,7 +86,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program after 'if ('."
 	);
 
-	Result condition_w = parse_boolean_expression(tokens, i);
+	ParseResult condition_w = parse_boolean_expression(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		condition_w,
@@ -134,7 +134,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	);
 
 	++i;
-	Result first_body_w = parse_instruction_block(tokens, i);
+	ParseResult first_body_w = parse_instruction_block(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		first_body_w,
@@ -198,7 +198,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		if (tokens[TokenType{i}] == token_type_e::Curly_Bracket_Left) {
 
 			++i;
-			Result second_body_w = parse_instruction_block(tokens, i);
+			ParseResult second_body_w = parse_instruction_block(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				logger::println,
 				second_body_w,
@@ -241,7 +241,7 @@ Result parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		}
 		else if (tokens[TokenType{i}] == token_type_e::Keyword_If) {
 
-			Result second_body_w = parse_if_else_statement(tokens, i);
+			ParseResult second_body_w = parse_if_else_statement(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				logger::println,
 				second_body_w,

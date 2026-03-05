@@ -54,7 +54,7 @@ WHILE_LOOP : 'while' '(' bool1 ')' '{' PROGRAM '}'
  * @returns Whether parsing starting at @e i resulted in a match for a while
  * statement.
  */
-[[nodiscard]] Result
+[[nodiscard]] ParseResult
 parse_while_loop_statement(lexer::TokenVector& tokens, size_t i);
 
 } // namespace parser

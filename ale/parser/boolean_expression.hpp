@@ -65,7 +65,7 @@ COMP : '==' | '!=' | '<=' | '<' | '>' | '>='
  * @returns Whether parsing starting at @e i resulted in a match for a Boolean
  * expression.
  */
-[[nodiscard]] Result
+[[nodiscard]] ParseResult
 parse_boolean_expression(lexer::TokenVector& tokens, size_t i);
 
 } // namespace parser

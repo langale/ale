@@ -55,7 +55,7 @@ using LineNum = lexer::LineNum;
 
 /* -------------------------------------------------------------------------- */
 
-Result parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
+ParseResult parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
 
@@ -69,7 +69,7 @@ Result parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 
 	ALE_PRINT_LOC(logger::println, "Try matching a variable sequence.");
 
-	Result res_w = parse_sequence(tokens, i);
+	ParseResult res_w = parse_sequence(tokens, i);
 	if (result_is_match_error(res_w)) {
 		const auto& error = std::get<MatchError>(res_w);
 

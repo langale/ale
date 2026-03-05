@@ -63,7 +63,7 @@ VAR : SUBSCRIPTED_VARIABLE | VARIABLE
  * @returns Whether parsing starting at @e i resulted in a match for an assignation
  * or a declaration.
  */
-[[nodiscard]] Result parse_declaration(lexer::TokenVector& tokens, size_t i);
+[[nodiscard]] ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i);
 
 } // namespace parser
 } // namespace ale

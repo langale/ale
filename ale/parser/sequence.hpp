@@ -54,7 +54,7 @@ SEQUENCE :
  * @returns Whether parsing starting at @e i resulted in a match for a variable
  * sequence.
  */
-[[nodiscard]] Result parse_sequence(lexer::TokenVector& tokens, size_t i);
+[[nodiscard]] ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i);
 
 /**
  * @brief Parses a nested variable sequence.
@@ -75,7 +75,7 @@ NESTED_SEQUENCE :
  * @returns Whether parsing starting at @e i resulted in a match for a variable
  * sequence.
  */
-[[nodiscard]] Result
+[[nodiscard]] ParseResult
 parse_sequence_nested(lexer::TokenVector& tokens, size_t i);
 
 } // namespace parser

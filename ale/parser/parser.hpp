@@ -50,7 +50,7 @@ namespace parser {
  * @returns Whether parsing starting at @e i resulted in a match for a program in
  * Ale.
  */
-[[nodiscard]] Result
+[[nodiscard]] ParseResult
 parse_instruction_block(lexer::TokenVector& tokens, size_t i);
 
 /**
@@ -78,7 +78,7 @@ PROGRAM :
  * @param tokens The tokens of the program.
  * @returns An executable program.
  */
-[[nodiscard]] Result parse_program(lexer::TokenVector& tokens);
+[[nodiscard]] ParseResult parse_program(lexer::TokenVector& tokens);
 
 } // namespace parser
 } // namespace ale

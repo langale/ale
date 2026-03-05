@@ -85,7 +85,7 @@ static constexpr auto ERROR_PARSING_VARIABLE_TYPES_MSG =
 
 /* -------------------------------------------------------------------------- */
 
-Result parse_assignation(lexer::TokenVector& tokens, size_t i)
+ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
 
@@ -100,7 +100,7 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 
 	ALE_PRINT_LOC(logger::println, "Try matching a variable.");
 
-	Result var_w = parse_variable_list_element(tokens, i);
+	ParseResult var_w = parse_variable_list_element(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		var_w,
@@ -237,7 +237,7 @@ Result parse_assignation(lexer::TokenVector& tokens, size_t i)
 		logger::println, "Try matching a Boolean expression at token {}.", i
 	);
 
-	Result value_to_assign_w = parse_boolean_expression(tokens, i);
+	ParseResult value_to_assign_w = parse_boolean_expression(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		value_to_assign_w,

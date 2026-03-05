@@ -88,7 +88,7 @@ struct MatchError {
 };
 
 /// Result of trying to match a certain rule in the grammar.
-using Result =
+using ParseResult =
 	std::variant<MatchedRule, EndOfProgram, UnmatchedRule, MatchError>;
 
 [[nodiscard]] MatchError unexpected_end_of_program_error(
@@ -108,7 +108,7 @@ using Result =
 );
 
 [[nodiscard]] MatchError append_error(
-	Result&& err,
+	ParseResult&& err,
 	const rule_e rule,
 	const error_e error,
 	std::string&& message,
@@ -116,27 +116,27 @@ using Result =
 );
 
 template <typename type_t>
-[[nodiscard]] bool result_is(const Result& res) noexcept
+[[nodiscard]] bool result_is(const ParseResult& res) noexcept
 {
 	return std::holds_alternative<type_t>(res);
 }
 
-[[nodiscard]] inline bool result_is_matched_rule(const Result& res) noexcept
+[[nodiscard]] inline bool result_is_matched_rule(const ParseResult& res) noexcept
 {
 	return std::holds_alternative<MatchedRule>(res);
 }
 
-[[nodiscard]] inline bool result_is_end_of_program(const Result& res) noexcept
+[[nodiscard]] inline bool result_is_end_of_program(const ParseResult& res) noexcept
 {
 	return std::holds_alternative<EndOfProgram>(res);
 }
 
-[[nodiscard]] inline bool result_is_unmatched_rule(const Result& res) noexcept
+[[nodiscard]] inline bool result_is_unmatched_rule(const ParseResult& res) noexcept
 {
 	return std::holds_alternative<UnmatchedRule>(res);
 }
 
-[[nodiscard]] inline bool result_is_match_error(const Result& res) noexcept
+[[nodiscard]] inline bool result_is_match_error(const ParseResult& res) noexcept
 {
 	return std::holds_alternative<MatchError>(res);
 }

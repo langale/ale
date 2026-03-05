@@ -64,7 +64,7 @@ using Variable = ast::VariableNode;
 
 /* -------------------------------------------------------------------------- */
 
-Result
+ParseResult
 parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -131,7 +131,7 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 			"Unexpected end of program after '{'."
 		);
 
-		Result expr_w = parse_arithmetic_expression(tokens, i);
+		ParseResult expr_w = parse_arithmetic_expression(tokens, i);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			expr_w,
@@ -176,7 +176,7 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 	};
 }
 
-Result parse_variable_literal(lexer::TokenVector& tokens, const std::size_t i)
+ParseResult parse_variable_literal(lexer::TokenVector& tokens, const std::size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
 

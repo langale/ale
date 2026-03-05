@@ -66,7 +66,7 @@
 namespace ale {
 namespace parser {
 
-[[nodiscard]] Result
+[[nodiscard]] ParseResult
 parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i);
 
 /* -------------------------------------------------------------------------- */
@@ -189,7 +189,7 @@ parse_value_decimal(const std::string& s)
 
 /* -------------------------------------------------------------------------- */
 
-[[nodiscard]] Result
+[[nodiscard]] ParseResult
 parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -264,7 +264,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			"Found an identifier. Try matching a variable list element."
 		);
 
-		Result res_w = parse_variable_list_element(tokens, i);
+		ParseResult res_w = parse_variable_list_element(tokens, i);
 
 		ALE_PRINT_LOC(
 			logger::println, "After trying to matching a variable list element."
@@ -291,7 +291,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	if (tokens[TokenType{i}] == token_type_e::Parenthesis_Left) {
 
 		ALE_PRINT_LOC(logger::println, "Try matching a Boolean expression.");
-		Result res_w = parse_boolean_expression(tokens, i + 1);
+		ParseResult res_w = parse_boolean_expression(tokens, i + 1);
 		ALE_PRINT_LOC(
 			logger::println, "After trying to match a Boolean expression."
 		);
@@ -344,7 +344,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 
 	if (tokens[TokenType{i}] == token_type_e::Square_Bracket_Left) {
 		ALE_PRINT_LOC(logger::println, "Try matching a nested sequence.");
-		Result res_w = parse_sequence_nested(tokens, i);
+		ParseResult res_w = parse_sequence_nested(tokens, i);
 		ALE_PRINT_LOC(
 			logger::println, "After trying to match a nested sequence."
 		);
@@ -369,7 +369,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Dash) {
-		Result res_w = parse_boolean_expression(tokens, i + 1);
+		ParseResult res_w = parse_boolean_expression(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			res_w,
@@ -401,7 +401,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Plus) {
-		Result res_w = parse_boolean_expression(tokens, i + 1);
+		ParseResult res_w = parse_boolean_expression(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			res_w,
@@ -433,7 +433,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Not) {
-		Result res_w = parse_boolean_expression(tokens, i + 1);
+		ParseResult res_w = parse_boolean_expression(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			res_w,
@@ -474,7 +474,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	return UnmatchedRule{.rule = rule_e::Parse_Expression_Arithmetic_4};
 }
 
-[[nodiscard]] Result
+[[nodiscard]] ParseResult
 parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -484,7 +484,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic_3};
 	}
 
-	Result left_w = parse_arithmetic_expression_4(tokens, i);
+	ParseResult left_w = parse_arithmetic_expression_4(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		left_w,
@@ -529,7 +529,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 			i
 		);
 
-		Result right_w = parse_arithmetic_expression_4(tokens, i + 1);
+		ParseResult right_w = parse_arithmetic_expression_4(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			right_w,
@@ -589,7 +589,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 							   };
 }
 
-[[nodiscard]] Result
+[[nodiscard]] ParseResult
 parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -598,7 +598,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic_2};
 	}
 
-	Result left_w = parse_arithmetic_expression_3(tokens, i);
+	ParseResult left_w = parse_arithmetic_expression_3(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		left_w,
@@ -643,7 +643,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 			i
 		);
 
-		Result right_w = parse_arithmetic_expression_3(tokens, i + 1);
+		ParseResult right_w = parse_arithmetic_expression_3(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			right_w,
@@ -703,7 +703,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 							   };
 }
 
-[[nodiscard]] Result
+[[nodiscard]] ParseResult
 parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
@@ -713,7 +713,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching an arithmetic expression 2");
-	Result left_w = parse_arithmetic_expression_2(tokens, i);
+	ParseResult left_w = parse_arithmetic_expression_2(tokens, i);
 	ALE_PRINT_LOC(
 		logger::println, "After trying to match an arithmetic expression 2"
 	);
@@ -773,7 +773,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 			i
 		);
 
-		Result right_w = parse_arithmetic_expression_2(tokens, i + 1);
+		ParseResult right_w = parse_arithmetic_expression_2(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			right_w,
@@ -833,7 +833,8 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 							   };
 }
 
-Result parse_arithmetic_expression(lexer::TokenVector& tokens, const size_t i)
+ParseResult
+parse_arithmetic_expression(lexer::TokenVector& tokens, const size_t i)
 {
 	ALE_ENTER_FUNCTION(logger::println, i);
 	return parse_arithmetic_expression_1(tokens, i);

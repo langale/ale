@@ -54,7 +54,7 @@ using WhileLoop = ast::WhileLoopNode;
 
 /* -------------------------------------------------------------------------- */
 
-Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
+ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_While_Statement};
@@ -84,7 +84,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"Unexpected end of program after 'while ('."
 	);
 
-	Result condition_w = parse_boolean_expression(tokens, i);
+	ParseResult condition_w = parse_boolean_expression(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		condition_w,
@@ -135,7 +135,7 @@ Result parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	);
 
 	++i;
-	Result body_w = parse_instruction_block(tokens, i);
+	ParseResult body_w = parse_instruction_block(tokens, i);
 	if (result_is_match_error(body_w)) {
 		return append_error(
 			std::move(body_w),
