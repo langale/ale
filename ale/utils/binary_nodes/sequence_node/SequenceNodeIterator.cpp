@@ -29,6 +29,9 @@
  *
  ********************************************************************/
 
+#if defined DEBUG
+#include <cassert>
+#endif
 #include <vector>
 #include <string>
 
