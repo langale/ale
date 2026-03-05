@@ -34,7 +34,6 @@
 
 #include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
-#include <ale/detail/macros.hpp>
 
 namespace ale {
 namespace ast {
@@ -53,52 +52,6 @@ std::string SequenceNode::make_variable_name(
 		var_name += "_" + std::to_string(v);
 	}
 	return var_name;
-}
-
-// -------------------------------------------------------------------------- //
-
-SequenceNodeIterator::SequenceNodeIterator(
-	std::vector<int64_t>&& first_indices, std::vector<int64_t>&& last_indices
-) noexcept
-	: m_reached_end(false),
-	  m_first_indices(std::move(first_indices)),
-	  m_current_indices(m_first_indices),
-	  m_last_indices(std::move(last_indices))
-{ }
-
-size_t SequenceNodeIterator::size() const noexcept
-{
-	size_t s = 1;
-	for (size_t i = 0; i < m_first_indices.size(); ++i) {
-		const int64_t diff = m_last_indices[i] - m_first_indices[i];
-#if defined DEBUG
-		assert(diff >= 0);
-#endif
-		s *= detail::to_uint64(diff);
-	}
-	return s;
-}
-
-void SequenceNodeIterator::next_indices() noexcept
-{
-	size_t i = 0;
-	if (m_current_indices[i] < m_last_indices[i]) {
-		++m_current_indices[i];
-		return;
-	}
-
-	while (i < m_current_indices.size() and
-		   m_current_indices[i] == m_last_indices[i]) {
-		m_current_indices[i] = m_first_indices[i];
-		++i;
-	}
-
-	if (i == m_current_indices.size()) {
-		m_reached_end = true;
-		return;
-	}
-
-	++m_current_indices[i];
 }
 
 } // namespace ast
