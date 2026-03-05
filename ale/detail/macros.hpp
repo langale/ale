@@ -31,6 +31,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 namespace ale {
 namespace detail {
 
