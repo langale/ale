@@ -104,7 +104,7 @@ make_node(const token_type_e t)
 
 ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Declaration};

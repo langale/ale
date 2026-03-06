@@ -57,7 +57,7 @@ using LineNum = lexer::LineNum;
 
 ParseResult parse_variable_literal_types(lexer::TokenVector& tokens, const size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Variable_Literal_Types};

@@ -87,7 +87,7 @@ static constexpr auto ERROR_PARSING_VARIABLE_TYPES_MSG =
 
 ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Assignation};

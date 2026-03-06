@@ -121,7 +121,7 @@ ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i);
 
 [[nodiscard]] static std::unique_ptr<NAry> make_node(const token_type_e t)
 {
-	ALE_ENTER_FUNCTION(logger::println, 0);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, 0);
 	ALE_PRINT_LOC2(logger::println, "Make node for operator {}.", t);
 
 	switch (t) {
@@ -156,7 +156,7 @@ ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i);
 
 ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Sequence};
@@ -290,7 +290,7 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 	lexer::TokenVector& tokens, size_t i, ParseResult&& res1_w
 )
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	// The format to be parsed from here onwards is
 	// ')' op ... op '(' VARIABLE_SEQUENCE ')'
@@ -437,7 +437,7 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] ParseResult
 parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	// The format to be parsed from here onwards is
 	// NESTED_VARIABLE_SEQUENCE(op) ')' op ... op '(' NESTED_VARIABLE_SEQUENCE(op) ')'
@@ -601,7 +601,7 @@ parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
 
 ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Sequence_Nested};

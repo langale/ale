@@ -67,7 +67,7 @@ using Variable = ast::VariableNode;
 ParseResult
 parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Variable_Literal_Subscripted};
@@ -178,7 +178,7 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 
 ParseResult parse_variable_literal(lexer::TokenVector& tokens, const std::size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Variable_Literal};

@@ -112,7 +112,7 @@ using ComparisonLessThan = ast::ComparisonLessThanNode;
 [[nodiscard]] static ParseResult
 parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_3_1};
@@ -172,7 +172,7 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 [[nodiscard]] static ParseResult
 parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_3};
@@ -270,7 +270,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] static ParseResult
 parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_2_1};
@@ -322,7 +322,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 [[nodiscard]] static ParseResult
 parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_2};
@@ -417,7 +417,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] static ParseResult
 parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1_1};
@@ -469,7 +469,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 [[nodiscard]] static ParseResult
 parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1};
@@ -565,7 +565,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 
 ParseResult parse_boolean_expression(lexer::TokenVector& tokens, const size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 	return parse_boolean_expression_1(tokens, i);
 }
 

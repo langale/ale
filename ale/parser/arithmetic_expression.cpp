@@ -192,7 +192,7 @@ parse_value_decimal(const std::string& s)
 [[nodiscard]] ParseResult
 parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic_4};
@@ -477,7 +477,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] ParseResult
 parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		ALE_PRINT_LOC(logger::println, "Reached end of program.");
@@ -592,7 +592,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] ParseResult
 parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic_2};
@@ -706,7 +706,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] ParseResult
 parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
 		return EndOfProgram{.rule = rule_e::Parse_Expression_Arithmetic_1};
@@ -754,13 +754,6 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 	{
 		return t == token_type_e::Plus or t == token_type_e::Dash;
 	};
-
-	ALE_PRINT_LOC2(
-		logger::println,
-		"Is the next token '{}' an operator? {}.",
-		tokens[TokenType{i}],
-		is_op(tokens[TokenType{i}])
-	);
 
 	std::unique_ptr<NAry> parent;
 	while (i < tokens.size() and is_op(tokens[TokenType{i}])) {
@@ -836,7 +829,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 ParseResult
 parse_arithmetic_expression(lexer::TokenVector& tokens, const size_t i)
 {
-	ALE_ENTER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 	return parse_arithmetic_expression_1(tokens, i);
 }
 
