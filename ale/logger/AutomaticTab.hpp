@@ -31,6 +31,8 @@
 
 #pragma once
 
+#include <optional>
+
 #include <ale/logger/Logger.hpp>
 
 namespace ale {
@@ -59,7 +61,7 @@ struct AutomaticTab {
 		std::string&& file_name,
 		const std::string_view func_name,
 		const size_t line_number,
-		const size_t token_num,
+		const std::optional<size_t> token_num,
 		callable_t&& print
 	) noexcept
 		: source_file_name(std::move(file_name)),
@@ -68,13 +70,23 @@ struct AutomaticTab {
 		  token_number(token_num),
 		  print_function(std::forward<callable_t>(print))
 	{
-		print_function(
-			ITALICS(CYAN) "({}::{} [{}]) Function {}" END_COLOR,
-			source_file_name,
-			file_line_number,
-			token_number,
-			function_name
-		);
+		if (token_number) {
+			print_function(
+				ITALICS(CYAN) "({}::{} [{}]) Function {}" END_COLOR,
+				source_file_name,
+				file_line_number,
+				*token_number,
+				function_name
+			);
+		}
+		else {
+			print_function(
+				ITALICS(CYAN) "({}::{}) Function {}" END_COLOR,
+				source_file_name,
+				file_line_number,
+				function_name
+			);
+		}
 		get_instance().push_tab();
 	}
 	AutomaticTab(const AutomaticTab&) noexcept = default;
@@ -82,13 +94,23 @@ struct AutomaticTab {
 	~AutomaticTab() noexcept
 	{
 		get_instance().pop_tab();
-		print_function(
-			DIM(CYAN) "({}::{} [{}]) Function {}" END_COLOR,
-			source_file_name,
-			file_line_number,
-			token_number,
-			function_name
-		);
+		if (token_number) {
+			print_function(
+				DIM(CYAN) "({}::{} [{}]) Function {}" END_COLOR,
+				source_file_name,
+				file_line_number,
+				*token_number,
+				function_name
+			);
+		}
+		else {
+			print_function(
+				DIM(CYAN) "({}::{}) Function {}" END_COLOR,
+				source_file_name,
+				file_line_number,
+				function_name
+			);
+		}
 	}
 
 	AutomaticTab& operator= (const AutomaticTab&) noexcept = delete;
@@ -97,7 +119,7 @@ struct AutomaticTab {
 	const std::string source_file_name;
 	const std::string_view function_name;
 	const size_t file_line_number;
-	const size_t token_number;
+	const std::optional<size_t> token_number;
 	const callable_t print_function;
 };
 

@@ -46,12 +46,26 @@
 #define ALE_FILENAME                                                           \
 	std::filesystem::relative(__FILE__, ALE_PROJECT_DIRECTORY).string()
 
+#define ALE_ENTER_PARSER_FUNCTION(func, i)                                     \
+	ale::logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
+		ALE_FILENAME,                                                          \
+		__FUNCTION__,                                                          \
+		__LINE__,                                                              \
+		{i},                                                                   \
+		[]<typename... types_t>(                                               \
+			std::format_string<types_t...> fmt, types_t&&...args               \
+		)                                                                      \
+		{                                                                      \
+			func(fmt, std::forward<types_t>(args)...);                         \
+		}                                                                      \
+	)
+
 #define ALE_ENTER_FUNCTION(func, i)                                            \
 	ale::logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
 		ALE_FILENAME,                                                          \
-		__FUNCTION__,                                                   \
+		__FUNCTION__,                                                          \
 		__LINE__,                                                              \
-		i,                                                                     \
+		{},                                                                    \
 		[]<typename... types_t>(                                               \
 			std::format_string<types_t...> fmt, types_t&&...args               \
 		)                                                                      \
