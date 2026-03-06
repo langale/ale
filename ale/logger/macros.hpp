@@ -60,7 +60,7 @@
 		}                                                                      \
 	)
 
-#define ALE_ENTER_FUNCTION(func, i)                                            \
+#define ALE_ENTER_FUNCTION(func)                                               \
 	ale::logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
 		ALE_FILENAME,                                                          \
 		__FUNCTION__,                                                          \
