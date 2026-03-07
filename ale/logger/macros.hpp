@@ -47,7 +47,7 @@
 	std::filesystem::relative(__FILE__, ALE_PROJECT_DIRECTORY).string()
 
 #define ALE_ENTER_PARSER_FUNCTION(func, i)                                     \
-	ale::logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
+	ale::logger::CyanTab ale_tabulator_variable_do_not_use(                    \
 		ALE_FILENAME,                                                          \
 		__FUNCTION__,                                                          \
 		__LINE__,                                                              \
@@ -61,7 +61,7 @@
 	)
 
 #define ALE_ENTER_FUNCTION(func)                                               \
-	ale::logger::AutomaticTab ale_tabulator_variable_do_not_use(               \
+	ale::logger::GrayTab parser_tabulator_variable_do_not_use(                 \
 		ALE_FILENAME,                                                          \
 		__FUNCTION__,                                                          \
 		__LINE__,                                                              \
@@ -90,7 +90,9 @@
 
 #define ALE_FILENAME
 
-#define ALE_ENTER_FUNCTION(func, i)
+#define ALE_ENTER_PARSER_FUNCTION(func, i)
+
+#define ALE_ENTER_FUNCTION(func)
 
 #define ALE_PRINT_LOC(func, fmt)
 
