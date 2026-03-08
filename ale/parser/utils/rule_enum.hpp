@@ -52,6 +52,7 @@ enum class rule_e : std::uint8_t {
 
 	Parse_Variable_List_Element,
 
+	Parse_Expression_Arithmetic_5,
 	Parse_Expression_Arithmetic_4,
 	Parse_Expression_Arithmetic_3,
 	Parse_Expression_Arithmetic_2,
@@ -97,6 +98,8 @@ enum class rule_e : std::uint8_t {
 	case rule_e::Parse_Variable_List_Element:
 		return "Parse_Variable_List_Element";
 
+	case rule_e::Parse_Expression_Arithmetic_5:
+		return "Parse_Expression_Arithmetic_5";
 	case rule_e::Parse_Expression_Arithmetic_4:
 		return "Parse_Expression_Arithmetic_4";
 	case rule_e::Parse_Expression_Arithmetic_3:
@@ -107,6 +110,7 @@ enum class rule_e : std::uint8_t {
 		return "Parse_Expression_Arithmetic_1";
 	case rule_e::Parse_Expression_Arithmetic:
 		return "Parse_Expression_Arithmetic";
+
 	case rule_e::Parse_Expression_Boolean_3_1:
 		return "Parse_Expression_Boolean_3_1";
 	case rule_e::Parse_Expression_Boolean_3:
@@ -120,6 +124,7 @@ enum class rule_e : std::uint8_t {
 	case rule_e::Parse_Expression_Boolean_1:
 		return "Parse_Expression_Boolean_1";
 	case rule_e::Parse_Expression_Boolean: return "Parse_Expression_Boolean";
+
 	case rule_e::Parse_If_Statement:	   return "Parse_If_Statement";
 	case rule_e::Parse_While_Statement:	   return "Parse_While_Statement";
 	case rule_e::Parse_Declaration:		   return "Parse_Declaration";
