@@ -369,6 +369,8 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Dash) {
+		ALE_PRINT_LOC(logger::println, "Found unary minus token.");
+
 		ParseResult res_w = parse_boolean_expression(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
@@ -401,6 +403,8 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Plus) {
+		ALE_PRINT_LOC(logger::println, "Found unary plus token.");
+
 		ParseResult res_w = parse_boolean_expression(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
@@ -433,6 +437,8 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Not) {
+		ALE_PRINT_LOC(logger::println, "Found unary not token.");
+
 		ParseResult res_w = parse_boolean_expression(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
