@@ -68,6 +68,10 @@ parse_element(lexer::TokenVector& tokens, size_t i)
 		return EndOfProgram{.rule = rule_e::Parse_Element};
 	}
 
+	ALE_PRINT_LOC2(
+		logger::println, "Next token to inspect is '{}'.", tokens[TokenType{i}]
+	);
+
 	// ignore semicolons that separate nothing
 	while (tokens[TokenType{i}] == token_type_e::Semicolon) {
 		++i;
