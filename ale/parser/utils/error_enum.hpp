@@ -181,6 +181,7 @@ enum class error_e : std::uint8_t {
 	Expected_If_Statement,
 	Expected_While_Loop,
 	Expected_Declaration,
+	Expected_Instruction_Block,
 	Expected_Program,
 };
 
@@ -369,9 +370,11 @@ error_to_string(const error_e e) noexcept
 	case error_e::Expected_While_Loop:	 return "Expected_While_Loop";
 
 	case error_e::Expected_Declaration:	 return "Expected_Declaration";
-	case error_e::Expected_Program:		 return "Expected_Program";
+	case error_e::Expected_Instruction_Block:
+		return "Expected_Instruction_Block";
+	case error_e::Expected_Program: return "Expected_Program";
 
-	default:							 return "?";
+	default:						return "?";
 	}
 }
 
