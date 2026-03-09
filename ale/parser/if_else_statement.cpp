@@ -34,7 +34,7 @@
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/ternary_nodes/IfElseNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/parser.hpp>
+#include <ale/parser/instruction_block.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/macros.hpp>
@@ -133,7 +133,6 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_If_Statement
 	);
 
-	++i;
 	ParseResult first_body_w = parse_instruction_block(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
@@ -165,14 +164,6 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		"{...'."
 	);
 
-	ALE_ENFORCE_TOKEN(
-		logger::println,
-		token_type_e::Curly_Bracket_Right,
-		rule_e::Parse_If_Statement
-	);
-
-	++i;
-
 	auto conditional_if_else = std::make_unique<IfElse>();
 	conditional_if_else->set_first_child(std::move(condition.node));
 	conditional_if_else->set_second_child(std::move(first_body.node));
@@ -197,7 +188,6 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 		if (tokens[TokenType{i}] == token_type_e::Curly_Bracket_Left) {
 
-			++i;
 			ParseResult second_body_w = parse_instruction_block(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				logger::println,
@@ -231,13 +221,6 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				"match left curly bracket '{'."
 			);
 
-			ALE_ENFORCE_TOKEN(
-				logger::println,
-				token_type_e::Curly_Bracket_Right,
-				rule_e::Parse_If_Statement
-			);
-
-			++i;
 		}
 		else if (tokens[TokenType{i}] == token_type_e::Keyword_If) {
 
