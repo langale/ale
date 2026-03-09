@@ -40,22 +40,6 @@ namespace parser {
 /**
  * @brief Parses a program written in Ale.
  *
- * See method @ref parse_program(ale::lexer::token_vector& tokens) for details
- * on the grammar.
- *
- * This method starts at token @e i and links all nodes created to the program's
- * memory pointed by @e mem.
- * @param tokens List of tokens.
- * @param i Where to start parsing tokens.
- * @returns Whether parsing starting at @e i resulted in a match for a program in
- * Ale.
- */
-[[nodiscard]] ParseResult
-parse_instruction_block(lexer::TokenVector& tokens, size_t i);
-
-/**
- * @brief Parses a program written in Ale.
- *
  * The grammar of Ale is as follows:
 @verbatim
 PROGRAM :
