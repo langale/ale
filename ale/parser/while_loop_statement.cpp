@@ -32,7 +32,7 @@
 #include <ale/logger/macros.hpp>
 #include <ale/ast/binary_nodes/WhileLoopNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/parser.hpp>
+#include <ale/parser/instruction_block.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/macros.hpp>
