@@ -278,6 +278,7 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 		logger::println, token_type_e::Semicolon, rule_e::Parse_Assignation
 	);
 
+	++i;
 	return MatchedRule{
 		.node = std::move(assign), .next_token = i, .is_parenthesized = false
 	};

@@ -253,8 +253,13 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 		ALE_ENFORCE_TOKEN(
 			logger::println, token_type_e::Semicolon, rule_e::Parse_Declaration
 		);
+		ALE_PRINT_LOC(
+			logger::println, "Successfully matched a 'declare' declaration."
+		);
 		return MatchedRule{
-			.node = std::move(decl), .next_token = i, .is_parenthesized = false
+			.node = std::move(decl),
+			.next_token = i + 1,
+			.is_parenthesized = false
 		};
 	}
 
@@ -308,6 +313,10 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 	);
 	ALE_ENFORCE_TOKEN(
 		logger::println, token_type_e::Semicolon, rule_e::Parse_Declaration
+	);
+
+	ALE_PRINT_LOC(
+		logger::println, "Successfully matched a 'let/const' declaration."
 	);
 
 	return MatchedRule{
