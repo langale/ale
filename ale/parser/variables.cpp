@@ -79,9 +79,13 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 		};
 	}
 
-	const std::string& var_id = tokens[Token{i}];
-
-	ALE_PRINT_LOC2(logger::println, "Found identifier '{}'.", var_id);
+	const auto var_id_idx = i;
+	ALE_PRINT_LOC2(
+		logger::println,
+		"Found identifier '{}' at index {}.",
+		tokens[Token{var_id_idx}],
+		var_id_idx
+	);
 
 	++i;
 	if (i == tokens.size()) {
@@ -99,10 +103,7 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 
 	ALE_PRINT_LOC(logger::println, "Past underscore");
 
-	// past the point of ambiguity
-
 	auto var = std::make_unique<SubscriptedVariable>();
-	var->set_variable_name(var_id);
 
 	while (i < tokens.size() and
 		   tokens[TokenType{i}] == token_type_e::Underscore) {
@@ -171,12 +172,14 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 		logger::println, "Sucessfully created a variable sequence node."
 	);
 
+	var->set_variable_name(tokens[Token{var_id_idx}]);
 	return MatchedRule{
 		.node = std::move(var), .next_token = i, .is_parenthesized = false
 	};
 }
 
-ParseResult parse_variable_literal(lexer::TokenVector& tokens, const std::size_t i)
+ParseResult
+parse_variable_literal(lexer::TokenVector& tokens, const std::size_t i)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 

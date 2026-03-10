@@ -239,8 +239,7 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 		logger::println, token_type_e::Identifier, rule_e::Parse_Declaration
 	);
 
-	const auto& type = tokens[Token{i}];
-	decl->set_type(type);
+	decl->set_type(std::move(tokens[Token{i}]));
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
