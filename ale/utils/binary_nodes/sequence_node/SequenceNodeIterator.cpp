@@ -36,7 +36,6 @@
 #include <string>
 
 #include <ale/utils/binary_nodes/sequence_node/SequenceNodeIterator.hpp>
-#include <ale/detail/macros.hpp>
 
 namespace ale {
 namespace utils {
@@ -58,7 +57,7 @@ size_t SequenceNodeIterator::size() const noexcept
 #if defined DEBUG
 		assert(diff >= 0);
 #endif
-		s *= detail::to_uint64(diff);
+		s *= static_cast<uint64_t>(diff);
 	}
 	return s;
 }
