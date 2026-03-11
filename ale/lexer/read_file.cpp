@@ -40,6 +40,7 @@
 
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/utils/ReadResult.hpp>
+#include <ale/lexer/utils/macros.hpp>
 
 namespace ale {
 namespace lexer {
@@ -97,11 +98,9 @@ ReadResult read_chars(std::istream& fin)
 		}
 		else if (s[i] == '*' and s[i + 1] == '/') {
 			if (open_ml_comment.size() == 0) {
-				return std::unexpected{ReadError{
-					.error = read_error_e::Unmatched_Comments,
-					.line = line_numbers[i],
-					.character_number = i
-				}};
+				return make_read_result<ReadError>(
+					read_error_e::Unmatched_Comments, line_numbers[i], i
+				);
 			}
 
 			const size_t previous_open = open_ml_comment.top();
@@ -130,9 +129,9 @@ ReadResult read_chars(std::istream& fin)
 	assert(s.size() == line_numbers.size());
 #endif
 
-	return SuccessfulRead{
-		.characters = std::move(s), .line_numbers = std::move(line_numbers)
-	};
+	return make_read_result<SuccessfulRead>(
+		std::move(s), std::move(line_numbers)
+	);
 }
 
 ReadResult read_chars(const std::string& str)

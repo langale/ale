@@ -33,6 +33,7 @@
 
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/utils/TokenizeResult.hpp>
+#include <ale/lexer/utils/macros.hpp>
 #include <ale/lexer/lexer.hpp>
 
 namespace ale {
@@ -445,13 +446,11 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 				i
 			);
 
-			return std::unexpected(
-				TokenizeError{
-					.error = tokenize_error_e::No_Rule_Matched,
-					.line = line_num,
-					.character = stream[i],
-					.unmatched_text = stream.substr(i, i + 20)
-				}
+			return make_tokenize_result<TokenizeError>(
+				tokenize_error_e::No_Rule_Matched,
+				line_num,
+				stream[i],
+				stream.substr(i, i + 20)
 			);
 		}
 	}
