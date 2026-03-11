@@ -57,11 +57,11 @@ using WhileLoop = ast::WhileLoopNode;
 ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_While_Statement};
+		return make_parse_result<EndOfProgram>(rule_e::Parse_While_Statement);
 	}
 
 	if (tokens[TokenType{i}] != token_type_e::Keyword_While) {
-		return UnmatchedRule{.rule = rule_e::Parse_While_Statement};
+		return make_parse_result<UnmatchedRule>(rule_e::Parse_While_Statement);
 	}
 
 	++i;
@@ -97,13 +97,12 @@ ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		logger::println,
 		condition_w,
 		"",
-		MatchError{
-			.rules = {rule_e::Parse_While_Statement},
-			.errors = {error_e::Expected_Expression_Boolean},
-			.messages = {"Expected Boolean expression in the condition of a "
-						 "while loop."},
-			.program_token_numbers = {i}
-		}
+		std::vector{rule_e::Parse_While_Statement},
+		std::vector{error_e::Expected_Expression_Boolean},
+		std::vector<std::string>{
+			"Expected Boolean expression in the condition of a while loop."
+		},
+		std::vector{i}
 	);
 
 	auto condition = std::move(std::get<MatchedRule>(condition_w));
@@ -146,12 +145,14 @@ ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		);
 	}
 	if (result_is_unmatched_rule(body_w)) {
-		return MatchError{
-			.rules = {rule_e::Parse_While_Statement},
-			.errors = {error_e::Expected_Program},
-			.messages = {"Expected an instruction block within a while loop."},
-			.program_token_numbers = {i}
-		};
+		return make_parse_result<MatchError>(
+			std::vector{rule_e::Parse_While_Statement},
+			std::vector{error_e::Expected_Program},
+			std::vector<std::string>{
+				"Expected an instruction block within a while loop."
+			},
+			std::vector{i}
+		);
 	}
 
 	auto body = std::move(std::get<MatchedRule>(body_w));
@@ -172,9 +173,7 @@ ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	auto n = std::make_unique<WhileLoop>();
 	n->set_left_child(std::move(condition.node));
 	n->set_right_child(std::move(body.node));
-	return MatchedRule{
-		.node = std::move(n), .next_token = i + 1, .is_parenthesized = false
-	};
+	return make_parse_result<MatchedRule>(std::move(n), i + 1, false);
 }
 
 } // namespace parser

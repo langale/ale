@@ -33,7 +33,6 @@
 #include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/macros.hpp>
-#include <ale/parser/instruction_block.hpp>
 
 namespace ale {
 namespace parser {
@@ -52,15 +51,15 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult parse_program(lexer::TokenVector& tokens)
+ParseResult parse_program(lexer::TokenVector&)
 {
 
-	return MatchError{
-		.rules = {rule_e::Parse_Program},
-		.errors = {error_e::Expected_Program},
-		.messages = {"Expected ALE program."},
-		.program_token_numbers = {0}
-	};
+	return make_parse_result<MatchError>(
+		std::vector{rule_e::Parse_Program},
+		std::vector{error_e::Expected_Program},
+		std::vector<std::string>{"Expected ALE program."},
+		std::vector<size_t>{0}
+	);
 }
 
 } // namespace parser

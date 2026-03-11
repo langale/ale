@@ -61,7 +61,7 @@ public:
 	/// Deleted move assignment operator.
 	DeclarationNode& operator= (DeclarationNode&&) noexcept = delete;
 	/// Default destructor.
-	virtual ~DeclarationNode() noexcept = default;
+	virtual ~DeclarationNode() noexcept override = default;
 
 	/// Returns whether this declaration node is constant or not.
 	[[nodiscard]] virtual bool is_constant() const noexcept = 0;

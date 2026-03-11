@@ -59,11 +59,11 @@ using IfElse = ast::IfElseNode;
 ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_If_Statement};
+		return make_parse_result<EndOfProgram>(rule_e::Parse_If_Statement);
 	}
 
 	if (tokens[TokenType{i}] != token_type_e::Keyword_If) {
-		return UnmatchedRule{.rule = rule_e::Parse_If_Statement};
+		return make_parse_result<UnmatchedRule>(rule_e::Parse_If_Statement);
 	}
 
 	++i;
@@ -98,12 +98,10 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		logger::println,
 		condition_w,
 		"",
-		MatchError{
-			.rules = {rule_e::Parse_If_Statement},
-			.errors = {error_e::Expected_Expression_Boolean},
-			.messages = {"Expected Boolean expression."},
-			.program_token_numbers = {i}
-		}
+		std::vector{rule_e::Parse_If_Statement},
+		std::vector{error_e::Expected_Expression_Boolean},
+		std::vector<std::string>{"Expected Boolean expression."},
+		std::vector{i}
 	);
 
 	auto condition = std::move(std::get<MatchedRule>(condition_w));
@@ -145,14 +143,12 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		logger::println,
 		first_body_w,
 		rule_e::Parse_Instruction_Block,
-		MatchError{
-			.rules = {rule_e::Parse_If_Statement},
-			.errors = {error_e::Expected_Program},
-			.messages = {msg_expected_x_after_token_t(
-				"instruction block", token_type_e::Curly_Bracket_Left
-			)},
-			.program_token_numbers = {i}
-		}
+		std::vector{rule_e::Parse_If_Statement},
+		std::vector{error_e::Expected_Program},
+		std::vector{msg_expected_x_after_token_t(
+			"instruction block", token_type_e::Curly_Bracket_Left
+		)},
+		std::vector{i}
 	);
 
 	auto first_body = std::move(std::get<MatchedRule>(first_body_w));
@@ -170,11 +166,9 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 	// all input tokens were consumed
 	if (i == tokens.size()) {
-		return MatchedRule{
-			.node = std::move(conditional_if_else),
-			.next_token = i,
-			.is_parenthesized = false
-		};
+		return make_parse_result<MatchedRule>(
+			std::move(conditional_if_else), i, false
+		);
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Keyword_Else) {
@@ -200,14 +194,12 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				logger::println,
 				second_body_w,
 				rule_e::Parse_Instruction_Block,
-				MatchError{
-					.rules = {rule_e::Parse_If_Statement},
-					.errors = {error_e::Expected_Program},
-					.messages = {msg_expected_x_after_token_t(
-						"program", token_type_e::Curly_Bracket_Left
-					)},
-					.program_token_numbers = {i}
-				}
+				std::vector{rule_e::Parse_If_Statement},
+				std::vector{error_e::Expected_Program},
+				std::vector{msg_expected_x_after_token_t(
+					"program", token_type_e::Curly_Bracket_Left
+				)},
+				std::vector{i}
 			);
 
 			auto second_body = std::move(std::get<MatchedRule>(second_body_w));
@@ -220,7 +212,6 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				"Unexpected end of program when trying to "
 				"match left curly bracket '{'."
 			);
-
 		}
 		else if (tokens[TokenType{i}] == token_type_e::Keyword_If) {
 
@@ -236,38 +227,34 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 				logger::println,
 				second_body_w,
 				rule_e::Parse_If_Statement,
-				MatchError{
-					.rules = {rule_e::Parse_If_Statement},
-					.errors = {error_e::Expected_Program},
-					.messages = {msg_expected_x_after_token_t(
-						"if statement", token_type_e::Keyword_If
-					)},
-					.program_token_numbers = {i}
-				}
+				std::vector{rule_e::Parse_If_Statement},
+				std::vector{error_e::Expected_Program},
+				std::vector{msg_expected_x_after_token_t(
+					"if statement", token_type_e::Keyword_If
+				)},
+				std::vector{i}
 			);
 
 			auto second_body = std::move(std::get<MatchedRule>(second_body_w));
 			conditional_if_else->set_third_child(std::move(second_body.node));
 		}
 		else {
-			return MatchError{
-				.rules = {rule_e::Parse_If_Statement},
-				.errors = {error_e::Expected_Program},
-				.messages = {msg_expected_either_token_t_or_token_t_found_t(
+			return make_parse_result<MatchError>(
+				std::vector{rule_e::Parse_If_Statement},
+				std::vector{error_e::Expected_Program},
+				std::vector{msg_expected_either_token_t_or_token_t_found_t(
 					token_type_e::Keyword_If,
 					token_type_e::Curly_Bracket_Left,
 					token_type_e::Keyword_Else
 				)},
-				.program_token_numbers = {i}
-			};
+				std::vector{i}
+			);
 		}
 	}
 
-	return MatchedRule{
-		.node = std::move(conditional_if_else),
-		.next_token = i,
-		.is_parenthesized = false
-	};
+	return make_parse_result<MatchedRule>(
+		std::move(conditional_if_else), i, false
+	);
 }
 
 } // namespace parser

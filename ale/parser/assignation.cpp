@@ -90,12 +90,12 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Assignation};
+		return make_parse_result<EndOfProgram>(rule_e::Parse_Assignation);
 	}
 
 	// first, ensure we found an identifier.
 	if (tokens[TokenType{i}] != token_type_e::Identifier) {
-		return UnmatchedRule{.rule = rule_e::Parse_Assignation};
+		return make_parse_result<UnmatchedRule>(rule_e::Parse_Assignation);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a variable.");
@@ -112,12 +112,10 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 		logger::println,
 		var_w,
 		rule_e::Parse_Variable_Literal_Types,
-		MatchError{
-			.rules = {rule_e::Parse_Assignation},
-			.errors = {error_e::Expected_Variable_Literal_Type},
-			.messages = {EXPECTED_VARIABLE_MSG},
-			.program_token_numbers = {i}
-		}
+		std::vector{rule_e::Parse_Assignation},
+		std::vector{error_e::Expected_Variable_Literal_Type},
+		std::vector<std::string>{EXPECTED_VARIABLE_MSG},
+		std::vector{i}
 	);
 
 	auto var = std::move(std::get<MatchedRule>(var_w));
@@ -138,16 +136,16 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 	// check that the next tokens are part of an assignation
 	if (tokens[TokenType{i}] != token_type_e::Comma and
 		tokens[TokenType{i}] != token_type_e::Assignation) {
-		return MatchError{
-			.rules = {rule_e::Parse_Assignation},
-			.errors = {error_e::Expected_Assignation},
-			.messages = {msg_expected_either_token_t_or_token_t_found_t(
+		return make_parse_result<MatchError>(
+			std::vector{rule_e::Parse_Assignation},
+			std::vector{error_e::Expected_Assignation},
+			std::vector{msg_expected_either_token_t_or_token_t_found_t(
 				token_type_e::Comma,
 				token_type_e::Assignation,
 				tokens[TokenType{i}]
 			)},
-			.program_token_numbers = {i}
-		};
+			std::vector{i}
+		);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Past comma and assignation.");
@@ -183,14 +181,12 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 				logger::println,
 				var_w,
 				rule_e::Parse_Variable_Literal_Types,
-				MatchError{
-					.rules = {rule_e::Parse_Assignation},
-					.errors = {error_e::Expected_Identifier},
-					.messages = {msg_expected_x_found_token_t(
-						"identifier", tokens[TokenType{i}]
-					)},
-					.program_token_numbers = {i}
-				}
+				std::vector{rule_e::Parse_Assignation},
+				std::vector{error_e::Expected_Identifier},
+				std::vector{msg_expected_x_found_token_t(
+					"identifier", tokens[TokenType{i}]
+				)},
+				std::vector{i}
 			);
 
 			var = std::move(std::get<MatchedRule>(var_w));
@@ -249,14 +245,12 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 		logger::println,
 		value_to_assign_w,
 		rule_e::Parse_Expression_Boolean,
-		MatchError{
-			.rules = {rule_e::Parse_Assignation},
-			.errors = {error_e::Expected_Expression_Boolean},
-			.messages = {msg_expected_x_after_token_t(
-				"boolean expression", token_type_e::Assignation
-			)},
-			.program_token_numbers = {i}
-		}
+		std::vector{rule_e::Parse_Assignation},
+		std::vector{error_e::Expected_Expression_Boolean},
+		std::vector{msg_expected_x_after_token_t(
+			"boolean expression", token_type_e::Assignation
+		)},
+		std::vector{i}
 	);
 
 	auto value_to_assign = std::move(std::get<MatchedRule>(value_to_assign_w));
@@ -279,9 +273,7 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 	);
 
 	++i;
-	return MatchedRule{
-		.node = std::move(assign), .next_token = i, .is_parenthesized = false
-	};
+	return make_parse_result<MatchedRule>(std::move(assign), i, false);
 }
 
 } // namespace parser

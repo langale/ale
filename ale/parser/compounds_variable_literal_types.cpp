@@ -29,10 +29,6 @@
  *
  ********************************************************************/
 
-#if defined DEBUG
-#include <cassert>
-#endif
-
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
@@ -55,16 +51,21 @@ using LineNum = lexer::LineNum;
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult parse_variable_literal_types(lexer::TokenVector& tokens, const size_t i)
+ParseResult
+parse_variable_literal_types(lexer::TokenVector& tokens, const size_t i)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Variable_Literal_Types};
+		return make_parse_result<EndOfProgram>(
+			rule_e::Parse_Variable_Literal_Types
+		);
 	}
 
 	if (tokens[TokenType{i}] != token_type_e::Identifier) {
-		return UnmatchedRule{.rule = rule_e::Parse_Variable_Literal_Types};
+		return make_parse_result<UnmatchedRule>(
+			rule_e::Parse_Variable_Literal_Types
+		);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a subscripted variable.");
@@ -98,7 +99,9 @@ ParseResult parse_variable_literal_types(lexer::TokenVector& tokens, const size_
 	}
 
 	ALE_PRINT_LOC(logger::println, "Could not match any type of variable.");
-	return UnmatchedRule{.rule = rule_e::Parse_Variable_Literal_Types};
+	return make_parse_result<UnmatchedRule>(
+		rule_e::Parse_Variable_Literal_Types
+	);
 }
 
 } // namespace parser

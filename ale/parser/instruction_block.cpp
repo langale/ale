@@ -65,7 +65,7 @@ parse_element(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Element};
+		return make_parse_result<EndOfProgram>(rule_e::Parse_Element);
 	}
 
 	ALE_PRINT_LOC2(
@@ -100,23 +100,19 @@ parse_element(lexer::TokenVector& tokens, size_t i)
 		i = prog.next_token;
 		if (tokens[TokenType{i}] != token_type_e::Curly_Bracket_Right) {
 
-			return MatchError{
-				.rules = {rule_e::Parse_Instruction_Block},
-				.errors = {error_e::Expected_Curly_Bracket_Right},
-				.messages = {msg_expected_token_t_found_token_t(
+			return make_parse_result<MatchError>(
+				std::vector{rule_e::Parse_Instruction_Block},
+				std::vector{error_e::Expected_Curly_Bracket_Right},
+				std::vector{msg_expected_token_t_found_token_t(
 					token_type_e::Curly_Bracket_Right, tokens[TokenType{i}]
 				)},
-				.program_token_numbers = {i}
-			};
+				std::vector{i}
+			);
 		}
 
 		++i;
 		ALE_PRINT_LOC(logger::println, "Matched a subscope modifier.");
-		return MatchedRule{
-			.node = std::move(prog.node),
-			.next_token = i,
-			.is_parenthesized = false
-		};
+		return make_parse_result<MatchedRule>(std::move(prog.node), i, false);
 	}
 
 	ALE_PRINT_LOC2(
@@ -138,11 +134,9 @@ parse_element(lexer::TokenVector& tokens, size_t i)
 		if (result_is_matched_rule(res_w)) {
 			ALE_PRINT_LOC(logger::println, "Matched an assignation.");
 			auto res = std::move(std::get<MatchedRule>(res_w));
-			return MatchedRule{
-				.node = std::move(res.node),
-				.next_token = res.next_token,
-				.is_parenthesized = false
-			};
+			return make_parse_result<MatchedRule>(
+				std::move(res.node), res.next_token, false
+			);
 		}
 	}
 
@@ -165,11 +159,9 @@ parse_element(lexer::TokenVector& tokens, size_t i)
 		if (result_is_matched_rule(res_w)) {
 			ALE_PRINT_LOC(logger::println, "Matched a declaration.");
 			auto res = std::move(std::get<MatchedRule>(res_w));
-			return MatchedRule{
-				.node = std::move(res.node),
-				.next_token = res.next_token,
-				.is_parenthesized = false
-			};
+			return make_parse_result<MatchedRule>(
+				std::move(res.node), res.next_token, false
+			);
 		}
 	}
 
@@ -178,6 +170,7 @@ parse_element(lexer::TokenVector& tokens, size_t i)
 		"Try matching a raw Boolean expression at token '{}'...",
 		tokens[TokenType{i}]
 	);
+
 	{
 		ParseResult res_w = parse_boolean_expression(tokens, i);
 		if (result_is_match_error(res_w)) {
@@ -198,11 +191,9 @@ parse_element(lexer::TokenVector& tokens, size_t i)
 			);
 
 			ALE_PRINT_LOC(logger::println, "Matched a raw Boolean expression.");
-			return MatchedRule{
-				.node = std::move(res.node),
-				.next_token = i + 1,
-				.is_parenthesized = false
-			};
+			return make_parse_result<MatchedRule>(
+				std::move(res.node), i + 1, false
+			);
 		}
 	}
 
@@ -225,11 +216,9 @@ parse_element(lexer::TokenVector& tokens, size_t i)
 		if (result_is_matched_rule(res_w)) {
 			ALE_PRINT_LOC(logger::println, "Matched an if statement.");
 			auto res = std::move(std::get<MatchedRule>(res_w));
-			return MatchedRule{
-				.node = std::move(res.node),
-				.next_token = res.next_token,
-				.is_parenthesized = false
-			};
+			return make_parse_result<MatchedRule>(
+				std::move(res.node), res.next_token, false
+			);
 		}
 	}
 
@@ -252,15 +241,13 @@ parse_element(lexer::TokenVector& tokens, size_t i)
 		if (result_is_matched_rule(res_w)) {
 			ALE_PRINT_LOC(logger::println, "Matched a while loop statement.");
 			auto res = std::move(std::get<MatchedRule>(res_w));
-			return MatchedRule{
-				.node = std::move(res.node),
-				.next_token = res.next_token,
-				.is_parenthesized = false
-			};
+			return make_parse_result<MatchedRule>(
+				std::move(res.node), res.next_token, false
+			);
 		}
 	}
 
-	return UnmatchedRule{.rule = rule_e::Parse_Element};
+	return make_parse_result<UnmatchedRule>(rule_e::Parse_Element);
 }
 
 #define TOKEN_IS_CURLY_BRACKET_RIGHT(i)                                        \
@@ -271,7 +258,7 @@ ParseResult parse_instruction_block(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Instruction_Block};
+		return make_parse_result<EndOfProgram>(rule_e::Parse_Instruction_Block);
 	}
 
 	ALE_ENFORCE_TOKEN(
@@ -296,12 +283,10 @@ ParseResult parse_instruction_block(lexer::TokenVector& tokens, size_t i)
 			logger::println,
 			res_w,
 			rule_e::Parse_Instruction_Block,
-			MatchError{
-				.rules = {rule_e::Parse_Instruction_Block},
-				.errors = {error_e::Expected_Instruction_Block},
-				.messages = {"Expected an instruction block."},
-				.program_token_numbers = {i}
-			}
+			std::vector{rule_e::Parse_Instruction_Block},
+			std::vector{error_e::Expected_Instruction_Block},
+			std::vector<std::string>{"Expected an instruction block."},
+			std::vector{i}
 		);
 
 		auto res = std::move(std::get<MatchedRule>(res_w));
@@ -333,9 +318,7 @@ ParseResult parse_instruction_block(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_Instruction_Block
 	);
 
-	return MatchedRule{
-		.node = std::move(n), .next_token = i + 1, .is_parenthesized = false
-	};
+	return make_parse_result<MatchedRule>(std::move(n), i + 1, false);
 }
 
 } // namespace parser

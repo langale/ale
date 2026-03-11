@@ -33,8 +33,17 @@
 
 #include <ale/parser/utils/unexpected_token.hpp>
 #include <ale/parser/utils/expected_token.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
 
 #include <ale/logger/macros.hpp>
+
+template <typename result_t, typename... params_t>
+ale::parser::ParseResult make_parse_result(params_t&&...params)
+{
+	return ale::parser::ParseResult(
+		std::in_place_type_t<result_t>{}, std::forward<params_t>(params)...
+	);
+}
 
 #define PRINT_TOKENS(func)                                                     \
 	for (size_t j_ = 0; j_ < tokens.size(); ++j_) {                            \
@@ -63,7 +72,7 @@
 			tokens[TokenType{i}],                                              \
 			i                                                                  \
 		);                                                                     \
-		return UnmatchedRule{.rule = rule_};                                   \
+		return make_parse_result<UnmatchedRule>(rule_);                        \
 	}                                                                          \
 	else {                                                                     \
 		ALE_PRINT_LOC2(                                                        \
@@ -83,18 +92,20 @@
 			tokens[TokenType{i}],                                              \
 			i                                                                  \
 		);                                                                     \
-		return MatchError{                                                     \
-			.rules = {rule, rule},                                             \
-			.errors =                                                          \
-				{expected_token_error(expected),                               \
-				 unexpected_token_error(tokens[TokenType{i}])},                \
-			.messages =                                                        \
-				{msg_expected_token_t_found_token_t(                           \
-					 expected, tokens[TokenType{i}]                            \
-				 ),                                                            \
-				 msg_found_unexpected_token_t(tokens[TokenType{i}])},          \
-			.program_token_numbers = {i, i}                                    \
-		};                                                                     \
+		return make_parse_result<MatchError>(                                  \
+			std::vector{rule, rule},                                           \
+			std::vector{                                                       \
+				expected_token_error(expected),                                \
+				unexpected_token_error(tokens[TokenType{i}])                   \
+			},                                                                 \
+			std::vector{                                                       \
+				msg_expected_token_t_found_token_t(                            \
+					expected, tokens[TokenType{i}]                             \
+				),                                                             \
+				msg_found_unexpected_token_t(tokens[TokenType{i}])             \
+			},                                                                 \
+			std::vector{i, i}                                                  \
+		);                                                                     \
 	}                                                                          \
 	else {                                                                     \
 		ALE_PRINT_LOC2(                                                        \
@@ -114,12 +125,12 @@
 			tokens[TokenType{i}],                                              \
 			i                                                                  \
 		);                                                                     \
-		return MatchError{                                                     \
-			.rules = {rule},                                                   \
-			.errors = {unexpected_token_error(forbidden)},                     \
-			.messages = {msg_found_unexpected_token_t(forbidden)},             \
-			.program_token_numbers = {i}                                       \
-		};                                                                     \
+		return make_parse_result<MatchError>(                                  \
+			std::vector{rule},                                                 \
+			std::vector{unexpected_token_error(forbidden)},                    \
+			std::vector{msg_found_unexpected_token_t(forbidden)},              \
+			std::vector{i}                                                     \
+		);                                                                     \
 	}                                                                          \
 	else {                                                                     \
 		ALE_PRINT_LOC2(                                                        \
@@ -168,5 +179,5 @@
 			func, "Unmatched rule '{}' at token number {}.", try_rule, i       \
 		);                                                                     \
 		ALE_PRINT_LOC2(func, "Could not match rule '{}'.", try_rule);          \
-		return __VA_ARGS__;                                                    \
+		return make_parse_result<MatchError>(__VA_ARGS__);                     \
 	}

@@ -115,7 +115,9 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_3_1};
+		return make_parse_result<EndOfProgram>(
+			rule_e::Parse_Expression_Boolean_3_1
+		);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a sequence type.");
@@ -175,7 +177,9 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_3};
+		return make_parse_result<EndOfProgram>(
+			rule_e::Parse_Expression_Boolean_3
+		);
 	}
 
 	ParseResult left_w = parse_boolean_expression_3_1(tokens, i);
@@ -190,12 +194,10 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		logger::println,
 		left_w,
 		rule_e::Parse_Expression_Boolean_3_1,
-		MatchError{
-			.rules = {rule_e::Parse_Expression_Boolean_3},
-			.errors = {error_e::Expected_Expression_Boolean},
-			.messages = {EXPECTED_BOOLEAN_EXPR("4_1", tokens[TokenType{i}])},
-			.program_token_numbers = {i}
-		}
+		std::vector{rule_e::Parse_Expression_Boolean_3},
+		std::vector{error_e::Expected_Expression_Boolean},
+		std::vector{EXPECTED_BOOLEAN_EXPR("4_1", tokens[TokenType{i}])},
+		std::vector{i}
 	);
 
 	auto left = std::move(std::get<MatchedRule>(left_w));
@@ -231,13 +233,10 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Boolean_3_1,
-			MatchError{
-				.rules = {rule_e::Parse_Expression_Boolean_3},
-				.errors = {error_e::Expected_Expression_Boolean},
-				.messages =
-					{EXPECTED_BOOLEAN_EXPR("4_1", tokens[TokenType{i}])},
-				.program_token_numbers = {i}
-			}
+			std::vector{rule_e::Parse_Expression_Boolean_3},
+			std::vector{error_e::Expected_Expression_Boolean},
+			std::vector{EXPECTED_BOOLEAN_EXPR("4_1", tokens[TokenType{i}])},
+			std::vector{i}
 		);
 
 		auto right = std::move(std::get<MatchedRule>(right_w));
@@ -260,11 +259,11 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return MatchedRule{
-		.node = (parent == nullptr ? std::move(left.node) : std::move(parent)),
-		.next_token = i,
-		.is_parenthesized = (parent == nullptr ? left.is_parenthesized : false)
-	};
+	return make_parse_result<MatchedRule>(
+		(parent == nullptr ? std::move(left.node) : std::move(parent)),
+		i,
+		(parent == nullptr ? left.is_parenthesized : false)
+	);
 }
 
 [[nodiscard]] static ParseResult
@@ -273,7 +272,9 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_2_1};
+		return make_parse_result<EndOfProgram>(
+			rule_e::Parse_Expression_Boolean_2_1
+		);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a sequence type.");
@@ -302,11 +303,9 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 			const auto op_type = n->get_operator()->get_node_type();
 			ALE_PRINT_LOC2(logger::println, "Operator type: {}.", op_type);
 			if (op_type == node_type_e::Logical_And) {
-				return MatchedRule{
-					.node = std::move(res.node),
-					.next_token = res.next_token,
-					.is_parenthesized = res.is_parenthesized
-				};
+				return make_parse_result<MatchedRule>(
+					std::move(res.node), res.next_token, res.is_parenthesized
+				);
 			}
 		}
 	}
@@ -325,7 +324,9 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_2};
+		return make_parse_result<EndOfProgram>(
+			rule_e::Parse_Expression_Boolean_2
+		);
 	}
 
 	ParseResult left_w = parse_boolean_expression_2_1(tokens, i);
@@ -340,12 +341,10 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		logger::println,
 		left_w,
 		rule_e::Parse_Expression_Boolean_2_1,
-		MatchError{
-			.rules = {rule_e::Parse_Expression_Boolean_2},
-			.errors = {error_e::Expected_Expression_Boolean},
-			.messages = {EXPECTED_BOOLEAN_EXPR("4", tokens[TokenType{i}])},
-			.program_token_numbers = {i}
-		}
+		std::vector{rule_e::Parse_Expression_Boolean_2},
+		std::vector{error_e::Expected_Expression_Boolean},
+		std::vector{EXPECTED_BOOLEAN_EXPR("4", tokens[TokenType{i}])},
+		std::vector{i}
 	);
 
 	auto left = std::move(std::get<MatchedRule>(left_w));
@@ -378,13 +377,10 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Boolean_2_1,
-			MatchError{
-				.rules = {rule_e::Parse_Expression_Boolean_2},
-				.errors = {error_e::Expected_Expression_Boolean},
-				.messages =
-					{EXPECTED_BOOLEAN_EXPR("2_1", tokens[TokenType{i}])},
-				.program_token_numbers = {i}
-			}
+			std::vector{rule_e::Parse_Expression_Boolean_2},
+			std::vector{error_e::Expected_Expression_Boolean},
+			std::vector{EXPECTED_BOOLEAN_EXPR("2_1", tokens[TokenType{i}])},
+			std::vector{i}
 		);
 
 		auto right = std::move(std::get<MatchedRule>(right_w));
@@ -407,11 +403,11 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return MatchedRule{
-		.node = (parent == nullptr ? std::move(left.node) : std::move(parent)),
-		.next_token = i,
-		.is_parenthesized = (parent == nullptr ? left.is_parenthesized : false)
-	};
+	return make_parse_result<MatchedRule>(
+		(parent == nullptr ? std::move(left.node) : std::move(parent)),
+		i,
+		(parent == nullptr ? left.is_parenthesized : false)
+	);
 }
 
 [[nodiscard]] static ParseResult
@@ -420,7 +416,9 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1_1};
+		return make_parse_result<EndOfProgram>(
+			rule_e::Parse_Expression_Boolean_1_1
+		);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a sequence type.");
@@ -449,11 +447,9 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 			const auto op_type = n->get_operator()->get_node_type();
 			ALE_PRINT_LOC2(logger::println, "Operator type: {}.", op_type);
 			if (op_type == node_type_e::Logical_Or) {
-				return MatchedRule{
-					.node = std::move(res.node),
-					.next_token = res.next_token,
-					.is_parenthesized = res.is_parenthesized
-				};
+				return make_parse_result<MatchedRule>(
+					std::move(res.node), res.next_token, res.is_parenthesized
+				);
 			}
 		}
 	}
@@ -472,7 +468,9 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Expression_Boolean_1};
+		return make_parse_result<EndOfProgram>(
+			rule_e::Parse_Expression_Boolean_1
+		);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a Boolean expression.");
@@ -489,12 +487,10 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		logger::println,
 		left_w,
 		"",
-		MatchError{
-			.rules = {rule_e::Parse_Expression_Boolean_1},
-			.errors = {error_e::Expected_Expression_Boolean},
-			.messages = {EXPECTED_BOOLEAN_EXPR("1_1", tokens[TokenType{i}])},
-			.program_token_numbers = {i}
-		}
+		std::vector{rule_e::Parse_Expression_Boolean_1},
+		std::vector{error_e::Expected_Expression_Boolean},
+		std::vector{EXPECTED_BOOLEAN_EXPR("1_1", tokens[TokenType{i}])},
+		std::vector{i}
 	);
 
 	auto left = std::move(std::get<MatchedRule>(left_w));
@@ -527,13 +523,10 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 			logger::println,
 			right_w,
 			rule_e::Parse_Expression_Boolean_1_1,
-			MatchError{
-				.rules = {rule_e::Parse_Expression_Boolean_1},
-				.errors = {error_e::Expected_Expression_Boolean},
-				.messages =
-					{EXPECTED_BOOLEAN_EXPR("1_1", tokens[TokenType{i}])},
-				.program_token_numbers = {i}
-			}
+			std::vector{rule_e::Parse_Expression_Boolean_1},
+			std::vector{error_e::Expected_Expression_Boolean},
+			std::vector{EXPECTED_BOOLEAN_EXPR("1_1", tokens[TokenType{i}])},
+			std::vector{i}
 		);
 
 		auto right = std::move(std::get<MatchedRule>(right_w));
@@ -556,11 +549,11 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return MatchedRule{
-		.node = (parent == nullptr ? std::move(left.node) : std::move(parent)),
-		.next_token = i,
-		.is_parenthesized = (parent == nullptr ? left.is_parenthesized : false)
-	};
+	return make_parse_result<MatchedRule>(
+		(parent == nullptr ? std::move(left.node) : std::move(parent)),
+		i,
+		(parent == nullptr ? left.is_parenthesized : false)
+	);
 }
 
 ParseResult parse_boolean_expression(lexer::TokenVector& tokens, const size_t i)

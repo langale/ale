@@ -56,11 +56,11 @@ ParseResult parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Sequence_Types};
+		return make_parse_result<EndOfProgram>(rule_e::Parse_Sequence_Types);
 	}
 
 	if (tokens[TokenType{i}] != token_type_e::Identifier) {
-		return UnmatchedRule{.rule = rule_e::Parse_Sequence_Types};
+		return make_parse_result<UnmatchedRule>(rule_e::Parse_Sequence_Types);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a nested sequence.");
@@ -98,7 +98,7 @@ ParseResult parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	ALE_PRINT_LOC(logger::println, "Could not match any type of sequence.");
-	return UnmatchedRule{.rule = rule_e::Parse_Sequence_Types};
+	return make_parse_result<UnmatchedRule>(rule_e::Parse_Sequence_Types);
 }
 
 } // namespace parser

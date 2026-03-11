@@ -55,16 +55,21 @@ using LineNum = lexer::LineNum;
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
+ParseResult
+parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return EndOfProgram{.rule = rule_e::Parse_Variable_List_Element};
+		return make_parse_result<EndOfProgram>(
+			rule_e::Parse_Variable_List_Element
+		);
 	}
 
 	if (tokens[TokenType{i}] != token_type_e::Identifier) {
-		return UnmatchedRule{.rule = rule_e::Parse_Variable_List_Element};
+		return make_parse_result<UnmatchedRule>(
+			rule_e::Parse_Variable_List_Element
+		);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a variable sequence.");
@@ -94,21 +99,20 @@ ParseResult parse_variable_list_element(lexer::TokenVector& tokens, const size_t
 
 	if (result_is_matched_rule(res_w)) {
 		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
-		const auto n = dynamic_cast<const ast::SequenceNode * const>(
-			res.node.get()
-		);
+		const auto n =
+			dynamic_cast<const ast::SequenceNode * const>(res.node.get());
 #if defined DEBUG
 		assert(n != nullptr);
 #endif
 
 		if (n->get_operator() == nullptr) {
 			ALE_PRINT_LOC(logger::println, "The operator should exist.");
-			return MatchError{
-				.rules = {rule_e::Parse_Variable_List_Element},
-				.errors = {error_e::Expected_Sequence_Comma},
-				.messages = {"Operator node was not created."},
-				.program_token_numbers = {i, i}
-			};
+			return make_parse_result<MatchError>(
+				std::vector{rule_e::Parse_Variable_List_Element},
+				std::vector{error_e::Expected_Sequence_Comma},
+				std::vector<std::string>{"Operator node was not created."},
+				std::vector{i, i}
+			);
 		}
 
 		ALE_PRINT_LOC(logger::println, "Variable sequence matched.");
@@ -146,7 +150,9 @@ ParseResult parse_variable_list_element(lexer::TokenVector& tokens, const size_t
 	}
 
 	ALE_PRINT_LOC(logger::println, "Could not match any type of variable.");
-	return UnmatchedRule{.rule = rule_e::Parse_Variable_List_Element};
+	return make_parse_result<UnmatchedRule>(
+		rule_e::Parse_Variable_List_Element
+	);
 }
 
 } // namespace parser
