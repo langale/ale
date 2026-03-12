@@ -92,6 +92,7 @@ ale::parser::ParseResult make_parse_result(params_t&&...params)
 			tokens[TokenType{i}],                                              \
 			i                                                                  \
 		);                                                                     \
+		PRINT_TOKENS(func);                                                    \
 		return make_parse_result<MatchError>(                                  \
 			std::vector{rule, rule},                                           \
 			std::vector{                                                       \
