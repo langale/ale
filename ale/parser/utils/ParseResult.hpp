@@ -149,7 +149,7 @@ result_is_unmatched_rule(const ParseResult& res) noexcept
 // helper functions
 
 template <typename result_t, typename... params_t>
-ParseResult make_parse_result(params_t&&...params)
+[[nodiscard]] ParseResult make_parse_result(params_t&&...params)
 {
 	return detail::make_variant<ParseResult, result_t>(
 		std::forward<params_t>(params)...
@@ -157,25 +157,25 @@ ParseResult make_parse_result(params_t&&...params)
 }
 
 template <typename... params_t>
-ParseResult make_matched_rule(params_t&&...params)
+[[nodiscard]] ParseResult make_matched_rule(params_t&&...params)
 {
 	return make_parse_result<MatchedRule>(std::forward<params_t>(params)...);
 }
 
 template <typename... params_t>
-ParseResult make_end_of_program(params_t&&...params)
+[[nodiscard]] ParseResult make_end_of_program(params_t&&...params)
 {
 	return make_parse_result<EndOfProgram>(std::forward<params_t>(params)...);
 }
 
 template <typename... params_t>
-ParseResult make_unmatched_rule(params_t&&...params)
+[[nodiscard]] ParseResult make_unmatched_rule(params_t&&...params)
 {
 	return make_parse_result<UnmatchedRule>(std::forward<params_t>(params)...);
 }
 
 template <typename... params_t>
-ParseResult make_match_error(params_t&&...params)
+[[nodiscard]] ParseResult make_match_error(params_t&&...params)
 {
 	return make_parse_result<MatchError>(std::forward<params_t>(params)...);
 }
