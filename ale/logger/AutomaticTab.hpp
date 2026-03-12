@@ -32,6 +32,7 @@
 #pragma once
 
 #include <optional>
+#include <string>
 
 namespace ale {
 namespace logger {
@@ -134,6 +135,8 @@ GENERIC_TAB(Red, RED);
 GENERIC_TAB(Green, GREEN);
 /// YellowTab
 GENERIC_TAB(Yellow, YELLOW);
+/// PurpleTab
+GENERIC_TAB(Purple, YELLOW);
 
 } // namespace logger
 } // namespace ale
