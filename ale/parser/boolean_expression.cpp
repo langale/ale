@@ -115,9 +115,7 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(
-			rule_e::Parse_Expression_Boolean_3_1
-		);
+		return make_end_of_program(rule_e::Parse_Expression_Boolean_3_1);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a sequence type.");
@@ -177,9 +175,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(
-			rule_e::Parse_Expression_Boolean_3
-		);
+		return make_end_of_program(rule_e::Parse_Expression_Boolean_3);
 	}
 
 	ParseResult left_w = parse_boolean_expression_3_1(tokens, i);
@@ -259,7 +255,7 @@ parse_boolean_expression_3(lexer::TokenVector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return make_parse_result<MatchedRule>(
+	return make_matched_rule(
 		(parent == nullptr ? std::move(left.node) : std::move(parent)),
 		i,
 		(parent == nullptr ? left.is_parenthesized : false)
@@ -272,9 +268,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(
-			rule_e::Parse_Expression_Boolean_2_1
-		);
+		return make_end_of_program(rule_e::Parse_Expression_Boolean_2_1);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a sequence type.");
@@ -303,7 +297,7 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 			const auto op_type = n->get_operator()->get_node_type();
 			ALE_PRINT_LOC2(logger::println, "Operator type: {}.", op_type);
 			if (op_type == node_type_e::Logical_And) {
-				return make_parse_result<MatchedRule>(
+				return make_matched_rule(
 					std::move(res.node), res.next_token, res.is_parenthesized
 				);
 			}
@@ -324,9 +318,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(
-			rule_e::Parse_Expression_Boolean_2
-		);
+		return make_end_of_program(rule_e::Parse_Expression_Boolean_2);
 	}
 
 	ParseResult left_w = parse_boolean_expression_2_1(tokens, i);
@@ -403,7 +395,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return make_parse_result<MatchedRule>(
+	return make_matched_rule(
 		(parent == nullptr ? std::move(left.node) : std::move(parent)),
 		i,
 		(parent == nullptr ? left.is_parenthesized : false)
@@ -416,9 +408,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(
-			rule_e::Parse_Expression_Boolean_1_1
-		);
+		return make_end_of_program(rule_e::Parse_Expression_Boolean_1_1);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a sequence type.");
@@ -447,7 +437,7 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 			const auto op_type = n->get_operator()->get_node_type();
 			ALE_PRINT_LOC2(logger::println, "Operator type: {}.", op_type);
 			if (op_type == node_type_e::Logical_Or) {
-				return make_parse_result<MatchedRule>(
+				return make_matched_rule(
 					std::move(res.node), res.next_token, res.is_parenthesized
 				);
 			}
@@ -468,9 +458,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(
-			rule_e::Parse_Expression_Boolean_1
-		);
+		return make_end_of_program(rule_e::Parse_Expression_Boolean_1);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a Boolean expression.");
@@ -549,7 +537,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return make_parse_result<MatchedRule>(
+	return make_matched_rule(
 		(parent == nullptr ? std::move(left.node) : std::move(parent)),
 		i,
 		(parent == nullptr ? left.is_parenthesized : false)

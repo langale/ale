@@ -194,9 +194,7 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(
-			rule_e::Parse_Expression_Arithmetic_5
-		);
+		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_5);
 	}
 
 	ALE_PRINT_LOC2(
@@ -215,7 +213,7 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 			assert(val != nullptr);
 #endif
 
-			return make_parse_result<MatchedRule>(std::move(val), i + 1, false);
+			return make_matched_rule(std::move(val), i + 1, false);
 		}
 		if (type == ast::node_type_e::Literal_Signed_Integer) {
 			auto val = parse_value_signed_integer(tokens[Token{i}]);
@@ -223,7 +221,7 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 			assert(val != nullptr);
 #endif
 
-			return make_parse_result<MatchedRule>(std::move(val), i + 1, false);
+			return make_matched_rule(std::move(val), i + 1, false);
 		}
 
 		auto val = parse_value_decimal(tokens[Token{i}]);
@@ -231,21 +229,17 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 		assert(val != nullptr);
 #endif
 
-		return make_parse_result<MatchedRule>(std::move(val), i + 1, false);
+		return make_matched_rule(std::move(val), i + 1, false);
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Literal_True) {
 
-		return make_parse_result<MatchedRule>(
-			std::make_unique<True>(), i + 1, false
-		);
+		return make_matched_rule(std::make_unique<True>(), i + 1, false);
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Literal_False) {
 
-		return make_parse_result<MatchedRule>(
-			std::make_unique<False>(), i + 1, false
-		);
+		return make_matched_rule(std::make_unique<False>(), i + 1, false);
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Identifier) {
@@ -270,7 +264,7 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 
 		if (result_is_matched_rule(res_w)) {
 			auto res = std::move(std::get<MatchedRule>(res_w));
-			return make_parse_result<MatchedRule>(
+			return make_matched_rule(
 				std::move(res.node), res.next_token, false
 			);
 		}
@@ -323,7 +317,7 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 			rule_e::Parse_Expression_Arithmetic_4
 		);
 
-		return make_parse_result<MatchedRule>(std::move(res.node), i + 1, true);
+		return make_matched_rule(std::move(res.node), i + 1, true);
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Square_Bracket_Left) {
@@ -359,9 +353,7 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 		i
 	);
 
-	return make_parse_result<UnmatchedRule>(
-		rule_e::Parse_Expression_Arithmetic_5
-	);
+	return make_unmatched_rule(rule_e::Parse_Expression_Arithmetic_5);
 }
 
 [[nodiscard]] ParseResult
@@ -370,9 +362,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(
-			rule_e::Parse_Expression_Arithmetic_4
-		);
+		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_4);
 	}
 
 	ALE_PRINT_LOC2(
@@ -394,9 +384,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			auto neg = std::make_unique<Negative>();
 			neg->set_child(std::move(res.node));
-			return make_parse_result<MatchedRule>(
-				std::move(neg), res.next_token, false
-			);
+			return make_matched_rule(std::move(neg), res.next_token, false);
 		}
 
 		res_w = parse_arithmetic_expression_4(tokens, i + 1);
@@ -411,12 +399,10 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			auto neg = std::make_unique<Negative>();
 			neg->set_child(std::move(res.node));
-			return make_parse_result<MatchedRule>(
-				std::move(neg), res.next_token, false
-			);
+			return make_matched_rule(std::move(neg), res.next_token, false);
 		}
 
-		return make_parse_result<MatchError>(
+		return make_match_error(
 			std::vector{
 				rule_e::Parse_Expression_Arithmetic_4,
 				rule_e::Parse_Expression_Arithmetic_4
@@ -448,9 +434,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			auto neg = std::make_unique<Positive>();
 			neg->set_child(std::move(res.node));
-			return make_parse_result<MatchedRule>(
-				std::move(neg), res.next_token, false
-			);
+			return make_matched_rule(std::move(neg), res.next_token, false);
 		}
 
 		res_w = parse_arithmetic_expression_4(tokens, i + 1);
@@ -465,12 +449,10 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			auto neg = std::make_unique<Positive>();
 			neg->set_child(std::move(res.node));
-			return make_parse_result<MatchedRule>(
-				std::move(neg), res.next_token, false
-			);
+			return make_matched_rule(std::move(neg), res.next_token, false);
 		}
 
-		return make_parse_result<MatchError>(
+		return make_match_error(
 			std::vector{
 				rule_e::Parse_Expression_Arithmetic_4,
 				rule_e::Parse_Expression_Arithmetic_4
@@ -502,9 +484,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			auto neg = std::make_unique<Negation>();
 			neg->set_child(std::move(res.node));
-			return make_parse_result<MatchedRule>(
-				std::move(neg), res.next_token, false
-			);
+			return make_matched_rule(std::move(neg), res.next_token, false);
 		}
 
 		res_w = parse_arithmetic_expression_4(tokens, i + 1);
@@ -519,12 +499,10 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			auto neg = std::make_unique<Negation>();
 			neg->set_child(std::move(res.node));
-			return make_parse_result<MatchedRule>(
-				std::move(neg), res.next_token, false
-			);
+			return make_matched_rule(std::move(neg), res.next_token, false);
 		}
 
-		return make_parse_result<MatchError>(
+		return make_match_error(
 			std::vector{
 				rule_e::Parse_Expression_Arithmetic_4,
 				rule_e::Parse_Expression_Arithmetic_4
@@ -551,9 +529,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 
 	if (i == tokens.size()) {
 		ALE_PRINT_LOC(logger::println, "Reached end of program.");
-		return make_parse_result<EndOfProgram>(
-			rule_e::Parse_Expression_Arithmetic_3
-		);
+		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_3);
 	}
 
 	ParseResult left_w = parse_arithmetic_expression_4(tokens, i);
@@ -655,9 +631,8 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return parent == nullptr
-			   ? std::move(left)
-			   : make_parse_result<MatchedRule>(std::move(parent), i, false);
+	return parent == nullptr ? std::move(left)
+							 : make_matched_rule(std::move(parent), i, false);
 }
 
 [[nodiscard]] ParseResult
@@ -666,9 +641,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(
-			rule_e::Parse_Expression_Arithmetic_2
-		);
+		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_2);
 	}
 
 	ParseResult left_w = parse_arithmetic_expression_3(tokens, i);
@@ -770,9 +743,8 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return parent == nullptr
-			   ? std::move(left)
-			   : make_parse_result<MatchedRule>(std::move(parent), i, false);
+	return parent == nullptr ? std::move(left)
+							 : make_matched_rule(std::move(parent), i, false);
 }
 
 [[nodiscard]] ParseResult
@@ -781,9 +753,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(
-			rule_e::Parse_Expression_Arithmetic_1
-		);
+		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_1);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching an arithmetic expression 2");
@@ -894,9 +864,8 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		parent = std::move(op);
 	}
 
-	return parent == nullptr
-			   ? std::move(left)
-			   : make_parse_result<MatchedRule>(std::move(parent), i, false);
+	return parent == nullptr ? std::move(left)
+							 : make_matched_rule(std::move(parent), i, false);
 }
 
 ParseResult

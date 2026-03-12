@@ -57,15 +57,11 @@ parse_variable_literal_types(lexer::TokenVector& tokens, const size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(
-			rule_e::Parse_Variable_Literal_Types
-		);
+		return make_end_of_program(rule_e::Parse_Variable_Literal_Types);
 	}
 
 	if (tokens[TokenType{i}] != token_type_e::Identifier) {
-		return make_parse_result<UnmatchedRule>(
-			rule_e::Parse_Variable_Literal_Types
-		);
+		return make_unmatched_rule(rule_e::Parse_Variable_Literal_Types);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a subscripted variable.");
@@ -99,9 +95,7 @@ parse_variable_literal_types(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	ALE_PRINT_LOC(logger::println, "Could not match any type of variable.");
-	return make_parse_result<UnmatchedRule>(
-		rule_e::Parse_Variable_Literal_Types
-	);
+	return make_unmatched_rule(rule_e::Parse_Variable_Literal_Types);
 }
 
 } // namespace parser

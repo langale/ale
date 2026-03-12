@@ -59,11 +59,11 @@ using IfElse = ast::IfElseNode;
 ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(rule_e::Parse_If_Statement);
+		return make_end_of_program(rule_e::Parse_If_Statement);
 	}
 
 	if (tokens[TokenType{i}] != token_type_e::Keyword_If) {
-		return make_parse_result<UnmatchedRule>(rule_e::Parse_If_Statement);
+		return make_unmatched_rule(rule_e::Parse_If_Statement);
 	}
 
 	++i;
@@ -166,9 +166,7 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 	// all input tokens were consumed
 	if (i == tokens.size()) {
-		return make_parse_result<MatchedRule>(
-			std::move(conditional_if_else), i, false
-		);
+		return make_matched_rule(std::move(conditional_if_else), i, false);
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Keyword_Else) {
@@ -239,7 +237,7 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 			conditional_if_else->set_third_child(std::move(second_body.node));
 		}
 		else {
-			return make_parse_result<MatchError>(
+			return make_match_error(
 				std::vector{rule_e::Parse_If_Statement},
 				std::vector{error_e::Expected_Program},
 				std::vector{msg_expected_either_token_t_or_token_t_found_t(
@@ -252,9 +250,7 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 		}
 	}
 
-	return make_parse_result<MatchedRule>(
-		std::move(conditional_if_else), i, false
-	);
+	return make_matched_rule(std::move(conditional_if_else), i, false);
 }
 
 } // namespace parser

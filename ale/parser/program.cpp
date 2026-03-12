@@ -54,7 +54,7 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 ParseResult parse_program(lexer::TokenVector&)
 {
 
-	return make_parse_result<MatchError>(
+	return make_match_error(
 		std::vector{rule_e::Parse_Program},
 		std::vector{error_e::Expected_Program},
 		std::vector<std::string>{"Expected ALE program."},

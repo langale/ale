@@ -57,11 +57,11 @@ using WhileLoop = ast::WhileLoopNode;
 ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 {
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(rule_e::Parse_While_Statement);
+		return make_end_of_program(rule_e::Parse_While_Statement);
 	}
 
 	if (tokens[TokenType{i}] != token_type_e::Keyword_While) {
-		return make_parse_result<UnmatchedRule>(rule_e::Parse_While_Statement);
+		return make_unmatched_rule(rule_e::Parse_While_Statement);
 	}
 
 	++i;
@@ -145,7 +145,7 @@ ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		);
 	}
 	if (result_is_unmatched_rule(body_w)) {
-		return make_parse_result<MatchError>(
+		return make_match_error(
 			std::vector{rule_e::Parse_While_Statement},
 			std::vector{error_e::Expected_Program},
 			std::vector<std::string>{
@@ -173,7 +173,7 @@ ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	auto n = std::make_unique<WhileLoop>();
 	n->set_left_child(std::move(condition.node));
 	n->set_right_child(std::move(body.node));
-	return make_parse_result<MatchedRule>(std::move(n), i + 1, false);
+	return make_matched_rule(std::move(n), i + 1, false);
 }
 
 } // namespace parser

@@ -61,15 +61,11 @@ parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(
-			rule_e::Parse_Variable_List_Element
-		);
+		return make_end_of_program(rule_e::Parse_Variable_List_Element);
 	}
 
 	if (tokens[TokenType{i}] != token_type_e::Identifier) {
-		return make_parse_result<UnmatchedRule>(
-			rule_e::Parse_Variable_List_Element
-		);
+		return make_unmatched_rule(rule_e::Parse_Variable_List_Element);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a variable sequence.");
@@ -107,7 +103,7 @@ parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 
 		if (n->get_operator() == nullptr) {
 			ALE_PRINT_LOC(logger::println, "The operator should exist.");
-			return make_parse_result<MatchError>(
+			return make_match_error(
 				std::vector{rule_e::Parse_Variable_List_Element},
 				std::vector{error_e::Expected_Sequence_Comma},
 				std::vector<std::string>{"Operator node was not created."},
@@ -150,9 +146,7 @@ parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	ALE_PRINT_LOC(logger::println, "Could not match any type of variable.");
-	return make_parse_result<UnmatchedRule>(
-		rule_e::Parse_Variable_List_Element
-	);
+	return make_unmatched_rule(rule_e::Parse_Variable_List_Element);
 }
 
 } // namespace parser

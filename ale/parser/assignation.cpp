@@ -90,12 +90,12 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(rule_e::Parse_Assignation);
+		return make_end_of_program(rule_e::Parse_Assignation);
 	}
 
 	// first, ensure we found an identifier.
 	if (tokens[TokenType{i}] != token_type_e::Identifier) {
-		return make_parse_result<UnmatchedRule>(rule_e::Parse_Assignation);
+		return make_unmatched_rule(rule_e::Parse_Assignation);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a variable.");
@@ -136,7 +136,7 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 	// check that the next tokens are part of an assignation
 	if (tokens[TokenType{i}] != token_type_e::Comma and
 		tokens[TokenType{i}] != token_type_e::Assignation) {
-		return make_parse_result<MatchError>(
+		return make_match_error(
 			std::vector{rule_e::Parse_Assignation},
 			std::vector{error_e::Expected_Assignation},
 			std::vector{msg_expected_either_token_t_or_token_t_found_t(
@@ -273,7 +273,7 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 	);
 
 	++i;
-	return make_parse_result<MatchedRule>(std::move(assign), i, false);
+	return make_matched_rule(std::move(assign), i, false);
 }
 
 } // namespace parser

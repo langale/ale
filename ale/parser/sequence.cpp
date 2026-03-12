@@ -159,11 +159,11 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(rule_e::Parse_Sequence);
+		return make_end_of_program(rule_e::Parse_Sequence);
 	}
 	if (tokens[TokenType{i}] != token_type_e::Identifier) {
 		// this is not a variable sequence
-		return make_parse_result<UnmatchedRule>(rule_e::Parse_Sequence);
+		return make_unmatched_rule(rule_e::Parse_Sequence);
 	}
 
 	/* ---------------------------------------------------------------------- */
@@ -178,7 +178,7 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 		"Error when parsing a subscripted variable."
 	);
 	if (result_is_unmatched_rule(first_var_w)) {
-		return make_parse_result<UnmatchedRule>(rule_e::Parse_Sequence);
+		return make_unmatched_rule(rule_e::Parse_Sequence);
 	}
 
 #if defined DEBUG
@@ -202,7 +202,7 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 
 	++i;
 	if (i == tokens.size()) {
-		return make_parse_result<UnmatchedRule>(rule_e::Parse_Sequence);
+		return make_unmatched_rule(rule_e::Parse_Sequence);
 	}
 
 	ALE_EXPECT_TOKEN(
@@ -222,7 +222,7 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 
 	if (not is_operator_valid(op)) {
 		ALE_PRINT_LOC2(logger::println, "Operator '{}' is not valid.", op);
-		return make_parse_result<MatchError>(
+		return make_match_error(
 			std::vector{rule_e::Parse_Sequence, rule_e::Parse_Sequence},
 			std::vector{
 				error_e::Expected_Sequence_Valid_Operator,
@@ -281,7 +281,7 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 	/// the node that has just been constructed. Do not check correcntess
 	/// in parsing.
 
-	return make_parse_result<MatchedRule>(std::move(var_seq), i, false);
+	return make_matched_rule(std::move(var_seq), i, false);
 }
 
 [[nodiscard]] ParseResult parse_sequence_nested_simple(
@@ -326,7 +326,7 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 
 	if (not is_operator_valid(op)) {
 		ALE_PRINT_LOC2(logger::println, "Operator '{}' is not valid.", op);
-		return make_parse_result<MatchError>(
+		return make_match_error(
 			std::vector{rule_e::Parse_Sequence, rule_e::Parse_Sequence},
 			std::vector{
 				error_e::Expected_Sequence_Valid_Operator,
@@ -427,7 +427,7 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 	/// the nodes that have just been constructed. Do not check correcntess
 	/// in parsing.
 
-	return make_parse_result<MatchedRule>(std::move(node), i + 1, false);
+	return make_matched_rule(std::move(node), i + 1, false);
 }
 
 [[nodiscard]] ParseResult
@@ -486,7 +486,7 @@ parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
 
 	if (not is_operator_valid(op)) {
 		ALE_PRINT_LOC2(logger::println, "Operator '{}' is not valid.", op);
-		return make_parse_result<MatchError>(
+		return make_match_error(
 			std::vector{rule_e::Parse_Sequence, rule_e::Parse_Sequence},
 			std::vector{
 				error_e::Expected_Sequence_Valid_Operator,
@@ -588,7 +588,7 @@ parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
 	/// TODO: check correctness of the variable sequences
 	// ensure that m1 and m2 were constructed using the same operator
 
-	return make_parse_result<MatchedRule>(std::move(node), i, false);
+	return make_matched_rule(std::move(node), i, false);
 }
 
 ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i)
@@ -596,7 +596,7 @@ ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(rule_e::Parse_Sequence_Nested);
+		return make_end_of_program(rule_e::Parse_Sequence_Nested);
 	}
 	if (tokens[TokenType{i}] != token_type_e::Square_Bracket_Left) {
 		// this is not a nested variable sequence
@@ -606,12 +606,12 @@ ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i)
 			token_type_e::Square_Bracket_Left,
 			tokens[TokenType{i}]
 		);
-		return make_parse_result<UnmatchedRule>(rule_e::Parse_Sequence_Nested);
+		return make_unmatched_rule(rule_e::Parse_Sequence_Nested);
 	}
 
 	++i;
 	if (i == tokens.size()) {
-		return make_parse_result<UnmatchedRule>(rule_e::Parse_Sequence);
+		return make_unmatched_rule(rule_e::Parse_Sequence);
 	}
 
 	ParseResult res1_w = parse_sequence(tokens, i);

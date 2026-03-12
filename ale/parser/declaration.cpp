@@ -107,7 +107,7 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	if (i == tokens.size()) {
-		return make_parse_result<EndOfProgram>(rule_e::Parse_Declaration);
+		return make_end_of_program(rule_e::Parse_Declaration);
 	}
 
 	const auto declaration_token = tokens[TokenType{i}];
@@ -118,7 +118,7 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 
 	// this is not a declaration
 	if (not is_declaration) {
-		return make_parse_result<UnmatchedRule>(rule_e::Parse_Declaration);
+		return make_unmatched_rule(rule_e::Parse_Declaration);
 	}
 
 	++i;
@@ -251,7 +251,7 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 		ALE_PRINT_LOC(
 			logger::println, "Successfully matched a 'declare' declaration."
 		);
-		return make_parse_result<MatchedRule>(std::move(decl), i + 1, false);
+		return make_matched_rule(std::move(decl), i + 1, false);
 	}
 
 	// ensure that next comes an '=' operator
@@ -308,7 +308,7 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 		logger::println, "Successfully matched a 'let/const' declaration."
 	);
 
-	return make_parse_result<MatchedRule>(std::move(decl), i + 1, false);
+	return make_matched_rule(std::move(decl), i + 1, false);
 }
 
 } // namespace parser
