@@ -37,7 +37,7 @@ namespace ale {
 namespace detail {
 
 template <typename variant_t, typename type_t, typename... params_t>
-variant_t make_variant(params_t&&...params)
+[[nodiscard]] variant_t make_variant(params_t&&...params)
 {
 	return variant_t(
 		std::in_place_type_t<type_t>{}, std::forward<params_t>(params)...
