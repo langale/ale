@@ -261,7 +261,7 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 
 	ALE_PRINT_LOC(logger::println, "Matched a Boolean expression.");
 
-	++i;
+	i = value_to_assign.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
 		logger::println,
 		rule_e::Parse_Assignation,
