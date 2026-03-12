@@ -60,7 +60,7 @@ struct ReadError {
 using ReadResult = std::expected<SuccessfulRead, ReadError>;
 
 template <typename... params_t>
-ReadResult make_good_read_result(params_t&&...params)
+[[nodiscard]] ReadResult make_good_read_result(params_t&&...params)
 {
 	return detail::make_expected<detail::expected_type_e::Good, ReadResult>(
 		std::forward<params_t>(params)...
@@ -68,7 +68,7 @@ ReadResult make_good_read_result(params_t&&...params)
 }
 
 template <typename... params_t>
-ReadResult make_bad_read_result(params_t&&...params)
+[[nodiscard]] ReadResult make_bad_read_result(params_t&&...params)
 {
 	return detail::make_expected<detail::expected_type_e::Bad, ReadResult>(
 		std::forward<params_t>(params)...

@@ -44,7 +44,6 @@ struct TokenizeError {
 	tokenize_error_e error;
 	size_t line;
 	char character;
-	// The next 20 characters
 	std::string unmatched_text;
 };
 
@@ -52,7 +51,7 @@ struct TokenizeError {
 using TokenizeResult = std::expected<TokenVector, TokenizeError>;
 
 template <typename... params_t>
-TokenizeResult make_good_tokenize_result(params_t&&...params)
+[[nodiscard]] TokenizeResult make_good_tokenize_result(params_t&&...params)
 {
 	return detail::make_expected<detail::expected_type_e::Good, TokenizeResult>(
 		std::forward<params_t>(params)...
@@ -60,7 +59,7 @@ TokenizeResult make_good_tokenize_result(params_t&&...params)
 }
 
 template <typename... params_t>
-TokenizeResult make_bad_tokenize_result(params_t&&...params)
+[[nodiscard]] TokenizeResult make_bad_tokenize_result(params_t&&...params)
 {
 	return detail::make_expected<detail::expected_type_e::Bad, TokenizeResult>(
 		std::forward<params_t>(params)...
