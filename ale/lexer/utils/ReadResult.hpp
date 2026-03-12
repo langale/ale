@@ -36,6 +36,7 @@
 
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/lexer/utils/read_error_enum.hpp>
+#include <ale/detail/make_expected.hpp>
 
 namespace ale {
 namespace lexer {
@@ -57,6 +58,22 @@ struct ReadError {
 
 /// Result of trying to read a file.
 using ReadResult = std::expected<SuccessfulRead, ReadError>;
+
+template <typename... params_t>
+ReadResult make_good_read_result(params_t&&...params)
+{
+	return detail::make_expected<detail::expected_type_e::Good, ReadResult>(
+		std::forward<params_t>(params)...
+	);
+}
+
+template <typename... params_t>
+ReadResult make_bad_read_result(params_t&&...params)
+{
+	return detail::make_expected<detail::expected_type_e::Bad, ReadResult>(
+		std::forward<params_t>(params)...
+	);
+}
 
 } // namespace lexer
 } // namespace ale

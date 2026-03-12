@@ -35,6 +35,7 @@
 
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/lexer/utils/tokenize_error_enum.hpp>
+#include <ale/detail/make_expected.hpp>
 
 namespace ale {
 namespace lexer {
@@ -49,6 +50,22 @@ struct TokenizeError {
 
 /// Result of trying to tokenize a file.
 using TokenizeResult = std::expected<TokenVector, TokenizeError>;
+
+template <typename... params_t>
+TokenizeResult make_good_tokenize_result(params_t&&...params)
+{
+	return detail::make_expected<detail::expected_type_e::Good, TokenizeResult>(
+		std::forward<params_t>(params)...
+	);
+}
+
+template <typename... params_t>
+TokenizeResult make_bad_tokenize_result(params_t&&...params)
+{
+	return detail::make_expected<detail::expected_type_e::Bad, TokenizeResult>(
+		std::forward<params_t>(params)...
+	);
+}
 
 } // namespace lexer
 } // namespace ale
