@@ -99,21 +99,5 @@ void NAryNode::print_tree(std::ostream& os, const std::string& tab) const
 	}
 }
 
-// -------------------------------------------------------------------------- //
-
-/* GETTERS */
-
-/// Did we reach the end of the iteration?
-bool NAryNodeIterator::end() const noexcept
-{
-	return m_current_child == m_node.get_num_children();
-}
-
-/// Returns the current child and moves the iteration forward.
-const std::unique_ptr<Node>& NAryNodeIterator::next_child() noexcept
-{
-	return m_node.get_child(m_current_child++);
-}
-
 } // namespace ast
 } // namespace ale

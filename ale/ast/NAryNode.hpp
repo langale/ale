@@ -142,41 +142,5 @@ protected:
 	std::vector<std::unique_ptr<Node>> m_children;
 };
 
-class NAryNodeIterator {
-public:
-
-	/// Deleted empty constructor.
-	NAryNodeIterator() noexcept = delete;
-	/// Constructor
-	NAryNodeIterator(const NAryNode& node) noexcept
-		: m_node(node)
-	{ }
-	/// Deleted copy constructor.
-	NAryNodeIterator(const NAryNodeIterator&) noexcept = delete;
-	/// Deleted move constructor.
-	NAryNodeIterator(NAryNodeIterator&&) noexcept = delete;
-	/// Deleted copy assignment operator.
-	NAryNodeIterator& operator= (const NAryNodeIterator&) noexcept = delete;
-	/// Deleted move assignment operator.
-	NAryNodeIterator& operator= (NAryNodeIterator&&) noexcept = delete;
-	/// Default destructor.
-	~NAryNodeIterator() noexcept = default;
-
-	/* GETTERS */
-
-	/// Did we reach the end of the iteration?
-	[[nodiscard]] bool end() const noexcept;
-
-	/// Returns the current child and moves the iteration forward.
-	[[nodiscard]] const std::unique_ptr<Node>& next_child() noexcept;
-
-private:
-
-	/// Constant reference to the node iterated on.
-	const NAryNode& m_node;
-	/// Current index to the list of children of @ref m_node.
-	size_t m_current_child = 0;
-};
-
 } // namespace ast
 } // namespace ale
