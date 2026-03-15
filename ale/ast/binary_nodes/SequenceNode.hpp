@@ -31,12 +31,13 @@
 
 #pragma once
 
+#include <optional>
 #include <ostream>
 #include <string>
 #include <vector>
-#include <format>
 
 #include <ale/ast/BinaryNode.hpp>
+#include <ale/ast/utils/node_type_enum.hpp>
 
 namespace ale {
 namespace ast {
@@ -71,42 +72,44 @@ public:
 
 	/* GETTERS */
 
-	/**
-	 * @brief Make the name of the variable used in the sequence.
-	 * @param indices The list of indices to use.
-	 * @returns The name of the variable that corresponds to the indices passed
-	 * as parameter.
-	 */
-	[[nodiscard]] std::string
-	make_variable_name(const std::vector<int64_t>& indices) const noexcept;
-
 	[[nodiscard]] node_type_e get_node_type() const noexcept override
 	{
 		return node_type_e::Sequence;
 	}
 
-	[[nodiscard]] const std::unique_ptr<Node>& get_operator() const noexcept
+	[[nodiscard]] std::optional<node_type_e> get_operator_type() const noexcept
 	{
 		return m_operator;
 	}
 
 	/* SETTERS */
 
-	void set_operator(std::unique_ptr<Node> op) noexcept
+	void set_operator_type(const node_type_e op) noexcept
 	{
-		m_operator = std::move(op);
+		m_operator = op;
+	}
+	void unset_operator() noexcept
+	{
+		m_operator = {};
 	}
 
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override
 	{
-		os << "Variable sequence (" << get_node_type() << ")";
+		os << "Sequence. Operator: '";
+		if (m_operator) {
+			os << *m_operator;
+		}
+		else {
+			os << "{}";
+		}
+		os << "'";
 	}
 
 private:
 
-	std::unique_ptr<Node> m_operator;
+	std::optional<node_type_e> m_operator;
 };
 
 } // namespace ast
