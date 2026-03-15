@@ -140,8 +140,8 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 		assert(n != nullptr);
 #endif
 
-		if (n->get_operator() != nullptr) {
-			const auto op_type = n->get_operator()->get_node_type();
+		if (n->get_operator_type()) {
+			const auto op_type = *n->get_operator_type();
 			ALE_PRINT_LOC2(logger::println, "Operator type: {}.", op_type);
 
 			const bool is_valid =
@@ -293,8 +293,8 @@ parse_boolean_expression_2_1(lexer::TokenVector& tokens, const size_t i)
 		assert(n != nullptr);
 #endif
 
-		if (n->get_operator() != nullptr) {
-			const auto op_type = n->get_operator()->get_node_type();
+		if (n->get_operator_type()) {
+			const auto op_type = *n->get_operator_type();
 			ALE_PRINT_LOC2(logger::println, "Operator type: {}.", op_type);
 			if (op_type == node_type_e::Logical_And) {
 				return make_matched_rule(
@@ -433,8 +433,8 @@ parse_boolean_expression_1_1(lexer::TokenVector& tokens, const size_t i)
 		assert(n != nullptr);
 #endif
 
-		if (n->get_operator() != nullptr) {
-			const auto op_type = n->get_operator()->get_node_type();
+		if (n->get_operator_type()) {
+			const auto op_type = *n->get_operator_type();
 			ALE_PRINT_LOC2(logger::println, "Operator type: {}.", op_type);
 			if (op_type == node_type_e::Logical_Or) {
 				return make_matched_rule(

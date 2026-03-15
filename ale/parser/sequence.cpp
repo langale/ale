@@ -62,7 +62,9 @@ namespace parser {
 using TokenType = lexer::TokenType;
 using Token = lexer::Token;
 using LineNum = lexer::LineNum;
-#define token_type_e lexer::token_type_e
+using token_type_e = lexer::token_type_e;
+
+using node_type_e = ast::node_type_e;
 
 using Logical = ast::LogicalNode;
 using LogicalOr = ast::LogicalOrNode;
@@ -119,36 +121,32 @@ using VariableSequence = ast::SequenceNode;
 
 ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i);
 
-[[nodiscard]] static std::unique_ptr<NAry> make_node(const token_type_e t)
+[[nodiscard]] static node_type_e get_operator_type(const token_type_e t)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, 0);
 	ALE_PRINT_LOC2(logger::println, "Make node for operator {}.", t);
 
 	switch (t) {
-	case token_type_e::Equal:	  return std::make_unique<ComparisonEqual>();
-	case token_type_e::Not_Equal: return std::make_unique<ComparisonNotEqual>();
+	case token_type_e::Equal:	  return node_type_e::Comparison_Equal;
+	case token_type_e::Not_Equal: return node_type_e::Comparison_Not_Equal;
 	case token_type_e::Greater_Equal:
-		return std::make_unique<ComparisonGreaterEqual>();
+		return node_type_e::Comparison_Greater_Equal;
 	case token_type_e::Greater_Than:
-		return std::make_unique<ComparisonGreaterThan>();
-	case token_type_e::Less_Equal:
-		return std::make_unique<ComparisonLessEqual>();
-	case token_type_e::Less_Than:	return std::make_unique<ComparisonLessThan>();
-	case token_type_e::Logical_And: return std::make_unique<LogicalAnd>();
-	case token_type_e::Logical_Or:	return std::make_unique<LogicalOr>();
-	case token_type_e::Bitwise_And:
-	case token_type_e::Bitwise_Or:	return nullptr;
-	case token_type_e::Plus:		return std::make_unique<ArithmeticAddition>();
-	case token_type_e::Dash:		return std::make_unique<ArithmeticSubtraction>();
-	case token_type_e::Asterisk:
-		return std::make_unique<ArithmeticMultiplication>();
-	case token_type_e::Slash: return std::make_unique<ArithmeticDivision>();
-	case token_type_e::Caret:
-		return std::make_unique<ArithmeticExponentiation>();
-	case token_type_e::Percentage: return std::make_unique<ArithmeticModulus>();
-	case token_type_e::Comma:
-		return std::make_unique<ast::CommaSeparatedGroupNode>();
-	default: return nullptr;
+		return node_type_e::Comparison_Greater_Than;
+	case token_type_e::Less_Equal:	return node_type_e::Comparison_Less_Equal;
+	case token_type_e::Less_Than:	return node_type_e::Comparison_Less_Than;
+	case token_type_e::Logical_And: return node_type_e::Logical_And;
+	case token_type_e::Logical_Or:	return node_type_e::Logical_Or;
+	case token_type_e::Bitwise_And: return {};
+	case token_type_e::Bitwise_Or:	return {};
+	case token_type_e::Plus:		return node_type_e::Arithmetic_Addition;
+	case token_type_e::Dash:		return node_type_e::Arithmetic_Subtraction;
+	case token_type_e::Asterisk:	return node_type_e::Arithmetic_Multiplication;
+	case token_type_e::Slash:		return node_type_e::Arithmetic_Division;
+	case token_type_e::Caret:		return node_type_e::Arithmetic_Exponentiation;
+	case token_type_e::Percentage:	return node_type_e::Arithmetic_Modulus;
+	case token_type_e::Comma:		return node_type_e::Comma_Separated_Group;
+	default:						return {};
 	}
 }
 
@@ -274,8 +272,7 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 	var_seq->set_left_child(std::move(first_var.node));
 	var_seq->set_right_child(std::move(second_var.node));
 
-	auto operator_node = make_node(op);
-	var_seq->set_operator(std::move(operator_node));
+	var_seq->set_operator_type(get_operator_type(op));
 
 	/// TODO: Recall to write a semantic check that ensures correctness in
 	/// the node that has just been constructed. Do not check correcntess
@@ -421,7 +418,7 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 	auto node = std::make_unique<ast::SequenceNode>();
 	node->set_left_child(std::move(m1.node));
 	node->set_right_child(std::move(m2.node));
-	node->set_operator(make_node(op));
+	node->set_operator_type(get_operator_type(op));
 
 	/// TODO: Recall to write a semantic check that ensures correctness in
 	/// the nodes that have just been constructed. Do not check correcntess
@@ -583,7 +580,7 @@ parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
 	auto node = std::make_unique<ast::SequenceNode>();
 	node->set_left_child(std::move(m1.node));
 	node->set_right_child(std::move(m2.node));
-	node->set_operator(make_node(op));
+	node->set_operator_type(get_operator_type(op));
 
 	/// TODO: check correctness of the variable sequences
 	// ensure that m1 and m2 were constructed using the same operator

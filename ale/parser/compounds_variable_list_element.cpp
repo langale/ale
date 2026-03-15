@@ -101,7 +101,7 @@ parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 		assert(n != nullptr);
 #endif
 
-		if (n->get_operator() == nullptr) {
+		if (not n->get_operator_type()) {
 			ALE_PRINT_LOC(logger::println, "The operator should exist.");
 			return make_match_error(
 				std::vector{rule_e::Parse_Variable_List_Element},
