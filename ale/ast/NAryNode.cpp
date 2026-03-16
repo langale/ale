@@ -34,8 +34,12 @@
 #if defined DEBUG
 #include <cassert>
 #endif
+#include "ale/logger/macros.hpp"
+
 #include <memory>
 #include <string>
+
+#include <ale/ast/utils/node_is_type.hpp>
 
 namespace ale {
 namespace ast {
@@ -53,10 +57,13 @@ void NAryNode::clear() noexcept
 	m_children.clear();
 }
 
-void NAryNode::push_node(std::unique_ptr<Node> v, bool prevent_uproot) noexcept
+void NAryNode::push_node(std::unique_ptr<Node> v, const bool uproot) noexcept
 {
 #if defined DEBUG
 	assert(v != nullptr);
+	ALE_PRINT_LOC2(
+		logger::println, "Push node of type {}.", v->get_node_type()
+	);
 #endif
 
 	if (v->get_node_type() != get_node_type()) {
@@ -64,14 +71,18 @@ void NAryNode::push_node(std::unique_ptr<Node> v, bool prevent_uproot) noexcept
 		return;
 	}
 
+#if defined DEBUG
+	assert(is_node_n_ary(v->get_node_type()));
+#endif
+
 	const bool is_ok_pair =
 		get_node_type() == node_type_e::Arithmetic_Addition or
 		get_node_type() == node_type_e::Arithmetic_Multiplication or
 		get_node_type() == node_type_e::Logical_Or or
 		get_node_type() == node_type_e::Logical_And;
 
-	const auto vv = dynamic_cast<NAryNode *>(v.get());
-	if (not prevent_uproot or is_ok_pair) {
+	const auto vv = static_cast<NAryNode *>(v.get());
+	if (uproot or is_ok_pair) {
 		for (std::unique_ptr<Node>& n : vv->m_children) {
 			m_children.push_back(std::move(n));
 		}

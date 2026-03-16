@@ -69,9 +69,9 @@ public:
 	/**
 	 * @brief Adds a node to the children of this summation.
 	 * @param v Input node.
-	 * @param prevent_uproot Prevent moving the children of @e v into this node.
+	 * @param uproot Move the children of @e v into this node.
 	 */
-	void push_node(std::unique_ptr<Node> v, bool prevent_uproot) noexcept;
+	void push_node(std::unique_ptr<Node> v, const bool uproot) noexcept;
 
 	/* GETTERS */
 
