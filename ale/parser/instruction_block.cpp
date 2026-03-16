@@ -288,7 +288,7 @@ ParseResult parse_instruction_block(lexer::TokenVector& tokens, size_t i)
 		);
 
 		auto res = std::move(std::get<MatchedRule>(res_w));
-		n->push_node(std::move(res.node), true);
+		n->push_node(std::move(res.node), false);
 		i = res.next_token;
 
 		ALE_PRINT_LOC2(

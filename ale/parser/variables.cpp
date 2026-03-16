@@ -147,7 +147,7 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 			"Unexpected end of program after arithmetic expression."
 		);
 
-		var->push_node(std::move(expr.node), true);
+		var->push_node(std::move(expr.node), false);
 
 		ALE_ENFORCE_TOKEN(
 			logger::println,

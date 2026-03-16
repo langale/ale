@@ -621,12 +621,12 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 #endif
 
 		if (parent == nullptr) {
-			op->push_node(std::move(left.node), left.is_parenthesized);
-			op->push_node(std::move(right.node), right.is_parenthesized);
+			op->push_node(std::move(left.node), not left.is_parenthesized);
+			op->push_node(std::move(right.node), not right.is_parenthesized);
 		}
 		else {
-			op->push_node(std::move(parent), false);
-			op->push_node(std::move(right.node), right.is_parenthesized);
+			op->push_node(std::move(parent), true);
+			op->push_node(std::move(right.node), not right.is_parenthesized);
 		}
 		parent = std::move(op);
 	}
@@ -733,12 +733,12 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 #endif
 
 		if (parent == nullptr) {
-			op->push_node(std::move(left.node), left.is_parenthesized);
-			op->push_node(std::move(right.node), right.is_parenthesized);
+			op->push_node(std::move(left.node), not left.is_parenthesized);
+			op->push_node(std::move(right.node), not right.is_parenthesized);
 		}
 		else {
-			op->push_node(std::move(parent), false);
-			op->push_node(std::move(right.node), right.is_parenthesized);
+			op->push_node(std::move(parent), true);
+			op->push_node(std::move(right.node), not right.is_parenthesized);
 		}
 		parent = std::move(op);
 	}
@@ -854,12 +854,12 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 #endif
 
 		if (parent == nullptr) {
-			op->push_node(std::move(left.node), left.is_parenthesized);
-			op->push_node(std::move(right.node), right.is_parenthesized);
+			op->push_node(std::move(left.node), not left.is_parenthesized);
+			op->push_node(std::move(right.node), not right.is_parenthesized);
 		}
 		else {
-			op->push_node(std::move(parent), false);
-			op->push_node(std::move(right.node), right.is_parenthesized);
+			op->push_node(std::move(parent), true);
+			op->push_node(std::move(right.node), not right.is_parenthesized);
 		}
 		parent = std::move(op);
 	}

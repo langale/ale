@@ -165,7 +165,7 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 
 	if (tokens[TokenType{i}] == token_type_e::Comma) {
 		auto group = std::make_unique<CommaSeparatedGroup>();
-		group->push_node(std::move(var_list_elem.node), true);
+		group->push_node(std::move(var_list_elem.node), false);
 
 		while (tokens[TokenType{i}] == token_type_e::Comma) {
 			++i;
@@ -206,7 +206,7 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 				"Unexpected end of program after identifier."
 			);
 
-			group->push_node(std::move(var_list_elem.node), true);
+			group->push_node(std::move(var_list_elem.node), false);
 		}
 
 		decl->set_left_child(std::move(group));

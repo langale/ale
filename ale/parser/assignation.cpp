@@ -155,7 +155,7 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 
 	if (tokens[TokenType{i}] == token_type_e::Comma) {
 		auto group = std::make_unique<CommaSeparatedGroup>();
-		group->push_node(std::move(var.node), true);
+		group->push_node(std::move(var.node), false);
 
 		while (i < tokens.size() and
 			   tokens[TokenType{i}] == token_type_e::Comma) {
@@ -190,7 +190,7 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 			);
 
 			var = std::move(std::get<MatchedRule>(var_w));
-			group->push_node(std::move(var.node), true);
+			group->push_node(std::move(var.node), false);
 
 			i = var.next_token;
 			ALE_UNEXPECTED_END_OF_INPUT(
