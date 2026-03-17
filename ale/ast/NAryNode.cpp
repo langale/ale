@@ -59,30 +59,34 @@ void NAryNode::clear() noexcept
 
 void NAryNode::push_node(std::unique_ptr<Node> v, const bool uproot) noexcept
 {
+	const auto this_type = get_node_type();
+	const auto v_type = v->get_node_type();
+
 #if defined DEBUG
 	assert(v != nullptr);
-	ALE_PRINT_LOC2(
-		logger::println, "Push node of type {}.", v->get_node_type()
-	);
+	ALE_PRINT_LOC2(logger::println, "In n-ary node of type '{}'.", this_type);
+	ALE_PRINT_LOC2(logger::println, "Push new node of type '{}'.", v_type);
 #endif
 
-	if (v->get_node_type() != get_node_type()) {
+	if (v_type != this_type) {
+		ALE_PRINT_LOC(logger::println, "New node is now a child of this.");
 		m_children.push_back(std::move(v));
 		return;
 	}
 
 #if defined DEBUG
-	assert(is_node_n_ary(v->get_node_type()));
+	assert(is_node_n_ary(v_type));
 #endif
 
 	const bool is_ok_pair =
-		get_node_type() == node_type_e::Arithmetic_Addition or
-		get_node_type() == node_type_e::Arithmetic_Multiplication or
-		get_node_type() == node_type_e::Logical_Or or
-		get_node_type() == node_type_e::Logical_And;
+		this_type == node_type_e::Arithmetic_Addition or
+		this_type == node_type_e::Arithmetic_Multiplication or
+		this_type == node_type_e::Logical_Or or
+		this_type == node_type_e::Logical_And;
 
 	const auto vv = static_cast<NAryNode *>(v.get());
 	if (uproot or is_ok_pair) {
+		ALE_PRINT_LOC(logger::println, "Uproot new node into this.");
 		for (std::unique_ptr<Node>& n : vv->m_children) {
 			m_children.push_back(std::move(n));
 		}
