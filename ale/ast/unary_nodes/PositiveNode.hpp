@@ -64,6 +64,13 @@ public:
 		return node_type_e::Positive;
 	}
 
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto pos = std::make_unique<PositiveNode>();
+		pos->set_child(get_child()->clone());
+		return pos;
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override

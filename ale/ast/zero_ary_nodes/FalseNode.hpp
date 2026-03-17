@@ -69,6 +69,11 @@ public:
 		return node_type_e::Literal_False;
 	}
 
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		return std::make_unique<FalseNode>();
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override

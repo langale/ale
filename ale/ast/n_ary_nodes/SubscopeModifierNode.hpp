@@ -71,6 +71,15 @@ public:
 		return node_type_e::Subscope_Modifier;
 	}
 
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto scope = std::make_unique<SubscopeModifierNode>();
+		for (const auto& child : m_children) {
+			scope->push_node(child->clone(), false);
+		}
+		return scope;
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override

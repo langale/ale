@@ -63,6 +63,12 @@ public:
 		return node_type_e::Literal_String;
 	}
 
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto literal = std::make_unique<LiteralStringNode>();
+		literal->set_value(m_value);
+		return literal;
+	}
 };
 
 } // namespace ast

@@ -64,6 +64,13 @@ public:
 		return node_type_e::Negative;
 	}
 
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto neg = std::make_unique<NegativeNode>();
+		neg->set_child(get_child()->clone());
+		return neg;
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override

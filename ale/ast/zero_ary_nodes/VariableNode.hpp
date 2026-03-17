@@ -104,6 +104,13 @@ public:
 		return node_type_e::Variable;
 	}
 
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto n = std::make_unique<VariableNode>();
+		n->set_variable_name(m_name);
+		return n;
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override

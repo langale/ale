@@ -68,6 +68,14 @@ public:
 		return node_type_e::While_Loop;
 	}
 
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto while_node = std::make_unique<WhileLoopNode>();
+		while_node->set_left_child(get_left_child()->clone());
+		while_node->set_right_child(get_right_child()->clone());
+		return while_node;
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override

@@ -33,8 +33,6 @@
 
 #include <optional>
 #include <ostream>
-#include <string>
-#include <vector>
 
 #include <ale/ast/BinaryNode.hpp>
 #include <ale/ast/utils/node_type_enum.hpp>
@@ -91,6 +89,15 @@ public:
 	void unset_operator() noexcept
 	{
 		m_operator = {};
+	}
+
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto seq = std::make_unique<SequenceNode>();
+		seq->set_left_child(get_left_child()->clone());
+		seq->set_right_child(get_right_child()->clone());
+		seq->m_operator = m_operator;
+		return seq;
 	}
 
 	/* OTHERS */

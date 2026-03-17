@@ -46,7 +46,8 @@ public:
 		: LiteralIntegerNode<uint64_t>()
 	{ }
 	/// Deleted copy constructor.
-	LiteralUnsignedIntegerNode(const LiteralUnsignedIntegerNode&) noexcept = delete;
+	LiteralUnsignedIntegerNode(const LiteralUnsignedIntegerNode&) noexcept =
+		delete;
 	/// Deleted move constructor.
 	LiteralUnsignedIntegerNode(LiteralUnsignedIntegerNode&&) noexcept = delete;
 	/// Deleted copy assignment operator.
@@ -63,6 +64,13 @@ public:
 	[[nodiscard]] node_type_e get_node_type() const noexcept override
 	{
 		return node_type_e::Literal_Unsigned_Integer;
+	}
+
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto literal = std::make_unique<LiteralUnsignedIntegerNode>();
+		literal->set_value(m_value);
+		return literal;
 	}
 };
 

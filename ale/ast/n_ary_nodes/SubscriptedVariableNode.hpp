@@ -96,6 +96,16 @@ public:
 		return m_variable_name;
 	}
 
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto variable = std::make_unique<SubscriptedVariableNode>();
+		for (const auto& child : m_children) {
+			variable->push_node(child->clone(), false);
+		}
+		variable->m_variable_name = get_variable_name();
+		return variable;
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override

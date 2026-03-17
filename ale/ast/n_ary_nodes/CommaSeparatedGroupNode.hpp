@@ -71,6 +71,15 @@ public:
 		return node_type_e::Comma_Separated_Group;
 	}
 
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto comma = std::make_unique<CommaSeparatedGroupNode>();
+		for (const auto& child : m_children) {
+			comma->push_node(child->clone(), false);
+		}
+		return comma;
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override

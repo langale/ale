@@ -70,6 +70,15 @@ public:
 		return node_type_e::Program;
 	}
 
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto program = std::make_unique<ProgramNode>();
+		for (const auto& child : m_children) {
+			program->push_node(child->clone(), false);
+		}
+		return program;
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override

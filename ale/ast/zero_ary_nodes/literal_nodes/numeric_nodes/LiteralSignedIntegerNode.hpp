@@ -64,6 +64,13 @@ public:
 	{
 		return node_type_e::Literal_Signed_Integer;
 	}
+
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto literal = std::make_unique<LiteralSignedIntegerNode>();
+		literal->set_value(m_value);
+		return literal;
+	}
 };
 
 } // namespace ast

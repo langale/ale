@@ -68,6 +68,15 @@ public:
 		return node_type_e::If_Else_Statement;
 	}
 
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto if_node = std::make_unique<IfElseNode>();
+		if_node->set_first_child(get_first_child()->clone());
+		if_node->set_second_child(get_second_child()->clone());
+		if_node->set_third_child(get_third_child()->clone());
+		return if_node;
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override

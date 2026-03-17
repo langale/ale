@@ -32,6 +32,7 @@
 #pragma once
 
 #include <ostream>
+#include <memory>
 
 #include <ale/ast/utils/node_type_enum.hpp>
 
@@ -83,6 +84,8 @@ public:
 	[[nodiscard]] virtual bool is_unary_node() const noexcept = 0;
 	/// Is this node a terminal node?
 	[[nodiscard]] virtual bool is_zero_ary_node() const noexcept = 0;
+
+	[[nodiscard]] virtual std::unique_ptr<Node> clone() const = 0;
 
 	/* OTHER */
 

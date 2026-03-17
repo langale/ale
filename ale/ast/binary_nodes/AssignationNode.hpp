@@ -76,6 +76,14 @@ public:
 	{
 		os << "Assignation (" << get_node_type() << ")";
 	}
+
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto assignation = std::make_unique<AssignationNode>();
+		assignation->set_left_child(get_left_child()->clone());
+		assignation->set_right_child(get_right_child()->clone());
+		return assignation;
+	}
 };
 
 } // namespace ast

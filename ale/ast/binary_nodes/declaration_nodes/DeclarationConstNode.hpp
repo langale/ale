@@ -75,6 +75,15 @@ public:
 	{
 		return true;
 	}
+
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto declaration = std::make_unique<DeclarationConstNode>();
+		declaration->set_left_child(get_left_child()->clone());
+		declaration->set_right_child(get_right_child()->clone());
+		declaration->m_type = m_type;
+		return declaration;
+	}
 };
 
 } // namespace ast

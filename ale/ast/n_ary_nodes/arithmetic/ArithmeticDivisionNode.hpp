@@ -90,6 +90,15 @@ public:
 		return "/";
 	}
 
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto arithmetic = std::make_unique<ArithmeticDivisionNode>();
+		for (const auto& child : m_children) {
+			arithmetic->push_node(child->clone(), false);
+		}
+		return arithmetic;
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override

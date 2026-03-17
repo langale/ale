@@ -94,6 +94,15 @@ public:
 		return ">=";
 	}
 
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto comparison = std::make_unique<ComparisonGreaterEqualNode>();
+		for (const auto& child : m_children) {
+			comparison->push_node(child->clone(), false);
+		}
+		return comparison;
+	}
+
 	/* OTHERS */
 
 	void print_tree_id(std::ostream& os) const override
