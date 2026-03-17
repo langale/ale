@@ -191,7 +191,6 @@ parse_boolean_expression_3_1(lexer::TokenVector& tokens, const size_t i)
 		aleprln, "Could not match a sequence. Trying arithmetic expression."
 	);
 
-	/// TODO figure out if this call to parse_arithmetic_expression is actually necessary
 	return parse_arithmetic_expression(tokens, i);
 }
 
