@@ -36,6 +36,8 @@
 namespace ale {
 namespace ast {
 
+// Zero-ary nodes
+
 [[nodiscard]] constexpr bool is_node_zeroary(const node_type_e t) noexcept
 {
 	switch (t) {
@@ -50,6 +52,8 @@ namespace ast {
 	}
 }
 
+// Unary nodes
+
 [[nodiscard]] constexpr bool is_node_unary(const node_type_e t) noexcept
 {
 	switch (t) {
@@ -59,6 +63,8 @@ namespace ast {
 	default:					return false;
 	}
 }
+
+// Binary nodes
 
 [[nodiscard]] constexpr bool is_node_binary(const node_type_e t) noexcept
 {
@@ -74,6 +80,8 @@ namespace ast {
 	}
 }
 
+// Ternary nodes
+
 [[nodiscard]] constexpr bool is_node_ternary(const node_type_e t) noexcept
 {
 	switch (t) {
@@ -81,6 +89,8 @@ namespace ast {
 	default:							 return false;
 	}
 }
+
+// N-ary nodes
 
 [[nodiscard]] constexpr bool is_node_n_ary(const node_type_e t) noexcept
 {
@@ -101,9 +111,43 @@ namespace ast {
 	case node_type_e::Logical_Or:
 	case node_type_e::Comma_Separated_Group:
 	case node_type_e::Program:
-	case node_type_e::Subscope_Modifier:
-	case node_type_e::Subscripted_Variable:		 return true;
+	case node_type_e::Subscope_Modifier:		 return true;
 	default:									 return false;
+	}
+}
+
+[[nodiscard]] constexpr bool is_node_comparison(const node_type_e t) noexcept
+{
+	switch (t) {
+	case node_type_e::Comparison_Equal:
+	case node_type_e::Comparison_Not_Equal:
+	case node_type_e::Comparison_Less_Equal:
+	case node_type_e::Comparison_Less_Than:
+	case node_type_e::Comparison_Greater_Equal:
+	case node_type_e::Comparison_Greater_Than:	return true;
+	default:									return false;
+	}
+}
+
+[[nodiscard]] constexpr bool is_node_arithmetic(const node_type_e t) noexcept
+{
+	switch (t) {
+	case node_type_e::Arithmetic_Addition:
+	case node_type_e::Arithmetic_Subtraction:
+	case node_type_e::Arithmetic_Multiplication:
+	case node_type_e::Arithmetic_Division:
+	case node_type_e::Arithmetic_Exponentiation:
+	case node_type_e::Arithmetic_Modulus:		 return true;
+	default:									 return false;
+	}
+}
+
+[[nodiscard]] constexpr bool is_node_logical(const node_type_e t) noexcept
+{
+	switch (t) {
+	case node_type_e::Logical_And:
+	case node_type_e::Logical_Or:  return true;
+	default:					   return false;
 	}
 }
 
