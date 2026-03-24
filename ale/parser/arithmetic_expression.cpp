@@ -32,7 +32,6 @@
 #if defined DEBUG
 #include <cassert>
 #endif
-#include <charconv>
 #include <optional>
 #include <string>
 
@@ -55,6 +54,7 @@
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/ast/zero_ary_nodes/TrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/FalseNode.hpp>
+#include <ale/ast/utils/string_to_numeric_node.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
@@ -115,19 +115,6 @@ using False = ast::FalseNode;
 
 /* -------------------------------------------------------------------------- */
 
-template <typename type_t>
-[[nodiscard]] static std::optional<type_t> parse_value(const std::string& s)
-{
-	type_t value;
-	const auto parse_result =
-		std::from_chars(s.data(), s.data() + s.size(), value);
-
-	if (parse_result.ec == std::errc::invalid_argument) {
-		return {};
-	}
-	return {value};
-}
-
 [[nodiscard]] static ast::node_type_e value_type(const std::string& s)
 {
 	if (s.find('.') == std::string::npos) {
@@ -137,53 +124,6 @@ template <typename type_t>
 		return ast::node_type_e::Literal_Signed_Integer;
 	}
 	return ast::node_type_e::Literal_Decimal;
-}
-
-[[nodiscard]] static std::unique_ptr<LiteralUnsignedInteger>
-parse_value_unsigned_integer(const std::string& s)
-{
-#if defined DEBUG
-	assert(s.find('.') == std::string::npos);
-	assert(s.find('-') == std::string::npos);
-#endif
-	if (const auto r = parse_value<uint64_t>(s); r.has_value()) {
-		auto n = std::make_unique<LiteralUnsignedInteger>();
-		n->set_value(*r);
-		n->set_num_bits(ast::bits_e::b64);
-		return n;
-	}
-	return nullptr;
-}
-
-[[nodiscard]] static std::unique_ptr<LiteralSignedInteger>
-parse_value_signed_integer(const std::string& s)
-{
-#if defined DEBUG
-	assert(s.find('.') == std::string::npos);
-	assert(s.find('-') != std::string::npos);
-#endif
-	if (const auto r = parse_value<int64_t>(s); r.has_value()) {
-		auto n = std::make_unique<LiteralSignedInteger>();
-		n->set_value(*r);
-		n->set_num_bits(ast::bits_e::b64);
-		return n;
-	}
-	return nullptr;
-}
-
-[[nodiscard]] static std::unique_ptr<LiteralDecimal>
-parse_value_decimal(const std::string& s)
-{
-#if defined DEBUG
-	assert(s.find('.') != std::string::npos);
-#endif
-	if (const auto r = parse_value<double>(s); r.has_value()) {
-		auto n = std::make_unique<LiteralDecimal>();
-		n->set_value(*r);
-		n->set_num_bits(ast::bits_e::b64);
-		return n;
-	}
-	return nullptr;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -208,7 +148,9 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 
 		const auto type = value_type(tokens[Token{i}]);
 		if (type == ast::node_type_e::Literal_Unsigned_Integer) {
-			auto val = parse_value_unsigned_integer(tokens[Token{i}]);
+			auto val = ast::unsigned_integer_node_from_string(
+				tokens[Token{i}], ast::bits_e::b64
+			);
 #if defined DEBUG
 			assert(val != nullptr);
 #endif
@@ -216,7 +158,9 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 			return make_matched_rule(std::move(val), i + 1, false);
 		}
 		if (type == ast::node_type_e::Literal_Signed_Integer) {
-			auto val = parse_value_signed_integer(tokens[Token{i}]);
+			auto val = ast::signed_integer_node_from_string(
+				tokens[Token{i}], ast::bits_e::b64
+			);
 #if defined DEBUG
 			assert(val != nullptr);
 #endif
@@ -224,7 +168,8 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 			return make_matched_rule(std::move(val), i + 1, false);
 		}
 
-		auto val = parse_value_decimal(tokens[Token{i}]);
+		auto val =
+			ast::decimal_node_from_string(tokens[Token{i}], ast::bits_e::b64);
 #if defined DEBUG
 		assert(val != nullptr);
 #endif
