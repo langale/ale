@@ -45,10 +45,10 @@ enum class bits_e : std::int8_t {
 };
 
 template <typename type_t>
-concept is_numeric_literal_c =
+concept IsNumericLiteral_c =
 	std::is_integral_v<type_t> or std::is_floating_point_v<type_t>;
 
-template <is_numeric_literal_c type_t>
+template <IsNumericLiteral_c type_t>
 class LiteralNumericNode : public LiteralNode<type_t> {
 public:
 
