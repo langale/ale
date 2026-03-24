@@ -74,9 +74,8 @@ namespace ast {
 	case node_type_e::Declaration_Declare:
 	case node_type_e::Declaration_Let:
 	case node_type_e::Sequence:
-	case node_type_e::While_Loop:
-	case node_type_e::Subscripted_Variable: return true;
-	default:								return false;
+	case node_type_e::While_Loop:		   return true;
+	default:							   return false;
 	}
 }
 
@@ -111,7 +110,8 @@ namespace ast {
 	case node_type_e::Logical_Or:
 	case node_type_e::Comma_Separated_Group:
 	case node_type_e::Program:
-	case node_type_e::Subscope_Modifier:		 return true;
+	case node_type_e::Subscope_Modifier:
+	case node_type_e::Subscripted_Variable:		 return true;
 	default:									 return false;
 	}
 }
