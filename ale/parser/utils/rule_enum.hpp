@@ -1,5 +1,5 @@
 /*********************************************************************
-*
+ *
  * ALE language -- an interpreted programming language
  * Copyright (C) 2024 - 2026 Lluís Alemany Puig
  *
@@ -76,7 +76,9 @@ enum class rule_e : std::uint8_t {
 
 	Parse_Instruction_Block,
 	Parse_Element,
-	Parse_Program
+	Parse_Program,
+
+	None
 };
 
 [[nodiscard]] constexpr std::string_view rule_to_string(const rule_e r) noexcept
@@ -132,8 +134,34 @@ enum class rule_e : std::uint8_t {
 	case rule_e::Parse_Instruction_Block:  return "Parse_Instruction_Block";
 	case rule_e::Parse_Element:			   return "Parse_Element";
 	case rule_e::Parse_Program:			   return "Parse_Program";
+	case rule_e::None:					   return "None";
 	default:							   return "?";
 	}
+}
+
+[[nodiscard]] constexpr std::optional<rule_e>
+is_string_rule(const std::string_view name, const rule_e t)
+{
+	if (name == rule_to_string(t)) {
+		return std::optional{t};
+	}
+	return {};
+}
+
+/// Converts a string to a node type.
+[[nodiscard]] constexpr std::optional<rule_e>
+string_to_rule(const std::string_view s) noexcept
+{
+	static constexpr auto N = std::to_underlying(rule_e::None);
+
+	for (size_t i = 0; i < N; ++i) {
+		const rule_e t = static_cast<rule_e>(i);
+		auto res = is_string_rule(s, t);
+		if (res) {
+			return res;
+		}
+	}
+	return {};
 }
 
 } // namespace parser

@@ -1,5 +1,5 @@
 /*********************************************************************
-*
+ *
  * ALE language -- an interpreted programming language
  * Copyright (C) 2024 - 2026 Lluís Alemany Puig
  *
@@ -183,6 +183,8 @@ enum class error_e : std::uint8_t {
 	Expected_Declaration,
 	Expected_Instruction_Block,
 	Expected_Program,
+
+	None
 };
 
 [[nodiscard]] constexpr std::string_view
@@ -373,9 +375,34 @@ error_to_string(const error_e e) noexcept
 	case error_e::Expected_Instruction_Block:
 		return "Expected_Instruction_Block";
 	case error_e::Expected_Program: return "Expected_Program";
-
+	case error_e::None:				return "None";
 	default:						return "?";
 	}
+}
+
+[[nodiscard]] constexpr std::optional<error_e>
+is_string_error(const std::string_view name, const error_e t)
+{
+	if (name == error_to_string(t)) {
+		return std::optional{t};
+	}
+	return {};
+}
+
+/// Converts a string to a node type.
+[[nodiscard]] constexpr std::optional<error_e>
+string_to_error(const std::string_view s) noexcept
+{
+	static constexpr auto N = std::to_underlying(error_e::None);
+
+	for (size_t i = 0; i < N; ++i) {
+		const error_e t = static_cast<error_e>(i);
+		auto res = is_string_error(s, t);
+		if (res) {
+			return res;
+		}
+	}
+	return {};
 }
 
 } // namespace parser
