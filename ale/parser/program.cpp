@@ -51,7 +51,7 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult parse_program(lexer::TokenVector&)
+ParseResult parse_program(lexer::TokenVector&, size_t)
 {
 
 	return make_match_error(

@@ -62,7 +62,8 @@ PROGRAM :
  * @param tokens The tokens of the program.
  * @returns An executable program.
  */
-[[nodiscard]] ParseResult parse_program(lexer::TokenVector& tokens);
+[[nodiscard]] ParseResult
+parse_program(lexer::TokenVector& tokens, size_t i = 0);
 
 } // namespace parser
 } // namespace ale
