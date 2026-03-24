@@ -8,7 +8,7 @@ include(CheckCXXCompilerFlag)
 include(GNUInstallDirs)
 
 # project declaration
-project(ALE VERSION "${ALE_MAJOR}.${ALE_PATCH}")
+project(ALE VERSION "${ALE_MAJOR}.${ALE_MINOR}.${ALE_PATCH}")
 project(ALE DESCRIPTION "ALE programming language")
 
 message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
