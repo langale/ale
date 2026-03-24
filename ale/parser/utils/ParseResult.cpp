@@ -103,7 +103,7 @@ MatchError append_error(
 			.rules = {end_of_program.rule, rule},
 			.errors = {error_e::Unexpected_End_Of_Program, error},
 			.messages = {"Unexpected end of program.", std::move(message)},
-			.program_token_numbers = {0, token_number}
+			.program_token_numbers = {token_number, token_number}
 		};
 	}
 	return MatchError{};
