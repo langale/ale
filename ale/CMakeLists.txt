@@ -34,8 +34,8 @@ set_target_properties(${TargetStringLibrary} PROPERTIES LINKER_LANGUAGE CXX)
 # ******************************************************************************
 # HEADER AND SOURCE FILES FOR COMPILATION
 
-file(GLOB_RECURSE SOURCES ${ALE_DIR}/ale/*)
-target_sources(${TargetStringLibrary} PRIVATE ${SOURCES})
+file(GLOB_RECURSE ALE_SOURCES ${ALE_DIR}/ale/*)
+target_sources(${TargetStringLibrary} PRIVATE ${ALE_SOURCES})
 
 # **************************************************************************** #
 # PUBLIC HEADER FILES FOR INSTALLATION
