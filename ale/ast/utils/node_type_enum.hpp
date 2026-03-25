@@ -145,10 +145,10 @@ node_type_to_string(const node_type_e t) noexcept
 	case node_type_e::Arithmetic_Addition:	  return "Arithmetic_Addition";
 	case node_type_e::Arithmetic_Subtraction: return "Arithmetic_Subtraction";
 	case node_type_e::Arithmetic_Multiplication:
-		return "Arithmetic multiplication";
+		return "Arithmetic_Multiplication";
 	case node_type_e::Arithmetic_Division: return "Arithmetic_Division";
 	case node_type_e::Arithmetic_Exponentiation:
-		return "Arithmetic exponentiation";
+		return "Arithmetic_Exponentiation";
 	case node_type_e::Arithmetic_Modulus:	   return "Arithmetic_Modulus";
 
 	case node_type_e::Comparison_Equal:		   return "Comparison_Equal";
