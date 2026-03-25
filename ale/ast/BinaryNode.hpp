@@ -125,10 +125,8 @@ public:
 		return std::move(m_right);
 	}
 
-	/* OTHERS */
-
 	void
-	print_tree(std::ostream& os, const std::string& tab = "") const override;
+	print_tree_xml(std::ostream& os, const std::string& tab = "") const override;
 
 protected:
 

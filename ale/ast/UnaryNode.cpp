@@ -45,15 +45,13 @@ void UnaryNode::clear() noexcept
 
 /* OTHERS */
 
-void UnaryNode::print_tree(std::ostream& os, const std::string& tab) const
+void UnaryNode::print_tree_xml(std::ostream& os, const std::string& tab) const
 {
-	os << tab << '\'';
-	print_tree_id(os);
-	os << " " << (m_child != nullptr ? "x" : "-") << "'\n";
-
+	os << tab << "<node type=\"" << get_node_type() << "\"></node>\n";
 	if (m_child != nullptr) {
-		m_child->print_tree(os, tab + " ");
+		m_child->print_tree_xml(os, tab + "    ");
 	}
+	os << tab << "</node>\n";
 }
 
 } // namespace ast

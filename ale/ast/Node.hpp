@@ -90,24 +90,13 @@ public:
 	/* OTHER */
 
 	/**
-	 * @brief Prints this node to an output stream in a tree format.
-	 *
-	 * This function prints this node in the format of a tree, by recursively
-	 * calling its subtrees, when appropriate.
+	 * @brief Prints this node to an output stream in XML format.
 	 * @param os Stream to print to.
 	 * @param tab Indentation tabulator.
 	 */
 	virtual void
-	print_tree(std::ostream& os, const std::string& tab = "") const = 0;
+	print_tree_xml(std::ostream& os, const std::string& tab = "") const = 0;
 
-	/**
-	 * @brief Prints this node's string code.
-	 *
-	 * This function is used by @ref print_tree to print an identifier string
-	 * for this node in the tree output.
-	 * @param os Stream to print to.
-	 */
-	virtual void print_tree_id(std::ostream& os) const = 0;
 };
 
 } // namespace ast

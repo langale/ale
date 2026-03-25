@@ -82,10 +82,9 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(std::ostream& os) const override
-	{
-		os << " (" << get_node_type() << ")";
-	}
+	void print_tree_xml(
+		std::ostream& os, const std::string& tab = ""
+	) const override;
 
 protected:
 

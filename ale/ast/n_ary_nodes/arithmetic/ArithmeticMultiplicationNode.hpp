@@ -98,13 +98,6 @@ public:
 		}
 		return arithmetic;
 	}
-
-	/* OTHERS */
-
-	void print_tree_id(std::ostream& os) const override
-	{
-		os << "Multiplication (" << get_node_type() << ")";
-	}
 };
 
 } // namespace ast

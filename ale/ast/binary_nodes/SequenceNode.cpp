@@ -29,8 +29,10 @@
  *
  ********************************************************************/
 
-#include <ale/ast/ZeroAryNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
 
+#include <ostream>
+#include <memory>
 #include <string>
 
 namespace ale {
@@ -38,11 +40,28 @@ namespace ast {
 
 /* OTHERS */
 
-void ZeroAryNode::print_tree(std::ostream& os, const std::string& tab) const
+void SequenceNode::print_tree_xml(
+	std::ostream& os, const std::string& tab
+) const
 {
-	os << tab << '\'';
-	print_tree_id(os);
-	os << '\'' << '\n';
+	os << tab << "<node type=\"" << get_node_type() << "\" m_operator=\"";
+	if (m_operator) {
+		os << *m_operator;
+	}
+	else {
+		os << "??";
+	}
+	os << "\">\n";
+
+	const std::string new_tab = tab + "    ";
+	if (m_left != nullptr) {
+		m_left->print_tree_xml(os, new_tab);
+	}
+	if (m_right != nullptr) {
+		m_right->print_tree_xml(os, new_tab);
+	}
+
+	os << tab << "</node>\n";
 }
 
 } // namespace ast

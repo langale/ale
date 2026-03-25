@@ -75,13 +75,6 @@ public:
 		while_node->set_right_child(get_right_child()->clone());
 		return while_node;
 	}
-
-	/* OTHERS */
-
-	void print_tree_id(std::ostream& os) const override
-	{
-		os << "while loop (" << get_node_type() << ")";
-	}
 };
 
 } // namespace ast

@@ -78,13 +78,6 @@ public:
 		}
 		return program;
 	}
-
-	/* OTHERS */
-
-	void print_tree_id(std::ostream& os) const override
-	{
-		os << "Program";
-	}
 };
 
 } // namespace ast

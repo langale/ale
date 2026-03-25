@@ -31,9 +31,6 @@
 
 #pragma once
 
-#include <ostream>
-
-#include <ale/ast/utils/node_type_enum.hpp>
 #include <ale/ast/Node.hpp>
 
 namespace ale {
@@ -84,10 +81,6 @@ public:
 	{
 		return true;
 	}
-
-	/* OTHERS */
-
-	void print_tree(std::ostream& os, const std::string& tab) const override;
 };
 
 } // namespace ast

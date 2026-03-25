@@ -79,13 +79,6 @@ public:
 		}
 		return comma;
 	}
-
-	/* OTHERS */
-
-	void print_tree_id(std::ostream& os) const override
-	{
-		os << "Comma separated group";
-	}
 };
 
 } // namespace ast

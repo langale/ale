@@ -70,13 +70,6 @@ public:
 		pos->set_child(get_child()->clone());
 		return pos;
 	}
-
-	/* OTHERS */
-
-	void print_tree_id(std::ostream& os) const override
-	{
-		os << "Positive (unary +)";
-	}
 };
 
 } // namespace ast

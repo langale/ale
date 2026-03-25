@@ -76,9 +76,10 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(std::ostream& os) const override
+	void
+	print_tree_xml(std::ostream& os, const std::string& tab = "") const override
 	{
-		os << "(terminal node)\\nvalue: true node";
+		os << tab << "<node type=\"" << get_node_type() << "\"></node>\n";
 	}
 };
 

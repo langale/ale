@@ -140,8 +140,9 @@ public:
 
 	/* OTHERS */
 
-	void
-	print_tree(std::ostream& os, const std::string& tab = "") const override;
+	void print_tree_xml(
+		std::ostream& os, const std::string& tab = ""
+	) const override;
 
 protected:
 

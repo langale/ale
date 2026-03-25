@@ -67,9 +67,9 @@ public:
 
 	/* SETTERS */
 
-	void set_value(const type_t v) noexcept
+	void set_value(type_t v) noexcept
 	{
-		m_value = v;
+		m_value = std::move(v);
 	}
 
 	/* GETTERS */
@@ -81,11 +81,11 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(std::ostream& os) const override
+	void
+	print_tree_xml(std::ostream& os, const std::string& tab = "") const override
 	{
-		os << "(terminal node)\\n"
-		   << "(type: " << get_node_type() << ")\\n"
-		   << "value: " << m_value;
+		os << tab << "<node type=\"" << get_node_type() << "\" m_value=\""
+		   << m_value << "\"></node>\n";
 	}
 
 protected:

@@ -72,11 +72,6 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(std::ostream& os) const override
-	{
-		os << "Assignation (" << get_node_type() << ")";
-	}
-
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
 	{
 		auto assignation = std::make_unique<AssignationNode>();

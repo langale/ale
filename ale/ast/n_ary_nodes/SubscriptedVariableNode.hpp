@@ -108,9 +108,17 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(std::ostream& os) const override
+	void
+	print_tree_xml(std::ostream& os, const std::string& tab = "") const override
 	{
-		os << "Subscripted variable (" << get_variable_name() << ')';
+		os << tab << "<node m_type=\"" << get_node_type()
+		   << "\" m_variable_name=\"" << m_variable_name << "\">\n";
+
+		const std::string new_tab = tab + "    ";
+		for (const auto& child : m_children) {
+			child->print_tree_xml(os, new_tab);
+		}
+		os << tab << "</node>\n";
 	}
 
 private:

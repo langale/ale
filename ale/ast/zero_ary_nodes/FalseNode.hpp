@@ -31,6 +31,7 @@
 
 #pragma once
 
+#include <memory>
 #include <ostream>
 
 #include <ale/ast/utils/node_type_enum.hpp>
@@ -76,9 +77,10 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(std::ostream& os) const override
+	void
+	print_tree_xml(std::ostream& os, const std::string& tab = "") const override
 	{
-		os << "(terminal node)\\nvalue: false node";
+		os << tab << "<node type=\"" << get_node_type() << "\"></node>\n";
 	}
 };
 

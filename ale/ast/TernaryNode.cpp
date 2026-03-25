@@ -67,24 +67,22 @@ void TernaryNode::set_third_child(std::unique_ptr<Node> v) noexcept
 
 /* OTHERS */
 
-void TernaryNode::print_tree(std::ostream& os, const std::string& tab) const
+void TernaryNode::print_tree_xml(std::ostream& os, const std::string& tab) const
 {
-	os << tab << "'ternary node\\n";
-	print_tree_id(os);
-	os << " " << (m_first != nullptr ? "x" : "-")
-	   << (m_second != nullptr ? "y" : "-") << (m_third != nullptr ? "z" : "-")
-	   << "'\n";
+	os << tab << "<node m_type=\"" << get_node_type() << "\">\n";
 
-	const std::string new_tab = tab + " ";
+	const std::string new_tab = tab + "    ";
 	if (m_first != nullptr) {
-		m_first->print_tree(os, new_tab);
+		m_first->print_tree_xml(os, new_tab);
 	}
 	if (m_second != nullptr) {
-		m_second->print_tree(os, new_tab);
+		m_second->print_tree_xml(os, new_tab);
 	}
 	if (m_third != nullptr) {
-		m_third->print_tree(os, new_tab);
+		m_third->print_tree_xml(os, new_tab);
 	}
+
+	os << tab << "</node>\n";
 }
 
 } // namespace ast

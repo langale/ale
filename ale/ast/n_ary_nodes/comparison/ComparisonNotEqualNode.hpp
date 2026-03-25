@@ -92,13 +92,6 @@ public:
 		}
 		return comparison;
 	}
-
-	/* OTHERS */
-
-	void print_tree_id(std::ostream& os) const override
-	{
-		os << "Not-equal comparison (" << get_node_type() << ")";
-	}
 };
 
 } // namespace ast

@@ -76,13 +76,6 @@ public:
 		if_node->set_third_child(get_third_child()->clone());
 		return if_node;
 	}
-
-	/* OTHERS */
-
-	void print_tree_id(std::ostream& os) const override
-	{
-		os << "if statement";
-	}
 };
 
 } // namespace ast

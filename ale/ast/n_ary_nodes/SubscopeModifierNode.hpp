@@ -79,13 +79,6 @@ public:
 		}
 		return scope;
 	}
-
-	/* OTHERS */
-
-	void print_tree_id(std::ostream& os) const override
-	{
-		os << "Subscope modifier";
-	}
 };
 
 } // namespace ast

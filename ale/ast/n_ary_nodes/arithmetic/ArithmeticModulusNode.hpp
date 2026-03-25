@@ -96,13 +96,6 @@ public:
 		}
 		return arithmetic;
 	}
-
-	/* OTHERS */
-
-	void print_tree_id(std::ostream& os) const override
-	{
-		os << "Modulus (" << get_node_type() << ")";
-	}
 };
 
 } // namespace ast

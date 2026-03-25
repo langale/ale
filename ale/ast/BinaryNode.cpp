@@ -52,20 +52,19 @@ void BinaryNode::clear() noexcept
 
 /* OTHERS */
 
-void BinaryNode::print_tree(std::ostream& os, const std::string& tab) const
+void BinaryNode::print_tree_xml(std::ostream& os, const std::string& tab) const
 {
-	os << tab << "'binary node\\n";
-	print_tree_id(os);
-	os << " " << (m_left != nullptr ? "x" : "-")
-	   << (m_right != nullptr ? "y" : "-") << "'\n";
+	os << tab << "<node type=\"" << get_node_type() << "\">\n";
 
-	const std::string new_tab = tab + " ";
+	const std::string new_tab = tab + "    ";
 	if (m_left != nullptr) {
-		m_left->print_tree(os, new_tab);
+		m_left->print_tree_xml(os, new_tab);
 	}
 	if (m_right != nullptr) {
-		m_right->print_tree(os, new_tab);
+		m_right->print_tree_xml(os, new_tab);
 	}
+
+	os << tab << "</node>\n";
 }
 
 } // namespace ast

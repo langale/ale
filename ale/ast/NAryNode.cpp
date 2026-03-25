@@ -98,20 +98,19 @@ void NAryNode::push_node(std::unique_ptr<Node> v, const bool uproot) noexcept
 
 /* OTHERS */
 
-void NAryNode::print_tree(std::ostream& os, const std::string& tab) const
+void NAryNode::print_tree_xml(std::ostream& os, const std::string& tab) const
 {
-	os << tab << "'n-ary node (" << m_children.size() << ")\\n";
-	print_tree_id(os);
-	os << '\'';
-	os << '\n';
+	os << tab << "<node m_type=\"" << get_node_type() << "\">\n";
 
-	const std::string new_tab = tab + " ";
+	const std::string new_tab = tab + "    ";
 	for (const std::unique_ptr<Node>& n : m_children) {
 #if defined DEBUG
 		assert(n != nullptr);
 #endif
-		n->print_tree(os, new_tab);
+		n->print_tree_xml(os, new_tab);
 	}
+
+	os << tab << "</node>\n";
 }
 
 } // namespace ast

@@ -70,13 +70,6 @@ public:
 		neg->set_child(get_child()->clone());
 		return neg;
 	}
-
-	/* OTHERS */
-
-	void print_tree_id(std::ostream& os) const override
-	{
-		os << "Negative (unary -)";
-	}
 };
 
 } // namespace ast

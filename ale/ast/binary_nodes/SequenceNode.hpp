@@ -102,17 +102,9 @@ public:
 
 	/* OTHERS */
 
-	void print_tree_id(std::ostream& os) const override
-	{
-		os << "Sequence. Operator: '";
-		if (m_operator) {
-			os << *m_operator;
-		}
-		else {
-			os << "{}";
-		}
-		os << "'";
-	}
+	void print_tree_xml(
+		std::ostream& os, const std::string& tab = ""
+	) const override;
 
 private:
 
