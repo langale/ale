@@ -210,15 +210,6 @@ node_type_to_string(const node_type_e t) noexcept
 	}
 }
 
-[[nodiscard]] constexpr std::optional<node_type_e>
-is_string_node_type(const std::string_view name, const node_type_e t)
-{
-	if (name == node_type_to_string(t)) {
-		return std::optional{t};
-	}
-	return {};
-}
-
 /// Converts a string to a node type.
 [[nodiscard]] constexpr std::optional<node_type_e>
 string_to_node_type(const std::string_view s) noexcept
@@ -226,10 +217,9 @@ string_to_node_type(const std::string_view s) noexcept
 	static constexpr auto N = std::to_underlying(node_type_e::None);
 
 	for (size_t i = 0; i < N; ++i) {
-		const node_type_e t = static_cast<node_type_e>(i);
-		auto res = is_string_node_type(s, t);
-		if (res) {
-			return res;
+		const auto nt = static_cast<node_type_e>(i);
+		if (s == node_type_to_string(nt)) {
+			return {nt};
 		}
 	}
 	return {};
