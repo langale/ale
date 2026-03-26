@@ -139,15 +139,6 @@ enum class rule_e : std::uint8_t {
 	}
 }
 
-[[nodiscard]] constexpr std::optional<rule_e>
-is_string_rule(const std::string_view name, const rule_e t)
-{
-	if (name == rule_to_string(t)) {
-		return std::optional{t};
-	}
-	return {};
-}
-
 /// Converts a string to a node type.
 [[nodiscard]] constexpr std::optional<rule_e>
 string_to_rule(const std::string_view s) noexcept
@@ -155,10 +146,9 @@ string_to_rule(const std::string_view s) noexcept
 	static constexpr auto N = std::to_underlying(rule_e::None);
 
 	for (size_t i = 0; i < N; ++i) {
-		const rule_e t = static_cast<rule_e>(i);
-		auto res = is_string_rule(s, t);
-		if (res) {
-			return res;
+		const auto r = static_cast<rule_e>(i);
+		if (s == rule_to_string(r)) {
+			return {r};
 		}
 	}
 	return {};
