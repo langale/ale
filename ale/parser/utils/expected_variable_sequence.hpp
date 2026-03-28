@@ -38,7 +38,7 @@ namespace ale {
 namespace parser {
 
 [[nodiscard]] constexpr error_e
-expected_var_sequence_error(const lexer::token_type_e t)
+expected_var_sequence_error(const lexer::token_type_e t) noexcept
 {
 	switch (t) {
 	case lexer::token_type_e::Equal:

@@ -38,7 +38,7 @@ namespace ale {
 namespace parser {
 
 [[nodiscard]] constexpr error_e
-unexpected_token_error(const lexer::token_type_e t)
+unexpected_token_error(const lexer::token_type_e t) noexcept
 {
 	switch (t) {
 	case lexer::token_type_e::Literal_Number:
@@ -97,7 +97,7 @@ unexpected_token_error(const lexer::token_type_e t)
 		return error_e::Unexpected_Keyword_Else;
 	case lexer::token_type_e::Keyword_While:
 		return error_e::Unexpected_Keyword_While;
-	case lexer::token_type_e::Colon: return error_e::Unexpected_Colon;
+	case lexer::token_type_e::Colon:	 return error_e::Unexpected_Colon;
 	case lexer::token_type_e::Semicolon: return error_e::Unexpected_Semicolon;
 	case lexer::token_type_e::Comma:	 return error_e::Unexpected_Comma;
 	case lexer::token_type_e::Dotdotdot: return error_e::Unexpected_Dotdotdot;

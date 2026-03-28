@@ -47,8 +47,8 @@ tokenize_error_to_string(const tokenize_error_e e) noexcept
 {
 	switch (e) {
 	case tokenize_error_e::No_Rule_Matched: return "No_Rule_Matched";
-	default:								return "?";
 	}
+	return "?";
 }
 
 } // namespace lexer

@@ -141,7 +141,8 @@ enum class node_type_e : std::uint8_t {
 node_type_to_string(const node_type_e t) noexcept
 {
 	switch (t) {
-	/* n-ary nodes */
+		// n-ary nodes
+
 	case node_type_e::Arithmetic_Addition:	  return "Arithmetic_Addition";
 	case node_type_e::Arithmetic_Subtraction: return "Arithmetic_Subtraction";
 	case node_type_e::Arithmetic_Multiplication:
@@ -169,12 +170,12 @@ node_type_to_string(const node_type_e t) noexcept
 	case node_type_e::Program:
 		return "Program";
 
-		/* ternary nodes */
+		// ternary nodes
 
 	case node_type_e::If_Else_Statement:
 		return "If_Else";
 
-		/* binary nodes */
+		// binary nodes
 
 	case node_type_e::Assignation:		   return "Assignation";
 	case node_type_e::Declaration_Declare: return "Declaration_Declare";
@@ -184,14 +185,14 @@ node_type_to_string(const node_type_e t) noexcept
 	case node_type_e::While_Loop:
 		return "While_Loop";
 
-		/* unary nodes */
+		// unary nodes
 
 	case node_type_e::Negation: return "Negation";
 	case node_type_e::Negative: return "Negative";
 	case node_type_e::Positive:
 		return "Positive";
 
-		/* zero-ary nodes */
+		// zero-ary nodes
 
 	case node_type_e::Literal_True:			  return "Literal_True";
 	case node_type_e::Literal_False:		  return "Literal_False";
@@ -203,11 +204,11 @@ node_type_to_string(const node_type_e t) noexcept
 	case node_type_e::Literal_String:
 		return "Literal_String";
 
-		/* invalid values */
+		// invalid values
 
-	case node_type_e::None:
-	default:				return "None";
+	case node_type_e::None: return "None";
 	}
+	return "?";
 }
 
 /// Converts a string to a node type.

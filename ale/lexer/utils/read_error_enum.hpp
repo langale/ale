@@ -51,8 +51,8 @@ read_error_to_string(const read_error_e e) noexcept
 	case read_error_e::Unmatched_Comments:	return "Unmatched_Comments";
 	case read_error_e::File_Does_Not_Exist: return "File_Does_Not_Exist";
 	case read_error_e::Could_Not_Open_File: return "Could_Not_Open_File";
-	default:								return "?";
 	}
+	return "?";
 }
 
 } // namespace lexer

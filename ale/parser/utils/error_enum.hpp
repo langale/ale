@@ -378,8 +378,8 @@ error_to_string(const error_e e) noexcept
 		return "Expected_Instruction_Block";
 	case error_e::Expected_Program: return "Expected_Program";
 	case error_e::None:				return "None";
-	default:						return "?";
 	}
+	return "?";
 }
 
 /// Converts a string to a node type.

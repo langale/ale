@@ -151,9 +151,11 @@ std::unique_ptr<Node> make_node_from_type(const node_type_e t)
 		return std::make_unique<LiteralStringNode>();
 	case node_type_e::Variable: return std::make_unique<VariableNode>();
 
-	case node_type_e::None:
-	default:					return nullptr;
+		// Invalid types
+
+	case node_type_e::None:		return nullptr;
 	}
+	return nullptr;
 }
 
 } // namespace ast

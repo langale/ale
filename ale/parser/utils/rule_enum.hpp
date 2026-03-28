@@ -135,8 +135,8 @@ enum class rule_e : std::uint8_t {
 	case rule_e::Parse_Element:			   return "Parse_Element";
 	case rule_e::Parse_Program:			   return "Parse_Program";
 	case rule_e::None:					   return "None";
-	default:							   return "?";
 	}
+	return "?";
 }
 
 /// Converts a string to a node type.
