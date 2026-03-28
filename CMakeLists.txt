@@ -67,6 +67,7 @@ function(configure_executable executable)
 	add_compile_flag(${executable} -Wlogical-op)
 	add_compile_flag(${executable} -Wuseless-cast)
 	add_compile_flag(${executable} -Wrestrict)
+	add_compile_flag(${executable} -Wswitch-unreachable)
 
 	# Compile-mode dependent flags
 
