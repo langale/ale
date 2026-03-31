@@ -31,7 +31,6 @@
 
 #pragma once
 
-#include <format>
 #include <cstdint>
 
 namespace ale {
@@ -40,41 +39,9 @@ namespace lexer {
 /// The different types of parsing errors that are detected.
 enum class tokenize_error_e : std::uint8_t {
 	No_Rule_Matched,
+
+	None
 };
-
-[[nodiscard]] constexpr std::string_view
-tokenize_error_to_string(const tokenize_error_e e) noexcept
-{
-	switch (e) {
-	case tokenize_error_e::No_Rule_Matched: return "No_Rule_Matched";
-	}
-	return "?";
-}
-
-} // namespace lexer
-} // namespace ale
-
-template <>
-struct std::formatter<ale::lexer::tokenize_error_e>
-	: std::formatter<std::string> {
-	auto
-	format(const ale::lexer::tokenize_error_e t, std::format_context& ctx) const
-	{
-		return std::format_to(
-			ctx.out(), "{}", ale::lexer::tokenize_error_to_string(t)
-		);
-	}
-};
-
-namespace ale {
-namespace lexer {
-
-template <typename stream_t>
-stream_t& operator<< (stream_t& os, const tokenize_error_e t)
-{
-	os << tokenize_error_to_string(t);
-	return os;
-}
 
 } // namespace lexer
 } // namespace ale

@@ -31,9 +31,7 @@
 
 #pragma once
 
-#include <format>
 #include <cstdint>
-#include <string_view>
 
 namespace ale {
 namespace lexer {
@@ -134,79 +132,9 @@ enum class token_type_e : std::uint8_t {
 	Comma,
 	/// @verbatim ... @endverbatim
 	Dotdotdot,
+
+	None
 };
-
-[[nodiscard]] constexpr std::string_view
-token_type_to_string(const token_type_e& t) noexcept
-{
-	switch (t) {
-	case token_type_e::Literal_Number:		 return "Literal_Number";
-	case token_type_e::Literal_String:		 return "Literal_String";
-	case token_type_e::Literal_True:		 return "Literal_True";
-	case token_type_e::Literal_False:		 return "Literal_False";
-	case token_type_e::Identifier:			 return "Identifier";
-	case token_type_e::Plus:				 return "Plus";
-	case token_type_e::Dash:				 return "Dash";
-	case token_type_e::Asterisk:			 return "Asterisk";
-	case token_type_e::Slash:				 return "Slash";
-	case token_type_e::Caret:				 return "Caret";
-	case token_type_e::Percentage:			 return "Percentage";
-	case token_type_e::Not:					 return "Not";
-	case token_type_e::Logical_And:			 return "Logical_And";
-	case token_type_e::Logical_Or:			 return "Logical_Or";
-	case token_type_e::Bitwise_And:			 return "Bitwise_And";
-	case token_type_e::Bitwise_Or:			 return "Bitwise_Or";
-	case token_type_e::Equal:				 return "Equal";
-	case token_type_e::Not_Equal:			 return "Not_Equal";
-	case token_type_e::Less_Equal:			 return "Less_Equal";
-	case token_type_e::Less_Than:			 return "Less_Than";
-	case token_type_e::Greater_Equal:		 return "Greater_Equal";
-	case token_type_e::Greater_Than:		 return "Greater_Than";
-	case token_type_e::Assignation:			 return "Assignation";
-	case token_type_e::Parenthesis_Left:	 return "Parenthesis_Left";
-	case token_type_e::Parenthesis_Right:	 return "Parenthesis_Right";
-	case token_type_e::Curly_Bracket_Left:	 return "Curly_Bracket_Left";
-	case token_type_e::Curly_Bracket_Right:	 return "Curly_Bracket_Right";
-	case token_type_e::Square_Bracket_Left:	 return "Square_Bracket_Left";
-	case token_type_e::Square_Bracket_Right: return "Square_Bracket_Right";
-	case token_type_e::Keyword_Let:			 return "Keyword_Let";
-	case token_type_e::Keyword_Const:		 return "Keyword_Const";
-	case token_type_e::Keyword_Declare:		 return "Keyword_Declare";
-	case token_type_e::Keyword_If:			 return "Keyword_If";
-	case token_type_e::Keyword_Else:		 return "Keyword_Else";
-	case token_type_e::Keyword_While:		 return "Keyword_While";
-	case token_type_e::Colon:				 return "Colon";
-	case token_type_e::Semicolon:			 return "Semicolon";
-	case token_type_e::Comma:				 return "Comma";
-	case token_type_e::Dotdotdot:			 return "Sequence";
-	case token_type_e::Underscore:			 return "Underscore";
-	}
-	return "?";
-}
-
-} // namespace lexer
-} // namespace ale
-
-template <>
-struct std::formatter<ale::lexer::token_type_e> : std::formatter<std::string> {
-	auto
-	format(const ale::lexer::token_type_e t, std::format_context& ctx) const
-	{
-		return std::format_to(
-			ctx.out(), "{}", ale::lexer::token_type_to_string(t)
-		);
-	}
-};
-
-namespace ale {
-namespace lexer {
-
-template <typename stream_t>
-stream_t& operator<< (stream_t& os, const token_type_e t)
-{
-	os << token_type_to_string(t);
-	return os;
-}
 
 } // namespace lexer
 } // namespace ale
