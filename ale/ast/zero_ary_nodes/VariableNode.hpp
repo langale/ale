@@ -113,12 +113,9 @@ public:
 
 	/* OTHERS */
 
-	void
-	print_tree_xml(std::ostream& os, const std::string& tab = "") const override
-	{
-		os << tab << "<node type=\"" << get_node_type() << "\" m_name=\""
-		   << m_name << "\"></node>\n";
-	}
+	void print_tree_xml(
+		std::ostream& os, const std::string& tab = ""
+	) const override;
 
 private:
 

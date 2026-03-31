@@ -79,15 +79,6 @@ public:
 		return m_value;
 	}
 
-	/* OTHERS */
-
-	void
-	print_tree_xml(std::ostream& os, const std::string& tab = "") const override
-	{
-		os << tab << "<node type=\"" << get_node_type() << "\" m_value=\""
-		   << m_value << "\"></node>\n";
-	}
-
 protected:
 
 	type_t m_value;

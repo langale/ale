@@ -81,30 +81,6 @@ public:
 		return m_num_bits;
 	}
 
-	void
-	print_tree_xml(std::ostream& os, const std::string& tab = "") const override
-	{
-		std::string num_bits_str;
-		if (m_num_bits == bits_e::b0) {
-			num_bits_str = "0";
-		}
-		else if (m_num_bits == bits_e::b8) {
-			num_bits_str = "8";
-		}
-		else if (m_num_bits == bits_e::b16) {
-			num_bits_str = "16";
-		}
-		else if (m_num_bits == bits_e::b32) {
-			num_bits_str = "32";
-		}
-		else if (m_num_bits == bits_e::b64) {
-			num_bits_str = "64";
-		}
-
-		os << tab << "<node type=\"" << this->get_node_type() << "\" m_value=\""
-		   << this->m_value << "\" m_bits=\"" << num_bits_str << "\"></node>\n";
-	}
-
 protected:
 
 	bits_e m_num_bits = bits_e::b0;

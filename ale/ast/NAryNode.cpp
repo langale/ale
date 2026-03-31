@@ -34,12 +34,12 @@
 #if defined DEBUG
 #include <cassert>
 #endif
-#include "ale/logger/macros.hpp"
-
 #include <memory>
 #include <string>
 
+#include <ale/logger/macros.hpp>
 #include <ale/ast/utils/node_is_type.hpp>
+#include <ale/ast/utils/node_type_to_string.hpp>
 
 namespace ale {
 namespace ast {

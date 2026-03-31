@@ -73,14 +73,6 @@ public:
 	{
 		return std::make_unique<TrueNode>();
 	}
-
-	/* OTHERS */
-
-	void
-	print_tree_xml(std::ostream& os, const std::string& tab = "") const override
-	{
-		os << tab << "<node type=\"" << get_node_type() << "\"></node>\n";
-	}
 };
 
 } // namespace ast

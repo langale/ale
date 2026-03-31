@@ -33,6 +33,8 @@
 
 #include <string>
 
+#include <ale/ast/utils/node_type_to_string.hpp>
+
 namespace ale {
 namespace ast {
 
