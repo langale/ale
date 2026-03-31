@@ -32,17 +32,10 @@
 #pragma once
 
 #include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
+#include <ale/ast/utils/bits_enum.hpp>
 
 namespace ale {
 namespace ast {
-
-enum class bits_e : std::int8_t {
-	b0,
-	b8,
-	b16,
-	b32,
-	b64
-};
 
 template <typename type_t>
 concept IsNumericLiteral_c =
@@ -83,7 +76,7 @@ public:
 
 protected:
 
-	bits_e m_num_bits = bits_e::b0;
+	bits_e m_num_bits = bits_e::B0;
 };
 
 } // namespace ast
