@@ -39,6 +39,13 @@ namespace detail {
 template <typename variant_t, typename type_t, typename... params_t>
 [[nodiscard]] constexpr variant_t make_variant(params_t&&...params)
 {
+	if constexpr (sizeof...(params) > 0) {
+		static_assert(std::is_constructible_v<
+					  variant_t,
+					  std::in_place_type_t<type_t>,
+					  params_t...>);
+	}
+
 	return variant_t(
 		std::in_place_type_t<type_t>{}, std::forward<params_t>(params)...
 	);
