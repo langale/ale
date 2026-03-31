@@ -41,25 +41,23 @@ enum class expected_type_e : int8_t {
 	Bad
 };
 
-template <expected_type_e type, typename expected_t, typename... Params>
-[[nodiscard]] constexpr expected_t make_expected(Params&&...params)
+template <expected_type_e type, typename expected_t, typename... params_t>
+[[nodiscard]] constexpr expected_t make_expected(params_t&&...params)
 {
 	using Good = expected_t::value_type;
 	using Bad = expected_t::error_type;
 
 	if constexpr (type == expected_type_e::Good) {
-
 		if constexpr (sizeof...(params) > 0) {
-			static_assert(std::is_constructible_v<Good, Params...>);
+			static_assert(std::is_constructible_v<Good, params_t...>);
 		}
-
-		return expected_t(std::in_place_t{}, std::forward<Params>(params)...);
+		return expected_t(std::in_place_t{}, std::forward<params_t>(params)...);
 	}
 	else if constexpr (type == expected_type_e::Bad) {
 		if constexpr (sizeof...(params) > 0) {
-			static_assert(std::is_constructible_v<Bad, Params...>);
+			static_assert(std::is_constructible_v<Bad, params_t...>);
 		}
-		return expected_t(std::unexpect_t{}, std::forward<Params>(params)...);
+		return expected_t(std::unexpect_t{}, std::forward<params_t>(params)...);
 	}
 	else {
 		static_assert(false);
