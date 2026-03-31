@@ -35,6 +35,11 @@
 #include <ale/parser/utils/expected_token.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 
+#include <ale/lexer/utils/token_type_to_string.hpp>
+#include <ale/ast/utils/node_type_to_string.hpp>
+#include <ale/parser/utils/rule_to_string.hpp>
+#include <ale/parser/utils/error_to_string.hpp>
+
 #include <ale/logger/macros.hpp>
 
 #define PRINT_TOKENS(func)                                                     \

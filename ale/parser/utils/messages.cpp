@@ -31,6 +31,9 @@
 
 #include <ale/lexer/utils/token_type_enum.hpp>
 
+#include <ale/lexer/utils/token_type_to_string.hpp>
+#include <ale/ast/utils/node_type_to_string.hpp>
+
 namespace ale {
 namespace parser {
 

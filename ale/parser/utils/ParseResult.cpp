@@ -35,6 +35,8 @@
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/rule_enum.hpp>
 
+#include <ale/lexer/utils/token_type_to_string.hpp>
+
 namespace ale {
 namespace parser {
 
