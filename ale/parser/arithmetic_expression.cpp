@@ -149,7 +149,7 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 		const auto type = value_type(tokens[Token{i}]);
 		if (type == ast::node_type_e::Literal_Unsigned_Integer) {
 			auto val = ast::unsigned_integer_node_from_string(
-				tokens[Token{i}], ast::bits_e::b64
+				tokens[Token{i}], ast::bits_e::B64
 			);
 #if defined DEBUG
 			assert(val != nullptr);
@@ -159,7 +159,7 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 		}
 		if (type == ast::node_type_e::Literal_Signed_Integer) {
 			auto val = ast::signed_integer_node_from_string(
-				tokens[Token{i}], ast::bits_e::b64
+				tokens[Token{i}], ast::bits_e::B64
 			);
 #if defined DEBUG
 			assert(val != nullptr);
@@ -169,7 +169,7 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 		}
 
 		auto val =
-			ast::decimal_node_from_string(tokens[Token{i}], ast::bits_e::b64);
+			ast::decimal_node_from_string(tokens[Token{i}], ast::bits_e::B64);
 #if defined DEBUG
 		assert(val != nullptr);
 #endif
