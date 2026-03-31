@@ -31,8 +31,6 @@
 
 #pragma once
 
-#include "ale/detail/make_variant.hpp"
-
 #include <variant>
 #include <memory>
 #include <vector>
@@ -41,6 +39,7 @@
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/parser/utils/error_enum.hpp>
 #include <ale/parser/utils/rule_enum.hpp>
+#include <ale/detail/make_variant.hpp>
 
 namespace ale {
 namespace parser {
