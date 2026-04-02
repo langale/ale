@@ -52,7 +52,7 @@ tokenize_error_to_string(const tokenize_error_e e) noexcept
 
 /// Converts a string to a token type.
 [[nodiscard]] constexpr std::optional<tokenize_error_e>
-string_to_node_type(const std::string_view s) noexcept
+string_to_tokenize_error(const std::string_view s) noexcept
 {
 	static constexpr auto N = std::to_underlying(tokenize_error_e::None);
 
