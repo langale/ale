@@ -32,6 +32,7 @@
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 
 #include <ostream>
+#include <ranges>
 
 #include <ale/ast/utils/node_type_to_string.hpp>
 
@@ -43,7 +44,14 @@ void SubscriptedVariableNode::print_tree_xml(
 ) const
 {
 	os << tab << "<node m_type=\"" << get_node_type() << "\" m_variable_name=\""
-	   << m_variable_name << "\">\n";
+	   << m_variable_name << "\" m_indices_order=\"";
+	if (m_indices_order.size() > 0) {
+		os << m_indices_order.at(0);
+		for (const size_t idx : m_indices_order | std::views::drop(1)) {
+			os << ',' << idx;
+		}
+	}
+	os << "\">\n";
 
 	const std::string new_tab = tab + "    ";
 	for (const auto& child : m_children) {

@@ -71,9 +71,26 @@ public:
 		m_variable_name = std::move(s);
 	}
 	/// Sets the name of the variable of this subscripted variable.
-	void set_variable_name(const std::string& s) noexcept
+	void set_variable_name(const std::string& s)
 	{
 		m_variable_name = s;
+	}
+
+	void set_indices_order(std::vector<size_t>&& idxs) noexcept
+	{
+		m_indices_order = std::move(idxs);
+	}
+	void set_indices_order(const std::vector<size_t>& idxs)
+	{
+		m_indices_order = idxs;
+	}
+	void set_default_indices_order()
+	{
+		const auto n = m_children.size();
+		m_indices_order.resize(n);
+		for (size_t i = 0; i < n; ++i) {
+			m_indices_order[i] = n - i - 1;
+		}
 	}
 
 	/* GETTERS */
@@ -83,17 +100,13 @@ public:
 		return node_type_e::Subscripted_Variable;
 	}
 
-	/// Returns a constant reference to the name of the variable of this
-	/// subscripted variable.
 	[[nodiscard]] const std::string& get_variable_name() const noexcept
 	{
 		return m_variable_name;
 	}
-	/// Returns a non-constant reference to the name of the variable of this
-	/// subscripted variable.
-	[[nodiscard]] std::string& get_variable_name() noexcept
+	[[nodiscard]] const std::vector<size_t>& get_indices_order() const noexcept
 	{
-		return m_variable_name;
+		return m_indices_order;
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
@@ -116,6 +129,9 @@ private:
 
 	/// The name of the variable of this subscripted variable.
 	std::string m_variable_name;
+
+	/// The order of the subscripts.
+	std::vector<size_t> m_indices_order;
 };
 
 } // namespace ast
