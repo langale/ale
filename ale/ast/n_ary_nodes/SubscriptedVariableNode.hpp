@@ -109,15 +109,7 @@ public:
 		return m_indices_order;
 	}
 
-	[[nodiscard]] std::unique_ptr<Node> clone() const override
-	{
-		auto variable = std::make_unique<SubscriptedVariableNode>();
-		for (const auto& child : m_children) {
-			variable->push_node(child->clone(), false);
-		}
-		variable->m_variable_name = get_variable_name();
-		return variable;
-	}
+	[[nodiscard]] std::unique_ptr<Node> clone() const override;
 
 	/* OTHERS */
 

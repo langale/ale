@@ -60,5 +60,16 @@ void SubscriptedVariableNode::print_tree_xml(
 	os << tab << "</node>\n";
 }
 
+[[nodiscard]] std::unique_ptr<Node> SubscriptedVariableNode::clone() const
+{
+	auto variable = std::make_unique<SubscriptedVariableNode>();
+	for (const auto& child : m_children) {
+		variable->push_node(child->clone(), false);
+	}
+	variable->m_variable_name = get_variable_name();
+	variable->m_indices_order = get_indices_order();
+	return variable;
+}
+
 } // namespace ast
 } // namespace ale
