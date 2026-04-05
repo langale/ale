@@ -167,6 +167,7 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 	);
 
 	var->set_variable_name(tokens[Token{var_id_idx}]);
+	var->set_default_indices_order();
 	return make_matched_rule(std::move(var), i, false);
 }
 
