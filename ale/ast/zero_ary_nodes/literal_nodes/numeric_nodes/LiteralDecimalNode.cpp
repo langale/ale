@@ -43,8 +43,8 @@ void LiteralDecimalNode::print_tree_xml(
 	std::ostream& os, const std::string& tab
 ) const
 {
-	os << tab << "<node type=\"" << this->get_node_type() << "\" m_value=\""
-	   << this->m_value << "\" m_bits=\"" << m_num_bits << "\"></node>\n";
+	os << tab << "<node type=\"" << this->get_node_type() << "\" value=\""
+	   << this->m_value << "\" bits=\"" << m_num_bits << "\"></node>\n";
 }
 
 } // namespace ast

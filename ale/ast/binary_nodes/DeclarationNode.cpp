@@ -46,8 +46,8 @@ void DeclarationNode::print_tree_xml(
 	std::ostream& os, const std::string& tab
 ) const
 {
-	os << tab << "<node type=\"" << get_node_type() << "\" m_type=\"" << m_type
-	   << "\">\n";
+	os << tab << "<node type=\"" << get_node_type() << "\" variable_type=\""
+	   << m_variable_type << "\">\n";
 
 	const std::string new_tab = tab + "    ";
 	if (m_left != nullptr) {

@@ -43,8 +43,8 @@ void SubscriptedVariableNode::print_tree_xml(
 	std::ostream& os, const std::string& tab
 ) const
 {
-	os << tab << "<node m_type=\"" << get_node_type() << "\" m_variable_name=\""
-	   << m_variable_name << "\" m_indices_order=\"";
+	os << tab << "<node type=\"" << get_node_type() << "\" variable_name=\""
+	   << m_variable_name << "\" indices_order=\"";
 	if (m_indices_order.size() > 0) {
 		os << m_indices_order.at(0);
 		for (const size_t idx : m_indices_order | std::views::drop(1)) {

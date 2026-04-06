@@ -81,7 +81,7 @@ public:
 		auto declaration = std::make_unique<DeclarationConstNode>();
 		declaration->set_left_child(get_left_child()->clone());
 		declaration->set_right_child(get_right_child()->clone());
-		declaration->m_type = m_type;
+		declaration->m_variable_type = m_variable_type;
 		return declaration;
 	}
 };

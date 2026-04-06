@@ -42,7 +42,7 @@ void LiteralStringNode::print_tree_xml(
 	std::ostream& os, const std::string& tab
 ) const
 {
-	os << tab << "<node type=\"" << get_node_type() << "\" m_value=\""
+	os << tab << "<node type=\"" << get_node_type() << "\" value=\""
 	   << m_value << "\"></node>\n";
 }
 

@@ -46,14 +46,14 @@ void SequenceNode::print_tree_xml(
 	std::ostream& os, const std::string& tab
 ) const
 {
-	os << tab << "<node type=\"" << get_node_type() << "\" m_operator=\"";
+	os << tab << "<node type=\"" << get_node_type() << "\" operator=\"";
 	if (m_operator) {
 		os << *m_operator;
 	}
 	else {
 		os << "??";
 	}
-	os << "\" m_depth=\"" << m_depth << "\">\n";
+	os << "\" depth=\"" << m_depth << "\">\n";
 
 	const std::string new_tab = tab + "    ";
 	if (m_left != nullptr) {

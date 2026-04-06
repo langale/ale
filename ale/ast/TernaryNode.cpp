@@ -71,7 +71,7 @@ void TernaryNode::set_third_child(std::unique_ptr<Node> v) noexcept
 
 void TernaryNode::print_tree_xml(std::ostream& os, const std::string& tab) const
 {
-	os << tab << "<node m_type=\"" << get_node_type() << "\">\n";
+	os << tab << "<node type=\"" << get_node_type() << "\">\n";
 
 	const std::string new_tab = tab + "    ";
 	if (m_first != nullptr) {

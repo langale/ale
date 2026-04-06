@@ -68,16 +68,16 @@ public:
 
 	/* SETTERS */
 
-	void set_type(std::string t)
+	void set_variable_type(std::string&& t)
 	{
-		m_type = std::move(t);
+		m_variable_type = std::move(t);
 	}
 
 	/* GETTERS */
 
-	[[nodiscard]] const std::string& get_type() const noexcept
+	[[nodiscard]] const std::string& get_variable_type() const noexcept
 	{
-		return m_type;
+		return m_variable_type;
 	}
 
 	/* OTHERS */
@@ -88,7 +88,7 @@ public:
 
 protected:
 
-	std::string m_type;
+	std::string m_variable_type;
 };
 
 } // namespace ast
