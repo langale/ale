@@ -62,9 +62,9 @@ namespace parser {
 using TokenType = lexer::TokenType;
 using Token = lexer::Token;
 using LineNum = lexer::LineNum;
-using token_type_e = lexer::token_type_e;
+#define token_type_e lexer::token_type_e
 
-using node_type_e = ast::node_type_e;
+#define node_type_e ast::node_type_e
 
 using Logical = ast::LogicalNode;
 using LogicalOr = ast::LogicalOrNode;
@@ -152,7 +152,13 @@ ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i);
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
+[[nodiscard]] ParseResult
+parse_sequence_nested_d(lexer::TokenVector& tokens, size_t i, const size_t d);
+
+/* -------------------------------------------------------------------------- */
+
+[[nodiscard]] ParseResult
+parse_sequence_d(lexer::TokenVector& tokens, size_t i, const size_t d)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
@@ -268,27 +274,28 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 	auto second_var = std::move(std::get<MatchedRule>(second_var_w));
 	i = second_var.next_token;
 
-	auto var_seq = std::make_unique<VariableSequence>();
-	var_seq->set_left_child(std::move(first_var.node));
-	var_seq->set_right_child(std::move(second_var.node));
+	auto seq = std::make_unique<VariableSequence>();
+	seq->set_left_child(std::move(first_var.node));
+	seq->set_right_child(std::move(second_var.node));
 
-	var_seq->set_operator_type(get_operator_type(op));
+	seq->set_operator_type(get_operator_type(op));
+	seq->set_depth(d);
 
 	/// TODO: Recall to write a semantic check that ensures correctness in
 	/// the node that has just been constructed. Do not check correcntess
 	/// in parsing.
 
-	return make_matched_rule(std::move(var_seq), i, false);
+	return make_matched_rule(std::move(seq), i, false);
 }
 
 [[nodiscard]] ParseResult parse_sequence_nested_simple(
-	lexer::TokenVector& tokens, size_t i, ParseResult&& res1_w
+	lexer::TokenVector& tokens, size_t i, const size_t d, ParseResult&& res1_w
 )
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
 	// The format to be parsed from here onwards is
-	// ')' op ... op '(' VARIABLE_SEQUENCE ')'
+	// ']' op ... op '[' VARIABLE_SEQUENCE ']'
 	// The parameter 'res1_w' contains a match for a variable sequence
 
 	MatchedRule m1 = std::move(std::get<MatchedRule>(res1_w));
@@ -382,7 +389,7 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 		)
 	);
 
-	ParseResult res2_w = parse_sequence(tokens, i);
+	ParseResult res2_w = parse_sequence_d(tokens, i, d + 1);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res2_w,
@@ -415,20 +422,22 @@ ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_Sequence
 	);
 
-	auto node = std::make_unique<ast::SequenceNode>();
-	node->set_left_child(std::move(m1.node));
-	node->set_right_child(std::move(m2.node));
-	node->set_operator_type(get_operator_type(op));
+	auto seq = std::make_unique<ast::SequenceNode>();
+	seq->set_left_child(std::move(m1.node));
+	seq->set_right_child(std::move(m2.node));
+
+	seq->set_operator_type(get_operator_type(op));
+	seq->set_depth(d);
 
 	/// TODO: Recall to write a semantic check that ensures correctness in
 	/// the nodes that have just been constructed. Do not check correcntess
 	/// in parsing.
 
-	return make_matched_rule(std::move(node), i + 1, false);
+	return make_matched_rule(std::move(seq), i + 1, false);
 }
 
 [[nodiscard]] ParseResult
-parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
+parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i, size_t d)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
@@ -436,7 +445,7 @@ parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
 	// NESTED_VARIABLE_SEQUENCE(op) ')' op ... op '(' NESTED_VARIABLE_SEQUENCE(op) ')'
 	// where the first '(' has already been parsed.
 
-	ParseResult res1_w = parse_sequence_nested(tokens, i);
+	ParseResult res1_w = parse_sequence_nested_d(tokens, i, d + 1);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res1_w,
@@ -544,7 +553,7 @@ parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
 		)
 	);
 
-	ParseResult res2_w = parse_sequence(tokens, i);
+	ParseResult res2_w = parse_sequence_nested_d(tokens, i, d + 1);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res2_w,
@@ -577,18 +586,21 @@ parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_Sequence
 	);
 
-	auto node = std::make_unique<ast::SequenceNode>();
-	node->set_left_child(std::move(m1.node));
-	node->set_right_child(std::move(m2.node));
-	node->set_operator_type(get_operator_type(op));
+	auto seq = std::make_unique<ast::SequenceNode>();
+	seq->set_left_child(std::move(m1.node));
+	seq->set_right_child(std::move(m2.node));
+
+	seq->set_operator_type(get_operator_type(op));
+	seq->set_depth(d);
 
 	/// TODO: check correctness of the variable sequences
 	// ensure that m1 and m2 were constructed using the same operator
 
-	return make_matched_rule(std::move(node), i, false);
+	return make_matched_rule(std::move(seq), i, false);
 }
 
-ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i)
+ParseResult
+parse_sequence_nested_d(lexer::TokenVector& tokens, size_t i, const size_t d)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
@@ -611,7 +623,7 @@ ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i)
 		return make_unmatched_rule(rule_e::Parse_Sequence);
 	}
 
-	ParseResult res1_w = parse_sequence(tokens, i);
+	ParseResult res1_w = parse_sequence_d(tokens, i, d + 1);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res1_w,
@@ -628,9 +640,9 @@ ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i)
 		);
 
 		// A variable sequence could not be matched. The format is
-		// '(' NESTED_VARIABLE_SEQUENCE(op) ')' op ... op '(' NESTED_VARIABLE_SEQUENCE(op) ')'
-		// where the first '(' has already been parsed.
-		return parse_sequence_nested_recursive(tokens, i);
+		// '[' NESTED_VARIABLE_SEQUENCE(op) ']' op ... op '[' NESTED_VARIABLE_SEQUENCE(op) ']'
+		// where the first '[' has already been parsed.
+		return parse_sequence_nested_recursive(tokens, i, d);
 	}
 
 	ALE_PRINT_LOC(
@@ -639,9 +651,21 @@ ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i)
 		"variable sequence."
 	);
 	// A variable sequence has been matched. The format is
-	// '(' VARIABLE_SEQUENCE(op) ')' op ... op '(' VARIABLE_SEQUENCE(op) ')'
-	// where the first '(' has already been parsed.
-	return parse_sequence_nested_simple(tokens, i, std::move(res1_w));
+	// '[' VARIABLE_SEQUENCE(op) ']' op ... op '[' VARIABLE_SEQUENCE(op) ']'
+	// where the first '[' has already been parsed.
+	return parse_sequence_nested_simple(tokens, i, d, std::move(res1_w));
+}
+
+// -----------------------------------------------------------------------------
+
+ParseResult parse_sequence(lexer::TokenVector& tokens, const size_t i)
+{
+	return parse_sequence_d(tokens, i, 0);
+}
+
+ParseResult parse_sequence_nested(lexer::TokenVector& tokens, const size_t i)
+{
+	return parse_sequence_nested_d(tokens, i, 0);
 }
 
 } // namespace parser

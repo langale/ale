@@ -37,44 +37,8 @@
 namespace ale {
 namespace parser {
 
-/**
- * @brief Parses a variable sequence.
- *
- * Grammar:
-@verbatim
-SEQUENCE :
-	SUBSCRIPTED_VARIABLE op '...' op SUBSCRIPTED_VARIABLE
-@endverbatim
- * where
- * - 'SUBSCRIPTED_VARIABLE' is a @ref ale::parser::parse_subscripted_variable.
- *
- * The operator @e op is inferred by this rule.
- * @param tokens List of tokens.
- * @param i Where to start parsing tokens.
- * @returns Whether parsing starting at @e i resulted in a match for a variable
- * sequence.
- */
 [[nodiscard]] ParseResult parse_sequence(lexer::TokenVector& tokens, size_t i);
 
-/**
- * @brief Parses a nested variable sequence.
- *
- * Grammar:
-@verbatim
-NESTED_SEQUENCE :
-	'(' NESTED_SEQUENCE_1 ')' op '...' op '(' NESTED_SEQUENCE_2 ')'
-	|
-	SEQUENCE
-@endverbatim
- * where
- * - 'SUBSCRIPTED_VARIABLE' is a @ref ale::parser::parse_subscripted_variable.
- *
- * The operator @e op is inferred by this rule.
- * @param tokens List of tokens.
- * @param i Where to start parsing tokens.
- * @returns Whether parsing starting at @e i resulted in a match for a variable
- * sequence.
- */
 [[nodiscard]] ParseResult
 parse_sequence_nested(lexer::TokenVector& tokens, size_t i);
 
