@@ -53,7 +53,7 @@ void SequenceNode::print_tree_xml(
 	else {
 		os << "??";
 	}
-	os << "\">\n";
+	os << "\" m_depth=\"" << m_depth << "\">\n";
 
 	const std::string new_tab = tab + "    ";
 	if (m_left != nullptr) {
@@ -72,6 +72,7 @@ std::unique_ptr<Node> SequenceNode::clone() const
 	seq->set_left_child(get_left_child()->clone());
 	seq->set_right_child(get_right_child()->clone());
 	seq->m_operator = m_operator;
+	seq->m_depth = m_depth;
 	return seq;
 }
 

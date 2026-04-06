@@ -80,6 +80,11 @@ public:
 		return m_operator;
 	}
 
+	[[nodiscard]] size_t get_depth() const noexcept
+	{
+		return m_depth;
+	}
+
 	/* SETTERS */
 
 	void set_operator_type(const node_type_e op) noexcept
@@ -89,6 +94,11 @@ public:
 	void unset_operator() noexcept
 	{
 		m_operator = {};
+	}
+
+	void set_depth(const size_t d) noexcept
+	{
+		m_depth = d;
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override;
@@ -102,6 +112,8 @@ public:
 private:
 
 	std::optional<node_type_e> m_operator;
+
+	size_t m_depth = 0;
 };
 
 } // namespace ast
