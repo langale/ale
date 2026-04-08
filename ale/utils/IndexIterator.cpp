@@ -35,21 +35,25 @@
 #include <vector>
 #include <string>
 
-#include <ale/utils/binary_nodes/sequence_node/SequenceNodeIterator.hpp>
+#include <ale/utils/IndexIterator.hpp>
 
 namespace ale {
 namespace utils {
 
-SequenceNodeIterator::SequenceNodeIterator(
+IndexIterator::IndexIterator(
 	std::vector<int64_t>&& first_indices, std::vector<int64_t>&& last_indices
 ) noexcept
 	: m_reached_end(false),
 	  m_first_indices(std::move(first_indices)),
 	  m_current_indices(m_first_indices),
 	  m_last_indices(std::move(last_indices))
-{ }
+{
+#if defined DEBUG
+	assert(m_first_indices.size() == last_indices.size());
+#endif
+}
 
-size_t SequenceNodeIterator::size() const noexcept
+size_t IndexIterator::size() const noexcept
 {
 	size_t s = 1;
 	for (size_t i = 0; i < m_first_indices.size(); ++i) {
@@ -62,7 +66,7 @@ size_t SequenceNodeIterator::size() const noexcept
 	return s;
 }
 
-void SequenceNodeIterator::next_indices() noexcept
+void IndexIterator::next_indices() noexcept
 {
 	size_t i = 0;
 	if (m_current_indices[i] < m_last_indices[i]) {
@@ -72,6 +76,7 @@ void SequenceNodeIterator::next_indices() noexcept
 
 	while (i < m_current_indices.size() and
 		   m_current_indices[i] == m_last_indices[i]) {
+
 		m_current_indices[i] = m_first_indices[i];
 		++i;
 	}

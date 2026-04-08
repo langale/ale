@@ -40,25 +40,25 @@ namespace ale {
 namespace utils {
 
 /**
- * @brief Iterator over a sequence of variables.
+ * @brief Iterator over a sequence of indices.
  *
- * Iterates over a sequence of variables encoded in a @ref ale::ast::SequenceNode.
+ * Iterates over a sequence of indices.
  *
  * TODO: try to replace with C++23 std::generator
  */
-class SequenceNodeIterator {
+class IndexIterator {
 public:
 
-	SequenceNodeIterator() = delete;
-	SequenceNodeIterator(
+	IndexIterator() = delete;
+	IndexIterator(
 		std::vector<int64_t>&& first_indices,
 		std::vector<int64_t>&& last_indices
 	) noexcept;
-	SequenceNodeIterator(const SequenceNodeIterator&) = default;
-	SequenceNodeIterator(SequenceNodeIterator&&) noexcept = default;
-	SequenceNodeIterator& operator= (const SequenceNodeIterator&) = default;
-	SequenceNodeIterator& operator= (SequenceNodeIterator&&) noexcept = default;
-	~SequenceNodeIterator() noexcept = default;
+	IndexIterator(const IndexIterator&) = default;
+	IndexIterator(IndexIterator&&) noexcept = default;
+	IndexIterator& operator= (const IndexIterator&) = default;
+	IndexIterator& operator= (IndexIterator&&) noexcept = default;
+	~IndexIterator() noexcept = default;
 
 	/* GETTERS */
 
@@ -96,11 +96,11 @@ private:
 
 	/// Did the iteration reach the end?
 	bool m_reached_end;
-	/// The original of the variable sequence in @ref m_node.
+	/// The starting indices of the iteration.
 	std::vector<int64_t> m_first_indices;
-	/// Current indices within the variable sequence in @ref m_node.
+	/// The current indices of the iteration.
 	std::vector<int64_t> m_current_indices;
-	/// End indices of the variable in @ref m_node.
+	/// The last indices of the iteration.
 	std::vector<int64_t> m_last_indices;
 };
 
