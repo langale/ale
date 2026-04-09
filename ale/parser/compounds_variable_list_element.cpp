@@ -36,8 +36,7 @@
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/sequence.hpp>
-#include <ale/parser/variables.hpp>
+#include <ale/parser/compounds.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
 #include <ale/ast/binary_nodes/SequenceNode.hpp>
@@ -68,9 +67,9 @@ parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 		return make_unmatched_rule(rule_e::Parse_Variable_List_Element);
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try matching a variable sequence.");
+	ALE_PRINT_LOC(logger::println, "Try matching a sequence.");
 
-	ParseResult res_w = parse_sequence(tokens, i);
+	ParseResult res_w = parse_sequence_types(tokens, i);
 	if (result_is_match_error(res_w)) {
 		const auto& error = std::get<MatchError>(res_w);
 
@@ -117,7 +116,7 @@ parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 
 	ALE_PRINT_LOC(logger::println, "Try matching a subscripted variable.");
 
-	res_w = parse_variable_literal_subscripted(tokens, i);
+	res_w = parse_variable_literal_types(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res_w,
@@ -127,21 +126,6 @@ parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 	);
 	if (result_is_matched_rule(res_w)) {
 		ALE_PRINT_LOC(logger::println, "Subscripted variable matched.");
-		return res_w;
-	}
-
-	ALE_PRINT_LOC(logger::println, "Try matching a variable.");
-
-	res_w = parse_variable_literal(tokens, i);
-	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
-		res_w,
-		rule_e::Parse_Variable_List_Element,
-		error_e::Expected_Variable_Literal_Subscripted,
-		"Error when parsing a subscripted variable."
-	);
-	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Variable matched.");
 		return res_w;
 	}
 

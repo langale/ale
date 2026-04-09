@@ -37,25 +37,12 @@
 namespace ale {
 namespace parser {
 
-// Parses either:
-// - a subscripted variable
-// - a variable
-// If none of these are matched, returns UnmatchedRule
 [[nodiscard]] ParseResult
 parse_variable_literal_types(lexer::TokenVector& tokens, const size_t i);
 
-// Parses either:
-// - a simple sequence
-// - a nested sequence
-// If none of these are matched, returns UnmatchedRule
 [[nodiscard]] ParseResult
 parse_sequence_types(lexer::TokenVector& tokens, const size_t i);
 
-// Parses either:
-// - a subscripted variable
-// - a variable
-// - a simple variable sequence
-// If none of these are matched, returns UnmatchedRule
 [[nodiscard]] ParseResult
 parse_variable_list_element(lexer::TokenVector& tokens, const size_t i);
 
