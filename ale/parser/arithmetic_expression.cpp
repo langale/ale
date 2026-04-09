@@ -261,7 +261,7 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 			"Found an identifier. Try matching a variable list element."
 		);
 
-		ParseResult res_w = parse_variable_list_element(tokens, i);
+		ParseResult res_w = parse_variable_literal_types(tokens, i);
 
 		ALE_PRINT_LOC(
 			logger::println, "After trying to matching a variable list element."
