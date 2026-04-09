@@ -73,6 +73,16 @@ public:
 	 */
 	void push_node(std::unique_ptr<Node> v, const bool uproot) noexcept;
 
+	[[nodiscard]] std::unique_ptr<Node> pop_node() noexcept
+	{
+#if defined DEBUG
+		assert(m_children.size() > 0);
+#endif
+		auto n = std::move(m_children.back());
+		m_children.pop_back();
+		return n;
+	}
+
 	/* GETTERS */
 
 	/// Returns the number of children in this node.
@@ -122,8 +132,8 @@ public:
 	}
 
 	/// Returns the i-th child of this node.
-	[[nodiscard]] const std::unique_ptr<Node>& get_child(const size_t i
-	) const noexcept
+	[[nodiscard]] const std::unique_ptr<Node>&
+	get_child(const size_t i) const noexcept
 	{
 #if defined DEBUG
 		assert(i < m_children.size());
@@ -133,8 +143,9 @@ public:
 
 	/* OTHERS */
 
-	void
-	print_tree_xml(std::ostream& os, const std::string& tab = "") const override;
+	void print_tree_xml(
+		std::ostream& os, const std::string& tab = ""
+	) const override;
 
 protected:
 
