@@ -133,10 +133,10 @@ using False = ast::FalseNode;
 template <
 	token_type_e token_type_1,
 	node_type_e node_type_1,
-	typename node_1,
+	typename node1_t,
 	token_type_e token_type_2,
 	node_type_e node_type_2,
-	typename node_2>
+	typename node2_t>
 static void update(
 	const bool is_sequence,
 	const token_type_e operator_token,
@@ -169,10 +169,10 @@ static void update(
 	else {
 		std::unique_ptr<NAry> op;
 		if (operator_token == token_type_1) {
-			op = std::make_unique<node_1>();
+			op = std::make_unique<node1_t>();
 		}
 		else if (operator_token == token_type_2) {
-			op = std::make_unique<node_2>();
+			op = std::make_unique<node2_t>();
 		}
 
 #if defined DEBUG
