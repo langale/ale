@@ -75,13 +75,13 @@ ParseResult parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 	);
 
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Sequence matched.");
+		ALE_PRINT_LOC(logger::println, "Nested sequence matched.");
 		return res_w;
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try matching a nested sequence.");
+	ALE_PRINT_LOC(logger::println, "Try matching a simple sequence.");
 	res_w = parse_sequence(tokens, i);
-	ALE_PRINT_LOC(logger::println, "After trying to match a nested sequence.");
+	ALE_PRINT_LOC(logger::println, "After trying to match a simple sequence.");
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
