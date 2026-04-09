@@ -68,9 +68,6 @@
 namespace ale {
 namespace parser {
 
-[[nodiscard]] ParseResult
-parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i);
-
 /* -------------------------------------------------------------------------- */
 
 using TokenType = lexer::TokenType;
@@ -140,7 +137,7 @@ template <
 	token_type_e token_type_2,
 	node_type_e node_type_2,
 	typename node_2>
-void update(
+static void update(
 	const bool is_sequence,
 	const token_type_e operator_token,
 	std::unique_ptr<Node>& parent,
@@ -196,7 +193,7 @@ void update(
 
 /* -------------------------------------------------------------------------- */
 
-[[nodiscard]] ParseResult
+[[nodiscard]] static ParseResult
 parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
@@ -369,7 +366,7 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 	return make_unmatched_rule(rule_e::Parse_Expression_Arithmetic_5);
 }
 
-[[nodiscard]] ParseResult
+[[nodiscard]] static ParseResult
 parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
@@ -535,7 +532,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	return parse_arithmetic_expression_5(tokens, i);
 }
 
-[[nodiscard]] ParseResult
+[[nodiscard]] static ParseResult
 parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
@@ -587,7 +584,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 		ALE_PRINT_LOC2(
 			logger::println,
 			"Operator '{}' found at token {}.",
-			tokens[TokenType{i}],
+			operator_token,
 			i
 		);
 
@@ -654,7 +651,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 							 : make_matched_rule(std::move(parent), i, false);
 }
 
-[[nodiscard]] ParseResult
+[[nodiscard]] static ParseResult
 parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
@@ -705,7 +702,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		ALE_PRINT_LOC2(
 			logger::println,
 			"Operator '{}' found at token {}.",
-			tokens[TokenType{i}],
+			operator_token,
 			i
 		);
 
@@ -771,7 +768,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 							 : make_matched_rule(std::move(parent), i, false);
 }
 
-[[nodiscard]] ParseResult
+[[nodiscard]] static ParseResult
 parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
@@ -831,7 +828,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		ALE_PRINT_LOC2(
 			logger::println,
 			"Operator '{}' found at token {}.",
-			tokens[TokenType{i}],
+			operator_token,
 			i
 		);
 
