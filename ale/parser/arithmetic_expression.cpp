@@ -139,9 +139,9 @@ template <
 	typename node2_t>
 static void update(
 	const bool is_sequence,
-	const token_type_e operator_token,
 	std::unique_ptr<Node>& parent,
 	MatchedRule& left,
+	const token_type_e operator_token,
 	MatchedRule& right
 )
 {
@@ -592,6 +592,8 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 		if (i + 1 < tokens.size() and
 			tokens[TokenType{i + 1}] == token_type_e::Dotdotdot) {
 
+			ALE_PRINT_LOC(logger::println, "Found sequence.");
+
 			is_sequence = true;
 			++i; // points at '...'
 			++i; // points at next token
@@ -644,7 +646,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 			Exponentiation,
 			token_type_e::Percentage,
 			node_type_e::Arithmetic_Modulus,
-			Modulus>(is_sequence, operator_token, parent, left, right);
+			Modulus>(is_sequence, parent, left, operator_token, right);
 	}
 
 	return parent == nullptr ? std::move(left)
@@ -709,6 +711,9 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		bool is_sequence = false;
 		if (i + 1 < tokens.size() and
 			tokens[TokenType{i + 1}] == token_type_e::Dotdotdot) {
+
+			ALE_PRINT_LOC(logger::println, "Found sequence.");
+
 			is_sequence = true;
 			++i; // points at '...'
 			++i; // points at next token
@@ -761,7 +766,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 			Multiplication,
 			token_type_e::Slash,
 			node_type_e::Arithmetic_Division,
-			Division>(is_sequence, operator_token, parent, left, right);
+			Division>(is_sequence, parent, left, operator_token, right);
 	}
 
 	return parent == nullptr ? std::move(left)
@@ -835,6 +840,9 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		bool is_sequence = false;
 		if (i + 1 < tokens.size() and
 			tokens[TokenType{i + 1}] == token_type_e::Dotdotdot) {
+
+			ALE_PRINT_LOC(logger::println, "Found sequence.");
+
 			is_sequence = true;
 			++i; // points at '...'
 			++i; // points at next token
@@ -887,7 +895,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 			Addition,
 			token_type_e::Dash,
 			node_type_e::Arithmetic_Subtraction,
-			Subtraction>(is_sequence, operator_token, parent, left, right);
+			Subtraction>(is_sequence, parent, left, operator_token, right);
 	}
 
 	return parent == nullptr ? std::move(left)
