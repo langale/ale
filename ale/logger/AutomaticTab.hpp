@@ -34,25 +34,7 @@
 #include <optional>
 #include <string>
 
-namespace ale {
-namespace logger {
-
-#define WHITE "1"
-#define GRAY "2"
-#define RED "31"
-#define GREEN "32"
-#define YELLOW "33"
-#define BLUE "34"
-#define PURPLE "35"
-#define CYAN "36"
-#define LIGHT_GRAY "37"
-
-#define COLOR(c) "\033[m\033[1;" c "m"
-#define DIM(c) "\033[m\033[2;" c "m"
-#define ITALICS(c) "\033[m\033[3;" c "m"
-#define BLINKING(c) "\033[m\033[6;" c "m"
-#define HIGHLIGHT(c) "\033[m\033[7;" c "m"
-#define END_COLOR "\033[0m"
+#include <ale/logger/colors.hpp>
 
 #define TAB_NAME(name) name##Tab
 
@@ -124,6 +106,9 @@ namespace logger {
 		const std::optional<size_t> token_number;                              \
 		const callable_t print_function;                                       \
 	}
+
+namespace ale {
+namespace logger {
 
 /// GrayTab
 GENERIC_TAB(Gray, GRAY);
