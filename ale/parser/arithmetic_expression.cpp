@@ -33,6 +33,8 @@
 #include <cassert>
 #endif
 
+#include "ale/ast/utils/make_node.hpp"
+
 #include <optional>
 #include <string>
 
@@ -130,71 +132,10 @@ using False = ast::FalseNode;
 	return node_type_e::Literal_Decimal;
 }
 
-template <
-	token_type_e token_type_1,
-	node_type_e node_type_1,
-	typename node1_t,
-	token_type_e token_type_2,
-	node_type_e node_type_2,
-	typename node2_t>
-static void update(
-	const bool is_sequence,
-	std::unique_ptr<Node>& parent,
-	MatchedRule& left,
-	const token_type_e operator_token,
-	MatchedRule& right
-)
-{
-	if (is_sequence) {
-		auto seq = std::make_unique<ast::SequenceNode>();
-		if (operator_token == token_type_1) {
-			seq->set_operator_type(node_type_1);
-		}
-		else if (operator_token == token_type_2) {
-			seq->set_operator_type(node_type_2);
-		}
-
-		if (parent == nullptr) {
-			seq->set_left_child(std::move(left.node));
-			seq->set_right_child(std::move(right.node));
-			parent = std::move(seq);
-		}
-		else {
-			auto *nary = static_cast<NAry *>(parent.get());
-			seq->set_left_child(nary->pop_node());
-			seq->set_right_child(std::move(right.node));
-			nary->push_node(std::move(seq), false);
-		}
-	}
-	else {
-		std::unique_ptr<NAry> op;
-		if (operator_token == token_type_1) {
-			op = std::make_unique<node1_t>();
-		}
-		else if (operator_token == token_type_2) {
-			op = std::make_unique<node2_t>();
-		}
-
-#if defined DEBUG
-		assert(op != nullptr);
-#endif
-
-		if (parent == nullptr) {
-			op->push_node(std::move(left.node), not left.is_parenthesized);
-			op->push_node(std::move(right.node), not right.is_parenthesized);
-		}
-		else {
-			op->push_node(std::move(parent), true);
-			op->push_node(std::move(right.node), not right.is_parenthesized);
-		}
-		parent = std::move(op);
-	}
-}
-
 /* -------------------------------------------------------------------------- */
 
 [[nodiscard]] static ParseResult
-parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
+parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
@@ -367,7 +308,7 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 }
 
 [[nodiscard]] static ParseResult
-parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
+parse_arithmetic_expression_7(lexer::TokenVector& tokens, size_t i)
 {
 	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
 
@@ -382,7 +323,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	if (tokens[TokenType{i}] == token_type_e::Dash) {
 		ALE_PRINT_LOC(logger::println, "Found unary minus token.");
 
-		ParseResult res_w = parse_arithmetic_expression_5(tokens, i + 1);
+		ParseResult res_w = parse_arithmetic_expression_8(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			res_w,
@@ -397,7 +338,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			return make_matched_rule(std::move(neg), res.next_token, false);
 		}
 
-		res_w = parse_arithmetic_expression_4(tokens, i + 1);
+		res_w = parse_arithmetic_expression_7(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			res_w,
@@ -432,7 +373,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	if (tokens[TokenType{i}] == token_type_e::Plus) {
 		ALE_PRINT_LOC(logger::println, "Found unary plus token.");
 
-		ParseResult res_w = parse_arithmetic_expression_5(tokens, i + 1);
+		ParseResult res_w = parse_arithmetic_expression_8(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			res_w,
@@ -447,7 +388,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			return make_matched_rule(std::move(neg), res.next_token, false);
 		}
 
-		res_w = parse_arithmetic_expression_4(tokens, i + 1);
+		res_w = parse_arithmetic_expression_7(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			res_w,
@@ -482,7 +423,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	if (tokens[TokenType{i}] == token_type_e::Not) {
 		ALE_PRINT_LOC(logger::println, "Found unary not token.");
 
-		ParseResult res_w = parse_arithmetic_expression_5(tokens, i + 1);
+		ParseResult res_w = parse_arithmetic_expression_8(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			res_w,
@@ -497,7 +438,7 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 			return make_matched_rule(std::move(neg), res.next_token, false);
 		}
 
-		res_w = parse_arithmetic_expression_4(tokens, i + 1);
+		res_w = parse_arithmetic_expression_7(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			logger::println,
 			res_w,
@@ -529,7 +470,337 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		);
 	}
 
-	return parse_arithmetic_expression_5(tokens, i);
+	return parse_arithmetic_expression_8(tokens, i);
+}
+
+template <typename callable_t>
+[[nodiscard]] static bool is_sequence_operator(
+	lexer::TokenVector& tokens, const size_t i, const callable_t& func
+)
+{
+	if (i + 2 >= tokens.size()) {
+		return false;
+	}
+
+	const auto operator1 = tokens[TokenType{i}];
+	if (not func(operator1)) {
+		return false;
+	}
+	const auto dots = tokens[TokenType{i + 1}];
+	if (dots != token_type_e::Dotdotdot) {
+		return false;
+	}
+	const auto operator2 = tokens[TokenType{i + 2}];
+	if (not func(operator2)) {
+		return false;
+	}
+	return operator1 == operator2;
+}
+
+[[nodiscard]] static ParseResult
+parse_arithmetic_expression_6(lexer::TokenVector& tokens, size_t i)
+{
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+
+	if (i == tokens.size()) {
+		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_6);
+	}
+
+	ParseResult left_w = parse_arithmetic_expression_7(tokens, i);
+	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
+		left_w,
+		rule_e::Parse_Expression_Arithmetic_6,
+		error_e::Expected_Expression_Arithmetic,
+		ERROR_PARSING_ARITHMETIC_EXPR("7")
+	);
+	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
+		left_w,
+		rule_e::Parse_Expression_Arithmetic_7,
+		std::vector{
+			rule_e::Parse_Expression_Arithmetic_7,
+			rule_e::Parse_Expression_Arithmetic_6
+		},
+		std::vector{
+			unexpected_token_error(tokens[TokenType{i}]),
+			error_e::Expected_Expression_Arithmetic
+		},
+		std::vector{
+			msg_found_unexpected_token_t(tokens[TokenType{i}]),
+			EXPECTED_ARITHMETIC_EXPR_T("7", tokens[TokenType{i}])
+		},
+		std::vector{i, i}
+	);
+
+	auto left = std::move(std::get<MatchedRule>(left_w));
+	i = left.next_token;
+
+	const auto is_op = [](const token_type_e t)
+	{
+		return t == token_type_e::Caret or t == token_type_e::Percentage;
+	};
+
+	std::unique_ptr<Node> parent;
+	if (i < tokens.size() and is_sequence_operator(tokens, i, is_op)) {
+		const auto operator_token = tokens[TokenType{i}];
+
+		ALE_PRINT_LOC2(
+			logger::println,
+			"Operator '{}' found at token {}.",
+			operator_token,
+			i
+		);
+
+		ParseResult right_w = parse_arithmetic_expression_7(tokens, i + 3);
+		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
+			right_w,
+			rule_e::Parse_Expression_Arithmetic_6,
+			error_e::Expected_Expression_Arithmetic,
+			ERROR_PARSING_ARITHMETIC_EXPR("2")
+		);
+		ALE_RESULT_IS_UNMATCHED_RULE(
+			logger::println,
+			right_w,
+			rule_e::Parse_Expression_Arithmetic_7,
+			std::vector{
+				rule_e::Parse_Expression_Arithmetic_7,
+				rule_e::Parse_Expression_Arithmetic_6
+			},
+			std::vector{
+				unexpected_token_error(tokens[TokenType{i + 3}]),
+				error_e::Expected_Expression_Arithmetic
+			},
+			std::vector{
+				msg_found_unexpected_token_t(tokens[TokenType{i + 3}]),
+				EXPECTED_ARITHMETIC_EXPR_T("5", tokens[TokenType{i}])
+			},
+			std::vector{i + 1, i}
+		);
+
+		auto right = std::move(std::get<MatchedRule>(right_w));
+		i = right.next_token;
+
+		auto op = std::make_unique<Sequence>();
+		if (operator_token == token_type_e::Caret) {
+			op->set_operator_type(node_type_e::Arithmetic_Exponentiation);
+		}
+		else if (operator_token == token_type_e::Percentage) {
+			op->set_operator_type(node_type_e::Arithmetic_Modulus);
+		}
+
+		op->set_left_child(std::move(left.node));
+		op->set_right_child(std::move(right.node));
+		parent = std::move(op);
+	}
+
+	return parent == nullptr ? std::move(left)
+							 : make_matched_rule(std::move(parent), i, false);
+}
+
+[[nodiscard]] static ParseResult
+parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
+{
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+
+	if (i == tokens.size()) {
+		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_5);
+	}
+
+	ParseResult left_w = parse_arithmetic_expression_6(tokens, i);
+	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
+		left_w,
+		rule_e::Parse_Expression_Arithmetic_5,
+		error_e::Expected_Expression_Arithmetic,
+		ERROR_PARSING_ARITHMETIC_EXPR("6")
+	);
+	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
+		left_w,
+		rule_e::Parse_Expression_Arithmetic_6,
+		std::vector{
+			rule_e::Parse_Expression_Arithmetic_6,
+			rule_e::Parse_Expression_Arithmetic_5
+		},
+		std::vector{
+			unexpected_token_error(tokens[TokenType{i}]),
+			error_e::Expected_Expression_Arithmetic
+		},
+		std::vector{
+			msg_found_unexpected_token_t(tokens[TokenType{i}]),
+			EXPECTED_ARITHMETIC_EXPR_T("5", tokens[TokenType{i}])
+		},
+		std::vector{i, i}
+	);
+
+	auto left = std::move(std::get<MatchedRule>(left_w));
+	i = left.next_token;
+
+	static constexpr auto is_op = [](const token_type_e t)
+	{
+		return t == token_type_e::Asterisk or t == token_type_e::Slash;
+	};
+
+	std::unique_ptr<Node> parent;
+	if (i < tokens.size() and is_sequence_operator(tokens, i, is_op)) {
+		const auto operator_token = tokens[TokenType{i}];
+
+		ALE_PRINT_LOC2(
+			logger::println,
+			"Operator '{}' found at token {}.",
+			operator_token,
+			i
+		);
+
+		ParseResult right_w = parse_arithmetic_expression_6(tokens, i + 3);
+		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
+			right_w,
+			rule_e::Parse_Expression_Arithmetic_5,
+			error_e::Expected_Expression_Arithmetic,
+			ERROR_PARSING_ARITHMETIC_EXPR("2")
+		);
+		ALE_RESULT_IS_UNMATCHED_RULE(
+			logger::println,
+			right_w,
+			rule_e::Parse_Expression_Arithmetic_6,
+			std::vector{
+				rule_e::Parse_Expression_Arithmetic_6,
+				rule_e::Parse_Expression_Arithmetic_5
+			},
+			std::vector{
+				unexpected_token_error(tokens[TokenType{i + 3}]),
+				error_e::Expected_Expression_Arithmetic
+			},
+			std::vector{
+				msg_found_unexpected_token_t(tokens[TokenType{i + 3}]),
+				EXPECTED_ARITHMETIC_EXPR_T("5", tokens[TokenType{i}])
+			},
+			std::vector{i + 1, i}
+		);
+
+		auto right = std::move(std::get<MatchedRule>(right_w));
+		i = right.next_token;
+
+		auto op = std::make_unique<Sequence>();
+		if (operator_token == token_type_e::Asterisk) {
+			op->set_operator_type(node_type_e::Arithmetic_Multiplication);
+		}
+		else if (operator_token == token_type_e::Slash) {
+			op->set_operator_type(node_type_e::Arithmetic_Division);
+		}
+
+		op->set_left_child(std::move(left.node));
+		op->set_right_child(std::move(right.node));
+		parent = std::move(op);
+	}
+
+	return parent == nullptr ? std::move(left)
+							 : make_matched_rule(std::move(parent), i, false);
+}
+
+[[nodiscard]] static ParseResult
+parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
+{
+	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+
+	if (i == tokens.size()) {
+		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_4);
+	}
+
+	ParseResult left_w = parse_arithmetic_expression_5(tokens, i);
+	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+		logger::println,
+		left_w,
+		rule_e::Parse_Expression_Arithmetic_4,
+		error_e::Expected_Expression_Arithmetic,
+		ERROR_PARSING_ARITHMETIC_EXPR("5")
+	);
+	ALE_RESULT_IS_UNMATCHED_RULE(
+		logger::println,
+		left_w,
+		rule_e::Parse_Expression_Arithmetic_5,
+		std::vector{
+			rule_e::Parse_Expression_Arithmetic_5,
+			rule_e::Parse_Expression_Arithmetic_4
+		},
+		std::vector{
+			unexpected_token_error(tokens[TokenType{i}]),
+			error_e::Expected_Expression_Arithmetic
+		},
+		std::vector{
+			msg_found_unexpected_token_t(tokens[TokenType{i}]),
+			EXPECTED_ARITHMETIC_EXPR_T("5", tokens[TokenType{i}])
+		},
+		std::vector{i, i}
+	);
+
+	auto left = std::move(std::get<MatchedRule>(left_w));
+	i = left.next_token;
+
+	static constexpr auto is_op = [](const token_type_e t)
+	{
+		return t == token_type_e::Plus or t == token_type_e::Dash;
+	};
+
+	std::unique_ptr<Node> parent;
+	if (i < tokens.size() and is_sequence_operator(tokens, i, is_op)) {
+		const auto operator_token = tokens[TokenType{i}];
+
+		ALE_PRINT_LOC2(
+			logger::println,
+			"Operator '{}' found at token {}.",
+			operator_token,
+			i
+		);
+
+		ParseResult right_w = parse_arithmetic_expression_5(tokens, i + 3);
+		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			logger::println,
+			right_w,
+			rule_e::Parse_Expression_Arithmetic_4,
+			error_e::Expected_Expression_Arithmetic,
+			ERROR_PARSING_ARITHMETIC_EXPR("2")
+		);
+		ALE_RESULT_IS_UNMATCHED_RULE(
+			logger::println,
+			right_w,
+			rule_e::Parse_Expression_Arithmetic_5,
+			std::vector{
+				rule_e::Parse_Expression_Arithmetic_5,
+				rule_e::Parse_Expression_Arithmetic_4
+			},
+			std::vector{
+				unexpected_token_error(tokens[TokenType{i + 3}]),
+				error_e::Expected_Expression_Arithmetic
+			},
+			std::vector{
+				msg_found_unexpected_token_t(tokens[TokenType{i + 3}]),
+				EXPECTED_ARITHMETIC_EXPR_T("5", tokens[TokenType{i}])
+			},
+			std::vector{i + 1, i}
+		);
+
+		auto right = std::move(std::get<MatchedRule>(right_w));
+		i = right.next_token;
+
+		auto op = std::make_unique<Sequence>();
+		if (operator_token == token_type_e::Plus) {
+			op->set_operator_type(node_type_e::Arithmetic_Addition);
+		}
+		else if (operator_token == token_type_e::Dash) {
+			op->set_operator_type(node_type_e::Arithmetic_Subtraction);
+		}
+
+		op->set_left_child(std::move(left.node));
+		op->set_right_child(std::move(right.node));
+		parent = std::move(op);
+	}
+
+	return parent == nullptr ? std::move(left)
+							 : make_matched_rule(std::move(parent), i, false);
 }
 
 [[nodiscard]] static ParseResult
@@ -572,7 +843,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 	auto left = std::move(std::get<MatchedRule>(left_w));
 	i = left.next_token;
 
-	const auto is_op = [](const token_type_e t)
+	static constexpr auto is_op = [](const token_type_e t)
 	{
 		return t == token_type_e::Caret or t == token_type_e::Percentage;
 	};
@@ -587,28 +858,6 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 			operator_token,
 			i
 		);
-
-		bool is_sequence = false;
-		if (i + 1 < tokens.size() and
-			tokens[TokenType{i + 1}] == token_type_e::Dotdotdot) {
-
-			ALE_PRINT_LOC(logger::println, "Found sequence.");
-
-			is_sequence = true;
-			++i; // points at '...'
-			++i; // points at next token
-
-			ALE_UNEXPECTED_END_OF_INPUT(
-				logger::println,
-				rule_e::Parse_Expression_Arithmetic_1,
-				"Unexpected end of input after '...' token."
-			);
-			ALE_ENFORCE_TOKEN(
-				logger::println,
-				operator_token,
-				rule_e::Parse_Expression_Arithmetic_1
-			);
-		}
 
 		ParseResult right_w = parse_arithmetic_expression_4(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -640,13 +889,27 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 		auto right = std::move(std::get<MatchedRule>(right_w));
 		i = right.next_token;
 
-		update<
-			token_type_e::Caret,
-			node_type_e::Arithmetic_Exponentiation,
-			Exponentiation,
-			token_type_e::Percentage,
-			node_type_e::Arithmetic_Modulus,
-			Modulus>(is_sequence, parent, left, operator_token, right);
+		std::unique_ptr<NAry> op;
+		if (operator_token == token_type_e::Caret) {
+			op = std::make_unique<Exponentiation>();
+		}
+		else if (operator_token == token_type_e::Percentage) {
+			op = std::make_unique<Modulus>();
+		}
+
+#if defined DEBUG
+		assert(op != nullptr);
+#endif
+
+		if (parent == nullptr) {
+			op->push_node(std::move(left.node), not left.is_parenthesized);
+			op->push_node(std::move(right.node), not right.is_parenthesized);
+		}
+		else {
+			op->push_node(std::move(parent), true);
+			op->push_node(std::move(right.node), not right.is_parenthesized);
+		}
+		parent = std::move(op);
 	}
 
 	return parent == nullptr ? std::move(left)
@@ -692,7 +955,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 	auto left = std::move(std::get<MatchedRule>(left_w));
 	i = left.next_token;
 
-	const auto is_op = [](const token_type_e t)
+	static constexpr auto is_op = [](const token_type_e t)
 	{
 		return t == token_type_e::Asterisk or t == token_type_e::Slash;
 	};
@@ -707,28 +970,6 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 			operator_token,
 			i
 		);
-
-		bool is_sequence = false;
-		if (i + 1 < tokens.size() and
-			tokens[TokenType{i + 1}] == token_type_e::Dotdotdot) {
-
-			ALE_PRINT_LOC(logger::println, "Found sequence.");
-
-			is_sequence = true;
-			++i; // points at '...'
-			++i; // points at next token
-
-			ALE_UNEXPECTED_END_OF_INPUT(
-				logger::println,
-				rule_e::Parse_Expression_Arithmetic_1,
-				"Unexpected end of input after '...' token."
-			);
-			ALE_ENFORCE_TOKEN(
-				logger::println,
-				operator_token,
-				rule_e::Parse_Expression_Arithmetic_1
-			);
-		}
 
 		ParseResult right_w = parse_arithmetic_expression_3(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -760,13 +1001,27 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		auto right = std::move(std::get<MatchedRule>(right_w));
 		i = right.next_token;
 
-		update<
-			token_type_e::Asterisk,
-			node_type_e::Arithmetic_Multiplication,
-			Multiplication,
-			token_type_e::Slash,
-			node_type_e::Arithmetic_Division,
-			Division>(is_sequence, parent, left, operator_token, right);
+		std::unique_ptr<NAry> op;
+		if (operator_token == token_type_e::Asterisk) {
+			op = std::make_unique<Multiplication>();
+		}
+		else if (operator_token == token_type_e::Slash) {
+			op = std::make_unique<Division>();
+		}
+
+#if defined DEBUG
+		assert(op != nullptr);
+#endif
+
+		if (parent == nullptr) {
+			op->push_node(std::move(left.node), not left.is_parenthesized);
+			op->push_node(std::move(right.node), not right.is_parenthesized);
+		}
+		else {
+			op->push_node(std::move(parent), true);
+			op->push_node(std::move(right.node), not right.is_parenthesized);
+		}
+		parent = std::move(op);
 	}
 
 	return parent == nullptr ? std::move(left)
@@ -782,12 +1037,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_1);
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try matching an arithmetic expression 2");
 	ParseResult left_w = parse_arithmetic_expression_2(tokens, i);
-	ALE_PRINT_LOC(
-		logger::println, "After trying to match an arithmetic expression 2"
-	);
-
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		left_w,
@@ -821,7 +1071,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 	auto left = std::move(std::get<MatchedRule>(left_w));
 	i = left.next_token;
 
-	const auto is_op = [](const token_type_e t)
+	static constexpr auto is_op = [](const token_type_e t)
 	{
 		return t == token_type_e::Plus or t == token_type_e::Dash;
 	};
@@ -836,28 +1086,6 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 			operator_token,
 			i
 		);
-
-		bool is_sequence = false;
-		if (i + 1 < tokens.size() and
-			tokens[TokenType{i + 1}] == token_type_e::Dotdotdot) {
-
-			ALE_PRINT_LOC(logger::println, "Found sequence.");
-
-			is_sequence = true;
-			++i; // points at '...'
-			++i; // points at next token
-
-			ALE_UNEXPECTED_END_OF_INPUT(
-				logger::println,
-				rule_e::Parse_Expression_Arithmetic_1,
-				"Unexpected end of input after '...' token."
-			);
-			ALE_ENFORCE_TOKEN(
-				logger::println,
-				operator_token,
-				rule_e::Parse_Expression_Arithmetic_1
-			);
-		}
 
 		ParseResult right_w = parse_arithmetic_expression_2(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -889,13 +1117,27 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		auto right = std::move(std::get<MatchedRule>(right_w));
 		i = right.next_token;
 
-		update<
-			token_type_e::Plus,
-			node_type_e::Arithmetic_Addition,
-			Addition,
-			token_type_e::Dash,
-			node_type_e::Arithmetic_Subtraction,
-			Subtraction>(is_sequence, parent, left, operator_token, right);
+		std::unique_ptr<NAry> op;
+		if (operator_token == token_type_e::Plus) {
+			op = std::make_unique<Addition>();
+		}
+		else if (operator_token == token_type_e::Dash) {
+			op = std::make_unique<Subtraction>();
+		}
+
+#if defined DEBUG
+		assert(op != nullptr);
+#endif
+
+		if (parent == nullptr) {
+			op->push_node(std::move(left.node), not left.is_parenthesized);
+			op->push_node(std::move(right.node), not right.is_parenthesized);
+		}
+		else {
+			op->push_node(std::move(parent), true);
+			op->push_node(std::move(right.node), not right.is_parenthesized);
+		}
+		parent = std::move(op);
 	}
 
 	return parent == nullptr ? std::move(left)

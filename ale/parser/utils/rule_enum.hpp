@@ -50,6 +50,9 @@ enum class rule_e : std::uint8_t {
 
 	Parse_Variable_List_Element,
 
+	Parse_Expression_Arithmetic_8,
+	Parse_Expression_Arithmetic_7,
+	Parse_Expression_Arithmetic_6,
 	Parse_Expression_Arithmetic_5,
 	Parse_Expression_Arithmetic_4,
 	Parse_Expression_Arithmetic_3,
