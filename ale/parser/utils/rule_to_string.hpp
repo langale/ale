@@ -78,16 +78,16 @@ namespace parser {
 	case rule_e::Parse_Expression_Arithmetic:
 		return "Parse_Expression_Arithmetic";
 
-	case rule_e::Parse_Expression_Boolean_3_1:
-		return "Parse_Expression_Boolean_3_1";
+	case rule_e::Parse_Expression_Boolean_6:
+		return "Parse_Expression_Boolean_6";
+	case rule_e::Parse_Expression_Boolean_5:
+		return "Parse_Expression_Boolean_5";
+	case rule_e::Parse_Expression_Boolean_4:
+		return "Parse_Expression_Boolean_4";
 	case rule_e::Parse_Expression_Boolean_3:
 		return "Parse_Expression_Boolean_3";
-	case rule_e::Parse_Expression_Boolean_2_1:
-		return "Parse_Expression_Boolean_2_1";
 	case rule_e::Parse_Expression_Boolean_2:
 		return "Parse_Expression_Boolean_2";
-	case rule_e::Parse_Expression_Boolean_1_1:
-		return "Parse_Expression_Boolean_1_1";
 	case rule_e::Parse_Expression_Boolean_1:
 		return "Parse_Expression_Boolean_1";
 	case rule_e::Parse_Expression_Boolean: return "Parse_Expression_Boolean";

@@ -60,11 +60,11 @@ enum class rule_e : std::uint8_t {
 	Parse_Expression_Arithmetic_1,
 	Parse_Expression_Arithmetic,
 
-	Parse_Expression_Boolean_3_1,
+	Parse_Expression_Boolean_6,
+	Parse_Expression_Boolean_5,
+	Parse_Expression_Boolean_4,
 	Parse_Expression_Boolean_3,
-	Parse_Expression_Boolean_2_1,
 	Parse_Expression_Boolean_2,
-	Parse_Expression_Boolean_1_1,
 	Parse_Expression_Boolean_1,
 	Parse_Expression_Boolean,
 
