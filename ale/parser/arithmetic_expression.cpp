@@ -108,6 +108,10 @@ using False = ast::FalseNode;
 
 /* -------------------------------------------------------------------------- */
 
+#define aleprln logger::println
+
+/* -------------------------------------------------------------------------- */
+
 #define ERROR_PARSING_ARITHMETIC_EXPR(type)                                    \
 	"Error when parsing an arithmetic expression (" type ")."
 
@@ -132,25 +136,47 @@ using False = ast::FalseNode;
 	return node_type_e::Literal_Decimal;
 }
 
+template <typename callable_t>
+[[nodiscard]] static bool is_sequence_operator(
+	lexer::TokenVector& tokens, const size_t i, const callable_t& func
+)
+{
+	if (i + 2 >= tokens.size()) {
+		return false;
+	}
+
+	const auto operator1 = tokens[TokenType{i}];
+	if (not func(operator1)) {
+		return false;
+	}
+	const auto dots = tokens[TokenType{i + 1}];
+	if (dots != token_type_e::Dotdotdot) {
+		return false;
+	}
+	const auto operator2 = tokens[TokenType{i + 2}];
+	if (not func(operator2)) {
+		return false;
+	}
+	return operator1 == operator2;
+}
+
 /* -------------------------------------------------------------------------- */
+
+// sequences
 
 [[nodiscard]] static ParseResult
 parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_5);
 	}
 
-	ALE_PRINT_LOC2(
-		logger::println, "Found '{}' at token {}.", tokens[TokenType{i}], i
-	);
+	ALE_PRINT_LOC2(aleprln, "Found '{}' at token {}.", tokens[TokenType{i}], i);
 
 	if (tokens[TokenType{i}] == token_type_e::Literal_Number) {
-		ALE_PRINT_LOC2(
-			logger::println, "Found literal number: {}", tokens[Token{i}]
-		);
+		ALE_PRINT_LOC2(aleprln, "Found literal number: {}", tokens[Token{i}]);
 
 		const auto type = value_type(tokens[Token{i}]);
 		if (type == node_type_e::Literal_Unsigned_Integer) {
@@ -195,18 +221,18 @@ parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
 
 	if (tokens[TokenType{i}] == token_type_e::Identifier) {
 		ALE_PRINT_LOC(
-			logger::println,
+			aleprln,
 			"Found an identifier. Try matching a variable list element."
 		);
 
 		ParseResult res_w = parse_variable_list_element(tokens, i);
 
 		ALE_PRINT_LOC(
-			logger::println, "After trying to matching a variable list element."
+			aleprln, "After trying to matching a variable list element."
 		);
 
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_5,
 			error_e::Expected_Sequence_Type,
@@ -223,21 +249,19 @@ parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
 
 	if (tokens[TokenType{i}] == token_type_e::Parenthesis_Left) {
 
-		ALE_PRINT_LOC(logger::println, "Try matching a Boolean expression.");
+		ALE_PRINT_LOC(aleprln, "Try matching a Boolean expression.");
 		ParseResult res_w = parse_boolean_expression(tokens, i + 1);
-		ALE_PRINT_LOC(
-			logger::println, "After trying to match a Boolean expression."
-		);
+		ALE_PRINT_LOC(aleprln, "After trying to match a Boolean expression.");
 
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_5,
 			error_e::Expected_Expression_Boolean,
 			"Error when parsing a Boolean expression."
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
-			logger::println,
+			aleprln,
 			res_w,
 			rule_e::Parse_Expression_Boolean,
 			MatchError{
@@ -252,18 +276,18 @@ parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
 		i = res.next_token;
 
 		ALE_UNEXPECTED_END_OF_INPUT(
-			logger::println,
+			aleprln,
 			rule_e::Parse_Expression_Arithmetic_4,
 			"Expected more arithmetic expression (4)."
 		);
 
-		ALE_PRINT_LOC2(logger::println, "Next token number to inspect: {}.", i);
+		ALE_PRINT_LOC2(aleprln, "Next token number to inspect: {}.", i);
 		ALE_PRINT_LOC2(
-			logger::println, "Next token to inspect: {}.", tokens[TokenType{i}]
+			aleprln, "Next token to inspect: {}.", tokens[TokenType{i}]
 		);
 
 		ALE_ENFORCE_TOKEN(
-			logger::println,
+			aleprln,
 			token_type_e::Parenthesis_Right,
 			rule_e::Parse_Expression_Arithmetic_4
 		);
@@ -272,17 +296,15 @@ parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Square_Bracket_Left) {
-		ALE_PRINT_LOC(logger::println, "Try matching a nested sequence.");
+		ALE_PRINT_LOC(aleprln, "Try matching a nested sequence.");
 		ParseResult res_w = parse_sequence_nested(tokens, i);
-		ALE_PRINT_LOC(
-			logger::println, "After trying to match a nested sequence."
-		);
+		ALE_PRINT_LOC(aleprln, "After trying to match a nested sequence.");
 
 		if (result_is_match_error(res_w)) {
 			const auto& res = std::get<MatchError>(res_w);
 			if (res.errors.front() != error_e::Unexpected_End_Of_Program) {
 				ALE_RESULT_IS_MATCH_ERROR(
-					logger::println,
+					aleprln,
 					res_w,
 					rule_e::Parse_Expression_Arithmetic_5,
 					error_e::Expected_Sequence_Nested,
@@ -292,13 +314,13 @@ parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
 		}
 
 		if (result_is_matched_rule(res_w)) {
-			ALE_PRINT_LOC(logger::println, "A nested sequence matched.");
+			ALE_PRINT_LOC(aleprln, "A nested sequence matched.");
 			return res_w;
 		}
 	}
 
 	ALE_PRINT_LOC2(
-		logger::println,
+		aleprln,
 		"Current rule '{}', at token {}, could not be matched.",
 		rule_e::Parse_Expression_Arithmetic_5,
 		i
@@ -310,22 +332,20 @@ parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] static ParseResult
 parse_arithmetic_expression_7(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_4);
 	}
 
-	ALE_PRINT_LOC2(
-		logger::println, "Found '{}' at token {}.", tokens[TokenType{i}], i
-	);
+	ALE_PRINT_LOC2(aleprln, "Found '{}' at token {}.", tokens[TokenType{i}], i);
 
 	if (tokens[TokenType{i}] == token_type_e::Dash) {
-		ALE_PRINT_LOC(logger::println, "Found unary minus token.");
+		ALE_PRINT_LOC(aleprln, "Found unary minus token.");
 
 		ParseResult res_w = parse_arithmetic_expression_8(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			error_e::Expected_Expression_Arithmetic,
@@ -340,7 +360,7 @@ parse_arithmetic_expression_7(lexer::TokenVector& tokens, size_t i)
 
 		res_w = parse_arithmetic_expression_7(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			error_e::Expected_Expression_Arithmetic,
@@ -371,11 +391,11 @@ parse_arithmetic_expression_7(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Plus) {
-		ALE_PRINT_LOC(logger::println, "Found unary plus token.");
+		ALE_PRINT_LOC(aleprln, "Found unary plus token.");
 
 		ParseResult res_w = parse_arithmetic_expression_8(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			error_e::Expected_Expression_Arithmetic,
@@ -390,7 +410,7 @@ parse_arithmetic_expression_7(lexer::TokenVector& tokens, size_t i)
 
 		res_w = parse_arithmetic_expression_7(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			error_e::Expected_Expression_Arithmetic,
@@ -421,11 +441,11 @@ parse_arithmetic_expression_7(lexer::TokenVector& tokens, size_t i)
 	}
 
 	if (tokens[TokenType{i}] == token_type_e::Not) {
-		ALE_PRINT_LOC(logger::println, "Found unary not token.");
+		ALE_PRINT_LOC(aleprln, "Found unary not token.");
 
 		ParseResult res_w = parse_arithmetic_expression_8(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			error_e::Expected_Expression_Arithmetic,
@@ -440,7 +460,7 @@ parse_arithmetic_expression_7(lexer::TokenVector& tokens, size_t i)
 
 		res_w = parse_arithmetic_expression_7(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			error_e::Expected_Expression_Arithmetic,
@@ -473,34 +493,10 @@ parse_arithmetic_expression_7(lexer::TokenVector& tokens, size_t i)
 	return parse_arithmetic_expression_8(tokens, i);
 }
 
-template <typename callable_t>
-[[nodiscard]] static bool is_sequence_operator(
-	lexer::TokenVector& tokens, const size_t i, const callable_t& func
-)
-{
-	if (i + 2 >= tokens.size()) {
-		return false;
-	}
-
-	const auto operator1 = tokens[TokenType{i}];
-	if (not func(operator1)) {
-		return false;
-	}
-	const auto dots = tokens[TokenType{i + 1}];
-	if (dots != token_type_e::Dotdotdot) {
-		return false;
-	}
-	const auto operator2 = tokens[TokenType{i + 2}];
-	if (not func(operator2)) {
-		return false;
-	}
-	return operator1 == operator2;
-}
-
 [[nodiscard]] static ParseResult
 parse_arithmetic_expression_6(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_6);
@@ -508,14 +504,14 @@ parse_arithmetic_expression_6(lexer::TokenVector& tokens, size_t i)
 
 	ParseResult left_w = parse_arithmetic_expression_7(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_6,
 		error_e::Expected_Expression_Arithmetic,
 		ERROR_PARSING_ARITHMETIC_EXPR("7")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		logger::println,
+		aleprln,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_7,
 		std::vector{
@@ -546,22 +542,19 @@ parse_arithmetic_expression_6(lexer::TokenVector& tokens, size_t i)
 		const auto operator_token = tokens[TokenType{i}];
 
 		ALE_PRINT_LOC2(
-			logger::println,
-			"Operator '{}' found at token {}.",
-			operator_token,
-			i
+			aleprln, "Operator '{}' found at token {}.", operator_token, i
 		);
 
 		ParseResult right_w = parse_arithmetic_expression_7(tokens, i + 3);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_6,
 			error_e::Expected_Expression_Arithmetic,
 			ERROR_PARSING_ARITHMETIC_EXPR("2")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
-			logger::println,
+			aleprln,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_7,
 			std::vector{
@@ -602,7 +595,7 @@ parse_arithmetic_expression_6(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] static ParseResult
 parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_5);
@@ -610,14 +603,14 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 
 	ParseResult left_w = parse_arithmetic_expression_6(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_5,
 		error_e::Expected_Expression_Arithmetic,
 		ERROR_PARSING_ARITHMETIC_EXPR("6")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		logger::println,
+		aleprln,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_6,
 		std::vector{
@@ -648,22 +641,19 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 		const auto operator_token = tokens[TokenType{i}];
 
 		ALE_PRINT_LOC2(
-			logger::println,
-			"Operator '{}' found at token {}.",
-			operator_token,
-			i
+			aleprln, "Operator '{}' found at token {}.", operator_token, i
 		);
 
 		ParseResult right_w = parse_arithmetic_expression_6(tokens, i + 3);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_5,
 			error_e::Expected_Expression_Arithmetic,
 			ERROR_PARSING_ARITHMETIC_EXPR("2")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
-			logger::println,
+			aleprln,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_6,
 			std::vector{
@@ -701,10 +691,12 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 							 : make_matched_rule(std::move(parent), i, false);
 }
 
+// non-sequences
+
 [[nodiscard]] static ParseResult
 parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_4);
@@ -712,14 +704,14 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 
 	ParseResult left_w = parse_arithmetic_expression_5(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_4,
 		error_e::Expected_Expression_Arithmetic,
 		ERROR_PARSING_ARITHMETIC_EXPR("5")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		logger::println,
+		aleprln,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_5,
 		std::vector{
@@ -750,22 +742,19 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 		const auto operator_token = tokens[TokenType{i}];
 
 		ALE_PRINT_LOC2(
-			logger::println,
-			"Operator '{}' found at token {}.",
-			operator_token,
-			i
+			aleprln, "Operator '{}' found at token {}.", operator_token, i
 		);
 
 		ParseResult right_w = parse_arithmetic_expression_5(tokens, i + 3);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			error_e::Expected_Expression_Arithmetic,
 			ERROR_PARSING_ARITHMETIC_EXPR("2")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
-			logger::println,
+			aleprln,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_5,
 			std::vector{
@@ -806,23 +795,23 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] static ParseResult
 parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
-		ALE_PRINT_LOC(logger::println, "Reached end of program.");
+		ALE_PRINT_LOC(aleprln, "Reached end of program.");
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_3);
 	}
 
 	ParseResult left_w = parse_arithmetic_expression_4(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_3,
 		error_e::Expected_Expression_Arithmetic,
 		ERROR_PARSING_ARITHMETIC_EXPR("4")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		logger::println,
+		aleprln,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_4,
 		std::vector{
@@ -853,22 +842,19 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 		const auto operator_token = tokens[TokenType{i}];
 
 		ALE_PRINT_LOC2(
-			logger::println,
-			"Operator '{}' found at token {}.",
-			operator_token,
-			i
+			aleprln, "Operator '{}' found at token {}.", operator_token, i
 		);
 
 		ParseResult right_w = parse_arithmetic_expression_4(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_3,
 			error_e::Expected_Expression_Arithmetic,
 			ERROR_PARSING_ARITHMETIC_EXPR("4")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
-			logger::println,
+			aleprln,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_4,
 			std::vector{
@@ -919,7 +905,7 @@ parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] static ParseResult
 parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_2);
@@ -927,14 +913,14 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 
 	ParseResult left_w = parse_arithmetic_expression_3(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_2,
 		error_e::Expected_Expression_Arithmetic,
 		ERROR_PARSING_ARITHMETIC_EXPR("3")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		logger::println,
+		aleprln,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_3,
 		std::vector{
@@ -965,22 +951,19 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 		const auto operator_token = tokens[TokenType{i}];
 
 		ALE_PRINT_LOC2(
-			logger::println,
-			"Operator '{}' found at token {}.",
-			operator_token,
-			i
+			aleprln, "Operator '{}' found at token {}.", operator_token, i
 		);
 
 		ParseResult right_w = parse_arithmetic_expression_3(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_2,
 			error_e::Expected_Expression_Arithmetic,
 			ERROR_PARSING_ARITHMETIC_EXPR("3")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
-			logger::println,
+			aleprln,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_3,
 			std::vector{
@@ -1031,7 +1014,7 @@ parse_arithmetic_expression_2(lexer::TokenVector& tokens, size_t i)
 [[nodiscard]] static ParseResult
 parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_1);
@@ -1039,14 +1022,14 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 
 	ParseResult left_w = parse_arithmetic_expression_2(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_1,
 		error_e::Expected_Expression_Arithmetic,
 		ERROR_PARSING_ARITHMETIC_EXPR("2")
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		logger::println,
+		aleprln,
 		left_w,
 		rule_e::Parse_Expression_Arithmetic_2,
 		std::vector{
@@ -1064,9 +1047,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		std::vector{i, i}
 	);
 
-	ALE_PRINT_LOC(
-		logger::println, "Successfully matched an arithmetic expression 2"
-	);
+	ALE_PRINT_LOC(aleprln, "Successfully matched an arithmetic expression 2");
 
 	auto left = std::move(std::get<MatchedRule>(left_w));
 	i = left.next_token;
@@ -1081,22 +1062,19 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 		const auto operator_token = tokens[TokenType{i}];
 
 		ALE_PRINT_LOC2(
-			logger::println,
-			"Operator '{}' found at token {}.",
-			operator_token,
-			i
+			aleprln, "Operator '{}' found at token {}.", operator_token, i
 		);
 
 		ParseResult right_w = parse_arithmetic_expression_2(tokens, i + 1);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_1,
 			error_e::Expected_Expression_Arithmetic,
 			ERROR_PARSING_ARITHMETIC_EXPR("2")
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
-			logger::println,
+			aleprln,
 			right_w,
 			rule_e::Parse_Expression_Arithmetic_2,
 			std::vector{
@@ -1147,7 +1125,7 @@ parse_arithmetic_expression_1(lexer::TokenVector& tokens, size_t i)
 ParseResult
 parse_arithmetic_expression(lexer::TokenVector& tokens, const size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 	return parse_arithmetic_expression_1(tokens, i);
 }
 
