@@ -73,15 +73,9 @@ public:
 	 */
 	void push_node(std::unique_ptr<Node> v, const bool uproot) noexcept;
 
-	[[nodiscard]] std::unique_ptr<Node> pop_node() noexcept
-	{
-#if defined DEBUG
-		assert(m_children.size() > 0);
-#endif
-		auto n = std::move(m_children.back());
-		m_children.pop_back();
-		return n;
-	}
+	[[nodiscard]] std::unique_ptr<Node> pop_front_node() noexcept;
+
+	[[nodiscard]] std::unique_ptr<Node> pop_back_node() noexcept;
 
 	/* GETTERS */
 

@@ -57,6 +57,26 @@ void NAryNode::clear() noexcept
 	m_children.clear();
 }
 
+std::unique_ptr<Node> NAryNode::pop_front_node() noexcept
+{
+#if defined DEBUG
+	assert(m_children.size() > 0);
+#endif
+	auto n = std::move(m_children.front());
+	m_children.erase(m_children.begin());
+	return n;
+}
+
+std::unique_ptr<Node> NAryNode::pop_back_node() noexcept
+{
+#if defined DEBUG
+	assert(m_children.size() > 0);
+#endif
+	auto n = std::move(m_children.back());
+	m_children.pop_back();
+	return n;
+}
+
 void NAryNode::push_node(std::unique_ptr<Node> v, const bool uproot) noexcept
 {
 	const auto this_type = get_node_type();
@@ -84,9 +104,9 @@ void NAryNode::push_node(std::unique_ptr<Node> v, const bool uproot) noexcept
 		this_type == node_type_e::Logical_Or or
 		this_type == node_type_e::Logical_And;
 
-	const auto vv = static_cast<NAryNode *>(v.get());
 	if (uproot or is_ok_pair) {
 		ALE_PRINT_LOC(logger::println, "Uproot new node into this.");
+		auto *vv = static_cast<NAryNode *>(v.get());
 		for (std::unique_ptr<Node>& n : vv->m_children) {
 			m_children.push_back(std::move(n));
 		}
