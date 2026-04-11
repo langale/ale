@@ -258,11 +258,11 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 	// ensure that next comes an '=' operator
 
 	ALE_PRINT_LOC2(
-		logger::println, "Expect token '{}'.", token_type_e::Assignation
+		logger::println, "Expect token '{}'.", token_type_e::Equal
 	);
 
 	ALE_ENFORCE_TOKEN(
-		logger::println, token_type_e::Assignation, rule_e::Parse_Declaration
+		logger::println, token_type_e::Equal, rule_e::Parse_Declaration
 	);
 
 	ALE_PRINT_LOC(logger::println, "Expect a Boolean expression.");

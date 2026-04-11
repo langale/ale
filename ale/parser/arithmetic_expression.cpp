@@ -142,9 +142,9 @@ using False = ast::FalseNode;
 [[nodiscard]] static constexpr bool
 is_comparison_operator(const token_type_e t) noexcept
 {
-	return t == token_type_e::Equal or t == token_type_e::Not_Equal or
-		   t == token_type_e::Greater_Equal or
-		   t == token_type_e::Greater_Than or t == token_type_e::Less_Equal or
+	return t == token_type_e::Equal2 or t == token_type_e::Not_Equal or
+		   t == token_type_e::Greater_Than_Equal or
+		   t == token_type_e::Greater_Than or t == token_type_e::Less_Than_Equal or
 		   t == token_type_e::Less_Than;
 }
 
@@ -152,16 +152,16 @@ is_comparison_operator(const token_type_e t) noexcept
 get_node_type(const token_type_e t) noexcept
 {
 	switch (t) {
-	case token_type_e::Equal:	  return node_type_e::Comparison_Equal;
+	case token_type_e::Equal2:	  return node_type_e::Comparison_Equal;
 	case token_type_e::Not_Equal: return node_type_e::Comparison_Not_Equal;
-	case token_type_e::Greater_Equal:
+	case token_type_e::Greater_Than_Equal:
 		return node_type_e::Comparison_Greater_Equal;
 	case token_type_e::Greater_Than:
 		return node_type_e::Comparison_Greater_Than;
-	case token_type_e::Less_Equal:	return node_type_e::Comparison_Less_Equal;
+	case token_type_e::Less_Than_Equal:	return node_type_e::Comparison_Less_Equal;
 	case token_type_e::Less_Than:	return node_type_e::Comparison_Less_Than;
-	case token_type_e::Logical_And: return node_type_e::Logical_And;
-	case token_type_e::Logical_Or:	return node_type_e::Logical_Or;
+	case token_type_e::Ampersand2: return node_type_e::Logical_And;
+	case token_type_e::Pipe2:	return node_type_e::Logical_Or;
 	default:						return {};
 	}
 }
@@ -180,7 +180,7 @@ template <typename callable_t>
 		return false;
 	}
 	const auto dots = tokens[TokenType{i + 1}];
-	if (dots != token_type_e::Dotdotdot) {
+	if (dots != token_type_e::Dot3) {
 		return false;
 	}
 	const auto operator2 = tokens[TokenType{i + 2}];
@@ -273,7 +273,7 @@ parse_arithmetic_expression_7(lexer::TokenVector& tokens, size_t i)
 		);
 	}
 
-	if (tokens[TokenType{i}] == token_type_e::Not) {
+	if (tokens[TokenType{i}] == token_type_e::Exclamation_Mark) {
 		ALE_PRINT_LOC(aleprln, "Found unary not token.");
 
 		ParseResult res_w = parse_arithmetic_expression_7(tokens, i + 1);
@@ -282,7 +282,7 @@ parse_arithmetic_expression_7(lexer::TokenVector& tokens, size_t i)
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_7,
 			error_e::Expected_Expression_Arithmetic,
-			EXPECTED_ARITHMETIC_EXPR("7", token_type_e::Not)
+			EXPECTED_ARITHMETIC_EXPR("7", token_type_e::Exclamation_Mark)
 		);
 		if (result_is_matched_rule(res_w)) {
 			auto res = std::move(std::get<MatchedRule>(res_w));
@@ -310,7 +310,7 @@ parse_arithmetic_expression_7(lexer::TokenVector& tokens, size_t i)
 
 	ALE_PRINT_LOC2(aleprln, "Found '{}' at token {}.", tokens[TokenType{i}], i);
 
-	if (tokens[TokenType{i}] == token_type_e::Literal_Number) {
+	if (tokens[TokenType{i}] == token_type_e::Number) {
 		ALE_PRINT_LOC2(aleprln, "Found literal number: {}", tokens[Token{i}]);
 
 		const auto type = value_type(tokens[Token{i}]);
@@ -344,12 +344,12 @@ parse_arithmetic_expression_7(lexer::TokenVector& tokens, size_t i)
 		return make_matched_rule(std::move(val), i + 1, false);
 	}
 
-	if (tokens[TokenType{i}] == token_type_e::Literal_True) {
+	if (tokens[TokenType{i}] == token_type_e::True) {
 
 		return make_matched_rule(std::make_unique<True>(), i + 1, false);
 	}
 
-	if (tokens[TokenType{i}] == token_type_e::Literal_False) {
+	if (tokens[TokenType{i}] == token_type_e::False) {
 
 		return make_matched_rule(std::make_unique<False>(), i + 1, false);
 	}
@@ -584,7 +584,7 @@ parse_boolean_expression_5(lexer::TokenVector& tokens, size_t i)
 
 	static constexpr auto is_op = [](const token_type_e t)
 	{
-		return t == token_type_e::Logical_And;
+		return t == token_type_e::Ampersand2;
 	};
 
 	std::unique_ptr<Node> parent;
@@ -692,7 +692,7 @@ parse_boolean_expression_4(lexer::TokenVector& tokens, size_t i)
 
 	static constexpr auto is_op = [](const token_type_e t)
 	{
-		return t == token_type_e::Logical_Or;
+		return t == token_type_e::Pipe2;
 	};
 
 	std::unique_ptr<Node> parent;

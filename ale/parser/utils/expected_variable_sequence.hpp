@@ -41,15 +41,15 @@ namespace parser {
 expected_var_sequence_error(const lexer::token_type_e t) noexcept
 {
 	switch (t) {
-	case lexer::token_type_e::Equal:
+	case lexer::token_type_e::Equal2:
 		return error_e::Expected_Sequence_Equal;
 	case lexer::token_type_e::Less_Than:
 		return error_e::Expected_Sequence_Less_Than;
-	case lexer::token_type_e::Less_Equal:
+	case lexer::token_type_e::Less_Than_Equal:
 		return error_e::Expected_Sequence_Less_Equal;
 	case lexer::token_type_e::Greater_Than:
 		return error_e::Expected_Sequence_Greater_Than;
-	case lexer::token_type_e::Greater_Equal:
+	case lexer::token_type_e::Greater_Than_Equal:
 		return error_e::Expected_Sequence_Greater_Equal;
 	case lexer::token_type_e::Plus:
 		return error_e::Expected_Sequence_Plus;

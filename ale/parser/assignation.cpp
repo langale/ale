@@ -135,13 +135,13 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 
 	// check that the next tokens are part of an assignation
 	if (tokens[TokenType{i}] != token_type_e::Comma and
-		tokens[TokenType{i}] != token_type_e::Assignation) {
+		tokens[TokenType{i}] != token_type_e::Equal) {
 		return make_match_error(
 			std::vector{rule_e::Parse_Assignation},
 			std::vector{error_e::Expected_Assignation},
 			std::vector{msg_expected_either_token_t_or_token_t_found_t(
 				token_type_e::Comma,
-				token_type_e::Assignation,
+				token_type_e::Equal,
 				tokens[TokenType{i}]
 			)},
 			std::vector{i}
@@ -219,7 +219,7 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 	// operator, this may not be an Assignation. Returning an error state is
 	// not Ok here.
 	ALE_ENFORCE_TOKEN(
-		logger::println, token_type_e::Assignation, rule_e::Parse_Assignation
+		logger::println, token_type_e::Equal, rule_e::Parse_Assignation
 	);
 
 	++i;
@@ -248,7 +248,7 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 		std::vector{rule_e::Parse_Assignation},
 		std::vector{error_e::Expected_Expression_Boolean},
 		std::vector{msg_expected_x_after_token_t(
-			"boolean expression", token_type_e::Assignation
+			"boolean expression", token_type_e::Equal
 		)},
 		std::vector{i}
 	);

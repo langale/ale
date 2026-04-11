@@ -115,7 +115,7 @@ template <typename callable_t>
 		return false;
 	}
 	const auto dots = tokens[TokenType{i + 1}];
-	if (dots != token_type_e::Dotdotdot) {
+	if (dots != token_type_e::Dot3) {
 		return false;
 	}
 	const auto operator2 = tokens[TokenType{i + 2}];
@@ -159,27 +159,28 @@ make_logical_node(const node_type_e t)
 get_node_type(const token_type_e t) noexcept
 {
 	switch (t) {
-	case token_type_e::Equal:	  return node_type_e::Comparison_Equal;
+	case token_type_e::Equal2:	  return node_type_e::Comparison_Equal;
 	case token_type_e::Not_Equal: return node_type_e::Comparison_Not_Equal;
-	case token_type_e::Greater_Equal:
+	case token_type_e::Greater_Than_Equal:
 		return node_type_e::Comparison_Greater_Equal;
 	case token_type_e::Greater_Than:
 		return node_type_e::Comparison_Greater_Than;
-	case token_type_e::Less_Equal:	return node_type_e::Comparison_Less_Equal;
-	case token_type_e::Less_Than:	return node_type_e::Comparison_Less_Than;
-	case token_type_e::Logical_And: return node_type_e::Logical_And;
-	case token_type_e::Logical_Or:	return node_type_e::Logical_Or;
-	default:						return {};
+	case token_type_e::Less_Than_Equal:
+		return node_type_e::Comparison_Less_Equal;
+	case token_type_e::Less_Than:  return node_type_e::Comparison_Less_Than;
+	case token_type_e::Ampersand2: return node_type_e::Logical_And;
+	case token_type_e::Pipe2:	   return node_type_e::Logical_Or;
+	default:					   return {};
 	}
 }
 
 [[nodiscard]] static constexpr bool
 is_comparison_operator(const token_type_e t) noexcept
 {
-	return t == token_type_e::Equal or t == token_type_e::Not_Equal or
-		   t == token_type_e::Greater_Equal or
-		   t == token_type_e::Greater_Than or t == token_type_e::Less_Equal or
-		   t == token_type_e::Less_Than;
+	return t == token_type_e::Equal2 or t == token_type_e::Not_Equal or
+		   t == token_type_e::Greater_Than_Equal or
+		   t == token_type_e::Greater_Than or
+		   t == token_type_e::Less_Than_Equal or t == token_type_e::Less_Than;
 }
 
 [[nodiscard]] static ast::SequenceNode *
@@ -738,7 +739,7 @@ parse_boolean_expression_2(lexer::TokenVector& tokens, size_t i)
 
 	static constexpr auto is_op = [](const token_type_e t)
 	{
-		return t == token_type_e::Logical_And;
+		return t == token_type_e::Ampersand2;
 	};
 
 	std::unique_ptr<Logical> parent;
@@ -829,7 +830,7 @@ parse_boolean_expression_1(lexer::TokenVector& tokens, size_t i)
 
 	static constexpr auto is_op = [](const token_type_e t)
 	{
-		return t == token_type_e::Logical_Or;
+		return t == token_type_e::Pipe2;
 	};
 
 	std::unique_ptr<Logical> parent;

@@ -105,16 +105,16 @@ using VariableSequence = ast::SequenceNode;
 	case token_type_e::Slash:
 	case token_type_e::Caret:
 	case token_type_e::Percentage:
-	case token_type_e::Logical_And:
-	case token_type_e::Logical_Or:
-	case token_type_e::Bitwise_And:
-	case token_type_e::Bitwise_Or:
-	case token_type_e::Equal:
+	case token_type_e::Ampersand2:
+	case token_type_e::Pipe2:
+	case token_type_e::Ampersand:
+	case token_type_e::Pipe:
+	case token_type_e::Equal2:
 	case token_type_e::Not_Equal:
 	case token_type_e::Less_Than:
-	case token_type_e::Less_Equal:
+	case token_type_e::Less_Than_Equal:
 	case token_type_e::Greater_Than:
-	case token_type_e::Greater_Equal: return true;
+	case token_type_e::Greater_Than_Equal: return true;
 	default:						  return false;
 	}
 }
@@ -127,18 +127,18 @@ ParseResult parse_sequence_nested(lexer::TokenVector& tokens, size_t i);
 	ALE_PRINT_LOC2(logger::println, "Make node for operator {}.", t);
 
 	switch (t) {
-	case token_type_e::Equal:	  return node_type_e::Comparison_Equal;
+	case token_type_e::Equal2:	  return node_type_e::Comparison_Equal;
 	case token_type_e::Not_Equal: return node_type_e::Comparison_Not_Equal;
-	case token_type_e::Greater_Equal:
+	case token_type_e::Greater_Than_Equal:
 		return node_type_e::Comparison_Greater_Equal;
 	case token_type_e::Greater_Than:
 		return node_type_e::Comparison_Greater_Than;
-	case token_type_e::Less_Equal:	return node_type_e::Comparison_Less_Equal;
+	case token_type_e::Less_Than_Equal:	return node_type_e::Comparison_Less_Equal;
 	case token_type_e::Less_Than:	return node_type_e::Comparison_Less_Than;
-	case token_type_e::Logical_And: return node_type_e::Logical_And;
-	case token_type_e::Logical_Or:	return node_type_e::Logical_Or;
-	case token_type_e::Bitwise_And: return {};
-	case token_type_e::Bitwise_Or:	return {};
+	case token_type_e::Ampersand2: return node_type_e::Logical_And;
+	case token_type_e::Pipe2:	return node_type_e::Logical_Or;
+	case token_type_e::Ampersand: return {};
+	case token_type_e::Pipe:	return {};
 	case token_type_e::Plus:		return node_type_e::Arithmetic_Addition;
 	case token_type_e::Dash:		return node_type_e::Arithmetic_Subtraction;
 	case token_type_e::Asterisk:	return node_type_e::Arithmetic_Multiplication;
@@ -210,7 +210,7 @@ parse_sequence_d(lexer::TokenVector& tokens, size_t i, const size_t d)
 	}
 
 	ALE_EXPECT_TOKEN(
-		logger::println, token_type_e::Dotdotdot, rule_e::Parse_Sequence
+		logger::println, token_type_e::Dot3, rule_e::Parse_Sequence
 	);
 
 	++i;
@@ -352,7 +352,7 @@ parse_sequence_d(lexer::TokenVector& tokens, size_t i, const size_t d)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		logger::println, token_type_e::Dotdotdot, rule_e::Parse_Sequence
+		logger::println, token_type_e::Dot3, rule_e::Parse_Sequence
 	);
 
 	++i;
@@ -360,7 +360,7 @@ parse_sequence_d(lexer::TokenVector& tokens, size_t i, const size_t d)
 		logger::println,
 		rule_e::Parse_Sequence_Nested,
 		std::format(
-			"Unexpected end of program after '{}'.", token_type_e::Dotdotdot
+			"Unexpected end of program after '{}'.", token_type_e::Dot3
 		)
 	);
 
@@ -514,7 +514,7 @@ parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i, size_t d)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		logger::println, token_type_e::Dotdotdot, rule_e::Parse_Sequence
+		logger::println, token_type_e::Dot3, rule_e::Parse_Sequence
 	);
 
 	++i;
@@ -522,7 +522,7 @@ parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i, size_t d)
 		logger::println,
 		rule_e::Parse_Sequence_Nested,
 		std::format(
-			"Unexpected end of program after '{}'.", token_type_e::Dotdotdot
+			"Unexpected end of program after '{}'.", token_type_e::Dot3
 		)
 	);
 
@@ -533,7 +533,7 @@ parse_sequence_nested_recursive(lexer::TokenVector& tokens, size_t i, size_t d)
 		logger::println,
 		rule_e::Parse_Sequence_Nested,
 		std::format(
-			"Unexpected end of program after '{}'.", token_type_e::Dotdotdot
+			"Unexpected end of program after '{}'.", token_type_e::Dot3
 		)
 	);
 
