@@ -39,21 +39,21 @@ namespace parser {
 
 std::string msg_found_unexpected_token_t(const lexer::token_type_e t)
 {
-	return std::format("Found unexpected token '{}'.", t);
+	return std::format("Found unexpected token '{}'", t);
 }
 
 std::string msg_found_unexpected_token_t_after_x(
 	const lexer::token_type_e t, const std::string_view msg
 )
 {
-	return std::format("Found unexpected token '{}' after {}.", t, msg);
+	return std::format("Found unexpected token '{}' after {}", t, msg);
 }
 
 std::string msg_expected_x_after_token_t(
 	const std::string_view msg, const lexer::token_type_e after
 )
 {
-	return std::format("Expected {} after token '{}'.", msg, after);
+	return std::format("Expected {} after token '{}'", msg, after);
 }
 
 std::string msg_expected_token_t_found_token_t(
@@ -61,7 +61,7 @@ std::string msg_expected_token_t_found_token_t(
 )
 {
 	return std::format(
-		"Expected token '{}'. Instead found token '{}'.", expected, found
+		"Expected token '{}'. Instead found token '{}'", expected, found
 	);
 }
 
@@ -69,14 +69,14 @@ std::string msg_expected_x_found_token_t(
 	const std::string_view msg, const lexer::token_type_e found
 )
 {
-	return std::format("Expected {}. Instead found token '{}'.", msg, found);
+	return std::format("Expected {}. Instead found token '{}'", msg, found);
 }
 
 std::string msg_expected_token_t_after_x(
 	const lexer::token_type_e expected, const std::string_view msg
 )
 {
-	return std::format("Expected token '{}' after {}.", expected, msg);
+	return std::format("Expected token '{}' after {}", expected, msg);
 }
 
 std::string msg_expected_token_tx_found_t(
@@ -86,10 +86,7 @@ std::string msg_expected_token_tx_found_t(
 )
 {
 	return std::format(
-		"Expected token '{}' {}. Instead found token '{}'.",
-		expected,
-		msg,
-		found
+		"Expected token '{}' {}. Instead found token '{}'", expected, msg, found
 	);
 }
 
@@ -100,7 +97,7 @@ std::string msg_expected_either_token_t_or_token_t_found_t(
 )
 {
 	return std::format(
-		"Expected either token '{}' or token '{}'. Instead found token '{}'.",
+		"Expected either token '{}' or token '{}'. Instead found token '{}'",
 		expected1,
 		expected2,
 		found
@@ -115,8 +112,7 @@ std::string msg_expected_either_token_t_or_token_t_found_t(
 )
 {
 	return std::format(
-		"Expected either token '{}' or token '{}' {}. Instead found token "
-		"'{}'.",
+		"Expected either token '{}' or token '{}' {}. Instead found token '{}'",
 		expected1,
 		expected2,
 		msg,

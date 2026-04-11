@@ -113,9 +113,9 @@ using False = ast::FalseNode;
 /* -------------------------------------------------------------------------- */
 
 #define ERROR_PARSING_ARITHMETIC_EXPR(type)                                    \
-	"Error when parsing an arithmetic expression (" type ")."
+	"Error when parsing an arithmetic expression (" type ")"
 
-#define EXPECTED_ARITHMETIC_EXPR "Error when parsing an arithmetic expression."
+#define EXPECTED_ARITHMETIC_EXPR "Error when parsing an arithmetic expression"
 
 #define EXPECTED_ARITHMETIC_EXPR_T(type, token)                                \
 	msg_expected_x_after_token_t("arithmetic expression (" type ")", token)
@@ -161,8 +161,6 @@ template <typename callable_t>
 }
 
 /* -------------------------------------------------------------------------- */
-
-// sequences
 
 [[nodiscard]] static ParseResult
 parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
@@ -236,7 +234,7 @@ parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_5,
 			error_e::Expected_Sequence_Type,
-			"Error when parsing a sequence."
+			"Error when parsing a sequence"
 		);
 
 		if (result_is_matched_rule(res_w)) {
@@ -258,7 +256,7 @@ parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
 			res_w,
 			rule_e::Parse_Expression_Arithmetic_5,
 			error_e::Expected_Expression_Boolean,
-			"Error when parsing a Boolean expression."
+			"Error when parsing a Boolean expression"
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
 			aleprln,
@@ -267,7 +265,7 @@ parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
 			MatchError{
 				.rules = {rule_e::Parse_Expression_Arithmetic_5},
 				.errors = {error_e::Expected_Expression_Boolean},
-				.messages = {"Expected Boolean expression."},
+				.messages = {"Expected Boolean expression"},
 				.program_token_numbers = {i}
 			}
 		);
@@ -278,7 +276,7 @@ parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
 		ALE_UNEXPECTED_END_OF_INPUT(
 			aleprln,
 			rule_e::Parse_Expression_Arithmetic_4,
-			"Expected more arithmetic expression (4)."
+			"Expected more arithmetic expression (4)"
 		);
 
 		ALE_PRINT_LOC2(aleprln, "Next token number to inspect: {}.", i);
@@ -308,7 +306,7 @@ parse_arithmetic_expression_8(lexer::TokenVector& tokens, size_t i)
 					res_w,
 					rule_e::Parse_Expression_Arithmetic_5,
 					error_e::Expected_Sequence_Nested,
-					"Error when parsing a nested sequence."
+					"Error when parsing a nested sequence"
 				);
 			}
 		}
@@ -492,6 +490,8 @@ parse_arithmetic_expression_7(lexer::TokenVector& tokens, size_t i)
 
 	return parse_arithmetic_expression_8(tokens, i);
 }
+
+// sequences
 
 [[nodiscard]] static ParseResult
 parse_arithmetic_expression_6(lexer::TokenVector& tokens, size_t i)
@@ -691,8 +691,6 @@ parse_arithmetic_expression_5(lexer::TokenVector& tokens, size_t i)
 							 : make_matched_rule(std::move(parent), i, false);
 }
 
-// non-sequences
-
 [[nodiscard]] static ParseResult
 parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 {
@@ -791,6 +789,8 @@ parse_arithmetic_expression_4(lexer::TokenVector& tokens, size_t i)
 	return parent == nullptr ? std::move(left)
 							 : make_matched_rule(std::move(parent), i, false);
 }
+
+// non-sequences
 
 [[nodiscard]] static ParseResult
 parse_arithmetic_expression_3(lexer::TokenVector& tokens, size_t i)
