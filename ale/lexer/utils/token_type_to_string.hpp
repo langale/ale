@@ -44,10 +44,10 @@ namespace lexer {
 token_type_to_string(const token_type_e& t) noexcept
 {
 	switch (t) {
-	case token_type_e::Literal_Number:		 return "Literal_Number";
-	case token_type_e::Literal_String:		 return "Literal_String";
-	case token_type_e::Literal_True:		 return "Literal_True";
-	case token_type_e::Literal_False:		 return "Literal_False";
+	case token_type_e::Number:				 return "Number";
+	case token_type_e::String:				 return "String";
+	case token_type_e::True:				 return "True";
+	case token_type_e::False:				 return "False";
 	case token_type_e::Identifier:			 return "Identifier";
 	case token_type_e::Plus:				 return "Plus";
 	case token_type_e::Dash:				 return "Dash";
@@ -55,18 +55,18 @@ token_type_to_string(const token_type_e& t) noexcept
 	case token_type_e::Slash:				 return "Slash";
 	case token_type_e::Caret:				 return "Caret";
 	case token_type_e::Percentage:			 return "Percentage";
-	case token_type_e::Not:					 return "Not";
-	case token_type_e::Logical_And:			 return "Logical_And";
-	case token_type_e::Logical_Or:			 return "Logical_Or";
-	case token_type_e::Bitwise_And:			 return "Bitwise_And";
-	case token_type_e::Bitwise_Or:			 return "Bitwise_Or";
-	case token_type_e::Equal:				 return "Equal";
+	case token_type_e::Exclamation_Mark:	 return "Exclamation_Mark";
+	case token_type_e::Ampersand2:			 return "Ampersand2";
+	case token_type_e::Pipe2:				 return "Pipe2";
+	case token_type_e::Ampersand:			 return "Ampersand";
+	case token_type_e::Pipe:				 return "Pipe";
+	case token_type_e::Equal2:				 return "Equal2";
 	case token_type_e::Not_Equal:			 return "Not_Equal";
-	case token_type_e::Less_Equal:			 return "Less_Equal";
+	case token_type_e::Less_Than_Equal:		 return "Less_Than_Equal";
 	case token_type_e::Less_Than:			 return "Less_Than";
-	case token_type_e::Greater_Equal:		 return "Greater_Equal";
+	case token_type_e::Greater_Than_Equal:	 return "Greater_Than_Equal";
 	case token_type_e::Greater_Than:		 return "Greater_Than";
-	case token_type_e::Assignation:			 return "Assignation";
+	case token_type_e::Equal:				 return "Equal";
 	case token_type_e::Parenthesis_Left:	 return "Parenthesis_Left";
 	case token_type_e::Parenthesis_Right:	 return "Parenthesis_Right";
 	case token_type_e::Curly_Bracket_Left:	 return "Curly_Bracket_Left";
@@ -82,7 +82,7 @@ token_type_to_string(const token_type_e& t) noexcept
 	case token_type_e::Colon:				 return "Colon";
 	case token_type_e::Semicolon:			 return "Semicolon";
 	case token_type_e::Comma:				 return "Comma";
-	case token_type_e::Dotdotdot:			 return "Sequence";
+	case token_type_e::Dot3:				 return "Dot3";
 	case token_type_e::Underscore:			 return "Underscore";
 	case token_type_e::None:				 return "None";
 	}

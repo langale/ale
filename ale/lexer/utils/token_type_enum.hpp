@@ -45,13 +45,13 @@ namespace lexer {
  */
 enum class token_type_e : std::uint8_t {
 	/// @verbatim \d+(\.\d+)? @endverbatim
-	Literal_Number,
+	Number,
 	/// @verbatim "[^"]*" @endverbatim
-	Literal_String,
+	String,
 	/// @verbatim true @endverbatim
-	Literal_True,
+	True,
 	/// @verbatim false @endverbatim
-	Literal_False,
+	False,
 
 	/// @verbatim [_a-zA-Z]+[_a-zA-Z0-9]* @endverbatim
 	Identifier,
@@ -70,31 +70,31 @@ enum class token_type_e : std::uint8_t {
 	Percentage,
 
 	/// @verbatim !, not @endverbatim
-	Not,
+	Exclamation_Mark,
 	/// @verbatim || , or @endverbatim
-	Logical_Or,
+	Pipe2,
 	/// @verbatim && , and @endverbatim
-	Logical_And,
+	Ampersand2,
 	/// @verbatim | @endverbatim
-	Bitwise_Or,
+	Pipe,
 	/// @verbatim & @endverbatim
-	Bitwise_And,
+	Ampersand,
 
 	/// @verbatim == @endverbatim
-	Equal,
+	Equal2,
 	/// @verbatim != @endverbatim
 	Not_Equal,
 	/// @verbatim <= @endverbatim
-	Less_Equal,
+	Less_Than_Equal,
 	/// @verbatim < @endverbatim
 	Less_Than,
 	/// @verbatim >= @endverbatim
-	Greater_Equal,
+	Greater_Than_Equal,
 	/// @verbatim > @endverbatim
 	Greater_Than,
 
 	/// @verbatim = @endverbatim
-	Assignation,
+	Equal,
 	/// @verbatim _ @endverbatim
 	Underscore,
 
@@ -131,7 +131,7 @@ enum class token_type_e : std::uint8_t {
 	/// @verbatim , @endverbatim
 	Comma,
 	/// @verbatim ... @endverbatim
-	Dotdotdot,
+	Dot3,
 
 	None
 };

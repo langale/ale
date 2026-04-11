@@ -169,7 +169,7 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 		// ==, !=, <=, <, >=, >
 
 		if (match_simple(stream.begin() + ii, '=', 2, compare_eq)) {
-			tokens.add_token(token_type_e::Equal, line_num);
+			tokens.add_token(token_type_e::Equal2, line_num);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '!', 2, compare_ne)) {
@@ -177,7 +177,7 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '<', 2, compare_le)) {
-			tokens.add_token(token_type_e::Less_Equal, line_num);
+			tokens.add_token(token_type_e::Less_Than_Equal, line_num);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '<', 1, compare_lt)) {
@@ -185,7 +185,7 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '>', 2, compare_ge)) {
-			tokens.add_token(token_type_e::Greater_Equal, line_num);
+			tokens.add_token(token_type_e::Greater_Than_Equal, line_num);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '>', 1, compare_gt)) {
@@ -196,29 +196,29 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 		// or, ||, and, &&, not, !
 
 		else if (match_simple(stream.begin() + ii, 'o', 2, l_or, ln_keyword)) {
-			tokens.add_token(token_type_e::Logical_Or, line_num);
+			tokens.add_token(token_type_e::Pipe2, line_num);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '|', 2, l_or_old, b_or)) {
-			tokens.add_token(token_type_e::Logical_Or, line_num);
+			tokens.add_token(token_type_e::Pipe2, line_num);
 			i += 2;
 		}
 
 		else if (match_simple(stream.begin() + ii, 'a', 3, l_and, ln_keyword)) {
-			tokens.add_token(token_type_e::Logical_And, line_num);
+			tokens.add_token(token_type_e::Ampersand2, line_num);
 			i += 3;
 		}
 		else if (match_simple(stream.begin() + ii, '&', 2, l_and_old)) {
-			tokens.add_token(token_type_e::Logical_And, line_num);
+			tokens.add_token(token_type_e::Ampersand2, line_num);
 			i += 2;
 		}
 
 		else if (match_simple(stream.begin() + ii, 'n', 3, l_not, ln_keyword)) {
-			tokens.add_token(token_type_e::Not, line_num);
+			tokens.add_token(token_type_e::Exclamation_Mark, line_num);
 			i += 3;
 		}
 		else if (match_simple(stream.begin() + ii, '!', 1, l_not_old)) {
-			tokens.add_token(token_type_e::Not, line_num);
+			tokens.add_token(token_type_e::Exclamation_Mark, line_num);
 			i += 1;
 		}
 
@@ -287,11 +287,11 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 		// |, &
 
 		else if (match_simple(stream.begin() + ii, '|', 1, b_or, b_or)) {
-			tokens.add_token(token_type_e::Bitwise_Or, line_num);
+			tokens.add_token(token_type_e::Pipe, line_num);
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '&', 1, b_and, b_and)) {
-			tokens.add_token(token_type_e::Bitwise_And, line_num);
+			tokens.add_token(token_type_e::Ampersand, line_num);
 			i += 1;
 		}
 
@@ -310,7 +310,7 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 			i += 1;
 		}
 		else if (match_simple(stream.begin() + ii, '.', 3, dotdotdot)) {
-			tokens.add_token(token_type_e::Dotdotdot, line_num);
+			tokens.add_token(token_type_e::Dot3, line_num);
 			i += 3;
 		}
 
@@ -319,13 +319,13 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 		else if (match_simple(
 					 stream.begin() + ii, 't', 4, l_true, ln_keyword
 				 )) {
-			tokens.add_token(token_type_e::Literal_True, line_num);
+			tokens.add_token(token_type_e::True, line_num);
 			i += 4;
 		}
 		else if (match_simple(
 					 stream.begin() + ii, 'f', 5, l_false, ln_keyword
 				 )) {
-			tokens.add_token(token_type_e::Literal_False, line_num);
+			tokens.add_token(token_type_e::False, line_num);
 			i += 5;
 		}
 
@@ -350,7 +350,7 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 			i += 7;
 		}
 		else if (match_simple(stream.begin() + ii, '=', 1, assignation)) {
-			tokens.add_token(token_type_e::Assignation, line_num);
+			tokens.add_token(token_type_e::Equal, line_num);
 			i += 1;
 		}
 
@@ -387,9 +387,7 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 
 			std::string str = m.str();
 			i += str.length();
-			tokens.add_token(
-				std::move(str), token_type_e::Literal_Number, line_num
-			);
+			tokens.add_token(std::move(str), token_type_e::Number, line_num);
 		}
 		else if (match(
 					 stream.begin() + ii,
@@ -401,9 +399,7 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 
 			std::string str = m.str();
 			i += str.length();
-			tokens.add_token(
-				std::move(str), token_type_e::Literal_String, line_num
-			);
+			tokens.add_token(std::move(str), token_type_e::String, line_num);
 		}
 		else if (match(
 					 stream.begin() + ii,
