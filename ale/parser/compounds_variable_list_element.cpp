@@ -32,6 +32,8 @@
 #if defined DEBUG
 #include <cassert>
 #endif
+#include <string>
+using namespace std::string_literals;
 
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/TokenVector.hpp>
@@ -46,6 +48,10 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
+#define aleprln logger::println
+
+/* -------------------------------------------------------------------------- */
+
 using TokenType = lexer::TokenType;
 using Token = lexer::Token;
 using LineNum = lexer::LineNum;
@@ -57,7 +63,7 @@ using LineNum = lexer::LineNum;
 ParseResult
 parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Variable_List_Element);
@@ -67,7 +73,7 @@ parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 		return make_unmatched_rule(rule_e::Parse_Variable_List_Element);
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try matching a sequence.");
+	ALE_PRINT_LOC(aleprln, "Try matching a sequence.");
 
 	ParseResult res_w = parse_sequence_types(tokens, i);
 	if (result_is_match_error(res_w)) {
@@ -78,7 +84,7 @@ parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 			err != error_e::Unexpected_End_Of_Program) {
 
 			ALE_PRINT_LOC2(
-				logger::println,
+				aleprln,
 				"Error '{}' occurred during parsing of a variable.",
 				error.errors.front()
 			);
@@ -101,35 +107,35 @@ parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 #endif
 
 		if (not n->get_operator_type()) {
-			ALE_PRINT_LOC(logger::println, "The operator should exist.");
+			ALE_PRINT_LOC(aleprln, "The operator should exist.");
 			return make_match_error(
 				std::vector{rule_e::Parse_Variable_List_Element},
 				std::vector{error_e::Expected_Sequence_Comma},
-				std::vector<std::string>{"Operator node was not created."},
+				std::vector{"Operator node was not created"s},
 				std::vector{i, i}
 			);
 		}
 
-		ALE_PRINT_LOC(logger::println, "Variable sequence matched.");
+		ALE_PRINT_LOC(aleprln, "Variable sequence matched.");
 		return res;
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try matching a subscripted variable.");
+	ALE_PRINT_LOC(aleprln, "Try matching a subscripted variable.");
 
 	res_w = parse_variable_literal_types(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		res_w,
 		rule_e::Parse_Variable_List_Element,
 		error_e::Expected_Variable_Literal_Subscripted,
 		"Error when parsing a subscripted variable."
 	);
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Subscripted variable matched.");
+		ALE_PRINT_LOC(aleprln, "Subscripted variable matched.");
 		return res_w;
 	}
 
-	ALE_PRINT_LOC(logger::println, "Could not match any type of variable.");
+	ALE_PRINT_LOC(aleprln, "Could not match any type of variable.");
 	return make_unmatched_rule(rule_e::Parse_Variable_List_Element);
 }
 

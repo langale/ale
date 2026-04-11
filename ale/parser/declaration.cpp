@@ -32,6 +32,8 @@
 #if defined DEBUG
 #include <cassert>
 #endif
+#include <string>
+using namespace std::string_literals;
 
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/utils/token_type_enum.hpp>
@@ -56,6 +58,10 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
+#define aleprln logger::println
+
+/* -------------------------------------------------------------------------- */
+
 using TokenType = lexer::TokenType;
 using Token = lexer::Token;
 using LineNum = lexer::LineNum;
@@ -77,11 +83,11 @@ using Assignation = ast::AssignationNode;
 using ZeroAry = ast::ZeroAryNode;
 using Variable = ast::VariableNode;
 
-static constexpr auto EXPECTED_VARIABLE_MSG =
-	"Expected a variable sequence, or a subscripted variable, or a variable.";
-static constexpr auto ERROR_PARSING_VARIABLE_TYPES_MSG =
-	"Error when parsing a variable sequence, or a subscripted variable, or a "
-	"variable.";
+#define EXPECTED_VARIABLE_MSG                                                  \
+	"Expected a variable sequence, or a subscripted variable, or a variable"s
+
+#define ERROR_PARSING_VARIABLE_TYPES_MSG                                       \
+	"Error when parsing a variable sequence, or a subscripted variable, or a variable"s
 
 /* -------------------------------------------------------------------------- */
 
@@ -104,7 +110,7 @@ make_node(const token_type_e t)
 
 ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Declaration);
@@ -123,30 +129,30 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_Declaration,
 		"Unexpected end of program at 'const/let/declare' keyword."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		logger::println, token_type_e::Identifier, rule_e::Parse_Declaration
+		aleprln, token_type_e::Identifier, rule_e::Parse_Declaration
 	);
 
 	ParseResult var_list_elem_w = parse_variable_list_element(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		var_list_elem_w,
 		rule_e::Parse_Declaration,
 		error_e::Expected_Variable_Literal_Type,
 		ERROR_PARSING_VARIABLE_TYPES_MSG
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		logger::println,
+		aleprln,
 		var_list_elem_w,
 		rule_e::Parse_Variable_Literal_Types,
 		std::vector{rule_e::Parse_Declaration},
 		std::vector{error_e::Expected_Variable_Literal_Type},
-		std::vector<std::string>{EXPECTED_VARIABLE_MSG},
+		std::vector{EXPECTED_VARIABLE_MSG},
 		std::vector{i}
 	);
 
@@ -157,7 +163,7 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 	auto decl = make_node(declaration_token);
 
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_Declaration,
 		"Unexpected end of program after variable sequence, or subscripted "
 		"variable, or variable."
@@ -170,38 +176,36 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 		while (tokens[TokenType{i}] == token_type_e::Comma) {
 			++i;
 			ALE_UNEXPECTED_END_OF_INPUT(
-				logger::println,
+				aleprln,
 				rule_e::Parse_Declaration,
 				"Unexpected end of program after comma delimiter."
 			);
 			ALE_ENFORCE_TOKEN(
-				logger::println,
-				token_type_e::Identifier,
-				rule_e::Parse_Declaration
+				aleprln, token_type_e::Identifier, rule_e::Parse_Declaration
 			);
 
 			var_list_elem_w = parse_variable_list_element(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-				logger::println,
+				aleprln,
 				var_list_elem_w,
 				rule_e::Parse_Declaration,
 				error_e::Expected_Variable_Literal_Type,
 				ERROR_PARSING_VARIABLE_TYPES_MSG
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
-				logger::println,
+				aleprln,
 				var_list_elem_w,
 				"An error happened during parsing of some variable type.",
 				std::vector{rule_e::Parse_Declaration},
 				std::vector{error_e::Expected_Identifier},
-				std::vector<std::string>{EXPECTED_VARIABLE_MSG},
+				std::vector{EXPECTED_VARIABLE_MSG},
 				std::vector{i}
 			);
 
 			var_list_elem = std::move(std::get<MatchedRule>(var_list_elem_w));
 			i = var_list_elem.next_token;
 			ALE_UNEXPECTED_END_OF_INPUT(
-				logger::println,
+				aleprln,
 				rule_e::Parse_Declaration,
 				"Unexpected end of program after identifier."
 			);
@@ -216,23 +220,21 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 	}
 
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_Declaration,
 		"Unexpected end of program after variable sequence, or subscripted "
 		"variable, or variable."
 	);
-	ALE_ENFORCE_TOKEN(
-		logger::println, token_type_e::Colon, rule_e::Parse_Declaration
-	);
+	ALE_ENFORCE_TOKEN(aleprln, token_type_e::Colon, rule_e::Parse_Declaration);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_Declaration,
 		"Unexpected end of program. Expected type identifier."
 	);
 	ALE_ENFORCE_TOKEN(
-		logger::println, token_type_e::Identifier, rule_e::Parse_Declaration
+		aleprln, token_type_e::Identifier, rule_e::Parse_Declaration
 	);
 
 	std::string variable_type = tokens[Token{i}];
@@ -240,49 +242,43 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_Declaration,
 		"Unexpected end of program after type identifier."
 	);
 
 	if (declaration_token == token_type_e::Keyword_Declare) {
 		ALE_ENFORCE_TOKEN(
-			logger::println, token_type_e::Semicolon, rule_e::Parse_Declaration
+			aleprln, token_type_e::Semicolon, rule_e::Parse_Declaration
 		);
-		ALE_PRINT_LOC(
-			logger::println, "Successfully matched a 'declare' declaration."
-		);
+		ALE_PRINT_LOC(aleprln, "Successfully matched a 'declare' declaration.");
 		return make_matched_rule(std::move(decl), i + 1, false);
 	}
 
 	// ensure that next comes an '=' operator
 
-	ALE_PRINT_LOC2(
-		logger::println, "Expect token '{}'.", token_type_e::Equal
-	);
+	ALE_PRINT_LOC2(aleprln, "Expect token '{}'.", token_type_e::Equal);
 
-	ALE_ENFORCE_TOKEN(
-		logger::println, token_type_e::Equal, rule_e::Parse_Declaration
-	);
+	ALE_ENFORCE_TOKEN(aleprln, token_type_e::Equal, rule_e::Parse_Declaration);
 
-	ALE_PRINT_LOC(logger::println, "Expect a Boolean expression.");
+	ALE_PRINT_LOC(aleprln, "Expect a Boolean expression.");
 
 	ParseResult value_to_assign_w = parse_boolean_expression(tokens, i + 1);
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		value_to_assign_w,
 		rule_e::Parse_Declaration,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		logger::println,
+		aleprln,
 		value_to_assign_w,
 		rule_e::Parse_Expression_Boolean,
 		std::vector{rule_e::Parse_Declaration},
 		std::vector{error_e::Expected_Expression_Boolean},
-		std::vector<std::string>{"Expected Boolean expression."},
+		std::vector{"Expected Boolean expression"s},
 		std::vector{i}
 	);
 
@@ -297,17 +293,15 @@ ParseResult parse_declaration(lexer::TokenVector& tokens, size_t i)
 	i = value_to_assign.next_token;
 
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_Declaration,
 		"Unexpected end of program after value initializer."
 	);
 	ALE_ENFORCE_TOKEN(
-		logger::println, token_type_e::Semicolon, rule_e::Parse_Declaration
+		aleprln, token_type_e::Semicolon, rule_e::Parse_Declaration
 	);
 
-	ALE_PRINT_LOC(
-		logger::println, "Successfully matched a 'let/const' declaration."
-	);
+	ALE_PRINT_LOC(aleprln, "Successfully matched a 'let/const' declaration.");
 
 	return make_matched_rule(std::move(decl), i + 1, false);
 }

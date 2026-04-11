@@ -32,6 +32,8 @@
 #if defined DEBUG
 #include <cassert>
 #endif
+#include <string>
+using namespace std::string_literals;
 
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/utils/token_type_enum.hpp>
@@ -56,6 +58,10 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
+#define aleprln logger::println
+
+/* -------------------------------------------------------------------------- */
+
 using TokenType = lexer::TokenType;
 using Token = lexer::Token;
 using LineNum = lexer::LineNum;
@@ -77,17 +83,17 @@ using Assignation = ast::AssignationNode;
 using ZeroAry = ast::ZeroAryNode;
 using Variable = ast::VariableNode;
 
-static constexpr auto EXPECTED_VARIABLE_MSG =
-	"Expected a variable sequence, or a subscripted variable, or a variable.";
-static constexpr auto ERROR_PARSING_VARIABLE_TYPES_MSG =
-	"Error when parsing a variable sequence, or a subscripted variable, or a "
-	"variable.";
+#define EXPECTED_VARIABLE_MSG                                                  \
+	"Expected a variable sequence, or a subscripted variable, or a variable"s
+
+#define ERROR_PARSING_VARIABLE_TYPES_MSG                                       \
+	"Error when parsing a variable sequence, or a subscripted variable, or a variable"s
 
 /* -------------------------------------------------------------------------- */
 
 ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Assignation);
@@ -98,37 +104,37 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 		return make_unmatched_rule(rule_e::Parse_Assignation);
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try matching a variable.");
+	ALE_PRINT_LOC(aleprln, "Try matching a variable.");
 
 	ParseResult var_w = parse_variable_list_element(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		var_w,
 		rule_e::Parse_Assignation,
 		error_e::Expected_Variable_Literal_Type,
 		ERROR_PARSING_VARIABLE_TYPES_MSG
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		logger::println,
+		aleprln,
 		var_w,
 		rule_e::Parse_Variable_Literal_Types,
 		std::vector{rule_e::Parse_Assignation},
 		std::vector{error_e::Expected_Variable_Literal_Type},
-		std::vector<std::string>{EXPECTED_VARIABLE_MSG},
+		std::vector{EXPECTED_VARIABLE_MSG},
 		std::vector{i}
 	);
 
 	auto var = std::move(std::get<MatchedRule>(var_w));
 
 	ALE_PRINT_LOC2(
-		logger::println,
+		aleprln,
 		"Successfully parsed a variable '{}'.",
 		var.node->get_node_type()
 	);
 
 	i = var.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_Assignation,
 		"Unexpected end of program after identifier."
 	);
@@ -140,15 +146,13 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 			std::vector{rule_e::Parse_Assignation},
 			std::vector{error_e::Expected_Assignation},
 			std::vector{msg_expected_either_token_t_or_token_t_found_t(
-				token_type_e::Comma,
-				token_type_e::Equal,
-				tokens[TokenType{i}]
+				token_type_e::Comma, token_type_e::Equal, tokens[TokenType{i}]
 			)},
 			std::vector{i}
 		);
 	}
 
-	ALE_PRINT_LOC(logger::println, "Past comma and assignation.");
+	ALE_PRINT_LOC(aleprln, "Past comma and assignation.");
 
 	// construct the node now
 	auto assign = std::make_unique<Assignation>();
@@ -162,14 +166,14 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 
 			++i;
 			ALE_UNEXPECTED_END_OF_INPUT(
-				logger::println,
+				aleprln,
 				rule_e::Parse_Assignation,
 				"Unexpected end of program after comma delimiter."
 			);
 
 			var_w = parse_variable_list_element(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-				logger::println,
+				aleprln,
 				var_w,
 				rule_e::Parse_Assignation,
 				error_e::Expected_Identifier,
@@ -178,7 +182,7 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 				)
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
-				logger::println,
+				aleprln,
 				var_w,
 				rule_e::Parse_Variable_Literal_Types,
 				std::vector{rule_e::Parse_Assignation},
@@ -194,7 +198,7 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 
 			i = var.next_token;
 			ALE_UNEXPECTED_END_OF_INPUT(
-				logger::println,
+				aleprln,
 				rule_e::Parse_Assignation,
 				std::format(
 					"Unexpected end of program after comma {}.",
@@ -206,7 +210,7 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 		assign->set_left_child(std::move(group));
 	}
 	else {
-		ALE_PRINT_LOC(logger::println, "Assign only variable to node.");
+		ALE_PRINT_LOC(aleprln, "Assign only variable to node.");
 
 #if defined DEBUG
 		assert(var.node != nullptr);
@@ -218,31 +222,29 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 	// Ensure that next comes an '=' operator. If it does not contain an '='
 	// operator, this may not be an Assignation. Returning an error state is
 	// not Ok here.
-	ALE_ENFORCE_TOKEN(
-		logger::println, token_type_e::Equal, rule_e::Parse_Assignation
-	);
+	ALE_ENFORCE_TOKEN(aleprln, token_type_e::Equal, rule_e::Parse_Assignation);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_Assignation,
 		"Unexpected end of program after Assignation operator."
 	);
 
 	ALE_PRINT_LOC2(
-		logger::println, "Try matching a Boolean expression at token {}.", i
+		aleprln, "Try matching a Boolean expression at token {}.", i
 	);
 
 	ParseResult value_to_assign_w = parse_boolean_expression(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		value_to_assign_w,
 		rule_e::Parse_Assignation,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		logger::println,
+		aleprln,
 		value_to_assign_w,
 		rule_e::Parse_Expression_Boolean,
 		std::vector{rule_e::Parse_Assignation},
@@ -259,17 +261,17 @@ ParseResult parse_assignation(lexer::TokenVector& tokens, size_t i)
 #endif
 	assign->set_right_child(std::move(value_to_assign.node));
 
-	ALE_PRINT_LOC(logger::println, "Matched a Boolean expression.");
+	ALE_PRINT_LOC(aleprln, "Matched a Boolean expression.");
 
 	i = value_to_assign.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_Assignation,
 		"Unexpected end of program after boolean expression."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		logger::println, token_type_e::Semicolon, rule_e::Parse_Assignation
+		aleprln, token_type_e::Semicolon, rule_e::Parse_Assignation
 	);
 
 	++i;

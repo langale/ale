@@ -29,6 +29,9 @@
  *
  ********************************************************************/
 
+#include <string>
+using namespace std::string_literals;
+
 #include <ale/logger/macros.hpp>
 #include <ale/ast/binary_nodes/WhileLoopNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
@@ -39,6 +42,10 @@
 
 namespace ale {
 namespace parser {
+
+/* -------------------------------------------------------------------------- */
+
+#define aleprln logger::println
 
 /* -------------------------------------------------------------------------- */
 
@@ -99,8 +106,8 @@ ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		"",
 		std::vector{rule_e::Parse_While_Statement},
 		std::vector{error_e::Expected_Expression_Boolean},
-		std::vector<std::string>{
-			"Expected Boolean expression in the condition of a while loop."
+		std::vector{
+			"Expected Boolean expression in the condition of a while loop"s
 		},
 		std::vector{i}
 	);
@@ -148,9 +155,7 @@ ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		return make_match_error(
 			std::vector{rule_e::Parse_While_Statement},
 			std::vector{error_e::Expected_Program},
-			std::vector<std::string>{
-				"Expected an instruction block within a while loop."
-			},
+			std::vector{"Expected an instruction block within a while loop"s},
 			std::vector{i}
 		);
 	}

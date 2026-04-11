@@ -29,6 +29,9 @@
  *
  ********************************************************************/
 
+#include <string>
+using namespace std::string_literals;
+
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
@@ -41,6 +44,10 @@
 
 namespace ale {
 namespace parser {
+
+/* -------------------------------------------------------------------------- */
+
+#define aleprln logger::println
 
 /* -------------------------------------------------------------------------- */
 
@@ -68,79 +75,73 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_If_Statement,
 		"Unexpected end of program at 'if' keyword."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		logger::println,
-		token_type_e::Parenthesis_Left,
-		rule_e::Parse_If_Statement
+		aleprln, token_type_e::Parenthesis_Left, rule_e::Parse_If_Statement
 	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_If_Statement,
 		"Unexpected end of program after 'if ('."
 	);
 
 	ParseResult condition_w = parse_boolean_expression(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		condition_w,
 		rule_e::Parse_If_Statement,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		logger::println,
+		aleprln,
 		condition_w,
 		"",
 		std::vector{rule_e::Parse_If_Statement},
 		std::vector{error_e::Expected_Expression_Boolean},
-		std::vector<std::string>{"Expected Boolean expression."},
+		std::vector{"Expected Boolean expression"s},
 		std::vector{i}
 	);
 
 	auto condition = std::move(std::get<MatchedRule>(condition_w));
 	i = condition.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_If_Statement,
 		"Unexpected end of program when trying to match a ')' after 'if (...'."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		logger::println,
-		token_type_e::Parenthesis_Right,
-		rule_e::Parse_If_Statement
+		aleprln, token_type_e::Parenthesis_Right, rule_e::Parse_If_Statement
 	);
 
 	++i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_If_Statement,
 		"Unexpected end of program after 'if (...)'."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		logger::println,
-		token_type_e::Curly_Bracket_Left,
-		rule_e::Parse_If_Statement
+		aleprln, token_type_e::Curly_Bracket_Left, rule_e::Parse_If_Statement
 	);
 
 	ParseResult first_body_w = parse_instruction_block(tokens, i);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		first_body_w,
 		rule_e::Parse_If_Statement,
 		error_e::Expected_Program,
 		"Error when parsing a block of instructions after '{'."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		logger::println,
+		aleprln,
 		first_body_w,
 		rule_e::Parse_Instruction_Block,
 		std::vector{rule_e::Parse_If_Statement},
@@ -154,7 +155,7 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 	auto first_body = std::move(std::get<MatchedRule>(first_body_w));
 	i = first_body.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		logger::println,
+		aleprln,
 		rule_e::Parse_If_Statement,
 		"Unexpected end of program when trying to match a '}' after 'if (...) "
 		"{...'."
@@ -173,7 +174,7 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 		++i;
 		ALE_UNEXPECTED_END_OF_INPUT(
-			logger::println,
+			aleprln,
 			rule_e::Parse_If_Statement,
 			"Unexpected end of program at 'else' keyword."
 		);
@@ -182,14 +183,14 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 			ParseResult second_body_w = parse_instruction_block(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-				logger::println,
+				aleprln,
 				second_body_w,
 				rule_e::Parse_If_Statement,
 				error_e::Expected_Program,
 				"Error when parsing a program after else '{'."
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
-				logger::println,
+				aleprln,
 				second_body_w,
 				rule_e::Parse_Instruction_Block,
 				std::vector{rule_e::Parse_If_Statement},
@@ -205,7 +206,7 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 			i = second_body.next_token;
 			ALE_UNEXPECTED_END_OF_INPUT(
-				logger::println,
+				aleprln,
 				rule_e::Parse_If_Statement,
 				"Unexpected end of program when trying to "
 				"match left curly bracket '{'."
@@ -215,14 +216,14 @@ ParseResult parse_if_else_statement(lexer::TokenVector& tokens, size_t i)
 
 			ParseResult second_body_w = parse_if_else_statement(tokens, i);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-				logger::println,
+				aleprln,
 				second_body_w,
 				rule_e::Parse_If_Statement,
 				error_e::Expected_Program,
 				"Error when parsing an if statement."
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
-				logger::println,
+				aleprln,
 				second_body_w,
 				rule_e::Parse_If_Statement,
 				std::vector{rule_e::Parse_If_Statement},

@@ -49,6 +49,10 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
+#define aleprln logger::println
+
+/* -------------------------------------------------------------------------- */
+
 using TokenType = lexer::TokenType;
 using Token = lexer::Token;
 using LineNum = lexer::LineNum;
@@ -67,7 +71,7 @@ using Variable = ast::VariableNode;
 ParseResult
 parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Variable_Literal_Subscripted);
@@ -79,7 +83,7 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 
 	const auto var_id_idx = i;
 	ALE_PRINT_LOC2(
-		logger::println,
+		aleprln,
 		"Found identifier '{}' at index {}.",
 		tokens[Token{var_id_idx}],
 		var_id_idx
@@ -95,7 +99,7 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 		return make_unmatched_rule(rule_e::Parse_Variable_Literal_Subscripted);
 	}
 
-	ALE_PRINT_LOC(logger::println, "Past underscore");
+	ALE_PRINT_LOC(aleprln, "Past underscore");
 
 	auto var = std::make_unique<SubscriptedVariable>();
 
@@ -104,31 +108,29 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 
 		++i;
 		ALE_UNEXPECTED_END_OF_INPUT(
-			logger::println,
+			aleprln,
 			rule_e::Parse_Variable_Literal_Subscripted,
 			"Unexpected end of program after underscore '_'."
 		);
 
 		ALE_ENFORCE_TOKEN(
-			logger::println,
+			aleprln,
 			token_type_e::Curly_Bracket_Left,
 			rule_e::Parse_Variable_Literal_Subscripted
 		);
 
-		ALE_PRINT_LOC2(
-			logger::println, "Found start of subscript at token {}.", i
-		);
+		ALE_PRINT_LOC2(aleprln, "Found start of subscript at token {}.", i);
 
 		++i;
 		ALE_UNEXPECTED_END_OF_INPUT(
-			logger::println,
+			aleprln,
 			rule_e::Parse_Variable_Literal_Subscripted,
 			"Unexpected end of program after '{'."
 		);
 
 		ParseResult expr_w = parse_arithmetic_expression(tokens, i);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			logger::println,
+			aleprln,
 			expr_w,
 			rule_e::Parse_Variable_Literal_Subscripted,
 			error_e::Expected_Expression_Arithmetic,
@@ -142,7 +144,7 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 		MatchedRule expr = std::move(std::get<MatchedRule>(expr_w));
 		i = expr.next_token;
 		ALE_UNEXPECTED_END_OF_INPUT(
-			logger::println,
+			aleprln,
 			rule_e::Parse_Variable_Literal_Subscripted,
 			"Unexpected end of program after arithmetic expression."
 		);
@@ -150,21 +152,17 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 		var->push_node(std::move(expr.node), false);
 
 		ALE_ENFORCE_TOKEN(
-			logger::println,
+			aleprln,
 			token_type_e::Curly_Bracket_Right,
 			rule_e::Parse_Variable_Literal_Subscripted
 		);
 
-		ALE_PRINT_LOC2(
-			logger::println, "Found end of subscript at token {}.", i
-		);
+		ALE_PRINT_LOC2(aleprln, "Found end of subscript at token {}.", i);
 
 		++i;
 	}
 
-	ALE_PRINT_LOC(
-		logger::println, "Sucessfully created a variable sequence node."
-	);
+	ALE_PRINT_LOC(aleprln, "Sucessfully created a variable sequence node.");
 
 	var->set_variable_name(tokens[Token{var_id_idx}]);
 	var->set_default_indices_order();
@@ -174,7 +172,7 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 ParseResult
 parse_variable_literal(lexer::TokenVector& tokens, const std::size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Variable_Literal);
@@ -184,7 +182,7 @@ parse_variable_literal(lexer::TokenVector& tokens, const std::size_t i)
 		return make_unmatched_rule(rule_e::Parse_Variable_Literal);
 	}
 
-	ALE_PRINT_LOC2(logger::println, "Found identifier '{}'.", tokens[Token{i}]);
+	ALE_PRINT_LOC2(aleprln, "Found identifier '{}'.", tokens[Token{i}]);
 
 	auto var = ast::make_variable_node(tokens[Token{i}]);
 	return make_matched_rule(std::move(var), i + 1, false);

@@ -42,6 +42,10 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
+#define aleprln logger::println
+
+/* -------------------------------------------------------------------------- */
+
 using TokenType = lexer::TokenType;
 using Token = lexer::Token;
 using LineNum = lexer::LineNum;
@@ -52,7 +56,7 @@ using LineNum = lexer::LineNum;
 
 ParseResult parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
 
 	if (i == tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Sequence_Types);
@@ -62,12 +66,12 @@ ParseResult parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 		return make_unmatched_rule(rule_e::Parse_Sequence_Types);
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try matching a nested sequence.");
+	ALE_PRINT_LOC(aleprln, "Try matching a nested sequence.");
 	ParseResult res_w = parse_sequence_nested(tokens, i);
-	ALE_PRINT_LOC(logger::println, "After trying to match a nested sequence.");
+	ALE_PRINT_LOC(aleprln, "After trying to match a nested sequence.");
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		res_w,
 		rule_e::Parse_Sequence_Types,
 		error_e::Expected_Sequence,
@@ -75,16 +79,16 @@ ParseResult parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 	);
 
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Nested sequence matched.");
+		ALE_PRINT_LOC(aleprln, "Nested sequence matched.");
 		return res_w;
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try matching a simple sequence.");
+	ALE_PRINT_LOC(aleprln, "Try matching a simple sequence.");
 	res_w = parse_sequence(tokens, i);
-	ALE_PRINT_LOC(logger::println, "After trying to match a simple sequence.");
+	ALE_PRINT_LOC(aleprln, "After trying to match a simple sequence.");
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		res_w,
 		rule_e::Parse_Sequence_Types,
 		error_e::Expected_Sequence,
@@ -92,11 +96,11 @@ ParseResult parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 	);
 
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Sequence matched.");
+		ALE_PRINT_LOC(aleprln, "Sequence matched.");
 		return res_w;
 	}
 
-	ALE_PRINT_LOC(logger::println, "Could not match any type of sequence.");
+	ALE_PRINT_LOC(aleprln, "Could not match any type of sequence.");
 	return make_unmatched_rule(rule_e::Parse_Sequence_Types);
 }
 
