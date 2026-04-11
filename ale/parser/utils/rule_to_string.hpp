@@ -59,8 +59,6 @@ namespace parser {
 	case rule_e::Parse_Variable_List_Element:
 		return "Parse_Variable_List_Element";
 
-	case rule_e::Parse_Expression_Arithmetic_8:
-		return "Parse_Expression_Arithmetic_8";
 	case rule_e::Parse_Expression_Arithmetic_7:
 		return "Parse_Expression_Arithmetic_7";
 	case rule_e::Parse_Expression_Arithmetic_6:
