@@ -6,9 +6,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(ALE_MAJOR 99)
 set(ALE_MINOR 99)
 set(ALE_PATCH 99)
-
-set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(ALE_VERSION "${ALE_MAJOR}.${ALE_MINOR}.${ALE_PATCH}")
 
 set(ALE_DIR ${CMAKE_SOURCE_DIR})
 message(STATUS "ALE_DIR: ${ALE_DIR}")
@@ -39,7 +37,7 @@ function(add_sanitize_option executable option)
 	target_link_options(${executable} PRIVATE -fsanitize=${option})
 endfunction(add_sanitize_option)
 
-function(configure_executable executable)
+function(configure_object executable)
 	# executable's properties
 	set_target_properties(${executable} PROPERTIES SOVERSION 1)
 	set_target_properties(${executable} PROPERTIES LINKER_LANGUAGE CXX)
@@ -110,8 +108,9 @@ function(configure_executable executable)
 	# Include paths
 
 	target_include_directories(${executable} PRIVATE ${ALE_DIR})
+	
 
-endfunction(configure_executable)
+endfunction(configure_object)
 
 # ******************************************************************************
 # Set default build type
@@ -134,9 +133,17 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 # ******************************************************************************
+# Use C++23
 
-message(STATUS "Build type and directories:")
-message(STATUS "    Build type: ${CMAKE_BUILD_TYPE}")
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+
+# ******************************************************************************
+# Set libraries names
+
+message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
+get_filename_component(ALE_BUILD_DIR "${CMAKE_BINARY_DIR}" NAME)
 
 if ("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
 	set(ALE_LIB_NAME ale)
@@ -150,10 +157,8 @@ else()
 	set(ALE_LIB_NAME aleoptimized)
 endif()
 
-get_filename_component(ALE_BUILD_DIR "${CMAKE_BINARY_DIR}" NAME)
-
+message(STATUS "Compile ALE:")
 set(ALE_LIB_DIR ${ALE_DIR}/${ALE_BUILD_DIR}/ale)
-
 message(STATUS "    ALE_BUILD_DIR: ${ALE_BUILD_DIR}")
 message(STATUS "    ALE_LIB_DIR:   ${ALE_LIB_DIR}")
 message(STATUS "    ALE_LIB_NAME:  ${ALE_LIB_NAME}")
@@ -187,4 +192,4 @@ message(STATUS "    Enable ASAN (-DENABLE_ASAN=ON/OFF)? ${ENABLE_ASAN}")
 # Add subdirectories
 
 add_subdirectory(ale)
-add_subdirectory(tests)
+

@@ -50,4 +50,4 @@ file(GLOB LIBALE_MAIN_HEADER ${ALE_DIR}/ale/*.hpp)
 # ******************************************************************************
 # CONFIGURE
 
-configure_executable(${TargetStringLibrary})
+configure_object(${TargetStringLibrary})
