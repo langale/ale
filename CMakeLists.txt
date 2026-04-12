@@ -14,6 +14,9 @@ message(STATUS "ALE_DIR: ${ALE_DIR}")
 # ******************************************************************************
 # Custom functions
 
+include(CheckCXXCompilerFlag)
+include(GNUInstallDirs)
+
 function(add_compile_flag executable flag)
 	check_cxx_compiler_flag(${flag} CXX_HAS_FLAG_${flag})
 	if (CXX_HAS_FLAG_${flag})
@@ -192,4 +195,3 @@ message(STATUS "    Enable ASAN (-DENABLE_ASAN=ON/OFF)? ${ENABLE_ASAN}")
 # Add subdirectories
 
 add_subdirectory(ale)
-
