@@ -32,38 +32,18 @@
 #pragma once
 
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/utils/ParseResult.hpp>
 
 namespace ale {
 namespace parser {
 
-/**
- * @brief Parses a program written in Ale.
- *
- * The grammar of Ale is as follows:
-@verbatim
-PROGRAM :
-	(
-		ASSIGNATION ';' |
-		bool1 ';' |
-		IF_STATEMENT |
-		WHILE_LOOP |
-		'{' PROGRAM '}' |
-		';'
-	)*
-@endverbatim
- * where
- * - ASSIGNATION is an @ref ale::parser::parse_assignation_declaration,
- * - 'bool1' is an @ref ale::parser::parse_boolean_expression,
- * - IF_STATEMENT is an @ref ale::parser::parse_if_else_statement,
- * - WHILE_LOOP is an @ref ale::parser::parse_while_loop_statement.
- *
- * This method links all nodes created to the program's memory.
- * @param tokens The tokens of the program.
- * @returns An executable program.
- */
-[[nodiscard]] ParseResult
-parse_program(lexer::TokenVector& tokens, size_t i = 0);
+struct ParseParams {
+	size_t i;
+};
+
+[[nodiscard]] inline ParseParams next_params(const size_t i) noexcept
+{
+	return ParseParams{.i = i};
+}
 
 } // namespace parser
 } // namespace ale

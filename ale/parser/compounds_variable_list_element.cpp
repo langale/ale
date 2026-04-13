@@ -29,6 +29,8 @@
  *
  ********************************************************************/
 
+#include <ale/parser/Parser.hpp>
+
 #if defined DEBUG
 #include <cassert>
 #endif
@@ -38,7 +40,6 @@ using namespace std::string_literals;
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/compounds.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
 #include <ale/ast/binary_nodes/SequenceNode.hpp>
@@ -60,22 +61,21 @@ using LineNum = lexer::LineNum;
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult
-parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
+ParseResult Parser::parse_variable_list_element(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (i == tokens.size()) {
+	if (p.i == m_tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Variable_List_Element);
 	}
 
-	if (tokens[TokenType{i}] != token_type_e::Identifier) {
+	if (m_tokens[TokenType{p.i}] != token_type_e::Identifier) {
 		return make_unmatched_rule(rule_e::Parse_Variable_List_Element);
 	}
 
 	ALE_PRINT_LOC(aleprln, "Try matching a sequence.");
 
-	ParseResult res_w = parse_sequence_types(tokens, i);
+	ParseResult res_w = parse_sequence_types(p);
 	if (result_is_match_error(res_w)) {
 		const auto& error = std::get<MatchError>(res_w);
 
@@ -93,7 +93,7 @@ parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 				rule_e::Parse_Variable_List_Element,
 				error_e::Expected_Sequence,
 				"Error when parsing a variable sequence.",
-				i
+				p.i
 			);
 		}
 	}
@@ -112,7 +112,7 @@ parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 				std::vector{rule_e::Parse_Variable_List_Element},
 				std::vector{error_e::Expected_Sequence_Comma},
 				std::vector{"Operator node was not created"s},
-				std::vector{i, i}
+				std::vector{p.i, p.i}
 			);
 		}
 
@@ -122,7 +122,7 @@ parse_variable_list_element(lexer::TokenVector& tokens, const size_t i)
 
 	ALE_PRINT_LOC(aleprln, "Try matching a subscripted variable.");
 
-	res_w = parse_variable_literal_types(tokens, i);
+	res_w = parse_variable_literal_types(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		res_w,

@@ -29,14 +29,14 @@
  *
  ********************************************************************/
 
+#include <ale/parser/Parser.hpp>
+
 #include <string>
 using namespace std::string_literals;
 
 #include <ale/logger/macros.hpp>
 #include <ale/ast/binary_nodes/WhileLoopNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/instruction_block.hpp>
-#include <ale/parser/boolean_expression.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/macros.hpp>
 
@@ -61,17 +61,19 @@ using WhileLoop = ast::WhileLoopNode;
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
+ParseResult Parser::parse_while_loop_statement(ParseParams p)
 {
-	if (i == tokens.size()) {
+	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+
+	if (p.i == m_tokens.size()) {
 		return make_end_of_program(rule_e::Parse_While_Statement);
 	}
 
-	if (tokens[TokenType{i}] != token_type_e::Keyword_While) {
+	if (m_tokens[TokenType{p.i}] != token_type_e::Keyword_While) {
 		return make_unmatched_rule(rule_e::Parse_While_Statement);
 	}
 
-	++i;
+	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
 		logger::println,
 		rule_e::Parse_While_Statement,
@@ -84,14 +86,14 @@ ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_While_Statement
 	);
 
-	++i;
+	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
 		logger::println,
 		rule_e::Parse_While_Statement,
 		"Unexpected end of program after 'while ('."
 	);
 
-	ParseResult condition_w = parse_boolean_expression(tokens, i);
+	ParseResult condition_w = parse_boolean_expression(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		condition_w,
@@ -109,11 +111,11 @@ ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		std::vector{
 			"Expected Boolean expression in the condition of a while loop"s
 		},
-		std::vector{i}
+		std::vector{p.i}
 	);
 
 	auto condition = std::move(std::get<MatchedRule>(condition_w));
-	i = condition.next_token;
+	p.i = condition.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
 		logger::println,
 		rule_e::Parse_While_Statement,
@@ -127,7 +129,7 @@ ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_While_Statement
 	);
 
-	++i;
+	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
 		logger::println,
 		rule_e::Parse_While_Statement,
@@ -140,15 +142,15 @@ ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 		rule_e::Parse_While_Statement
 	);
 
-	++i;
-	ParseResult body_w = parse_instruction_block(tokens, i);
+	++p.i;
+	ParseResult body_w = parse_instruction_block(p);
 	if (result_is_match_error(body_w)) {
 		return append_error(
 			std::move(body_w),
 			rule_e::Parse_While_Statement,
 			error_e::Expected_Program,
 			"Error when parsing an instruction block within a while loop.",
-			i
+			p.i
 		);
 	}
 	if (result_is_unmatched_rule(body_w)) {
@@ -156,12 +158,12 @@ ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 			std::vector{rule_e::Parse_While_Statement},
 			std::vector{error_e::Expected_Program},
 			std::vector{"Expected an instruction block within a while loop"s},
-			std::vector{i}
+			std::vector{p.i}
 		);
 	}
 
 	auto body = std::move(std::get<MatchedRule>(body_w));
-	i = body.next_token;
+	p.i = body.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
 		logger::println,
 		rule_e::Parse_While_Statement,
@@ -178,7 +180,7 @@ ParseResult parse_while_loop_statement(lexer::TokenVector& tokens, size_t i)
 	auto n = std::make_unique<WhileLoop>();
 	n->set_left_child(std::move(condition.node));
 	n->set_right_child(std::move(body.node));
-	return make_matched_rule(std::move(n), i + 1, false);
+	return make_matched_rule(std::move(n), p.i + 1, false);
 }
 
 } // namespace parser

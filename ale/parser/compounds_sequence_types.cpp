@@ -29,10 +29,11 @@
  *
  ********************************************************************/
 
+#include <ale/parser/Parser.hpp>
+
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/sequence.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
 #include <ale/ast/binary_nodes/SequenceNode.hpp>
@@ -54,20 +55,20 @@ using LineNum = lexer::LineNum;
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
+ParseResult Parser::parse_sequence_types(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (i == tokens.size()) {
+	if (p.i == m_tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Sequence_Types);
 	}
 
-	if (tokens[TokenType{i}] != token_type_e::Identifier) {
+	if (m_tokens[TokenType{p.i}] != token_type_e::Identifier) {
 		return make_unmatched_rule(rule_e::Parse_Sequence_Types);
 	}
 
 	ALE_PRINT_LOC(aleprln, "Try matching a nested sequence.");
-	ParseResult res_w = parse_sequence_nested(tokens, i);
+	ParseResult res_w = parse_sequence_nested(p);
 	ALE_PRINT_LOC(aleprln, "After trying to match a nested sequence.");
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -84,7 +85,7 @@ ParseResult parse_sequence_types(lexer::TokenVector& tokens, const size_t i)
 	}
 
 	ALE_PRINT_LOC(aleprln, "Try matching a simple sequence.");
-	res_w = parse_sequence(tokens, i);
+	res_w = parse_sequence(p);
 	ALE_PRINT_LOC(aleprln, "After trying to match a simple sequence.");
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(

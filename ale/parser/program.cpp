@@ -29,11 +29,13 @@
  *
  ********************************************************************/
 
+#include <ale/parser/Parser.hpp>
+
 #include <string>
 using namespace std::string_literals;
 
-#include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
+#include <ale/parser/ParseParams.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/macros.hpp>
 
@@ -54,14 +56,13 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult parse_program(lexer::TokenVector&, size_t)
+ParseResult Parser::parse_program(ParseParams)
 {
-
 	return make_match_error(
 		std::vector{rule_e::Parse_Program},
 		std::vector{error_e::Expected_Program},
 		std::vector{"Expected ALE program"s},
-		std::vector<size_t>{0}
+		std::vector{size_t{0}}
 	);
 }
 

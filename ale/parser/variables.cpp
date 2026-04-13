@@ -29,6 +29,8 @@
  *
  ********************************************************************/
 
+#include <ale/parser/Parser.hpp>
+
 #if defined DEBUG
 #include <cassert>
 #endif
@@ -40,7 +42,6 @@
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/macros.hpp>
 
@@ -68,33 +69,32 @@ using Variable = ast::VariableNode;
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult
-parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
+ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (i == tokens.size()) {
+	if (p.i == m_tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Variable_Literal_Subscripted);
 	}
 
-	if (tokens[TokenType{i}] != token_type_e::Identifier) {
+	if (m_tokens[TokenType{p.i}] != token_type_e::Identifier) {
 		return make_unmatched_rule(rule_e::Parse_Variable_Literal_Subscripted);
 	}
 
-	const auto var_id_idx = i;
+	const auto var_id_idx = p.i;
 	ALE_PRINT_LOC2(
 		aleprln,
 		"Found identifier '{}' at index {}.",
-		tokens[Token{var_id_idx}],
+		m_tokens[Token{var_id_idx}],
 		var_id_idx
 	);
 
-	++i;
-	if (i == tokens.size()) {
+	++p.i;
+	if (p.i == m_tokens.size()) {
 		return make_unmatched_rule(rule_e::Parse_Variable_Literal_Subscripted);
 	}
 
-	if (tokens[TokenType{i}] != token_type_e::Underscore) {
+	if (m_tokens[TokenType{p.i}] != token_type_e::Underscore) {
 		// this is not a *subscripted* variable
 		return make_unmatched_rule(rule_e::Parse_Variable_Literal_Subscripted);
 	}
@@ -103,10 +103,10 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 
 	auto var = std::make_unique<SubscriptedVariable>();
 
-	while (i < tokens.size() and
-		   tokens[TokenType{i}] == token_type_e::Underscore) {
+	while (p.i < m_tokens.size() and
+		   m_tokens[TokenType{p.i}] == token_type_e::Underscore) {
 
-		++i;
+		++p.i;
 		ALE_UNEXPECTED_END_OF_INPUT(
 			aleprln,
 			rule_e::Parse_Variable_Literal_Subscripted,
@@ -119,16 +119,16 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 			rule_e::Parse_Variable_Literal_Subscripted
 		);
 
-		ALE_PRINT_LOC2(aleprln, "Found start of subscript at token {}.", i);
+		ALE_PRINT_LOC2(aleprln, "Found start of subscript at token {}.", p.i);
 
-		++i;
+		++p.i;
 		ALE_UNEXPECTED_END_OF_INPUT(
 			aleprln,
 			rule_e::Parse_Variable_Literal_Subscripted,
 			"Unexpected end of program after '{'."
 		);
 
-		ParseResult expr_w = parse_arithmetic_expression(tokens, i);
+		ParseResult expr_w = parse_arithmetic_expression(p);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			expr_w,
@@ -142,7 +142,7 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 #endif
 
 		MatchedRule expr = std::move(std::get<MatchedRule>(expr_w));
-		i = expr.next_token;
+		p.i = expr.next_token;
 		ALE_UNEXPECTED_END_OF_INPUT(
 			aleprln,
 			rule_e::Parse_Variable_Literal_Subscripted,
@@ -157,35 +157,34 @@ parse_variable_literal_subscripted(lexer::TokenVector& tokens, std::size_t i)
 			rule_e::Parse_Variable_Literal_Subscripted
 		);
 
-		ALE_PRINT_LOC2(aleprln, "Found end of subscript at token {}.", i);
+		ALE_PRINT_LOC2(aleprln, "Found end of subscript at token {}.", p.i);
 
-		++i;
+		++p.i;
 	}
 
 	ALE_PRINT_LOC(aleprln, "Sucessfully created a variable sequence node.");
 
-	var->set_variable_name(tokens[Token{var_id_idx}]);
+	var->set_variable_name(m_tokens[Token{var_id_idx}]);
 	var->set_default_indices_order();
-	return make_matched_rule(std::move(var), i, false);
+	return make_matched_rule(std::move(var), p.i, false);
 }
 
-ParseResult
-parse_variable_literal(lexer::TokenVector& tokens, const std::size_t i)
+ParseResult Parser::parse_variable_literal(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (i == tokens.size()) {
+	if (p.i == m_tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Variable_Literal);
 	}
 
-	if (tokens[TokenType{i}] != token_type_e::Identifier) {
+	if (m_tokens[TokenType{p.i}] != token_type_e::Identifier) {
 		return make_unmatched_rule(rule_e::Parse_Variable_Literal);
 	}
 
-	ALE_PRINT_LOC2(aleprln, "Found identifier '{}'.", tokens[Token{i}]);
+	ALE_PRINT_LOC2(aleprln, "Found identifier '{}'.", m_tokens[Token{p.i}]);
 
-	auto var = ast::make_variable_node(tokens[Token{i}]);
-	return make_matched_rule(std::move(var), i + 1, false);
+	auto var = ast::make_variable_node(m_tokens[Token{p.i}]);
+	return make_matched_rule(std::move(var), p.i + 1, false);
 }
 
 } // namespace parser

@@ -29,10 +29,11 @@
  *
  ********************************************************************/
 
+#include <ale/parser/Parser.hpp>
+
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/variables.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
 #include <ale/ast/binary_nodes/SequenceNode.hpp>
@@ -50,22 +51,21 @@ using LineNum = lexer::LineNum;
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult
-parse_variable_literal_types(lexer::TokenVector& tokens, const size_t i)
+ParseResult Parser::parse_variable_literal_types(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, i);
+	ALE_ENTER_PARSER_FUNCTION(logger::println, p.i);
 
-	if (i == tokens.size()) {
+	if (p.i == m_tokens.size()) {
 		return make_end_of_program(rule_e::Parse_Variable_Literal_Types);
 	}
 
-	if (tokens[TokenType{i}] != token_type_e::Identifier) {
+	if (m_tokens[TokenType{p.i}] != token_type_e::Identifier) {
 		return make_unmatched_rule(rule_e::Parse_Variable_Literal_Types);
 	}
 
 	ALE_PRINT_LOC(logger::println, "Try matching a subscripted variable.");
 
-	ParseResult res_w = parse_variable_literal_subscripted(tokens, i);
+	ParseResult res_w = parse_variable_literal_subscripted(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res_w,
@@ -80,7 +80,7 @@ parse_variable_literal_types(lexer::TokenVector& tokens, const size_t i)
 
 	ALE_PRINT_LOC(logger::println, "Try matching a variable.");
 
-	res_w = parse_variable_literal(tokens, i);
+	res_w = parse_variable_literal(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		res_w,

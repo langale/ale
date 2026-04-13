@@ -1,0 +1,110 @@
+/*********************************************************************
+ *
+ * ALE language -- an interpreted programming language
+ * Copyright (C) 2024 - 2026 Lluís Alemany Puig
+ *
+ * This file is part of the implementation of ALE. The full code is
+ * available at:
+ *
+ *     https://github.com/langale/ale
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Contact:
+ *
+ *     Lluís Alemany Puig
+ *     lluis.alemany.puig@gmail.com
+ *     https://github.com/lluisalemanypuig
+ *
+ ********************************************************************/
+
+#pragma once
+
+#include <ale/lexer/TokenVector.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
+#include <ale/parser/ParseParams.hpp>
+
+namespace ale {
+namespace parser {
+
+class Parser {
+public:
+
+	Parser(lexer::TokenVector& v)
+		: m_tokens(v)
+	{ }
+
+	[[nodiscard]] ParseResult parse_program(ParseParams);
+	[[nodiscard]] ParseResult parse_element(ParseParams p);
+	[[nodiscard]] ParseResult parse_instruction_block(ParseParams);
+
+	// expressions
+	[[nodiscard]] ParseResult parse_arithmetic_expression(ParseParams);
+	[[nodiscard]] ParseResult parse_boolean_expression(ParseParams);
+
+	// non-nested sequences
+	[[nodiscard]] ParseResult parse_sequence_d(ParseParams, const size_t d);
+	[[nodiscard]] ParseResult parse_sequence(ParseParams);
+
+	// nested sequences
+	[[nodiscard]] ParseResult parse_sequence_nested_simple(
+		ParseParams, const size_t d, ParseResult&& res1_w
+	);
+	[[nodiscard]] ParseResult
+	parse_sequence_nested_recursive(ParseParams, const size_t d);
+	[[nodiscard]] ParseResult
+	parse_sequence_nested_d(ParseParams, const size_t d);
+	[[nodiscard]] ParseResult parse_sequence_nested(ParseParams);
+
+	// compounds
+	[[nodiscard]] ParseResult parse_variable_literal_types(ParseParams);
+	[[nodiscard]] ParseResult parse_sequence_types(ParseParams);
+	[[nodiscard]] ParseResult parse_variable_list_element(ParseParams);
+
+	// variables
+	[[nodiscard]] ParseResult parse_variable_literal_subscripted(ParseParams);
+	[[nodiscard]] ParseResult parse_variable_literal(ParseParams);
+
+	// statements
+	[[nodiscard]] ParseResult parse_while_loop_statement(ParseParams);
+	[[nodiscard]] ParseResult parse_if_else_statement(ParseParams);
+	[[nodiscard]] ParseResult parse_assignation(ParseParams);
+	[[nodiscard]] ParseResult parse_declaration(ParseParams);
+
+private:
+
+	// arithmetic expressions
+	[[nodiscard]] ParseResult parse_arithmetic_expression_7(ParseParams p);
+	[[nodiscard]] ParseResult parse_arithmetic_expression_6(ParseParams p);
+	[[nodiscard]] ParseResult parse_arithmetic_expression_5(ParseParams p);
+	[[nodiscard]] ParseResult parse_arithmetic_expression_4(ParseParams p);
+	[[nodiscard]] ParseResult parse_arithmetic_expression_3(ParseParams p);
+	[[nodiscard]] ParseResult parse_arithmetic_expression_2(ParseParams p);
+	[[nodiscard]] ParseResult parse_arithmetic_expression_1(ParseParams p);
+
+	// boolean expressions
+	[[nodiscard]] ParseResult parse_boolean_expression_6(ParseParams p);
+	[[nodiscard]] ParseResult parse_boolean_expression_5(ParseParams p);
+	[[nodiscard]] ParseResult parse_boolean_expression_4(ParseParams p);
+	[[nodiscard]] ParseResult parse_boolean_expression_3(ParseParams p);
+	[[nodiscard]] ParseResult parse_boolean_expression_2(ParseParams p);
+	[[nodiscard]] ParseResult parse_boolean_expression_1(ParseParams p);
+
+private:
+
+	lexer::TokenVector& m_tokens;
+};
+
+} // namespace parser
+} // namespace ale
