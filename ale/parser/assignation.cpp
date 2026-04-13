@@ -59,12 +59,6 @@ namespace parser {
 /* -------------------------------------------------------------------------- */
 
 #define aleprln logger::println
-
-/* -------------------------------------------------------------------------- */
-
-using TokenType = lexer::TokenType;
-using Token = lexer::Token;
-using LineNum = lexer::LineNum;
 #define token_type_e lexer::token_type_e
 #define node_type_e ast::node_type_e
 
@@ -95,12 +89,12 @@ ParseResult Parser::parse_assignation(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Assignation);
 	}
 
 	// first, ensure we found an identifier.
-	if (m_tokens[TokenType{p.i}] != token_type_e::Identifier) {
+	if (get_token_type(p.i) != token_type_e::Identifier) {
 		return make_unmatched_rule(rule_e::Parse_Assignation);
 	}
 
@@ -140,13 +134,13 @@ ParseResult Parser::parse_assignation(ParseParams p)
 	);
 
 	// check that the next m_tokens are part of an assignation
-	if (m_tokens[TokenType{p.i}] != token_type_e::Comma and
-		m_tokens[TokenType{p.i}] != token_type_e::Equal) {
+	if (get_token_type(p.i) != token_type_e::Comma and
+		get_token_type(p.i) != token_type_e::Equal) {
 		return make_match_error(
 			std::vector{rule_e::Parse_Assignation},
 			std::vector{error_e::Expected_Assignation},
 			std::vector{msg_expected_either_token_t_or_token_t_found_t(
-				token_type_e::Comma, token_type_e::Equal, m_tokens[TokenType{p.i}]
+				token_type_e::Comma, token_type_e::Equal, get_token_type(p.i)
 			)},
 			std::vector{p.i}
 		);
@@ -157,12 +151,12 @@ ParseResult Parser::parse_assignation(ParseParams p)
 	// construct the node now
 	auto assign = std::make_unique<Assignation>();
 
-	if (m_tokens[TokenType{p.i}] == token_type_e::Comma) {
+	if (get_token_type(p.i) == token_type_e::Comma) {
 		auto group = std::make_unique<CommaSeparatedGroup>();
 		group->push_node(std::move(var.node), false);
 
-		while (p.i < m_tokens.size() and
-			   m_tokens[TokenType{p.i}] == token_type_e::Comma) {
+		while (p.i < m_num_tokens and
+			   get_token_type(p.i) == token_type_e::Comma) {
 
 			++p.i;
 			ALE_UNEXPECTED_END_OF_INPUT(
@@ -178,7 +172,7 @@ ParseResult Parser::parse_assignation(ParseParams p)
 				rule_e::Parse_Assignation,
 				error_e::Expected_Identifier,
 				msg_expected_x_found_token_t(
-					"variable of some type", m_tokens[TokenType{p.i}]
+					"variable of some type", get_token_type(p.i)
 				)
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
@@ -188,7 +182,7 @@ ParseResult Parser::parse_assignation(ParseParams p)
 				std::vector{rule_e::Parse_Assignation},
 				std::vector{error_e::Expected_Identifier},
 				std::vector{msg_expected_x_found_token_t(
-					"identifier", m_tokens[TokenType{p.i}]
+					"identifier", get_token_type(p.i)
 				)},
 				std::vector{p.i}
 			);

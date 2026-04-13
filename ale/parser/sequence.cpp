@@ -63,14 +63,7 @@ namespace parser {
 /* -------------------------------------------------------------------------- */
 
 #define aleprln logger::println
-
-/* -------------------------------------------------------------------------- */
-
-using TokenType = lexer::TokenType;
-using Token = lexer::Token;
-using LineNum = lexer::LineNum;
 #define token_type_e lexer::token_type_e
-
 #define node_type_e ast::node_type_e
 
 using Logical = ast::LogicalNode;
@@ -162,10 +155,10 @@ ParseResult Parser::parse_sequence_d(ParseParams p, const size_t d)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Sequence);
 	}
-	if (m_tokens[TokenType{p.i}] != token_type_e::Identifier) {
+	if (get_token_type(p.i) != token_type_e::Identifier) {
 		// this is not a variable sequence
 		return make_unmatched_rule(rule_e::Parse_Sequence);
 	}
@@ -191,19 +184,19 @@ ParseResult Parser::parse_sequence_d(ParseParams p, const size_t d)
 
 	auto first_var = std::move(std::get<MatchedRule>(first_var_w));
 	p.i = first_var.next_token;
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return UnmatchedRule{.rule = rule_e::Parse_Sequence};
 	}
 
 	/* ---------------------------------------------------------------------- */
 	// parse:  op '...' op
 
-	const auto op = m_tokens[TokenType{p.i}];
+	const auto op = get_token_type(p.i);
 
 	ALE_PRINT_LOC2(aleprln, "Found operator {} for variable sequence.", op);
 
 	++p.i;
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_unmatched_rule(rule_e::Parse_Sequence);
 	}
 
@@ -318,7 +311,7 @@ ParseResult Parser::parse_sequence_nested_simple(
 	);
 
 	// the first inferred operator
-	const auto op = m_tokens[TokenType{p.i}];
+	const auto op = get_token_type(p.i);
 
 	ALE_PRINT_LOC2(aleprln, "Found operator '{}'.", op);
 
@@ -472,7 +465,7 @@ Parser::parse_sequence_nested_recursive(ParseParams p, const size_t d)
 		)
 	);
 
-	const auto op = m_tokens[TokenType{p.i}];
+	const auto op = get_token_type(p.i);
 
 	if (not is_operator_valid(op)) {
 		ALE_PRINT_LOC2(aleprln, "Operator '{}' is not valid.", op);
@@ -577,22 +570,22 @@ ParseResult Parser::parse_sequence_nested_d(ParseParams p, const size_t d)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Sequence_Nested);
 	}
-	if (m_tokens[TokenType{p.i}] != token_type_e::Square_Bracket_Left) {
+	if (get_token_type(p.i) != token_type_e::Square_Bracket_Left) {
 		// this is not a nested variable sequence
 		ALE_PRINT_LOC2(
 			aleprln,
 			"The sequence does not start with {}. It starts with {}.",
 			token_type_e::Square_Bracket_Left,
-			m_tokens[TokenType{p.i}]
+			get_token_type(p.i)
 		);
 		return make_unmatched_rule(rule_e::Parse_Sequence_Nested);
 	}
 
 	++p.i;
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_unmatched_rule(rule_e::Parse_Sequence);
 	}
 

@@ -59,12 +59,6 @@ namespace parser {
 /* -------------------------------------------------------------------------- */
 
 #define aleprln logger::println
-
-/* -------------------------------------------------------------------------- */
-
-using TokenType = lexer::TokenType;
-using Token = lexer::Token;
-using LineNum = lexer::LineNum;
 #define token_type_e lexer::token_type_e
 #define node_type_e ast::node_type_e
 
@@ -112,11 +106,11 @@ ParseResult Parser::parse_declaration(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Declaration);
 	}
 
-	const auto declaration_token = m_tokens[TokenType{p.i}];
+	const auto declaration_token = get_token_type(p.i);
 	const bool is_declaration =
 		declaration_token == token_type_e::Keyword_Const or
 		declaration_token == token_type_e::Keyword_Let or
@@ -169,11 +163,11 @@ ParseResult Parser::parse_declaration(ParseParams p)
 		"variable, or variable."
 	);
 
-	if (m_tokens[TokenType{p.i}] == token_type_e::Comma) {
+	if (get_token_type(p.i) == token_type_e::Comma) {
 		auto group = std::make_unique<CommaSeparatedGroup>();
 		group->push_node(std::move(var_list_elem.node), false);
 
-		while (m_tokens[TokenType{p.i}] == token_type_e::Comma) {
+		while (get_token_type(p.i) == token_type_e::Comma) {
 			++p.i;
 			ALE_UNEXPECTED_END_OF_INPUT(
 				aleprln,
@@ -237,7 +231,7 @@ ParseResult Parser::parse_declaration(ParseParams p)
 		aleprln, token_type_e::Identifier, rule_e::Parse_Declaration
 	);
 
-	std::string variable_type = m_tokens[Token{p.i}];
+	std::string variable_type = get_token(p.i);
 	decl->set_variable_type(std::move(variable_type));
 
 	++p.i;

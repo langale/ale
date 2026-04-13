@@ -32,7 +32,6 @@
 #include <ale/parser/Parser.hpp>
 
 #include <ale/logger/macros.hpp>
-#include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
@@ -43,9 +42,7 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-using TokenType = lexer::TokenType;
-using Token = lexer::Token;
-using LineNum = lexer::LineNum;
+#define aleprln logger::println
 #define token_type_e lexer::token_type_e
 #define node_type_e ast::node_type_e
 
@@ -53,47 +50,47 @@ using LineNum = lexer::LineNum;
 
 ParseResult Parser::parse_variable_literal_types(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(logger::println, p.i);
+	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Variable_Literal_Types);
 	}
 
-	if (m_tokens[TokenType{p.i}] != token_type_e::Identifier) {
+	if (get_token_type(p.i) != token_type_e::Identifier) {
 		return make_unmatched_rule(rule_e::Parse_Variable_Literal_Types);
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try matching a subscripted variable.");
+	ALE_PRINT_LOC(aleprln, "Try matching a subscripted variable.");
 
 	ParseResult res_w = parse_variable_literal_subscripted(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		res_w,
 		rule_e::Parse_Variable_Literal_Types,
 		error_e::Expected_Variable_Literal_Subscripted,
 		"Error when parsing a subscripted variable."
 	);
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Subscripted variable matched.");
+		ALE_PRINT_LOC(aleprln, "Subscripted variable matched.");
 		return res_w;
 	}
 
-	ALE_PRINT_LOC(logger::println, "Try matching a variable.");
+	ALE_PRINT_LOC(aleprln, "Try matching a variable.");
 
 	res_w = parse_variable_literal(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		logger::println,
+		aleprln,
 		res_w,
 		rule_e::Parse_Variable_Literal_Types,
 		error_e::Expected_Variable_Literal_Subscripted,
 		"Error when parsing a subscripted variable."
 	);
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(logger::println, "Variable matched.");
+		ALE_PRINT_LOC(aleprln, "Variable matched.");
 		return res_w;
 	}
 
-	ALE_PRINT_LOC(logger::println, "Could not match any type of variable.");
+	ALE_PRINT_LOC(aleprln, "Could not match any type of variable.");
 	return make_unmatched_rule(rule_e::Parse_Variable_Literal_Types);
 }
 

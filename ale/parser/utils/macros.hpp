@@ -43,34 +43,28 @@
 #include <ale/logger/macros.hpp>
 
 #define PRINT_TOKENS(func)                                                     \
-	for (size_t j_ = 0; j_ < m_tokens.size(); ++j_) {                          \
-		ALE_PRINT_LOC2(                                                        \
-			func, "    Token at {}: {}.", j_, m_tokens[TokenType{j_}]          \
-		);                                                                     \
+	for (size_t j_ = 0; j_ < m_num_tokens; ++j_) {                             \
+		ALE_PRINT_LOC2(func, "    Token at {}: {}.", j_, get_token_type(j_));  \
 	}
 
 #define ALE_UNEXPECTED_END_OF_INPUT(func, rule, message)                       \
-	if (p.i == m_tokens.size()) {                                              \
+	if (p.i == m_num_tokens) {                                                 \
 		ALE_PRINT_LOC2(                                                        \
 			func, "Unexpected end of token stream at token number {}.", p.i    \
 		);                                                                     \
 		PRINT_TOKENS(func);                                                    \
 		return unexpected_end_of_program_error(                                \
-			rule,                                                              \
-			message,                                                           \
-			m_tokens[TokenType{p.i - 1}],                                      \
-			m_tokens[LineNum{p.i - 1}],                                        \
-			p.i                                                                \
+			rule, message, get_token_type(p.i - 1), get_line_num(p.i - 1), p.i \
 		);                                                                     \
 	}
 
 #define ALE_EXPECT_TOKEN(func, expected, rule_)                                \
-	if (m_tokens[TokenType{p.i}] != expected) {                                \
+	if (get_token_type(p.i) != expected) {                                     \
 		ALE_PRINT_LOC2(                                                        \
 			func,                                                              \
 			"Expected token '{}'. Found '{}'. At token number {}.",            \
 			expected,                                                          \
-			m_tokens[TokenType{p.i}],                                          \
+			get_token_type(p.i),                                               \
 			p.i                                                                \
 		);                                                                     \
 		return make_unmatched_rule(rule_);                                     \
@@ -85,12 +79,12 @@
 	}
 
 #define ALE_ENFORCE_TOKEN(func, expected, rule)                                \
-	if (m_tokens[TokenType{p.i}] != expected) {                                \
+	if (get_token_type(p.i) != expected) {                                     \
 		ALE_PRINT_LOC2(                                                        \
 			func,                                                              \
 			"Expected token '{}'. Found '{}'. At token number {}.",            \
 			expected,                                                          \
-			m_tokens[TokenType{p.i}],                                          \
+			get_token_type(p.i),                                               \
 			p.i                                                                \
 		);                                                                     \
 		PRINT_TOKENS(func);                                                    \
@@ -98,13 +92,13 @@
 			std::vector{rule, rule},                                           \
 			std::vector{                                                       \
 				expected_token_error(expected),                                \
-				unexpected_token_error(m_tokens[TokenType{p.i}])               \
+				unexpected_token_error(get_token_type(p.i))                    \
 			},                                                                 \
 			std::vector{                                                       \
 				msg_expected_token_t_found_token_t(                            \
-					expected, m_tokens[TokenType{p.i}]                         \
+					expected, get_token_type(p.i)                              \
 				),                                                             \
-				msg_found_unexpected_token_t(m_tokens[TokenType{p.i}])         \
+				msg_found_unexpected_token_t(get_token_type(p.i))              \
 			},                                                                 \
 			std::vector{p.i, p.i}                                              \
 		);                                                                     \
@@ -119,12 +113,12 @@
 	}
 
 #define ALE_FORBID_TOKEN(func, forbidden, rule)                                \
-	if (m_tokens[TokenType{p.i}] == forbidden) {                               \
+	if (get_token_type(p.i) == forbidden) {                                    \
 		ALE_PRINT_LOC2(                                                        \
 			func,                                                              \
 			"Unexpected token '{}'. Found '{}'. At token number {}.",          \
 			forbidden,                                                         \
-			m_tokens[TokenType{p.i}],                                          \
+			get_token_type(p.i),                                               \
 			p.i                                                                \
 		);                                                                     \
 		return make_match_error(                                               \
@@ -138,7 +132,7 @@
 		ALE_PRINT_LOC2(                                                        \
 			func,                                                              \
 			"Found other token '{}'. At token number {}.",                     \
-			m_tokens[TokenType{p.i}],                                          \
+			get_token_type(p.i),                                               \
 			p.i                                                                \
 		);                                                                     \
 	}

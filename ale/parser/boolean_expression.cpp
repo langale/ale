@@ -57,9 +57,7 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-using TokenType = lexer::TokenType;
-using Token = lexer::Token;
-using LineNum = lexer::LineNum;
+#define aleprln logger::println
 #define token_type_e lexer::token_type_e
 #define node_type_e ast::node_type_e
 
@@ -82,10 +80,6 @@ using ComparisonGreaterEqual = ast::ComparisonGreaterEqualNode;
 using ComparisonGreaterThan = ast::ComparisonGreaterThanNode;
 using ComparisonLessEqual = ast::ComparisonLessEqualNode;
 using ComparisonLessThan = ast::ComparisonLessThanNode;
-
-/* -------------------------------------------------------------------------- */
-
-#define aleprln logger::println
 
 /* -------------------------------------------------------------------------- */
 
@@ -612,7 +606,7 @@ ParseResult Parser::parse_boolean_expression_3(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Expression_Boolean_3);
 	}
 
@@ -630,7 +624,7 @@ ParseResult Parser::parse_boolean_expression_3(ParseParams p)
 		rule_e::Parse_Expression_Arithmetic,
 		std::vector{rule_e::Parse_Expression_Boolean_3},
 		std::vector{error_e::Expected_Expression_Arithmetic},
-		std::vector{EXPECTED_ARITHMETIC_EXPR(m_tokens[TokenType{p.i}])},
+		std::vector{EXPECTED_ARITHMETIC_EXPR(get_token_type(p.i))},
 		std::vector{p.i}
 	);
 
@@ -639,9 +633,8 @@ ParseResult Parser::parse_boolean_expression_3(ParseParams p)
 
 	std::optional<node_type_e> root_type;
 	std::unique_ptr<NAry> root;
-	while (p.i < m_tokens.size() and
-		   is_comparison_operator(m_tokens[TokenType{p.i}])) {
-		const auto operator_token = m_tokens[TokenType{p.i}];
+	while (p.i < m_num_tokens and is_comparison_operator(get_token_type(p.i))) {
+		const auto operator_token = get_token_type(p.i);
 
 		ALE_PRINT_LOC2(
 			aleprln, "Operator '{}' found at token {}.", operator_token, p.i
@@ -688,7 +681,7 @@ ParseResult Parser::parse_boolean_expression_2(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Expression_Boolean_2);
 	}
 
@@ -706,7 +699,7 @@ ParseResult Parser::parse_boolean_expression_2(ParseParams p)
 		rule_e::Parse_Expression_Boolean_3,
 		std::vector{rule_e::Parse_Expression_Boolean_2},
 		std::vector{error_e::Expected_Expression_Boolean},
-		std::vector{EXPECTED_BOOLEAN_EXPR("3", m_tokens[TokenType{p.i}])},
+		std::vector{EXPECTED_BOOLEAN_EXPR("3", get_token_type(p.i))},
 		std::vector{p.i}
 	);
 
@@ -719,8 +712,8 @@ ParseResult Parser::parse_boolean_expression_2(ParseParams p)
 	};
 
 	std::unique_ptr<Logical> parent;
-	while (p.i < m_tokens.size() and is_op(m_tokens[TokenType{p.i}])) {
-		const auto operator_token = m_tokens[TokenType{p.i}];
+	while (p.i < m_num_tokens and is_op(get_token_type(p.i))) {
+		const auto operator_token = get_token_type(p.i);
 
 		ALE_PRINT_LOC2(
 			aleprln, "Operator '{}' found at token {}.", operator_token, p.i
@@ -778,7 +771,7 @@ ParseResult Parser::parse_boolean_expression_1(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Expression_Boolean_1);
 	}
 
@@ -796,7 +789,7 @@ ParseResult Parser::parse_boolean_expression_1(ParseParams p)
 		rule_e::Parse_Expression_Boolean_2,
 		std::vector{rule_e::Parse_Expression_Boolean_1},
 		std::vector{error_e::Expected_Expression_Boolean},
-		std::vector{EXPECTED_BOOLEAN_EXPR("2", m_tokens[TokenType{p.i}])},
+		std::vector{EXPECTED_BOOLEAN_EXPR("2", get_token_type(p.i))},
 		std::vector{p.i}
 	);
 
@@ -809,8 +802,8 @@ ParseResult Parser::parse_boolean_expression_1(ParseParams p)
 	};
 
 	std::unique_ptr<Logical> parent;
-	while (p.i < m_tokens.size() and is_op(m_tokens[TokenType{p.i}])) {
-		const auto operator_token = m_tokens[TokenType{p.i}];
+	while (p.i < m_num_tokens and is_op(get_token_type(p.i))) {
+		const auto operator_token = get_token_type(p.i);
 
 		ALE_PRINT_LOC2(
 			aleprln, "Operator '{}' found at token {}.", operator_token, p.i

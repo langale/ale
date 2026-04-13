@@ -38,7 +38,6 @@
 using namespace std::string_literals;
 
 #include <ale/logger/macros.hpp>
-#include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
@@ -50,12 +49,6 @@ namespace parser {
 /* -------------------------------------------------------------------------- */
 
 #define aleprln logger::println
-
-/* -------------------------------------------------------------------------- */
-
-using TokenType = lexer::TokenType;
-using Token = lexer::Token;
-using LineNum = lexer::LineNum;
 #define token_type_e lexer::token_type_e
 #define node_type_e ast::node_type_e
 
@@ -65,11 +58,11 @@ ParseResult Parser::parse_variable_list_element(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Variable_List_Element);
 	}
 
-	if (m_tokens[TokenType{p.i}] != token_type_e::Identifier) {
+	if (get_token_type(p.i) != token_type_e::Identifier) {
 		return make_unmatched_rule(rule_e::Parse_Variable_List_Element);
 	}
 

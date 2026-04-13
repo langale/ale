@@ -46,12 +46,6 @@ namespace parser {
 /* -------------------------------------------------------------------------- */
 
 #define aleprln logger::println
-
-/* -------------------------------------------------------------------------- */
-
-using TokenType = lexer::TokenType;
-using Token = lexer::Token;
-using LineNum = lexer::LineNum;
 #define token_type_e lexer::token_type_e
 
 /* -------------------------------------------------------------------------- */
@@ -65,11 +59,11 @@ ParseResult Parser::parse_while_loop_statement(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_While_Statement);
 	}
 
-	if (m_tokens[TokenType{p.i}] != token_type_e::Keyword_While) {
+	if (get_token_type(p.i) != token_type_e::Keyword_While) {
 		return make_unmatched_rule(rule_e::Parse_While_Statement);
 	}
 

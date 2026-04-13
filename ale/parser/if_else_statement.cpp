@@ -36,7 +36,6 @@ using namespace std::string_literals;
 
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/utils/token_type_enum.hpp>
-#include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/ternary_nodes/IfElseNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/messages.hpp>
@@ -48,12 +47,6 @@ namespace parser {
 /* -------------------------------------------------------------------------- */
 
 #define aleprln logger::println
-
-/* -------------------------------------------------------------------------- */
-
-using TokenType = lexer::TokenType;
-using Token = lexer::Token;
-using LineNum = lexer::LineNum;
 #define token_type_e lexer::token_type_e
 
 /* -------------------------------------------------------------------------- */
@@ -65,11 +58,11 @@ using IfElse = ast::IfElseNode;
 
 ParseResult Parser::parse_if_else_statement(ParseParams p)
 {
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_If_Statement);
 	}
 
-	if (m_tokens[TokenType{p.i}] != token_type_e::Keyword_If) {
+	if (get_token_type(p.i) != token_type_e::Keyword_If) {
 		return make_unmatched_rule(rule_e::Parse_If_Statement);
 	}
 
@@ -166,11 +159,11 @@ ParseResult Parser::parse_if_else_statement(ParseParams p)
 	conditional_if_else->set_second_child(std::move(first_body.node));
 
 	// all input m_tokens were consumed
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_matched_rule(std::move(conditional_if_else), p.i, false);
 	}
 
-	if (m_tokens[TokenType{p.i}] == token_type_e::Keyword_Else) {
+	if (get_token_type(p.i) == token_type_e::Keyword_Else) {
 
 		++p.i;
 		ALE_UNEXPECTED_END_OF_INPUT(
@@ -179,7 +172,7 @@ ParseResult Parser::parse_if_else_statement(ParseParams p)
 			"Unexpected end of program at 'else' keyword."
 		);
 
-		if (m_tokens[TokenType{p.i}] == token_type_e::Curly_Bracket_Left) {
+		if (get_token_type(p.i) == token_type_e::Curly_Bracket_Left) {
 
 			ParseResult second_body_w = parse_instruction_block(p);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -212,7 +205,7 @@ ParseResult Parser::parse_if_else_statement(ParseParams p)
 				"match left curly bracket '{'."
 			);
 		}
-		else if (m_tokens[TokenType{p.i}] == token_type_e::Keyword_If) {
+		else if (get_token_type(p.i) == token_type_e::Keyword_If) {
 
 			ParseResult second_body_w = parse_if_else_statement(p);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(

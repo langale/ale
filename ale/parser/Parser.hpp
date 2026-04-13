@@ -42,7 +42,8 @@ class Parser {
 public:
 
 	Parser(lexer::TokenVector& v)
-		: m_tokens(v)
+		: m_tokens(v),
+		  m_num_tokens(m_tokens.size())
 	{ }
 
 	[[nodiscard]] ParseResult parse_program(ParseParams);
@@ -103,7 +104,23 @@ private:
 
 private:
 
+	[[nodiscard]] size_t get_line_num(const std::size_t i) const
+	{
+		return m_tokens[lexer::LineNum{i}];
+	}
+	[[nodiscard]] std::string& get_token(const std::size_t i)
+	{
+		return m_tokens[lexer::Token{i}];
+	}
+	[[nodiscard]] lexer::token_type_e get_token_type(const std::size_t i) const
+	{
+		return m_tokens[lexer::TokenType{i}];
+	}
+
+private:
+
 	lexer::TokenVector& m_tokens;
+	const size_t m_num_tokens;
 };
 
 } // namespace parser

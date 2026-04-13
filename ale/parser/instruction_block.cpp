@@ -47,12 +47,6 @@ namespace parser {
 /* -------------------------------------------------------------------------- */
 
 #define aleprln logger::println
-
-/* -------------------------------------------------------------------------- */
-
-using TokenType = lexer::TokenType;
-using Token = lexer::Token;
-using LineNum = lexer::LineNum;
 #define token_type_e lexer::token_type_e
 
 /* -------------------------------------------------------------------------- */
@@ -62,29 +56,34 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 
 /* -------------------------------------------------------------------------- */
 
+#define TOKEN_IS_CURLY_BRACKET_RIGHT(i)                                        \
+	(get_token_type(i) == token_type_e::Curly_Bracket_Right)
+
+/* -------------------------------------------------------------------------- */
+
 ParseResult Parser::parse_element(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Element);
 	}
 
 	ALE_PRINT_LOC2(
-		aleprln, "Next token to inspect is '{}'.", m_tokens[TokenType{p.i}]
+		aleprln, "Next token to inspect is '{}'.", get_token_type(p.i)
 	);
 
 	// ignore semicolons that separate nothing
-	while (m_tokens[TokenType{p.i}] == token_type_e::Semicolon) {
+	while (get_token_type(p.i) == token_type_e::Semicolon) {
 		++p.i;
 	}
 
 	ALE_PRINT_LOC2(
 		aleprln,
 		"Try matching a subscope modifier at token '{}'...",
-		m_tokens[TokenType{p.i}]
+		get_token_type(p.i)
 	);
-	if (m_tokens[TokenType{p.i}] == token_type_e::Curly_Bracket_Left) {
+	if (get_token_type(p.i) == token_type_e::Curly_Bracket_Left) {
 		++p.i;
 
 		ParseResult prog_w = parse_instruction_block(p);
@@ -100,13 +99,13 @@ ParseResult Parser::parse_element(ParseParams p)
 
 		auto prog = std::move(std::get<MatchedRule>(prog_w));
 		p.i = prog.next_token;
-		if (m_tokens[TokenType{p.i}] != token_type_e::Curly_Bracket_Right) {
+		if (get_token_type(p.i) != token_type_e::Curly_Bracket_Right) {
 
 			return make_match_error(
 				std::vector{rule_e::Parse_Instruction_Block},
 				std::vector{error_e::Expected_Curly_Bracket_Right},
 				std::vector{msg_expected_token_t_found_token_t(
-					token_type_e::Curly_Bracket_Right, m_tokens[TokenType{p.i}]
+					token_type_e::Curly_Bracket_Right, get_token_type(p.i)
 				)},
 				std::vector{p.i}
 			);
@@ -120,7 +119,7 @@ ParseResult Parser::parse_element(ParseParams p)
 	ALE_PRINT_LOC2(
 		aleprln,
 		"Try matching an assignation at token '{}'...",
-		m_tokens[TokenType{p.i}]
+		get_token_type(p.i)
 	);
 	{
 		ParseResult res_w = parse_assignation(p);
@@ -145,7 +144,7 @@ ParseResult Parser::parse_element(ParseParams p)
 	ALE_PRINT_LOC2(
 		aleprln,
 		"Try matching a declaration at token '{}'...",
-		m_tokens[TokenType{p.i}]
+		get_token_type(p.i)
 	);
 	{
 		ParseResult res_w = parse_declaration(p);
@@ -170,7 +169,7 @@ ParseResult Parser::parse_element(ParseParams p)
 	ALE_PRINT_LOC2(
 		aleprln,
 		"Try matching a raw Boolean expression at token '{}'...",
-		m_tokens[TokenType{p.i}]
+		get_token_type(p.i)
 	);
 
 	{
@@ -200,7 +199,7 @@ ParseResult Parser::parse_element(ParseParams p)
 	ALE_PRINT_LOC2(
 		aleprln,
 		"Try matching an if statement at token '{}'...",
-		m_tokens[TokenType{p.i}]
+		get_token_type(p.i)
 	);
 	{
 		ParseResult res_w = parse_if_else_statement(p);
@@ -225,7 +224,7 @@ ParseResult Parser::parse_element(ParseParams p)
 	ALE_PRINT_LOC2(
 		aleprln,
 		"Try matching a while loop at token '{}'...",
-		m_tokens[TokenType{p.i}]
+		get_token_type(p.i)
 	);
 	{
 		ParseResult res_w = parse_while_loop_statement(p);
@@ -250,14 +249,11 @@ ParseResult Parser::parse_element(ParseParams p)
 	return make_unmatched_rule(rule_e::Parse_Element);
 }
 
-#define TOKEN_IS_CURLY_BRACKET_RIGHT(i)                                        \
-	(m_tokens[TokenType{i}] == token_type_e::Curly_Bracket_Right)
-
 ParseResult Parser::parse_instruction_block(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
-	if (p.i == m_tokens.size()) {
+	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Instruction_Block);
 	}
 
@@ -269,7 +265,7 @@ ParseResult Parser::parse_instruction_block(ParseParams p)
 
 	++p.i;
 	auto n = std::make_unique<SubscopeModifier>();
-	while (p.i < m_tokens.size() and not TOKEN_IS_CURLY_BRACKET_RIGHT(p.i)) {
+	while (p.i < m_num_tokens and not TOKEN_IS_CURLY_BRACKET_RIGHT(p.i)) {
 
 		ParseResult res_w = parse_element(p);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -302,7 +298,7 @@ ParseResult Parser::parse_instruction_block(ParseParams p)
 		aleprln, "About to reach end of instruction block at token {}.", p.i
 	);
 
-	if (p.i == m_tokens.size() and not TOKEN_IS_CURLY_BRACKET_RIGHT(p.i - 1)) {
+	if (p.i == m_num_tokens and not TOKEN_IS_CURLY_BRACKET_RIGHT(p.i - 1)) {
 		ALE_UNEXPECTED_END_OF_INPUT(
 			aleprln,
 			rule_e::Parse_Instruction_Block,
