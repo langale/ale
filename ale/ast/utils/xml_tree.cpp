@@ -70,8 +70,8 @@
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
 #include <ale/ast/zero_ary_nodes/literal_nodes/LiteralStringNode.hpp>
-#include <../zero_ary_nodes/literal_nodes/LiteralFalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
+#include <ale/ast/zero_ary_nodes/LiteralFalseNode.hpp>
+#include <ale/ast/zero_ary_nodes/LiteralTrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 
 #include <ale/ast/utils/node_is_type.hpp>
@@ -156,7 +156,7 @@ void print_attributes(const NegationNode&, const PARAMS&) { }
 void print_attributes(const NegativeNode&, const PARAMS&) { }
 void print_attributes(const PositiveNode&, const PARAMS&) { }
 
-void print_attributes(const TrueNode&, const PARAMS&) { }
+void print_attributes(const LiteralTrueNode&, const PARAMS&) { }
 void print_attributes(const LiteralFalseNode&, const PARAMS&) { }
 void print_attributes(const LiteralSignedIntegerNode& n, const PARAMS& p)
 {
@@ -294,7 +294,7 @@ void print_attributes(
 		// zero-ary nodes
 
 	case node_type_e::Literal_True:
-		print_attributes(*cast<TrueNode>(n), p);
+		print_attributes(*cast<LiteralTrueNode>(n), p);
 		break;
 	case node_type_e::Literal_False:
 		print_attributes(*cast<LiteralFalseNode>(n), p);

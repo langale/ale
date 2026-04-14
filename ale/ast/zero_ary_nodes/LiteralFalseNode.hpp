@@ -40,23 +40,23 @@ namespace ale {
 namespace ast {
 
 /// Node containing the 'false' value.
-class FalseNode : public ZeroAryNode {
+class LiteralFalseNode : public ZeroAryNode {
 public:
 
 	/// Constructor.
-	FalseNode() noexcept
+	LiteralFalseNode() noexcept
 		: ZeroAryNode()
 	{ }
 	/// Deleted copy constructor.
-	FalseNode(const FalseNode&) noexcept = delete;
+	LiteralFalseNode(const LiteralFalseNode&) noexcept = delete;
 	/// Deleted move constructor.
-	FalseNode(FalseNode&&) noexcept = delete;
+	LiteralFalseNode(LiteralFalseNode&&) noexcept = delete;
 	/// Deleted copy assignment operator.
-	FalseNode& operator= (const FalseNode&) noexcept = delete;
+	LiteralFalseNode& operator= (const LiteralFalseNode&) noexcept = delete;
 	/// Deleted move assignment operator.
-	FalseNode& operator= (FalseNode&&) noexcept = delete;
+	LiteralFalseNode& operator= (LiteralFalseNode&&) noexcept = delete;
 	/// Default destructor.
-	~FalseNode() noexcept override = default;
+	~LiteralFalseNode() noexcept override = default;
 
 	/* MODIFIERS */
 
@@ -71,7 +71,7 @@ public:
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
 	{
-		return std::make_unique<FalseNode>();
+		return std::make_unique<LiteralFalseNode>();
 	}
 };
 
