@@ -109,12 +109,6 @@ public:
 		return std::move(m_child);
 	}
 
-	/* OTHERS */
-
-	void print_tree_xml(
-		std::ostream& os, const std::string& tab = ""
-	) const override;
-
 protected:
 
 	/// The only child of this node.

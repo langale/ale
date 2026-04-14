@@ -80,12 +80,6 @@ public:
 		return m_variable_type;
 	}
 
-	/* OTHERS */
-
-	void print_tree_xml(
-		std::ostream& os, const std::string& tab = ""
-	) const override;
-
 protected:
 
 	std::string m_variable_type;

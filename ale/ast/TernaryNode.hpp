@@ -138,12 +138,6 @@ public:
 		return std::move(m_third);
 	}
 
-	/* OTHERS */
-
-	void print_tree_xml(
-		std::ostream& os, const std::string& tab = ""
-	) const override;
-
 protected:
 
 	/// The first child of this node.

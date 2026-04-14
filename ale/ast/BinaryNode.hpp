@@ -125,9 +125,6 @@ public:
 		return std::move(m_right);
 	}
 
-	void
-	print_tree_xml(std::ostream& os, const std::string& tab = "") const override;
-
 protected:
 
 	/// The left child of this node.

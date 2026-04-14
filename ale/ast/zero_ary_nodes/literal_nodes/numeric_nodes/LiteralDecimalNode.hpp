@@ -67,12 +67,6 @@ public:
 		literal->set_value(m_value);
 		return literal;
 	}
-
-	/* OTHERS */
-
-	void print_tree_xml(
-		std::ostream& os, const std::string& tab = ""
-	) const override;
 };
 
 } // namespace ast

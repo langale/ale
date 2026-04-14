@@ -29,23 +29,26 @@
  *
  ********************************************************************/
 
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
+#pragma once
 
 #include <ostream>
+#include <vector>
+#include <string>
 
-#include <ale/ast/utils/node_type_to_string.hpp>
-#include <ale/ast/utils/bits_to_string.hpp>
+#include <ale/ast/Node.hpp>
 
 namespace ale {
 namespace ast {
 
-void LiteralUnsignedIntegerNode::print_tree_xml(
-	std::ostream& os, const std::string& tab
-) const
-{
-	os << tab << "<node type=\"" << this->get_node_type() << "\" value=\""
-	   << this->m_value << "\" bits=\"" << m_num_bits << "\"></node>\n";
-}
+struct PrintXMLTreeParams {
+	std::ostream& os;
+	std::string_view start = "";
+	std::string_view sep = "    ";
+	bool use_tab = true;
+	bool include_attributes = true;
+};
+
+void print_xml_tree(const std::unique_ptr<Node>& n, PrintXMLTreeParams p);
 
 } // namespace ast
 } // namespace ale

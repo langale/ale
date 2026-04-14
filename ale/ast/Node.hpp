@@ -86,17 +86,6 @@ public:
 	[[nodiscard]] virtual bool is_zero_ary_node() const noexcept = 0;
 
 	[[nodiscard]] virtual std::unique_ptr<Node> clone() const = 0;
-
-	/* OTHER */
-
-	/**
-	 * @brief Prints this node to an output stream in XML format.
-	 * @param os Stream to print to.
-	 * @param tab Indentation tabulator.
-	 */
-	virtual void
-	print_tree_xml(std::ostream& os, const std::string& tab = "") const = 0;
-
 };
 
 } // namespace ast

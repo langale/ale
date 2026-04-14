@@ -31,8 +31,6 @@
 
 #pragma once
 
-#include <ostream>
-
 #include <ale/ast/utils/node_type_enum.hpp>
 #include <ale/ast/ZeroAryNode.hpp>
 

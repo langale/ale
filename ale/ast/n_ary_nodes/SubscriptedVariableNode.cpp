@@ -39,27 +39,6 @@
 namespace ale {
 namespace ast {
 
-void SubscriptedVariableNode::print_tree_xml(
-	std::ostream& os, const std::string& tab
-) const
-{
-	os << tab << "<node type=\"" << get_node_type() << "\" variable_name=\""
-	   << m_variable_name << "\" indices_order=\"";
-	if (m_indices_order.size() > 0) {
-		os << m_indices_order.at(0);
-		for (const size_t idx : m_indices_order | std::views::drop(1)) {
-			os << ',' << idx;
-		}
-	}
-	os << "\">\n";
-
-	const std::string new_tab = tab + "    ";
-	for (const auto& child : m_children) {
-		child->print_tree_xml(os, new_tab);
-	}
-	os << tab << "</node>\n";
-}
-
 [[nodiscard]] std::unique_ptr<Node> SubscriptedVariableNode::clone() const
 {
 	auto variable = std::make_unique<SubscriptedVariableNode>();

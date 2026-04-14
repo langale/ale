@@ -135,12 +135,6 @@ public:
 		return m_children[i];
 	}
 
-	/* OTHERS */
-
-	void print_tree_xml(
-		std::ostream& os, const std::string& tab = ""
-	) const override;
-
 protected:
 
 	/// The children of this node.

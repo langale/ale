@@ -103,12 +103,6 @@ public:
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override;
 
-	/* OTHERS */
-
-	void print_tree_xml(
-		std::ostream& os, const std::string& tab = ""
-	) const override;
-
 private:
 
 	std::optional<node_type_e> m_operator;

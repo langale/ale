@@ -42,30 +42,6 @@ namespace ast {
 
 /* OTHERS */
 
-void SequenceNode::print_tree_xml(
-	std::ostream& os, const std::string& tab
-) const
-{
-	os << tab << "<node type=\"" << get_node_type() << "\" operator=\"";
-	if (m_operator) {
-		os << *m_operator;
-	}
-	else {
-		os << "??";
-	}
-	os << "\" depth=\"" << m_depth << "\">\n";
-
-	const std::string new_tab = tab + "    ";
-	if (m_left != nullptr) {
-		m_left->print_tree_xml(os, new_tab);
-	}
-	if (m_right != nullptr) {
-		m_right->print_tree_xml(os, new_tab);
-	}
-
-	os << tab << "</node>\n";
-}
-
 std::unique_ptr<Node> SequenceNode::clone() const
 {
 	auto seq = std::make_unique<SequenceNode>();

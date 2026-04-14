@@ -45,16 +45,5 @@ void UnaryNode::clear() noexcept
 	}
 }
 
-/* OTHERS */
-
-void UnaryNode::print_tree_xml(std::ostream& os, const std::string& tab) const
-{
-	os << tab << "<node type=\"" << get_node_type() << "\">\n";
-	if (m_child != nullptr) {
-		m_child->print_tree_xml(os, tab + "    ");
-	}
-	os << tab << "</node>\n";
-}
-
 } // namespace ast
 } // namespace ale

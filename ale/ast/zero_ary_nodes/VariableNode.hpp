@@ -111,12 +111,6 @@ public:
 		return n;
 	}
 
-	/* OTHERS */
-
-	void print_tree_xml(
-		std::ostream& os, const std::string& tab = ""
-	) const override;
-
 private:
 
 	/// The name of this variable.

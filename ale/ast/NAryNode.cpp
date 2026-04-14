@@ -116,22 +116,5 @@ void NAryNode::push_node(std::unique_ptr<Node> v, const bool uproot) noexcept
 	m_children.push_back(std::move(v));
 }
 
-/* OTHERS */
-
-void NAryNode::print_tree_xml(std::ostream& os, const std::string& tab) const
-{
-	os << tab << "<node type=\"" << get_node_type() << "\">\n";
-
-	const std::string new_tab = tab + "    ";
-	for (const std::unique_ptr<Node>& n : m_children) {
-#if defined DEBUG
-		assert(n != nullptr);
-#endif
-		n->print_tree_xml(os, new_tab);
-	}
-
-	os << tab << "</node>\n";
-}
-
 } // namespace ast
 } // namespace ale
