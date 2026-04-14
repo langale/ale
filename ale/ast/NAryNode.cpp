@@ -84,8 +84,8 @@ void NAryNode::push_node(std::unique_ptr<Node> v, const bool uproot) noexcept
 
 #if defined DEBUG
 	assert(v != nullptr);
-	ALE_PRINT_LOC2(logger::println, "In n-ary node of type '{}'.", this_type);
-	ALE_PRINT_LOC2(logger::println, "Push new node of type '{}'.", v_type);
+	ALE_PRINT_LOC(logger::println, "In n-ary node of type '{}'.", this_type);
+	ALE_PRINT_LOC(logger::println, "Push new node of type '{}'.", v_type);
 #endif
 
 	if (v_type != this_type) {
