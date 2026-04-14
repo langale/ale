@@ -55,17 +55,15 @@ public:
 	[[nodiscard]] ParseResult parse_boolean_expression(ParseParams);
 
 	// non-nested sequences
-	[[nodiscard]] ParseResult parse_sequence_d(ParseParams, const size_t d);
+	[[nodiscard]] ParseResult parse_sequence_d(ParseParams p, size_t d);
 	[[nodiscard]] ParseResult parse_sequence(ParseParams);
 
 	// nested sequences
-	[[nodiscard]] ParseResult parse_sequence_nested_simple(
-		ParseParams, const size_t d, ParseResult&& res1_w
-	);
 	[[nodiscard]] ParseResult
-	parse_sequence_nested_recursive(ParseParams, const size_t d);
+	parse_sequence_nested_simple(ParseParams p, size_t d, ParseResult&& res1_w);
 	[[nodiscard]] ParseResult
-	parse_sequence_nested_d(ParseParams, const size_t d);
+	parse_sequence_nested_recursive(ParseParams p, size_t d);
+	[[nodiscard]] ParseResult parse_sequence_nested_d(ParseParams p, size_t d);
 	[[nodiscard]] ParseResult parse_sequence_nested(ParseParams);
 
 	// compounds
