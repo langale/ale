@@ -31,8 +31,6 @@
 
 #pragma once
 
-#include <ale/lexer/TokenVector.hpp>
-
 namespace ale {
 namespace parser {
 
