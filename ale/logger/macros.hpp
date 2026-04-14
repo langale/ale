@@ -38,11 +38,6 @@
 #include <ale/logger/Logger.hpp>
 #include <ale/logger/AutomaticTab.hpp>
 
-#define ALE_ERROR_LOCATION                                                     \
-	"Error (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "):   "
-#define WALE_ARNING_LOCATION                                                   \
-	"Warning (" << __PRETTY_FUNCTION__ << ", " << __LINE__ << "): "
-
 #define ALE_FILENAME                                                           \
 	std::filesystem::relative(__FILE__, ALE_PROJECT_DIRECTORY).string()
 
@@ -83,10 +78,6 @@
 	ALE_FUNC_LOCATION_NAME(func)(ALE_FILENAME, __LINE__, fmt, __VA_ARGS__)
 
 #else
-
-#define ALE_ERROR_LOCATION
-
-#define ALE_WARNING_LOCATION
 
 #define ALE_FILENAME
 
