@@ -51,6 +51,7 @@
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/messages.hpp>
+#include <ale/parser/postprocess.hpp>
 
 namespace ale {
 namespace parser {
@@ -610,7 +611,7 @@ ParseResult Parser::parse_boolean_expression_3(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Expression_Boolean_3);
 	}
 
-	ParseResult left_w = parse_arithmetic_expression(p);
+	ParseResult left_w = parse_arithmetic_expression(next_params(p, false));
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		left_w,
@@ -640,7 +641,9 @@ ParseResult Parser::parse_boolean_expression_3(ParseParams p)
 			aleprln, "Operator '{}' found at token {}.", operator_token, p.i
 		);
 
-		ParseResult right_w = parse_arithmetic_expression(next_params(p.i + 1));
+		ParseResult right_w = parse_arithmetic_expression(
+			{.i = p.i + 1, .calculate_sequence_depth = false}
+		);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			right_w,
@@ -718,7 +721,8 @@ ParseResult Parser::parse_boolean_expression_2(ParseParams p)
 		ALE_PRINT_LOC2(
 			aleprln, "Operator '{}' found at token {}.", operator_token, p.i
 		);
-		ParseResult right_w = parse_boolean_expression_3(next_params(p.i + 1));
+		ParseResult right_w =
+			parse_boolean_expression_3(next_params(p, p.i + 1));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			right_w,
@@ -808,7 +812,8 @@ ParseResult Parser::parse_boolean_expression_1(ParseParams p)
 		ALE_PRINT_LOC2(
 			aleprln, "Operator '{}' found at token {}.", operator_token, p.i
 		);
-		ParseResult right_w = parse_boolean_expression_2(next_params(p.i + 1));
+		ParseResult right_w =
+			parse_boolean_expression_2(next_params(p, p.i + 1));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			right_w,
@@ -860,7 +865,12 @@ ParseResult Parser::parse_boolean_expression_1(ParseParams p)
 ParseResult Parser::parse_boolean_expression(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
-	return parse_boolean_expression_1(p);
+	auto res_w = parse_boolean_expression_1(p);
+	if (p.calculate_sequence_depth and result_is_matched_rule(res_w)) {
+		auto& res = std::get<MatchedRule>(res_w);
+		calculate_sequence_depths(*res.node.get(), 0);
+	}
+	return res_w;
 }
 
 } // namespace parser

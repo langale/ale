@@ -31,16 +31,30 @@
 
 #pragma once
 
+#include <cstdint>
+
 namespace ale {
 namespace parser {
 
 struct ParseParams {
-	size_t i;
+	size_t i = 0;
+	bool calculate_sequence_depth = true;
 };
 
-[[nodiscard]] inline ParseParams next_params(const size_t i) noexcept
+[[nodiscard]] inline ParseParams
+next_params(const ParseParams p, const size_t i) noexcept
 {
-	return ParseParams{.i = i};
+	return ParseParams{
+		.i = i, .calculate_sequence_depth = p.calculate_sequence_depth
+	};
+}
+
+[[nodiscard]] inline ParseParams
+next_params(const ParseParams p, const bool calculate_sequence_depth) noexcept
+{
+	return ParseParams{
+		.i = p.i, .calculate_sequence_depth = calculate_sequence_depth
+	};
 }
 
 } // namespace parser
