@@ -34,7 +34,6 @@
 #if defined DEBUG
 #include <cassert>
 #endif
-#include <ostream>
 #include <memory>
 #include <vector>
 

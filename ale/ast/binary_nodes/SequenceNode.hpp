@@ -32,7 +32,6 @@
 #pragma once
 
 #include <optional>
-#include <ostream>
 
 #include <ale/ast/BinaryNode.hpp>
 #include <ale/ast/utils/node_type_enum.hpp>

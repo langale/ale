@@ -31,7 +31,6 @@
 
 #pragma once
 
-#include <ostream>
 #include <memory>
 
 #include <ale/ast/Node.hpp>

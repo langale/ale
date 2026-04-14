@@ -65,8 +65,8 @@
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
-#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
+#include <../zero_ary_nodes/literal_nodes/LiteralFalseNode.hpp>
+#include <ale/ast/zero_ary_nodes/LiteralTrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 
 namespace ale {
@@ -139,8 +139,8 @@ std::unique_ptr<Node> make_node_from_type(const node_type_e t)
 
 		// Zero-ary nodes
 
-	case node_type_e::Literal_True:	 return std::make_unique<TrueNode>();
-	case node_type_e::Literal_False: return std::make_unique<FalseNode>();
+	case node_type_e::Literal_True:	 return std::make_unique<LiteralTrueNode>();
+	case node_type_e::Literal_False: return std::make_unique<LiteralFalseNode>();
 	case node_type_e::Literal_Signed_Integer:
 		return std::make_unique<LiteralSignedIntegerNode>();
 	case node_type_e::Literal_Unsigned_Integer:

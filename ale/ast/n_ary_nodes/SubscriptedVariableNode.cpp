@@ -31,7 +31,6 @@
 
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 
-#include <ostream>
 #include <ranges>
 
 #include <ale/ast/utils/node_type_to_string.hpp>

@@ -31,9 +31,9 @@
 
 #pragma once
 
+#include <string_view>
+#include <memory>
 #include <ostream>
-#include <vector>
-#include <string>
 
 #include <ale/ast/Node.hpp>
 

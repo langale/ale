@@ -31,7 +31,6 @@
 
 #pragma once
 
-#include <ostream>
 
 #include <ale/ast/n_ary_nodes/LogicalNode.hpp>
 

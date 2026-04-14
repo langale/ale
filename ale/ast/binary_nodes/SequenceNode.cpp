@@ -31,7 +31,6 @@
 
 #include <ale/ast/binary_nodes/SequenceNode.hpp>
 
-#include <ostream>
 #include <memory>
 #include <string>
 

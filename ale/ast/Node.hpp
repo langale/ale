@@ -31,7 +31,6 @@
 
 #pragma once
 
-#include <ostream>
 #include <memory>
 
 #include <ale/ast/utils/node_type_enum.hpp>

@@ -31,7 +31,6 @@
 
 #include <ale/ast/BinaryNode.hpp>
 
-#include <ostream>
 #include <memory>
 #include <string>
 
