@@ -45,10 +45,11 @@ namespace parser {
 	switch (r) {
 	case rule_e::Parse_Variable_Literal: return "Parse_Variable_Literal";
 	case rule_e::Parse_Variable_Literal_Subscripted:
-		return "Parse_Variable_Subscripted";
-	case rule_e::Parse_Variable_Literal_Types: return "Parse_Variable_Types";
+		return "Parse_Variable_Literal_Subscripted";
+	case rule_e::Parse_Variable_Literal_Types:
+		return "Parse_Variable_Literal_Types";
 
-	case rule_e::Parse_Sequence:			   return "Parse_Sequence";
+	case rule_e::Parse_Sequence: return "Parse_Sequence";
 	case rule_e::Parse_Sequence_Nested_Simple:
 		return "Parse_Sequence_Nested_Simple";
 	case rule_e::Parse_Sequence_Nested_Recursive:
