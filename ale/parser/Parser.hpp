@@ -33,6 +33,7 @@
 
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
+#include <ale/parser/utils/rule_enum.hpp>
 #include <ale/parser/ParseParams.hpp>
 
 namespace ale {
@@ -120,6 +121,54 @@ private:
 	lexer::TokenVector& m_tokens;
 	const size_t m_num_tokens;
 };
+
+using ParsingFunction = ParseResult (Parser::*)(ParseParams);
+
+[[nodiscard]] constexpr ParsingFunction
+make_parsing_function(const rule_e func_name) noexcept
+{
+	if (func_name == rule_e::Parse_Expression_Arithmetic) {
+		return &Parser::parse_arithmetic_expression;
+	}
+	if (func_name == rule_e::Parse_Assignation) {
+		return &Parser::parse_assignation;
+	}
+	if (func_name == rule_e::Parse_Expression_Boolean) {
+		return &Parser::parse_boolean_expression;
+	}
+	if (func_name == rule_e::Parse_Declaration) {
+		return &Parser::parse_declaration;
+	}
+	if (func_name == rule_e::Parse_If_Statement) {
+		return &Parser::parse_if_else_statement;
+	}
+	if (func_name == rule_e::Parse_Instruction_Block) {
+		return &Parser::parse_instruction_block;
+	}
+	if (func_name == rule_e::Parse_Program) {
+		return &Parser::parse_program;
+	}
+	if (func_name == rule_e::Parse_Sequence) {
+		return &Parser::parse_sequence;
+	}
+	if (func_name == rule_e::Parse_Sequence_Nested) {
+		return &Parser::parse_sequence_nested;
+	}
+	if (func_name == rule_e::Parse_Variable_Literal_Subscripted) {
+		return &Parser::parse_variable_literal_subscripted;
+	}
+	if (func_name == rule_e::Parse_Variable_Literal) {
+		return &Parser::parse_variable_literal;
+	}
+	if (func_name == rule_e::Parse_Variable_Literal_Types) {
+		return &Parser::parse_variable_literal_types;
+	}
+	if (func_name == rule_e::Parse_While_Statement) {
+		return &Parser::parse_while_loop_statement;
+	}
+
+	return nullptr;
+}
 
 } // namespace parser
 } // namespace ale
