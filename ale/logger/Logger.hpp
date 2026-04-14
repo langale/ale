@@ -31,6 +31,8 @@
 
 #pragma once
 
+#include <source_location>
+#include <filesystem>
 #include <iostream>
 #include <print>
 
@@ -246,53 +248,65 @@ void printlnerr(std::format_string<args_t...> fmt, args_t&&...args)
 
 template <typename... args_t>
 void printloc(
-	const std::string_view filename,
-	const size_t line,
+	const std::source_location loc,
 	std::format_string<args_t...> fmt,
 	args_t&&...args
 )
 {
 	auto& l = get_instance();
-	std::print(l.out(), "{}({}::{}) ", l.tab(), filename, line);
+	const auto filename =
+		std::filesystem::relative(loc.file_name(), ALE_PROJECT_DIRECTORY)
+			.string();
+
+	std::print(l.out(), "{}({}::{}) ", l.tab(), filename, loc.line());
 	std::print(l.out(), fmt, std::forward<args_t>(args)...);
 }
 
 template <typename... args_t>
 void printlnloc(
-	const std::string_view filename,
-	const size_t line,
+	const std::source_location loc,
 	std::format_string<args_t...> fmt,
 	args_t&&...args
 )
 {
 	auto& l = get_instance();
-	std::print(l.out(), "{}({}::{}) ", l.tab(), filename, line);
+	const auto filename =
+		std::filesystem::relative(loc.file_name(), ALE_PROJECT_DIRECTORY)
+			.string();
+
+	std::print(l.out(), "{}({}::{}) ", l.tab(), filename, loc.line());
 	std::println(l.out(), fmt, std::forward<args_t>(args)...);
 }
 
 template <typename... args_t>
 void printerrloc(
-	const std::string_view filename,
-	const size_t line,
+	const std::source_location loc,
 	std::format_string<args_t...> fmt,
 	args_t&&...args
 )
 {
 	auto& l = get_instance();
-	std::print(l.err(), "{}({}::{}) ", l.tab(), filename, line);
+	const auto filename =
+		std::filesystem::relative(loc.file_name(), ALE_PROJECT_DIRECTORY)
+			.string();
+
+	std::print(l.err(), "{}({}::{}) ", l.tab(), filename, loc.line());
 	std::print(l.err(), fmt, std::forward<args_t>(args)...);
 }
 
 template <typename... args_t>
 void printlnerrloc(
-	const std::string_view filename,
-	const size_t line,
+	const std::source_location loc,
 	std::format_string<args_t...> fmt,
 	args_t&&...args
 )
 {
 	auto& l = get_instance();
-	std::print(l.err(), "{}({}::{}) ", l.tab(), filename, line);
+	const auto filename =
+		std::filesystem::relative(loc.file_name(), ALE_PROJECT_DIRECTORY)
+			.string();
+
+	std::print(l.err(), "{}({}::{}) ", l.tab(), filename, loc.line());
 	std::println(l.err(), fmt, std::forward<args_t>(args)...);
 }
 

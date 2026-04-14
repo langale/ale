@@ -33,19 +33,12 @@
 
 #if defined ALE_LOGGING_MESSAGES
 
-#include <filesystem>
-
 #include <ale/logger/Logger.hpp>
 #include <ale/logger/AutomaticTab.hpp>
 
-#define ALE_FILENAME                                                           \
-	std::filesystem::relative(__FILE__, ALE_PROJECT_DIRECTORY).string()
-
 #define ALE_ENTER_PARSER_FUNCTION(func, i)                                     \
-	ale::logger::CyanTab ale_tabulator_variable_do_not_use(                    \
-		ALE_FILENAME,                                                          \
-		__FUNCTION__,                                                          \
-		__LINE__,                                                              \
+	ale::logger::CyanTab parser_tabulator_variable_do_not_use(                 \
+		std::source_location::current(),                                       \
 		{i},                                                                   \
 		[]<typename... types_t>(                                               \
 			std::format_string<types_t...> fmt, types_t&&...args               \
@@ -56,10 +49,8 @@
 	)
 
 #define ALE_ENTER_FUNCTION(func)                                               \
-	ale::logger::GrayTab parser_tabulator_variable_do_not_use(                 \
-		ALE_FILENAME,                                                          \
-		__FUNCTION__,                                                          \
-		__LINE__,                                                              \
+	ale::logger::GrayTab ale_tabulator_variable_do_not_use(                    \
+		std::source_location::current(),                                       \
 		{},                                                                    \
 		[]<typename... types_t>(                                               \
 			std::format_string<types_t...> fmt, types_t&&...args               \
@@ -71,11 +62,10 @@
 
 #define ALE_FUNC_LOCATION_NAME(func) func##loc
 
-#define ALE_PRINT_LOC(func, fmt)                                               \
-	ALE_FUNC_LOCATION_NAME(func)(ALE_FILENAME, __LINE__, fmt)
-
-#define ALE_PRINT_LOC2(func, fmt, ...)                                         \
-	ALE_FUNC_LOCATION_NAME(func)(ALE_FILENAME, __LINE__, fmt, __VA_ARGS__)
+#define ALE_PRINT_LOC(func, fmt, ...)                                          \
+	ALE_FUNC_LOCATION_NAME(func)(                                              \
+		std::source_location::current(), fmt __VA_OPT__(, ) __VA_ARGS__        \
+	)
 
 #else
 
@@ -85,8 +75,6 @@
 
 #define ALE_ENTER_FUNCTION(func)
 
-#define ALE_PRINT_LOC(func, fmt)
-
-#define ALE_PRINT_LOC2(func, fmt, ...)
+#define ALE_PRINT_LOC(func, fmt, ...)
 
 #endif

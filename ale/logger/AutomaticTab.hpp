@@ -31,6 +31,8 @@
 
 #pragma once
 
+#include <source_location>
+#include <filesystem>
 #include <optional>
 #include <string>
 
@@ -42,15 +44,18 @@
 	template <typename callable_t>                                             \
 	struct TAB_NAME(name) {                                                    \
 		TAB_NAME(name)(                                                        \
-			std::string && file_name,                                          \
-			const std::string_view func_name,                                  \
-			const size_t line_number,                                          \
+			const std::source_location loc,                                    \
 			const std::optional<size_t> token_num,                             \
 			callable_t&& print                                                 \
 		) noexcept                                                             \
-			: source_file_name(std::move(file_name)),                          \
-			  function_name(func_name),                                        \
-			  file_line_number(line_number),                                   \
+			: source_file_name(                                                \
+				  std::filesystem::relative(                                   \
+					  loc.file_name(), ALE_PROJECT_DIRECTORY                   \
+				  )                                                            \
+					  .string()                                                \
+			  ),                                                               \
+			  function_name(loc.function_name()),                              \
+			  file_line_number(loc.line()),                                    \
 			  token_number(token_num),                                         \
 			  print_function(std::forward<callable_t>(print))                  \
 		{                                                                      \
@@ -101,7 +106,7 @@
 		TAB_NAME(name) & operator= (TAB_NAME(name) &&) noexcept = default;     \
                                                                                \
 		const std::string source_file_name;                                    \
-		const std::string_view function_name;                                  \
+		const std::string function_name;                                       \
 		const size_t file_line_number;                                         \
 		const std::optional<size_t> token_number;                              \
 		const callable_t print_function;                                       \
