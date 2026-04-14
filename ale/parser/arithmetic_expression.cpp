@@ -57,8 +57,8 @@ using namespace std::string_literals;
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
-#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
-#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
+#include <ale/ast/zero_ary_nodes/LiteralTrueNode.hpp>
+#include <ale/ast/zero_ary_nodes/LiteralFalseNode.hpp>
 #include <ale/ast/utils/string_to_numeric_node.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/messages.hpp>
@@ -101,8 +101,8 @@ using LiteralUnsignedInteger = ast::LiteralUnsignedIntegerNode;
 using LiteralSignedInteger = ast::LiteralSignedIntegerNode;
 using LiteralDecimal = ast::LiteralDecimalNode;
 using Variable = ast::VariableNode;
-using True = ast::TrueNode;
-using False = ast::FalseNode;
+using True = ast::LiteralTrueNode;
+using False = ast::LiteralFalseNode;
 
 /* -------------------------------------------------------------------------- */
 
