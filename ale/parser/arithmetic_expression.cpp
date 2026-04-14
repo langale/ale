@@ -483,7 +483,7 @@ ParseResult Parser::parse_boolean_expression_6(ParseParams p)
 		ALE_PRINT_LOC2(
 			aleprln,
 			"Operator '{}' found at token {}.",
-			m_tokens[TokenType{p.i + 2}],
+			get_token_type(p.i + 2),
 			p.i + 2
 		);
 
@@ -505,11 +505,11 @@ ParseResult Parser::parse_boolean_expression_6(ParseParams p)
 				rule_e::Parse_Expression_Boolean_6
 			},
 			std::vector{
-				unexpected_token_error(m_tokens[TokenType{p.i + 3}]),
+				unexpected_token_error(get_token_type(p.i + 3)),
 				error_e::Expected_Expression_Boolean
 			},
 			std::vector{
-				EXPECTED_ARITHMETIC_EXPR("7", m_tokens[TokenType{p.i + 3}]),
+				EXPECTED_ARITHMETIC_EXPR("7", get_token_type(p.i + 3)),
 				EXPECTED_BOOLEAN_EXPR("6", get_token_type(p.i))
 			},
 			std::vector{p.i + 3, p.i}
@@ -599,7 +599,7 @@ ParseResult Parser::parse_boolean_expression_5(ParseParams p)
 		ALE_PRINT_LOC2(
 			aleprln,
 			"Operator '{}' found at token {}.",
-			m_tokens[TokenType{p.i + 2}],
+			get_token_type(p.i + 2),
 			p.i + 2
 		);
 
@@ -624,7 +624,7 @@ ParseResult Parser::parse_boolean_expression_5(ParseParams p)
 				error_e::Expected_Expression_Boolean
 			},
 			std::vector{
-				EXPECTED_BOOLEAN_EXPR("6", m_tokens[TokenType{p.i + 3}]),
+				EXPECTED_BOOLEAN_EXPR("6", get_token_type(p.i + 3)),
 				EXPECTED_BOOLEAN_EXPR("5", get_token_type(p.i))
 			},
 			std::vector{p.i + 3, p.i}
@@ -709,7 +709,7 @@ ParseResult Parser::parse_boolean_expression_4(ParseParams p)
 		ALE_PRINT_LOC2(
 			aleprln,
 			"Operator '{}' found at token {}.",
-			m_tokens[TokenType{p.i + 2}],
+			get_token_type(p.i + 2),
 			p.i + 2
 		);
 
@@ -730,11 +730,11 @@ ParseResult Parser::parse_boolean_expression_4(ParseParams p)
 				rule_e::Parse_Expression_Boolean_4
 			},
 			std::vector{
-				unexpected_token_error(m_tokens[TokenType{p.i + 3}]),
+				unexpected_token_error(get_token_type(p.i + 3)),
 				error_e::Expected_Expression_Boolean
 			},
 			std::vector{
-				EXPECTED_BOOLEAN_EXPR("5", m_tokens[TokenType{p.i + 3}]),
+				EXPECTED_BOOLEAN_EXPR("5", get_token_type(p.i + 3)),
 				EXPECTED_BOOLEAN_EXPR("4", get_token_type(p.i))
 			},
 			std::vector{p.i + 3, p.i}
@@ -815,7 +815,7 @@ ParseResult Parser::parse_arithmetic_expression_6(ParseParams p)
 			left_w,
 			rule_e::Parse_Expression_Arithmetic_6,
 			error_e::Expected_Expression_Boolean,
-			EXPECTED_BOOLEAN_EXPR("4", m_tokens[TokenType{p.i + 3}])
+			EXPECTED_BOOLEAN_EXPR("4", get_token_type(p.i + 3))
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
 			aleprln,
@@ -826,11 +826,11 @@ ParseResult Parser::parse_arithmetic_expression_6(ParseParams p)
 				rule_e::Parse_Expression_Arithmetic_6
 			},
 			std::vector{
-				unexpected_token_error(m_tokens[TokenType{p.i + 3}]),
+				unexpected_token_error(get_token_type(p.i + 3)),
 				error_e::Expected_Expression_Boolean
 			},
 			std::vector{
-				msg_found_unexpected_token_t(m_tokens[TokenType{p.i + 3}]),
+				msg_found_unexpected_token_t(get_token_type(p.i + 3)),
 				EXPECTED_BOOLEAN_EXPR("4", get_token_type(p.i))
 			},
 			std::vector{p.i + 3, p.i}
@@ -925,11 +925,11 @@ ParseResult Parser::parse_arithmetic_expression_5(ParseParams p)
 				rule_e::Parse_Expression_Arithmetic_5
 			},
 			std::vector{
-				unexpected_token_error(m_tokens[TokenType{p.i + 3}]),
+				unexpected_token_error(get_token_type(p.i + 3)),
 				error_e::Expected_Expression_Arithmetic
 			},
 			std::vector{
-				msg_found_unexpected_token_t(m_tokens[TokenType{p.i + 3}]),
+				msg_found_unexpected_token_t(get_token_type(p.i + 3)),
 				EXPECTED_ARITHMETIC_EXPR("5", get_token_type(p.i))
 			},
 			std::vector{p.i + 1, p.i}
@@ -1024,11 +1024,11 @@ ParseResult Parser::parse_arithmetic_expression_4(ParseParams p)
 				rule_e::Parse_Expression_Arithmetic_4
 			},
 			std::vector{
-				unexpected_token_error(m_tokens[TokenType{p.i + 3}]),
+				unexpected_token_error(get_token_type(p.i + 3)),
 				error_e::Expected_Expression_Arithmetic
 			},
 			std::vector{
-				msg_found_unexpected_token_t(m_tokens[TokenType{p.i + 3}]),
+				msg_found_unexpected_token_t(get_token_type(p.i + 3)),
 				EXPECTED_ARITHMETIC_EXPR("5", get_token_type(p.i))
 			},
 			std::vector{p.i + 1, p.i}
