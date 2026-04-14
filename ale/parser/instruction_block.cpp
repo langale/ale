@@ -69,7 +69,7 @@ ParseResult Parser::parse_element(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Element);
 	}
 
-	ALE_PRINT_LOC2(
+	ALE_PRINT_LOC(
 		aleprln, "Next token to inspect is '{}'.", get_token_type(p.i)
 	);
 
@@ -78,7 +78,7 @@ ParseResult Parser::parse_element(ParseParams p)
 		++p.i;
 	}
 
-	ALE_PRINT_LOC2(
+	ALE_PRINT_LOC(
 		aleprln,
 		"Try matching a subscope modifier at token '{}'...",
 		get_token_type(p.i)
@@ -116,7 +116,7 @@ ParseResult Parser::parse_element(ParseParams p)
 		return make_matched_rule(std::move(prog.node), p.i, false);
 	}
 
-	ALE_PRINT_LOC2(
+	ALE_PRINT_LOC(
 		aleprln,
 		"Try matching an assignation at token '{}'...",
 		get_token_type(p.i)
@@ -141,7 +141,7 @@ ParseResult Parser::parse_element(ParseParams p)
 		}
 	}
 
-	ALE_PRINT_LOC2(
+	ALE_PRINT_LOC(
 		aleprln,
 		"Try matching a declaration at token '{}'...",
 		get_token_type(p.i)
@@ -166,7 +166,7 @@ ParseResult Parser::parse_element(ParseParams p)
 		}
 	}
 
-	ALE_PRINT_LOC2(
+	ALE_PRINT_LOC(
 		aleprln,
 		"Try matching a raw Boolean expression at token '{}'...",
 		get_token_type(p.i)
@@ -196,7 +196,7 @@ ParseResult Parser::parse_element(ParseParams p)
 		}
 	}
 
-	ALE_PRINT_LOC2(
+	ALE_PRINT_LOC(
 		aleprln,
 		"Try matching an if statement at token '{}'...",
 		get_token_type(p.i)
@@ -221,7 +221,7 @@ ParseResult Parser::parse_element(ParseParams p)
 		}
 	}
 
-	ALE_PRINT_LOC2(
+	ALE_PRINT_LOC(
 		aleprln,
 		"Try matching a while loop at token '{}'...",
 		get_token_type(p.i)
@@ -289,12 +289,12 @@ ParseResult Parser::parse_instruction_block(ParseParams p)
 		n->push_node(std::move(res.node), false);
 		p.i = res.next_token;
 
-		ALE_PRINT_LOC2(
+		ALE_PRINT_LOC(
 			aleprln, "Continue matching elements at token {}...", p.i
 		);
 	}
 
-	ALE_PRINT_LOC2(
+	ALE_PRINT_LOC(
 		aleprln, "About to reach end of instruction block at token {}.", p.i
 	);
 

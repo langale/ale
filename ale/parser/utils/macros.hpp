@@ -44,12 +44,12 @@
 
 #define PRINT_TOKENS(func)                                                     \
 	for (size_t j_ = 0; j_ < m_num_tokens; ++j_) {                             \
-		ALE_PRINT_LOC2(func, "    Token at {}: {}.", j_, get_token_type(j_));  \
+		ALE_PRINT_LOC(func, "    Token at {}: {}.", j_, get_token_type(j_));  \
 	}
 
 #define ALE_UNEXPECTED_END_OF_INPUT(func, rule, message)                       \
 	if (p.i == m_num_tokens) {                                                 \
-		ALE_PRINT_LOC2(                                                        \
+		ALE_PRINT_LOC(                                                        \
 			func, "Unexpected end of token stream at token number {}.", p.i    \
 		);                                                                     \
 		PRINT_TOKENS(func);                                                    \
@@ -60,7 +60,7 @@
 
 #define ALE_EXPECT_TOKEN(func, expected, rule_)                                \
 	if (get_token_type(p.i) != expected) {                                     \
-		ALE_PRINT_LOC2(                                                        \
+		ALE_PRINT_LOC(                                                        \
 			func,                                                              \
 			"Expected token '{}'. Found '{}'. At token number {}.",            \
 			expected,                                                          \
@@ -70,7 +70,7 @@
 		return make_unmatched_rule(rule_);                                     \
 	}                                                                          \
 	else {                                                                     \
-		ALE_PRINT_LOC2(                                                        \
+		ALE_PRINT_LOC(                                                        \
 			func,                                                              \
 			"Found expected token '{}'. At token number {}.",                  \
 			expected,                                                          \
@@ -80,7 +80,7 @@
 
 #define ALE_ENFORCE_TOKEN(func, expected, rule)                                \
 	if (get_token_type(p.i) != expected) {                                     \
-		ALE_PRINT_LOC2(                                                        \
+		ALE_PRINT_LOC(                                                        \
 			func,                                                              \
 			"Expected token '{}'. Found '{}'. At token number {}.",            \
 			expected,                                                          \
@@ -104,7 +104,7 @@
 		);                                                                     \
 	}                                                                          \
 	else {                                                                     \
-		ALE_PRINT_LOC2(                                                        \
+		ALE_PRINT_LOC(                                                        \
 			func,                                                              \
 			"Found expected token '{}'. At token number {}.",                  \
 			expected,                                                          \
@@ -114,7 +114,7 @@
 
 #define ALE_FORBID_TOKEN(func, forbidden, rule)                                \
 	if (get_token_type(p.i) == forbidden) {                                    \
-		ALE_PRINT_LOC2(                                                        \
+		ALE_PRINT_LOC(                                                        \
 			func,                                                              \
 			"Unexpected token '{}'. Found '{}'. At token number {}.",          \
 			forbidden,                                                         \
@@ -129,7 +129,7 @@
 		);                                                                     \
 	}                                                                          \
 	else {                                                                     \
-		ALE_PRINT_LOC2(                                                        \
+		ALE_PRINT_LOC(                                                        \
 			func,                                                              \
 			"Found other token '{}'. At token number {}.",                     \
 			get_token_type(p.i),                                               \
@@ -142,38 +142,38 @@
 )                                                                              \
 	if (result_is_match_error(result) or result_is_end_of_program(result)) {   \
 		if (result_is_match_error(result)) {                                   \
-			ALE_PRINT_LOC2(func, "Match error at token number {}.", p.i);      \
+			ALE_PRINT_LOC(func, "Match error at token number {}.", p.i);      \
 		}                                                                      \
 		if (result_is_end_of_program(result)) {                                \
-			ALE_PRINT_LOC2(                                                    \
+			ALE_PRINT_LOC(                                                    \
 				func, "Unexpected end of program at token number {}.", p.i     \
 			);                                                                 \
 		}                                                                      \
-		ALE_PRINT_LOC2(func, "{}", msg);                                       \
+		ALE_PRINT_LOC(func, "{}", msg);                                       \
 		return append_error(std::move(result), rule, error, msg, p.i);         \
 	}
 
 #define ALE_RESULT_IS_END_OF_PROGRAM(func, result, rule, error, msg)           \
 	if (result_is_end_of_program(result)) {                                    \
-		ALE_PRINT_LOC2(                                                        \
+		ALE_PRINT_LOC(                                                        \
 			func, "Unexpected end of program at token number {}.", p.i         \
 		);                                                                     \
-		ALE_PRINT_LOC2(func, "{}", msg);                                       \
+		ALE_PRINT_LOC(func, "{}", msg);                                       \
 		return append_error(std::move(result), rule, error, msg, p.i);         \
 	}
 
 #define ALE_RESULT_IS_MATCH_ERROR(func, result, rule, error, msg)              \
 	if (result_is_match_error(result)) {                                       \
-		ALE_PRINT_LOC2(func, "Match error at token number {}.", p.i);          \
-		ALE_PRINT_LOC2(func, "{}", msg);                                       \
+		ALE_PRINT_LOC(func, "Match error at token number {}.", p.i);          \
+		ALE_PRINT_LOC(func, "{}", msg);                                       \
 		return append_error(std::move(result), rule, error, msg, p.i);         \
 	}
 
 #define ALE_RESULT_IS_UNMATCHED_RULE(func, result, try_rule, ...)              \
 	if (result_is_unmatched_rule(result)) {                                    \
-		ALE_PRINT_LOC2(                                                        \
+		ALE_PRINT_LOC(                                                        \
 			func, "Unmatched rule '{}' at token number {}.", try_rule, p.i     \
 		);                                                                     \
-		ALE_PRINT_LOC2(func, "Could not match rule '{}'.", try_rule);          \
+		ALE_PRINT_LOC(func, "Could not match rule '{}'.", try_rule);          \
 		return make_match_error(__VA_ARGS__);                                  \
 	}

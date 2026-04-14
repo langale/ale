@@ -76,7 +76,7 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 	}
 
 	const auto var_id_idx = p.i;
-	ALE_PRINT_LOC2(
+	ALE_PRINT_LOC(
 		aleprln,
 		"Found identifier '{}' at index {}.",
 		get_token(var_id_idx),
@@ -113,7 +113,7 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 			rule_e::Parse_Variable_Literal_Subscripted
 		);
 
-		ALE_PRINT_LOC2(aleprln, "Found start of subscript at token {}.", p.i);
+		ALE_PRINT_LOC(aleprln, "Found start of subscript at token {}.", p.i);
 
 		++p.i;
 		ALE_UNEXPECTED_END_OF_INPUT(
@@ -151,7 +151,7 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 			rule_e::Parse_Variable_Literal_Subscripted
 		);
 
-		ALE_PRINT_LOC2(aleprln, "Found end of subscript at token {}.", p.i);
+		ALE_PRINT_LOC(aleprln, "Found end of subscript at token {}.", p.i);
 
 		++p.i;
 	}
@@ -175,7 +175,7 @@ ParseResult Parser::parse_variable_literal(ParseParams p)
 		return make_unmatched_rule(rule_e::Parse_Variable_Literal);
 	}
 
-	ALE_PRINT_LOC2(aleprln, "Found identifier '{}'.", get_token(p.i));
+	ALE_PRINT_LOC(aleprln, "Found identifier '{}'.", get_token(p.i));
 
 	auto var = ast::make_variable_node(get_token(p.i));
 	return make_matched_rule(std::move(var), p.i + 1, false);

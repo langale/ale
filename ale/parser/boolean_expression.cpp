@@ -193,7 +193,7 @@ static void join_comparison_and_node(
 #endif
 
 	const node_type_e right_type = right.node->get_node_type();
-	ALE_PRINT_LOC2(aleprln, "Type of right node: '{}'.", right_type);
+	ALE_PRINT_LOC(aleprln, "Type of right node: '{}'.", right_type);
 
 	if (right_type != node_type_e::Sequence) {
 
@@ -207,8 +207,8 @@ static void join_comparison_and_node(
 		}
 
 		ALE_PRINT_LOC(aleprln, "Current and new operator differ.");
-		ALE_PRINT_LOC2(aleprln, "    Current: {}.", root_type);
-		ALE_PRINT_LOC2(aleprln, "    New:     {}.", new_op);
+		ALE_PRINT_LOC(aleprln, "    Current: {}.", root_type);
+		ALE_PRINT_LOC(aleprln, "    New:     {}.", new_op);
 
 #if defined DEBUG
 		assert(root->get_num_children() >= 2);
@@ -285,8 +285,8 @@ static void join_comparison_and_node(
 	}
 	else {
 		ALE_PRINT_LOC(aleprln, "Current and new operator differ.");
-		ALE_PRINT_LOC2(aleprln, "    Current:  {}.", root_type);
-		ALE_PRINT_LOC2(aleprln, "    New:      {}.", new_op);
+		ALE_PRINT_LOC(aleprln, "    Current:  {}.", root_type);
+		ALE_PRINT_LOC(aleprln, "    New:      {}.", new_op);
 
 		auto comp = make_comparison_node(new_op);
 		comp->push_node(root->get_children().back()->clone(), false);
@@ -436,8 +436,8 @@ static void join_root_and_node(
 {
 	const auto left_type = left.node->get_node_type();
 	const auto right_type = right.node->get_node_type();
-	ALE_PRINT_LOC2(aleprln, "Left type:  {}.", left_type);
-	ALE_PRINT_LOC2(aleprln, "Right type: {}.", right_type);
+	ALE_PRINT_LOC(aleprln, "Left type:  {}.", left_type);
+	ALE_PRINT_LOC(aleprln, "Right type: {}.", right_type);
 
 	const auto seq_left = cast_to_sequence_node(left.node, left_type);
 	const auto seq_right = cast_to_sequence_node(right.node, right_type);
@@ -445,8 +445,8 @@ static void join_root_and_node(
 	const bool left_is_unit = is_node_unit(left, left_type, seq_left);
 	const bool right_is_unit = is_node_unit(right, right_type, seq_right);
 
-	ALE_PRINT_LOC2(aleprln, "Left is a unit:  {}.", left_is_unit);
-	ALE_PRINT_LOC2(aleprln, "Right is a unit: {}.", right_is_unit);
+	ALE_PRINT_LOC(aleprln, "Left is a unit:  {}.", left_is_unit);
+	ALE_PRINT_LOC(aleprln, "Right is a unit: {}.", right_is_unit);
 
 	if (left_is_unit and right_is_unit) {
 		ALE_PRINT_LOC(
@@ -569,7 +569,7 @@ static void make_nodes(
 		assert(root == nullptr);
 #endif
 
-		ALE_PRINT_LOC2(
+		ALE_PRINT_LOC(
 			aleprln, "Join left and right for first operator '{}'.", op
 		);
 		root = make_first_root(op, left, right, root_type);
@@ -579,7 +579,7 @@ static void make_nodes(
 		assert(root != nullptr);
 #endif
 
-		ALE_PRINT_LOC2(
+		ALE_PRINT_LOC(
 			aleprln,
 			"Next operator '{}' found. Join root and right to make a root.",
 			op
@@ -637,7 +637,7 @@ ParseResult Parser::parse_boolean_expression_3(ParseParams p)
 	while (p.i < m_num_tokens and is_comparison_operator(get_token_type(p.i))) {
 		const auto operator_token = get_token_type(p.i);
 
-		ALE_PRINT_LOC2(
+		ALE_PRINT_LOC(
 			aleprln, "Operator '{}' found at token {}.", operator_token, p.i
 		);
 
@@ -718,7 +718,7 @@ ParseResult Parser::parse_boolean_expression_2(ParseParams p)
 	while (p.i < m_num_tokens and is_op(get_token_type(p.i))) {
 		const auto operator_token = get_token_type(p.i);
 
-		ALE_PRINT_LOC2(
+		ALE_PRINT_LOC(
 			aleprln, "Operator '{}' found at token {}.", operator_token, p.i
 		);
 		ParseResult right_w =
@@ -809,7 +809,7 @@ ParseResult Parser::parse_boolean_expression_1(ParseParams p)
 	while (p.i < m_num_tokens and is_op(get_token_type(p.i))) {
 		const auto operator_token = get_token_type(p.i);
 
-		ALE_PRINT_LOC2(
+		ALE_PRINT_LOC(
 			aleprln, "Operator '{}' found at token {}.", operator_token, p.i
 		);
 		ParseResult right_w =

@@ -76,7 +76,7 @@ ParseResult Parser::parse_variable_list_element(ParseParams p)
 		if (err != error_e::Expected_Sequence_Valid_Operator and
 			err != error_e::Unexpected_End_Of_Program) {
 
-			ALE_PRINT_LOC2(
+			ALE_PRINT_LOC(
 				aleprln,
 				"Error '{}' occurred during parsing of a variable.",
 				error.errors.front()

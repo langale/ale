@@ -251,7 +251,7 @@ ParseResult Parser::parse_declaration(ParseParams p)
 
 	// ensure that next comes an '=' operator
 
-	ALE_PRINT_LOC2(aleprln, "Expect token '{}'.", token_type_e::Equal);
+	ALE_PRINT_LOC(aleprln, "Expect token '{}'.", token_type_e::Equal);
 
 	ALE_ENFORCE_TOKEN(aleprln, token_type_e::Equal, rule_e::Parse_Declaration);
 

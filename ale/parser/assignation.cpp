@@ -120,7 +120,7 @@ ParseResult Parser::parse_assignation(ParseParams p)
 
 	auto var = std::move(std::get<MatchedRule>(var_w));
 
-	ALE_PRINT_LOC2(
+	ALE_PRINT_LOC(
 		aleprln,
 		"Successfully parsed a variable '{}'.",
 		var.node->get_node_type()
@@ -225,7 +225,7 @@ ParseResult Parser::parse_assignation(ParseParams p)
 		"Unexpected end of program after Assignation operator."
 	);
 
-	ALE_PRINT_LOC2(
+	ALE_PRINT_LOC(
 		aleprln, "Try matching a Boolean expression at token {}.", p.i
 	);
 
