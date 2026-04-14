@@ -255,8 +255,7 @@ void printloc(
 {
 	auto& l = get_instance();
 	const auto filename =
-		std::filesystem::relative(loc.file_name(), ALE_PROJECT_DIRECTORY)
-			.string();
+		std::filesystem::relative(loc.file_name(), PROJECT_DIRECTORY).string();
 
 	std::print(l.out(), "{}({}::{}) ", l.tab(), filename, loc.line());
 	std::print(l.out(), fmt, std::forward<args_t>(args)...);
@@ -271,8 +270,7 @@ void printlnloc(
 {
 	auto& l = get_instance();
 	const auto filename =
-		std::filesystem::relative(loc.file_name(), ALE_PROJECT_DIRECTORY)
-			.string();
+		std::filesystem::relative(loc.file_name(), PROJECT_DIRECTORY).string();
 
 	std::print(l.out(), "{}({}::{}) ", l.tab(), filename, loc.line());
 	std::println(l.out(), fmt, std::forward<args_t>(args)...);
@@ -287,8 +285,7 @@ void printerrloc(
 {
 	auto& l = get_instance();
 	const auto filename =
-		std::filesystem::relative(loc.file_name(), ALE_PROJECT_DIRECTORY)
-			.string();
+		std::filesystem::relative(loc.file_name(), PROJECT_DIRECTORY).string();
 
 	std::print(l.err(), "{}({}::{}) ", l.tab(), filename, loc.line());
 	std::print(l.err(), fmt, std::forward<args_t>(args)...);
@@ -303,8 +300,7 @@ void printlnerrloc(
 {
 	auto& l = get_instance();
 	const auto filename =
-		std::filesystem::relative(loc.file_name(), ALE_PROJECT_DIRECTORY)
-			.string();
+		std::filesystem::relative(loc.file_name(), PROJECT_DIRECTORY).string();
 
 	std::print(l.err(), "{}({}::{}) ", l.tab(), filename, loc.line());
 	std::println(l.err(), fmt, std::forward<args_t>(args)...);

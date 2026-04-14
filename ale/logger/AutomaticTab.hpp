@@ -50,7 +50,7 @@
 		) noexcept                                                             \
 			: source_file_name(                                                \
 				  std::filesystem::relative(                                   \
-					  loc.file_name(), ALE_PROJECT_DIRECTORY                   \
+					  loc.file_name(), PROJECT_DIRECTORY                       \
 				  )                                                            \
 					  .string()                                                \
 			  ),                                                               \
