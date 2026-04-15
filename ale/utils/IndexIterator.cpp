@@ -49,7 +49,7 @@ IndexIterator::IndexIterator(
 	  m_last_indices(std::move(last_indices))
 {
 #if defined DEBUG
-	assert(m_first_indices.size() == last_indices.size());
+	assert(m_first_indices.size() == m_last_indices.size());
 #endif
 }
 
