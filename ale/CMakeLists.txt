@@ -19,7 +19,7 @@ set(TargetStringLibrary "${ALE_LIB_NAME}")
 add_library(${TargetStringLibrary} SHARED "")
 
 # define library's properties
-set_target_properties(${TargetStringLibrary} PROPERTIES VERSION "${ALE_MAJOR}.${ALE_PATCH}")
+set_target_properties(${TargetStringLibrary} PROPERTIES VERSION "${ALE_MAJOR}.${ALE_MINOR}.${ALE_PATCH}")
 set_target_properties(${TargetStringLibrary} PROPERTIES SOVERSION 1)
 set_target_properties(${TargetStringLibrary} PROPERTIES LINKER_LANGUAGE CXX)
 
