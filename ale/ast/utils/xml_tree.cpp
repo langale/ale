@@ -83,351 +83,360 @@
 namespace ale {
 namespace ast {
 
-struct PARAMS {
-	std::ostream& os;
-	std::string_view sep;
-	bool use_tab = true;
-	bool include_attributes = true;
-
-	std::vector<std::string>& tabs;
-	size_t depth = 0;
-};
-
-void print_attributes(const ArithmeticAdditionNode&, const PARAMS&) { }
-void print_attributes(const ArithmeticSubtractionNode&, const PARAMS&) { }
-void print_attributes(const ArithmeticMultiplicationNode&, const PARAMS&) { }
-void print_attributes(const ArithmeticDivisionNode&, const PARAMS&) { }
-void print_attributes(const ArithmeticExponentiationNode&, const PARAMS&) { }
-void print_attributes(const ArithmeticModulusNode&, const PARAMS&) { }
-void print_attributes(const ComparisonEqualNode&, const PARAMS&) { }
-void print_attributes(const ComparisonNotEqualNode&, const PARAMS&) { }
-void print_attributes(const ComparisonLessEqualNode&, const PARAMS&) { }
-void print_attributes(const ComparisonLessThanNode&, const PARAMS&) { }
-void print_attributes(const ComparisonGreaterEqualNode&, const PARAMS&) { }
-void print_attributes(const ComparisonGreaterThanNode&, const PARAMS&) { }
-void print_attributes(const LogicalAndNode&, const PARAMS&) { }
-void print_attributes(const LogicalOrNode&, const PARAMS&) { }
-void print_attributes(const SubscopeModifierNode&, const PARAMS&) { }
-void print_attributes(const CommaSeparatedGroupNode&, const PARAMS&) { }
-void print_attributes(const SubscriptedVariableNode& n, const PARAMS& p)
-{
-	std::print(
-		p.os, "variable_name=\"{}\" indices_order=\"", n.get_variable_name()
-	);
-	const auto& indices = n.get_indices_order();
-	if (indices.size() > 0) {
-		std::print(p.os, "{}", indices.at(0));
-		for (const size_t idx : indices | std::views::drop(1)) {
-			std::print(p.os, ",{}", idx);
-		}
-	}
-	std::print(p.os, "\"");
-}
-void print_attributes(const ProgramNode&, const PARAMS&) { }
-void print_attributes(const IfElseNode&, const PARAMS&) { }
-
-void print_attributes(const AssignationNode&, const PARAMS&) { }
-void print_attributes(const DeclarationDeclareNode& n, const PARAMS& p)
-{
-	std::print(p.os, "variable_type=\"{}\"", n.get_variable_type());
-}
-void print_attributes(const DeclarationConstNode& n, const PARAMS& p)
-{
-	std::print(p.os, "variable_type=\"{}\"", n.get_variable_type());
-}
-void print_attributes(const DeclarationLetNode& n, const PARAMS& p)
-{
-	std::print(p.os, "variable_type=\"{}\"", n.get_variable_type());
-}
-void print_attributes(const SequenceNode& n, const PARAMS& p)
-{
-	const auto op_type = n.get_operator_type();
-
-	std::print(
-		p.os,
-		"operator=\"{}\" depth=\"{}\"",
-		op_type ? node_type_to_string(*op_type) : "??",
-		n.get_depth()
-	);
-}
-void print_attributes(const WhileLoopNode&, const PARAMS&) { }
-
-void print_attributes(const NegationNode&, const PARAMS&) { }
-void print_attributes(const NegativeNode&, const PARAMS&) { }
-void print_attributes(const PositiveNode&, const PARAMS&) { }
-
-void print_attributes(const LiteralTrueNode&, const PARAMS&) { }
-void print_attributes(const LiteralFalseNode&, const PARAMS&) { }
-void print_attributes(const LiteralSignedIntegerNode& n, const PARAMS& p)
-{
-	std::print(
-		p.os, "value=\"{}\" bits=\"{}\"", n.get_value(), n.get_num_bits()
-	);
-}
-void print_attributes(const LiteralUnsignedIntegerNode& n, const PARAMS& p)
-{
-	std::print(
-		p.os, "value=\"{}\" bits=\"{}\"", n.get_value(), n.get_num_bits()
-	);
-}
-void print_attributes(const LiteralDecimalNode& n, const PARAMS& p)
-{
-	std::print(
-		p.os, "value=\"{}\" bits=\"{}\"", n.get_value(), n.get_num_bits()
-	);
-}
-void print_attributes(const LiteralStringNode& n, const PARAMS& p)
-{
-	std::print(p.os, "value=\"{}\"", n.get_value());
-}
-void print_attributes(const VariableNode& n, const PARAMS& p)
-{
-	std::print(p.os, "name=\"{}\"", n.get_variable_name());
-}
-
 template <typename type_t, typename pointer_t>
 type_t *cast(const std::unique_ptr<pointer_t>& n)
 {
 	return static_cast<type_t *>(n.get());
 }
 
-void print_attributes(
-	const std::unique_ptr<Node>& n, const node_type_e t, const PARAMS& p
-)
-{
-	switch (t) {
-		// n-ary nodes
-	case node_type_e::Arithmetic_Addition:
-		print_attributes(*cast<ArithmeticAdditionNode>(n), p);
-		break;
-	case node_type_e::Arithmetic_Subtraction:
-		print_attributes(*cast<ArithmeticSubtractionNode>(n), p);
-		break;
-	case node_type_e::Arithmetic_Multiplication:
-		print_attributes(*cast<ArithmeticMultiplicationNode>(n), p);
-		break;
-	case node_type_e::Arithmetic_Division:
-		print_attributes(*cast<ArithmeticDivisionNode>(n), p);
-		break;
-	case node_type_e::Arithmetic_Exponentiation:
-		print_attributes(*cast<ArithmeticExponentiationNode>(n), p);
-		break;
-	case node_type_e::Arithmetic_Modulus:
-		print_attributes(*cast<ArithmeticModulusNode>(n), p);
-		break;
-	case node_type_e::Comparison_Equal:
-		print_attributes(*cast<ComparisonEqualNode>(n), p);
-		break;
-	case node_type_e::Comparison_Not_Equal:
-		print_attributes(*cast<ComparisonNotEqualNode>(n), p);
-		break;
-	case node_type_e::Comparison_Less_Equal:
-		print_attributes(*cast<ComparisonLessEqualNode>(n), p);
-		break;
-	case node_type_e::Comparison_Less_Than:
-		print_attributes(*cast<ComparisonLessThanNode>(n), p);
-		break;
-	case node_type_e::Comparison_Greater_Equal:
-		print_attributes(*cast<ComparisonGreaterEqualNode>(n), p);
-		break;
-	case node_type_e::Comparison_Greater_Than:
-		print_attributes(*cast<ComparisonGreaterThanNode>(n), p);
-		break;
-	case node_type_e::Logical_And:
-		print_attributes(*cast<LogicalAndNode>(n), p);
-		break;
-	case node_type_e::Logical_Or:
-		print_attributes(*cast<LogicalOrNode>(n), p);
-		break;
-	case node_type_e::Subscope_Modifier:
-		print_attributes(*cast<SubscopeModifierNode>(n), p);
-		break;
-	case node_type_e::Comma_Separated_Group:
-		print_attributes(*cast<CommaSeparatedGroupNode>(n), p);
-		break;
-	case node_type_e::Subscripted_Variable:
-		print_attributes(*cast<SubscriptedVariableNode>(n), p);
-		break;
-	case node_type_e::Program:
-		print_attributes(*cast<ProgramNode>(n), p);
-		break;
+class XMLTreePrinter {
+public:
 
-		// ternary nodes
-
-	case node_type_e::If_Else_Statement:
-		print_attributes(*cast<IfElseNode>(n), p);
-		break;
-
-		// binary nodes
-
-	case node_type_e::Assignation:
-		print_attributes(*cast<AssignationNode>(n), p);
-		break;
-	case node_type_e::Declaration_Declare:
-		print_attributes(*cast<DeclarationDeclareNode>(n), p);
-		break;
-	case node_type_e::Declaration_Const:
-		print_attributes(*cast<DeclarationConstNode>(n), p);
-		break;
-	case node_type_e::Declaration_Let:
-		print_attributes(*cast<DeclarationLetNode>(n), p);
-		break;
-	case node_type_e::Sequence:
-		print_attributes(*cast<SequenceNode>(n), p);
-		break;
-	case node_type_e::While_Loop:
-		print_attributes(*cast<WhileLoopNode>(n), p);
-		break;
-
-		// unary nodes
-
-	case node_type_e::Negation:
-		print_attributes(*cast<NegationNode>(n), p);
-		break;
-	case node_type_e::Negative:
-		print_attributes(*cast<NegativeNode>(n), p);
-		break;
-	case node_type_e::Positive:
-		print_attributes(*cast<PositiveNode>(n), p);
-		break;
-
-		// zero-ary nodes
-
-	case node_type_e::Literal_True:
-		print_attributes(*cast<LiteralTrueNode>(n), p);
-		break;
-	case node_type_e::Literal_False:
-		print_attributes(*cast<LiteralFalseNode>(n), p);
-		break;
-	case node_type_e::Literal_Signed_Integer:
-		print_attributes(*cast<LiteralSignedIntegerNode>(n), p);
-		break;
-	case node_type_e::Literal_Unsigned_Integer:
-		print_attributes(*cast<LiteralUnsignedIntegerNode>(n), p);
-		break;
-	case node_type_e::Literal_Decimal:
-		print_attributes(*cast<LiteralDecimalNode>(n), p);
-		break;
-	case node_type_e::Literal_String:
-		print_attributes(*cast<LiteralStringNode>(n), p);
-		break;
-	case node_type_e::Variable:
-		print_attributes(*cast<VariableNode>(n), p);
-		break;
-
-		// others
-
-	case node_type_e::None: break;
-	}
-}
-
-void print_xml_tree_(const std::unique_ptr<Node>& n, PARAMS p)
-{
-	if (p.use_tab and p.depth >= p.tabs.size()) {
-		p.tabs.emplace_back(p.tabs.back() + std::string{p.sep});
+	XMLTreePrinter(
+		std::ostream& os,
+		const std::string_view start,
+		const std::string_view sep,
+		const bool use_tab,
+		const bool include_attributes
+	)
+		: m_initial_tab_size(start.size()),
+		  m_os(os),
+		  m_sep(sep),
+		  m_use_tab(use_tab),
+		  m_include_attributes(include_attributes)
+	{
+		m_tabs.reserve(start.size() + 32 * sep.size());
+		m_tabs += start;
 	}
 
-	const PARAMS next_params{
-		.os = p.os,
-		.sep = p.sep,
-		.use_tab = p.use_tab,
-		.include_attributes = p.include_attributes,
-		.tabs = p.tabs,
-		.depth = p.depth + 1
-	};
-
-	const auto t = n->get_node_type();
-	const std::string& current_tab = p.use_tab ? p.tabs[p.depth] : "";
-
-	if (is_node_n_ary(t)) {
-		const auto& nary = *cast<NAryNode>(n);
-
-		std::print(p.os, "{}<node type=\"{}\"", current_tab, t);
-		if (p.include_attributes) {
-			print_attributes(n, t, p);
+	void print_attributes(const ArithmeticAdditionNode&) const { }
+	void print_attributes(const ArithmeticSubtractionNode&) const { }
+	void print_attributes(const ArithmeticMultiplicationNode&) const { }
+	void print_attributes(const ArithmeticDivisionNode&) const { }
+	void print_attributes(const ArithmeticExponentiationNode&) const { }
+	void print_attributes(const ArithmeticModulusNode&) const { }
+	void print_attributes(const ComparisonEqualNode&) const { }
+	void print_attributes(const ComparisonNotEqualNode&) const { }
+	void print_attributes(const ComparisonLessEqualNode&) const { }
+	void print_attributes(const ComparisonLessThanNode&) const { }
+	void print_attributes(const ComparisonGreaterEqualNode&) const { }
+	void print_attributes(const ComparisonGreaterThanNode&) const { }
+	void print_attributes(const LogicalAndNode&) const { }
+	void print_attributes(const LogicalOrNode&) const { }
+	void print_attributes(const SubscopeModifierNode&) const { }
+	void print_attributes(const CommaSeparatedGroupNode&) const { }
+	void print_attributes(const SubscriptedVariableNode& n) const
+	{
+		std::print(
+			m_os, "variable_name=\"{}\" indices_order=\"", n.get_variable_name()
+		);
+		const auto& indices = n.get_indices_order();
+		if (indices.size() > 0) {
+			std::print(m_os, "{}", indices.at(0));
+			for (const size_t idx : indices | std::views::drop(1)) {
+				std::print(m_os, ",{}", idx);
+			}
 		}
-		std::println(p.os, ">");
+		std::print(m_os, "\"");
+	}
+	void print_attributes(const ProgramNode&) const { }
+	void print_attributes(const IfElseNode&) const { }
 
-		for (const auto& child : nary.get_children()) {
-			print_xml_tree_(child, next_params);
-		}
+	void print_attributes(const AssignationNode&) const { }
+	void print_attributes(const DeclarationDeclareNode& n) const
+	{
+		std::print(m_os, "variable_type=\"{}\"", n.get_variable_type());
+	}
+	void print_attributes(const DeclarationConstNode& n) const
+	{
+		std::print(m_os, "variable_type=\"{}\"", n.get_variable_type());
+	}
+	void print_attributes(const DeclarationLetNode& n) const
+	{
+		std::print(m_os, "variable_type=\"{}\"", n.get_variable_type());
+	}
+	void print_attributes(const SequenceNode& n) const
+	{
+		const auto op_type = n.get_operator_type();
 
-		std::println(p.os, "{}</node>", current_tab);
-		return;
+		std::print(
+			m_os,
+			"operator=\"{}\" depth=\"{}\"",
+			op_type ? node_type_to_string(*op_type) : "??",
+			n.get_depth()
+		);
+	}
+	void print_attributes(const WhileLoopNode&) const { }
+
+	void print_attributes(const NegationNode&) const { }
+	void print_attributes(const NegativeNode&) const { }
+	void print_attributes(const PositiveNode&) const { }
+
+	void print_attributes(const LiteralTrueNode&) const { }
+	void print_attributes(const LiteralFalseNode&) const { }
+	void print_attributes(const LiteralSignedIntegerNode& n) const
+	{
+		std::print(
+			m_os, "value=\"{}\" bits=\"{}\"", n.get_value(), n.get_num_bits()
+		);
+	}
+	void print_attributes(const LiteralUnsignedIntegerNode& n) const
+	{
+		std::print(
+			m_os, "value=\"{}\" bits=\"{}\"", n.get_value(), n.get_num_bits()
+		);
+	}
+	void print_attributes(const LiteralDecimalNode& n) const
+	{
+		std::print(
+			m_os, "value=\"{}\" bits=\"{}\"", n.get_value(), n.get_num_bits()
+		);
+	}
+	void print_attributes(const LiteralStringNode& n) const
+	{
+		std::print(m_os, "value=\"{}\"", n.get_value());
+	}
+	void print_attributes(const VariableNode& n) const
+	{
+		std::print(m_os, "name=\"{}\"", n.get_variable_name());
 	}
 
-	if (is_node_ternary(t)) {
-		const auto& ternary = *cast<TernaryNode>(n);
+	void
+	print_attributes(const std::unique_ptr<Node>& n, const node_type_e t) const
+	{
+		switch (t) {
+			// n-ary nodes
+		case node_type_e::Arithmetic_Addition:
+			print_attributes(*cast<ArithmeticAdditionNode>(n));
+			break;
+		case node_type_e::Arithmetic_Subtraction:
+			print_attributes(*cast<ArithmeticSubtractionNode>(n));
+			break;
+		case node_type_e::Arithmetic_Multiplication:
+			print_attributes(*cast<ArithmeticMultiplicationNode>(n));
+			break;
+		case node_type_e::Arithmetic_Division:
+			print_attributes(*cast<ArithmeticDivisionNode>(n));
+			break;
+		case node_type_e::Arithmetic_Exponentiation:
+			print_attributes(*cast<ArithmeticExponentiationNode>(n));
+			break;
+		case node_type_e::Arithmetic_Modulus:
+			print_attributes(*cast<ArithmeticModulusNode>(n));
+			break;
+		case node_type_e::Comparison_Equal:
+			print_attributes(*cast<ComparisonEqualNode>(n));
+			break;
+		case node_type_e::Comparison_Not_Equal:
+			print_attributes(*cast<ComparisonNotEqualNode>(n));
+			break;
+		case node_type_e::Comparison_Less_Equal:
+			print_attributes(*cast<ComparisonLessEqualNode>(n));
+			break;
+		case node_type_e::Comparison_Less_Than:
+			print_attributes(*cast<ComparisonLessThanNode>(n));
+			break;
+		case node_type_e::Comparison_Greater_Equal:
+			print_attributes(*cast<ComparisonGreaterEqualNode>(n));
+			break;
+		case node_type_e::Comparison_Greater_Than:
+			print_attributes(*cast<ComparisonGreaterThanNode>(n));
+			break;
+		case node_type_e::Logical_And:
+			print_attributes(*cast<LogicalAndNode>(n));
+			break;
+		case node_type_e::Logical_Or:
+			print_attributes(*cast<LogicalOrNode>(n));
+			break;
+		case node_type_e::Subscope_Modifier:
+			print_attributes(*cast<SubscopeModifierNode>(n));
+			break;
+		case node_type_e::Comma_Separated_Group:
+			print_attributes(*cast<CommaSeparatedGroupNode>(n));
+			break;
+		case node_type_e::Subscripted_Variable:
+			print_attributes(*cast<SubscriptedVariableNode>(n));
+			break;
+		case node_type_e::Program:
+			print_attributes(*cast<ProgramNode>(n));
+			break;
 
-		std::print(p.os, "{}<node type=\"{}\"", current_tab, t);
-		if (p.include_attributes) {
-			print_attributes(n, t, p);
+			// ternary nodes
+
+		case node_type_e::If_Else_Statement:
+			print_attributes(*cast<IfElseNode>(n));
+			break;
+
+			// binary nodes
+
+		case node_type_e::Assignation:
+			print_attributes(*cast<AssignationNode>(n));
+			break;
+		case node_type_e::Declaration_Declare:
+			print_attributes(*cast<DeclarationDeclareNode>(n));
+			break;
+		case node_type_e::Declaration_Const:
+			print_attributes(*cast<DeclarationConstNode>(n));
+			break;
+		case node_type_e::Declaration_Let:
+			print_attributes(*cast<DeclarationLetNode>(n));
+			break;
+		case node_type_e::Sequence:
+			print_attributes(*cast<SequenceNode>(n));
+			break;
+		case node_type_e::While_Loop:
+			print_attributes(*cast<WhileLoopNode>(n));
+			break;
+
+			// unary nodes
+
+		case node_type_e::Negation:
+			print_attributes(*cast<NegationNode>(n));
+			break;
+		case node_type_e::Negative:
+			print_attributes(*cast<NegativeNode>(n));
+			break;
+		case node_type_e::Positive:
+			print_attributes(*cast<PositiveNode>(n));
+			break;
+
+			// zero-ary nodes
+
+		case node_type_e::Literal_True:
+			print_attributes(*cast<LiteralTrueNode>(n));
+			break;
+		case node_type_e::Literal_False:
+			print_attributes(*cast<LiteralFalseNode>(n));
+			break;
+		case node_type_e::Literal_Signed_Integer:
+			print_attributes(*cast<LiteralSignedIntegerNode>(n));
+			break;
+		case node_type_e::Literal_Unsigned_Integer:
+			print_attributes(*cast<LiteralUnsignedIntegerNode>(n));
+			break;
+		case node_type_e::Literal_Decimal:
+			print_attributes(*cast<LiteralDecimalNode>(n));
+			break;
+		case node_type_e::Literal_String:
+			print_attributes(*cast<LiteralStringNode>(n));
+			break;
+		case node_type_e::Variable:
+			print_attributes(*cast<VariableNode>(n));
+			break;
+
+			// others
+
+		case node_type_e::None: break;
 		}
-		std::println(p.os, ">");
-
-		print_xml_tree_(ternary.get_first_child(), next_params);
-		print_xml_tree_(ternary.get_second_child(), next_params);
-		print_xml_tree_(ternary.get_third_child(), next_params);
-
-		std::println(p.os, "{}</node>", current_tab);
-		return;
 	}
 
-	if (is_node_binary(t)) {
-		const auto& binary = *cast<BinaryNode>(n);
+	void print_xml_tree(const std::unique_ptr<Node>& n, const size_t depth)
+	{
+		const size_t current_tab_length =
+			m_initial_tab_size + depth * m_sep.size();
 
-		std::print(p.os, "{}<node type=\"{}\"", current_tab, t);
-		if (p.include_attributes) {
-			print_attributes(n, t, p);
+		if (m_use_tab and current_tab_length >= m_tabs.size()) {
+			m_tabs += std::string{m_sep};
 		}
-		std::println(p.os, ">");
 
-		print_xml_tree_(binary.get_left_child(), next_params);
-		print_xml_tree_(binary.get_right_child(), next_params);
+		const std::string_view current_tab =
+			m_use_tab ? std::string_view{m_tabs.data(), current_tab_length}
+					  : "";
 
-		std::println(p.os, "{}</node>", current_tab);
-		return;
+		const auto t = n->get_node_type();
+
+		if (is_node_n_ary(t)) {
+			const auto& nary = *cast<NAryNode>(n);
+
+			std::print(m_os, "{}<node type=\"{}\"", current_tab, t);
+			if (m_include_attributes) {
+				print_attributes(n, t);
+			}
+			std::println(m_os, ">");
+
+			for (const auto& child : nary.get_children()) {
+				print_xml_tree(child, depth + 1);
+			}
+
+			std::println(m_os, "{}</node>", current_tab);
+			return;
+		}
+
+		if (is_node_ternary(t)) {
+			const auto& ternary = *cast<TernaryNode>(n);
+
+			std::print(m_os, "{}<node type=\"{}\"", current_tab, t);
+			if (m_include_attributes) {
+				print_attributes(n, t);
+			}
+			std::println(m_os, ">");
+
+			print_xml_tree(ternary.get_first_child(), depth + 1);
+			print_xml_tree(ternary.get_second_child(), depth + 1);
+			print_xml_tree(ternary.get_third_child(), depth + 1);
+
+			std::println(m_os, "{}</node>", current_tab);
+			return;
+		}
+
+		if (is_node_binary(t)) {
+			const auto& binary = *cast<BinaryNode>(n);
+
+			std::print(m_os, "{}<node type=\"{}\"", current_tab, t);
+			if (m_include_attributes) {
+				print_attributes(n, t);
+			}
+			std::println(m_os, ">");
+
+			print_xml_tree(binary.get_left_child(), depth + 1);
+			print_xml_tree(binary.get_right_child(), depth + 1);
+
+			std::println(m_os, "{}</node>", current_tab);
+			return;
+		}
+
+		if (is_node_unary(t)) {
+			const auto& unary = *cast<UnaryNode>(n);
+
+			std::print(m_os, "{}<node type=\"{}\"", current_tab, t);
+			if (m_include_attributes) {
+				print_attributes(n, t);
+			}
+			std::println(m_os, ">");
+
+			print_xml_tree(unary.get_child(), depth + 1);
+
+			std::println(m_os, "{}</node>", current_tab);
+			return;
+		}
+
+		if (is_node_zeroary(t)) {
+			std::print(m_os, "{}<node type=\"{}\"", current_tab, t);
+			if (m_include_attributes) {
+				print_attributes(n, t);
+			}
+			std::println(m_os, "></node>");
+			return;
+		}
 	}
 
-	if (is_node_unary(t)) {
-		const auto& unary = *cast<UnaryNode>(n);
+private:
 
-		std::print(p.os, "{}<node type=\"{}\"", current_tab, t);
-		if (p.include_attributes) {
-			print_attributes(n, t, p);
-		}
-		std::println(p.os, ">");
+	std::string m_tabs;
+	const size_t m_initial_tab_size;
 
-		print_xml_tree_(unary.get_child(), next_params);
-
-		std::println(p.os, "{}</node>", current_tab);
-		return;
-	}
-
-	if (is_node_zeroary(t)) {
-		std::print(p.os, "{}<node type=\"{}\"", current_tab, t);
-		if (p.include_attributes) {
-			print_attributes(n, t, p);
-		}
-		std::println(p.os, "></node>");
-		return;
-	}
-}
+	std::ostream& m_os;
+	const std::string_view m_sep;
+	const bool m_use_tab;
+	const bool m_include_attributes;
+};
 
 void print_xml_tree(const std::unique_ptr<Node>& n, PrintXMLTreeParams p)
 {
-	std::vector<std::string> tabs;
-	tabs.reserve(20);
-	tabs.emplace_back(p.start);
-	PARAMS ps{
-		.os = p.os,
-		.sep = p.sep,
-		.use_tab = p.use_tab,
-		.include_attributes = p.include_attributes,
-		.tabs = tabs,
-		.depth = 0
-	};
-	print_xml_tree_(n, ps);
+	XMLTreePrinter printer(
+		p.os, p.start, p.sep, p.use_tab, p.include_attributes
+	);
+	printer.print_xml_tree(n, 0);
 }
 
 } // namespace ast
