@@ -32,9 +32,7 @@
 #pragma once
 
 #include <source_location>
-#include <filesystem>
 #include <optional>
-#include <string>
 
 #include <ale/logger/colors.hpp>
 
@@ -44,36 +42,29 @@
 	template <typename callable_t>                                             \
 	struct TAB_NAME(name) {                                                    \
 		TAB_NAME(name)(                                                        \
-			const std::source_location loc,                                    \
+			SourceLocation && loc,                                             \
 			const std::optional<size_t> token_num,                             \
 			callable_t&& print                                                 \
 		) noexcept                                                             \
-			: source_file_name(                                                \
-				  std::filesystem::relative(                                   \
-					  loc.file_name(), PROJECT_DIRECTORY                       \
-				  )                                                            \
-					  .string()                                                \
-			  ),                                                               \
-			  function_name(loc.function_name()),                              \
-			  file_line_number(loc.line()),                                    \
+			: location(std::move(loc)),                                        \
 			  token_number(token_num),                                         \
 			  print_function(std::forward<callable_t>(print))                  \
 		{                                                                      \
 			if (token_number) {                                                \
 				print_function(                                                \
 					ITALICS(color) "({}::{} [{}]) Function {}" END_COLOR,      \
-					source_file_name,                                          \
-					file_line_number,                                          \
+					location.relative_filename,                                \
+					location.line(),                                           \
 					*token_number,                                             \
-					function_name                                              \
+					location.function_name()                                   \
 				);                                                             \
 			}                                                                  \
 			else {                                                             \
 				print_function(                                                \
 					ITALICS(color) "({}::{}) Function {}" END_COLOR,           \
-					source_file_name,                                          \
-					file_line_number,                                          \
-					function_name                                              \
+					location.relative_filename,                                \
+					location.line(),                                           \
+					location.function_name()                                   \
 				);                                                             \
 			}                                                                  \
 			get_instance().push_tab();                                         \
@@ -86,18 +77,18 @@
 			if (token_number) {                                                \
 				print_function(                                                \
 					DIM(color) "({}::{} [{}]) Function {}" END_COLOR,          \
-					source_file_name,                                          \
-					file_line_number,                                          \
+					location.relative_filename,                                \
+					location.line(),                                           \
 					*token_number,                                             \
-					function_name                                              \
+					location.function_name()                                   \
 				);                                                             \
 			}                                                                  \
 			else {                                                             \
 				print_function(                                                \
 					DIM(color) "({}::{}) Function {}" END_COLOR,               \
-					source_file_name,                                          \
-					file_line_number,                                          \
-					function_name                                              \
+					location.relative_filename,                                \
+					location.line(),                                           \
+					location.function_name()                                   \
 				);                                                             \
 			}                                                                  \
 		}                                                                      \
@@ -105,9 +96,7 @@
 		TAB_NAME(name) & operator= (const TAB_NAME(name) &) noexcept = delete; \
 		TAB_NAME(name) & operator= (TAB_NAME(name) &&) noexcept = default;     \
                                                                                \
-		const std::string source_file_name;                                    \
-		const std::string function_name;                                       \
-		const size_t file_line_number;                                         \
+		const SourceLocation location;                                         \
 		const std::optional<size_t> token_number;                              \
 		const callable_t print_function;                                       \
 	}

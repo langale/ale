@@ -41,6 +41,17 @@
 namespace ale {
 namespace logger {
 
+struct SourceLocation : std::source_location {
+	const std::string relative_filename;
+
+	SourceLocation(std::source_location loc, const std::string_view directory)
+		: std::source_location(std::move(loc)),
+		  relative_filename(
+			  std::filesystem::relative(file_name(), directory).string()
+		  )
+	{ }
+};
+
 /**
  * @brief Logger class.
  *
@@ -248,61 +259,53 @@ void printlnerr(std::format_string<args_t...> fmt, args_t&&...args)
 
 template <typename... args_t>
 void printloc(
-	const std::source_location loc,
-	std::format_string<args_t...> fmt,
-	args_t&&...args
+	const SourceLocation loc, std::format_string<args_t...> fmt, args_t&&...args
 )
 {
 	auto& l = get_instance();
-	const auto filename =
-		std::filesystem::relative(loc.file_name(), PROJECT_DIRECTORY).string();
 
-	std::print(l.out(), "{}({}::{}) ", l.tab(), filename, loc.line());
+	std::print(
+		l.out(), "{}({}::{}) ", l.tab(), loc.relative_filename, loc.line()
+	);
 	std::print(l.out(), fmt, std::forward<args_t>(args)...);
 }
 
 template <typename... args_t>
 void printlnloc(
-	const std::source_location loc,
-	std::format_string<args_t...> fmt,
-	args_t&&...args
+	const SourceLocation loc, std::format_string<args_t...> fmt, args_t&&...args
 )
 {
 	auto& l = get_instance();
-	const auto filename =
-		std::filesystem::relative(loc.file_name(), PROJECT_DIRECTORY).string();
 
-	std::print(l.out(), "{}({}::{}) ", l.tab(), filename, loc.line());
+	std::print(
+		l.out(), "{}({}::{}) ", l.tab(), loc.relative_filename, loc.line()
+	);
 	std::println(l.out(), fmt, std::forward<args_t>(args)...);
 }
 
 template <typename... args_t>
 void printerrloc(
-	const std::source_location loc,
-	std::format_string<args_t...> fmt,
-	args_t&&...args
+	const SourceLocation loc, std::format_string<args_t...> fmt, args_t&&...args
 )
 {
 	auto& l = get_instance();
-	const auto filename =
-		std::filesystem::relative(loc.file_name(), PROJECT_DIRECTORY).string();
 
-	std::print(l.err(), "{}({}::{}) ", l.tab(), filename, loc.line());
+	std::print(
+		l.err(), "{}({}::{}) ", l.tab(), loc.relative_filename, loc.line()
+	);
 	std::print(l.err(), fmt, std::forward<args_t>(args)...);
 }
 
 template <typename... args_t>
 void printlnerrloc(
-	const std::source_location loc,
-	std::format_string<args_t...> fmt,
-	args_t&&...args
+	const SourceLocation loc, std::format_string<args_t...> fmt, args_t&&...args
 )
 {
 	auto& l = get_instance();
-	const auto filename =
-		std::filesystem::relative(loc.file_name(), PROJECT_DIRECTORY).string();
 
-	std::print(l.err(), "{}({}::{}) ", l.tab(), filename, loc.line());
+	std::print(
+		l.err(), "{}({}::{}) ", l.tab(), loc.relative_filename, loc.line()
+	);
 	std::println(l.err(), fmt, std::forward<args_t>(args)...);
 }
 

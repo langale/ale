@@ -38,25 +38,29 @@
 
 #define ALE_ENTER_PARSER_FUNCTION(func, i)                                     \
 	ale::logger::CyanTab parser_tabulator_variable_do_not_use(                 \
-		std::source_location::current(),                                       \
+		ale::logger::SourceLocation(                                           \
+			std::source_location::current(), ALE_PROJECT_DIRECTORY             \
+		),                                                                     \
 		{i},                                                                   \
-		[]<typename... types_t>(                                               \
-			std::format_string<types_t...> fmt, types_t&&...args               \
+		[]<typename... args_t>(                                                \
+			std::format_string<args_t...> fmt, args_t&&...args                 \
 		)                                                                      \
 		{                                                                      \
-			func(fmt, std::forward<types_t>(args)...);                         \
+			func(fmt, std::forward<args_t>(args)...);                          \
 		}                                                                      \
 	)
 
 #define ALE_ENTER_FUNCTION(func)                                               \
 	ale::logger::GrayTab ale_tabulator_variable_do_not_use(                    \
-		std::source_location::current(),                                       \
+		ale::logger::SourceLocation(                                           \
+			std::source_location::current(), ALE_PROJECT_DIRECTORY             \
+		),                                                                     \
 		{},                                                                    \
-		[]<typename... types_t>(                                               \
-			std::format_string<types_t...> fmt, types_t&&...args               \
+		[]<typename... args_t>(                                                \
+			std::format_string<args_t...> fmt, args_t&&...args                 \
 		)                                                                      \
 		{                                                                      \
-			func(fmt, std::forward<types_t>(args)...);                         \
+			func(fmt, std::forward<args_t>(args)...);                          \
 		}                                                                      \
 	)
 
@@ -64,12 +68,13 @@
 
 #define ALE_PRINT_LOC(func, fmt, ...)                                          \
 	ALE_FUNC_LOCATION_NAME(func)(                                              \
-		std::source_location::current(), fmt __VA_OPT__(, ) __VA_ARGS__        \
+		ale::logger::SourceLocation(                                           \
+			std::source_location::current(), ALE_PROJECT_DIRECTORY             \
+		),                                                                     \
+		fmt __VA_OPT__(, ) __VA_ARGS__                                         \
 	)
 
 #else
-
-#define ALE_FILENAME
 
 #define ALE_ENTER_PARSER_FUNCTION(func, i)
 
