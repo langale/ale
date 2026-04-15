@@ -37,23 +37,16 @@
 namespace ale {
 namespace ast {
 
-/// Node containing the 'true' value.
 class LiteralTrueNode : public ZeroAryNode {
 public:
 
-	/// Constructor.
 	LiteralTrueNode() noexcept
 		: ZeroAryNode()
 	{ }
-	/// Deleted copy constructor.
 	LiteralTrueNode(const LiteralTrueNode&) noexcept = delete;
-	/// Deleted move constructor.
 	LiteralTrueNode(LiteralTrueNode&&) noexcept = delete;
-	/// Deleted copy assignment operator.
 	LiteralTrueNode& operator= (const LiteralTrueNode&) noexcept = delete;
-	/// Deleted move assignment operator.
 	LiteralTrueNode& operator= (LiteralTrueNode&&) noexcept = delete;
-	/// Default destructor.
 	~LiteralTrueNode() noexcept override = default;
 
 	/* MODIFIERS */

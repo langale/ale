@@ -31,6 +31,9 @@
 
 #pragma once
 
+#if defined DEBUG
+#include <cassert>
+#endif
 #include <memory>
 #include <string>
 
@@ -40,23 +43,16 @@
 namespace ale {
 namespace ast {
 
-/// Node containing the name of a variable.
 class VariableNode : public ZeroAryNode {
 public:
 
-	/// Constructor.
 	VariableNode() noexcept
 		: ZeroAryNode()
 	{ }
-	/// Deleted copy constructor.
 	VariableNode(const VariableNode&) noexcept = delete;
-	/// Deleted move constructor.
 	VariableNode(VariableNode&&) noexcept = delete;
-	/// Deleted copy assignment operator.
 	VariableNode& operator= (const VariableNode&) noexcept = delete;
-	/// Deleted move assignment operator.
 	VariableNode& operator= (VariableNode&&) noexcept = delete;
-	/// Default destructor.
 	~VariableNode() noexcept override = default;
 
 	/* MODIFIERS */
@@ -65,35 +61,27 @@ public:
 
 	/* SETTERS */
 
-	/// Sets the variable name to this node.
 	void set_variable_name(std::string&& v) noexcept
 	{
+#if defined DEBUG
+		assert(v != "");
+#endif
 		m_name = std::move(v);
-		// TODO: write a check that ensures that the variable's name is not empty
 	}
-	/// Sets the variable name to this node.
 	void set_variable_name(const std::string& v) noexcept
 	{
+#if defined DEBUG
+		assert(v != "");
+#endif
 		m_name = v;
-		// TODO: write a check that ensures that the variable's name is not empty
 	}
 
 	/* GETTERS */
 
-	/**
-	 * @brief The name of this variable.
-	 * @returns A constant reference to the std::string that contains the name
-	 * of the variable.
-	 */
 	[[nodiscard]] const std::string& get_variable_name() const noexcept
 	{
 		return m_name;
 	}
-	/**
-	 * @brief The name of this variable.
-	 * @returns A non-constant reference to the std::string that contains the
-	 * name of the variable.
-	 */
 	[[nodiscard]] std::string& get_variable_name() noexcept
 	{
 		return m_name;
@@ -113,11 +101,9 @@ public:
 
 private:
 
-	/// The name of this variable.
 	std::string m_name;
 };
 
-/// Factory method to create a variable node.
 [[nodiscard]] inline std::unique_ptr<VariableNode>
 make_variable_node(std::string&& v) noexcept
 {
@@ -125,7 +111,7 @@ make_variable_node(std::string&& v) noexcept
 	n->set_variable_name(std::move(v));
 	return n;
 }
-/// Factory method to create a variable node.
+
 [[nodiscard]] inline std::unique_ptr<VariableNode>
 make_variable_node(const std::string& v) noexcept
 {

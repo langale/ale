@@ -39,19 +39,13 @@ namespace ast {
 class LiteralDecimalNode : public LiteralNumericNode<double> {
 public:
 
-	/// Constructor.
 	LiteralDecimalNode() noexcept
 		: LiteralNumericNode<double>()
 	{ }
-	/// Deleted copy constructor.
 	LiteralDecimalNode(const LiteralDecimalNode&) noexcept = delete;
-	/// Deleted move constructor.
 	LiteralDecimalNode(LiteralDecimalNode&&) noexcept = delete;
-	/// Deleted copy assignment operator.
 	LiteralDecimalNode& operator= (const LiteralDecimalNode&) noexcept = delete;
-	/// Deleted move assignment operator.
 	LiteralDecimalNode& operator= (LiteralDecimalNode&&) noexcept = delete;
-	/// Default destructor.
 	~LiteralDecimalNode() noexcept override = default;
 
 	/* GETTERS */

@@ -41,24 +41,17 @@ concept is_literal_c =
 	std::is_integral_v<type_t> or std::is_floating_point_v<type_t> or
 	std::is_same_v<type_t, std::string>;
 
-/// Node containing a literal value.
 template <is_literal_c type_t>
 class LiteralNode : public ZeroAryNode {
 public:
 
-	/// Constructor.
 	LiteralNode() noexcept
 		: ZeroAryNode()
 	{ }
-	/// Deleted copy constructor.
 	LiteralNode(const LiteralNode&) noexcept = delete;
-	/// Deleted move constructor.
 	LiteralNode(LiteralNode&&) noexcept = delete;
-	/// Deleted copy assignment operator.
 	LiteralNode& operator= (const LiteralNode&) noexcept = delete;
-	/// Deleted move assignment operator.
 	LiteralNode& operator= (LiteralNode&&) noexcept = delete;
-	/// Default destructor.
 	~LiteralNode() noexcept override = default;
 
 	/* MODIFIERS */

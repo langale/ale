@@ -41,21 +41,15 @@ namespace ast {
 class LiteralSignedIntegerNode : public LiteralIntegerNode<int64_t> {
 public:
 
-	/// Constructor.
 	LiteralSignedIntegerNode() noexcept
 		: LiteralIntegerNode<int64_t>()
 	{ }
-	/// Deleted copy constructor.
 	LiteralSignedIntegerNode(const LiteralSignedIntegerNode&) noexcept = delete;
-	/// Deleted move constructor.
 	LiteralSignedIntegerNode(LiteralSignedIntegerNode&&) noexcept = delete;
-	/// Deleted copy assignment operator.
 	LiteralSignedIntegerNode&
 	operator= (const LiteralSignedIntegerNode&) noexcept = delete;
-	/// Deleted move assignment operator.
 	LiteralSignedIntegerNode&
 	operator= (LiteralSignedIntegerNode&&) noexcept = delete;
-	/// Default destructor.
 	~LiteralSignedIntegerNode() noexcept override = default;
 
 	/* GETTERS */

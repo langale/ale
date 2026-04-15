@@ -39,23 +39,16 @@
 namespace ale {
 namespace ast {
 
-/// Node containing the 'false' value.
 class LiteralFalseNode : public ZeroAryNode {
 public:
 
-	/// Constructor.
 	LiteralFalseNode() noexcept
 		: ZeroAryNode()
 	{ }
-	/// Deleted copy constructor.
 	LiteralFalseNode(const LiteralFalseNode&) noexcept = delete;
-	/// Deleted move constructor.
 	LiteralFalseNode(LiteralFalseNode&&) noexcept = delete;
-	/// Deleted copy assignment operator.
 	LiteralFalseNode& operator= (const LiteralFalseNode&) noexcept = delete;
-	/// Deleted move assignment operator.
 	LiteralFalseNode& operator= (LiteralFalseNode&&) noexcept = delete;
-	/// Default destructor.
 	~LiteralFalseNode() noexcept override = default;
 
 	/* MODIFIERS */

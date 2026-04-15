@@ -41,19 +41,13 @@ namespace ast {
 class LiteralStringNode : public LiteralNode<std::string> {
 public:
 
-	/// Constructor.
 	LiteralStringNode() noexcept
 		: LiteralNode<std::string>()
 	{ }
-	/// Deleted copy constructor.
 	LiteralStringNode(const LiteralStringNode&) noexcept = delete;
-	/// Deleted move constructor.
 	LiteralStringNode(LiteralStringNode&&) noexcept = delete;
-	/// Deleted copy assignment operator.
 	LiteralStringNode& operator= (const LiteralStringNode&) noexcept = delete;
-	/// Deleted move assignment operator.
 	LiteralStringNode& operator= (LiteralStringNode&&) noexcept = delete;
-	/// Default destructor.
 	~LiteralStringNode() noexcept override = default;
 
 	/* GETTERS */

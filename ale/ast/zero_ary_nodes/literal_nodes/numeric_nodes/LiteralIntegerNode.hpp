@@ -42,19 +42,13 @@ template <std::integral type_t>
 class LiteralIntegerNode : public LiteralNumericNode<type_t> {
 public:
 
-	/// Constructor.
 	LiteralIntegerNode() noexcept
 		: LiteralNumericNode<type_t>()
 	{ }
-	/// Deleted copy constructor.
 	LiteralIntegerNode(const LiteralIntegerNode&) noexcept = delete;
-	/// Deleted move constructor.
 	LiteralIntegerNode(LiteralIntegerNode&&) noexcept = delete;
-	/// Deleted copy assignment operator.
 	LiteralIntegerNode& operator= (const LiteralIntegerNode&) noexcept = delete;
-	/// Deleted move assignment operator.
 	LiteralIntegerNode& operator= (LiteralIntegerNode&&) noexcept = delete;
-	/// Default destructor.
 	~LiteralIntegerNode() noexcept override = default;
 };
 

@@ -45,19 +45,13 @@ template <IsNumericLiteral_c type_t>
 class LiteralNumericNode : public LiteralNode<type_t> {
 public:
 
-	/// Constructor.
 	LiteralNumericNode() noexcept
 		: LiteralNode<type_t>()
 	{ }
-	/// Deleted copy constructor.
 	LiteralNumericNode(const LiteralNumericNode&) noexcept = delete;
-	/// Deleted move constructor.
 	LiteralNumericNode(LiteralNumericNode&&) noexcept = delete;
-	/// Deleted copy assignment operator.
 	LiteralNumericNode& operator= (const LiteralNumericNode&) noexcept = delete;
-	/// Deleted move assignment operator.
 	LiteralNumericNode& operator= (LiteralNumericNode&&) noexcept = delete;
-	/// Default destructor.
 	~LiteralNumericNode() noexcept override = default;
 
 	/* SETTERS */
