@@ -47,7 +47,7 @@ function(configure_object thing)
 
 	# Definitions
 
-	define_symbol(${thing} -DPROJECT_DIRECTORY="${ALE_DIR}")
+	define_symbol(${thing} -DALE_PROJECT_DIRECTORY="${ALE_DIR}")
 
 	# Warning flags
 
@@ -112,7 +112,6 @@ function(configure_object thing)
 	# Include paths
 
 	target_include_directories(${thing} PRIVATE ${ALE_DIR})
-	
 
 endfunction(configure_object)
 
