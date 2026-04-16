@@ -87,7 +87,7 @@ ParseResult Parser::parse_while_loop_statement(ParseParams p)
 		"Unexpected end of program after 'while ('."
 	);
 
-	ParseResult condition_w = parse_boolean_expression(p);
+	ParseResult condition_w = parse_expression_boolean(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		logger::println,
 		condition_w,

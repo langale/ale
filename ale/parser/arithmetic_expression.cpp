@@ -185,7 +185,7 @@ template <typename callable_t>
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult Parser::parse_arithmetic_expression_7(ParseParams p)
+ParseResult Parser::parse_expression_arithmetic_7(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
@@ -199,7 +199,7 @@ ParseResult Parser::parse_arithmetic_expression_7(ParseParams p)
 		ALE_PRINT_LOC(aleprln, "Found unary minus token.");
 
 		ParseResult res_w =
-			parse_arithmetic_expression_7(next_params(p, p.i + 1));
+			parse_expression_arithmetic_7(next_params(p, p.i + 1));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			res_w,
@@ -235,7 +235,7 @@ ParseResult Parser::parse_arithmetic_expression_7(ParseParams p)
 		ALE_PRINT_LOC(aleprln, "Found unary plus token.");
 
 		ParseResult res_w =
-			parse_arithmetic_expression_7(next_params(p, p.i + 1));
+			parse_expression_arithmetic_7(next_params(p, p.i + 1));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			res_w,
@@ -271,7 +271,7 @@ ParseResult Parser::parse_arithmetic_expression_7(ParseParams p)
 		ALE_PRINT_LOC(aleprln, "Found unary not token.");
 
 		ParseResult res_w =
-			parse_arithmetic_expression_7(next_params(p, p.i + 1));
+			parse_expression_arithmetic_7(next_params(p, p.i + 1));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			res_w,
@@ -379,7 +379,7 @@ ParseResult Parser::parse_arithmetic_expression_7(ParseParams p)
 
 	if (get_token_type(p.i) == token_type_e::Parenthesis_Left) {
 
-		ParseResult res_w = parse_boolean_expression(
+		ParseResult res_w = parse_expression_boolean(
 			{.i = p.i + 1, .calculate_sequence_depth = false}
 		);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -429,7 +429,7 @@ ParseResult Parser::parse_arithmetic_expression_7(ParseParams p)
 
 // sequences
 
-ParseResult Parser::parse_boolean_expression_6(ParseParams p)
+ParseResult Parser::parse_expression_boolean_6(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
@@ -437,7 +437,7 @@ ParseResult Parser::parse_boolean_expression_6(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Expression_Boolean_6);
 	}
 
-	ParseResult left_w = parse_arithmetic_expression_7(p);
+	ParseResult left_w = parse_expression_arithmetic_7(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		left_w,
@@ -490,7 +490,7 @@ ParseResult Parser::parse_boolean_expression_6(ParseParams p)
 		);
 
 		ParseResult right_w =
-			parse_arithmetic_expression_7(next_params(p, p.i + 3));
+			parse_expression_arithmetic_7(next_params(p, p.i + 3));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			left_w,
@@ -539,7 +539,7 @@ ParseResult Parser::parse_boolean_expression_6(ParseParams p)
 	);
 }
 
-ParseResult Parser::parse_boolean_expression_5(ParseParams p)
+ParseResult Parser::parse_expression_boolean_5(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
@@ -547,7 +547,7 @@ ParseResult Parser::parse_boolean_expression_5(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Expression_Boolean_5);
 	}
 
-	ParseResult left_w = parse_boolean_expression_6(p);
+	ParseResult left_w = parse_expression_boolean_6(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		left_w,
@@ -605,7 +605,7 @@ ParseResult Parser::parse_boolean_expression_5(ParseParams p)
 		);
 
 		ParseResult right_w =
-			parse_boolean_expression_6(next_params(p, p.i + 3));
+			parse_expression_boolean_6(next_params(p, p.i + 3));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			right_w,
@@ -650,7 +650,7 @@ ParseResult Parser::parse_boolean_expression_5(ParseParams p)
 	);
 }
 
-ParseResult Parser::parse_boolean_expression_4(ParseParams p)
+ParseResult Parser::parse_expression_boolean_4(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
@@ -658,7 +658,7 @@ ParseResult Parser::parse_boolean_expression_4(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Expression_Boolean_4);
 	}
 
-	ParseResult left_w = parse_boolean_expression_5(p);
+	ParseResult left_w = parse_expression_boolean_5(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		left_w,
@@ -716,7 +716,7 @@ ParseResult Parser::parse_boolean_expression_4(ParseParams p)
 		);
 
 		ParseResult right_w =
-			parse_boolean_expression_5(next_params(p, p.i + 3));
+			parse_expression_boolean_5(next_params(p, p.i + 3));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			right_w,
@@ -761,7 +761,7 @@ ParseResult Parser::parse_boolean_expression_4(ParseParams p)
 	);
 }
 
-ParseResult Parser::parse_arithmetic_expression_6(ParseParams p)
+ParseResult Parser::parse_expression_arithmetic_6(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
@@ -769,7 +769,7 @@ ParseResult Parser::parse_arithmetic_expression_6(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_6);
 	}
 
-	ParseResult left_w = parse_boolean_expression_4(p);
+	ParseResult left_w = parse_expression_boolean_4(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		left_w,
@@ -813,7 +813,7 @@ ParseResult Parser::parse_arithmetic_expression_6(ParseParams p)
 		);
 
 		ParseResult right_w =
-			parse_boolean_expression_4(next_params(p, p.i + 3));
+			parse_expression_boolean_4(next_params(p, p.i + 3));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			left_w,
@@ -860,7 +860,7 @@ ParseResult Parser::parse_arithmetic_expression_6(ParseParams p)
 							 : make_matched_rule(std::move(parent), p.i, false);
 }
 
-ParseResult Parser::parse_arithmetic_expression_5(ParseParams p)
+ParseResult Parser::parse_expression_arithmetic_5(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
@@ -868,7 +868,7 @@ ParseResult Parser::parse_arithmetic_expression_5(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_5);
 	}
 
-	ParseResult left_w = parse_arithmetic_expression_6(p);
+	ParseResult left_w = parse_expression_arithmetic_6(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		left_w,
@@ -912,7 +912,7 @@ ParseResult Parser::parse_arithmetic_expression_5(ParseParams p)
 		);
 
 		ParseResult right_w =
-			parse_arithmetic_expression_6(next_params(p, p.i + 3));
+			parse_expression_arithmetic_6(next_params(p, p.i + 3));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			right_w,
@@ -959,7 +959,7 @@ ParseResult Parser::parse_arithmetic_expression_5(ParseParams p)
 							 : make_matched_rule(std::move(parent), p.i, false);
 }
 
-ParseResult Parser::parse_arithmetic_expression_4(ParseParams p)
+ParseResult Parser::parse_expression_arithmetic_4(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
@@ -967,7 +967,7 @@ ParseResult Parser::parse_arithmetic_expression_4(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_4);
 	}
 
-	ParseResult left_w = parse_arithmetic_expression_5(p);
+	ParseResult left_w = parse_expression_arithmetic_5(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		left_w,
@@ -1011,7 +1011,7 @@ ParseResult Parser::parse_arithmetic_expression_4(ParseParams p)
 		);
 
 		ParseResult right_w =
-			parse_arithmetic_expression_5(next_params(p, p.i + 3));
+			parse_expression_arithmetic_5(next_params(p, p.i + 3));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			right_w,
@@ -1060,7 +1060,7 @@ ParseResult Parser::parse_arithmetic_expression_4(ParseParams p)
 
 // non-sequences
 
-ParseResult Parser::parse_arithmetic_expression_3(ParseParams p)
+ParseResult Parser::parse_expression_arithmetic_3(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
@@ -1069,7 +1069,7 @@ ParseResult Parser::parse_arithmetic_expression_3(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_3);
 	}
 
-	ParseResult left_w = parse_arithmetic_expression_4(p);
+	ParseResult left_w = parse_expression_arithmetic_4(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		left_w,
@@ -1113,7 +1113,7 @@ ParseResult Parser::parse_arithmetic_expression_3(ParseParams p)
 		);
 
 		ParseResult right_w =
-			parse_arithmetic_expression_4(next_params(p, p.i + 1));
+			parse_expression_arithmetic_4(next_params(p, p.i + 1));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			right_w,
@@ -1170,7 +1170,7 @@ ParseResult Parser::parse_arithmetic_expression_3(ParseParams p)
 							 : make_matched_rule(std::move(parent), p.i, false);
 }
 
-ParseResult Parser::parse_arithmetic_expression_2(ParseParams p)
+ParseResult Parser::parse_expression_arithmetic_2(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
@@ -1178,7 +1178,7 @@ ParseResult Parser::parse_arithmetic_expression_2(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_2);
 	}
 
-	ParseResult left_w = parse_arithmetic_expression_3(p);
+	ParseResult left_w = parse_expression_arithmetic_3(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		left_w,
@@ -1222,7 +1222,7 @@ ParseResult Parser::parse_arithmetic_expression_2(ParseParams p)
 		);
 
 		ParseResult right_w =
-			parse_arithmetic_expression_3(next_params(p, p.i + 1));
+			parse_expression_arithmetic_3(next_params(p, p.i + 1));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			right_w,
@@ -1279,7 +1279,7 @@ ParseResult Parser::parse_arithmetic_expression_2(ParseParams p)
 							 : make_matched_rule(std::move(parent), p.i, false);
 }
 
-ParseResult Parser::parse_arithmetic_expression_1(ParseParams p)
+ParseResult Parser::parse_expression_arithmetic_1(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
@@ -1287,7 +1287,7 @@ ParseResult Parser::parse_arithmetic_expression_1(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Expression_Arithmetic_1);
 	}
 
-	ParseResult left_w = parse_arithmetic_expression_2(p);
+	ParseResult left_w = parse_expression_arithmetic_2(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		left_w,
@@ -1333,7 +1333,7 @@ ParseResult Parser::parse_arithmetic_expression_1(ParseParams p)
 		);
 
 		ParseResult right_w =
-			parse_arithmetic_expression_2(next_params(p, p.i + 1));
+			parse_expression_arithmetic_2(next_params(p, p.i + 1));
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			right_w,
@@ -1390,10 +1390,10 @@ ParseResult Parser::parse_arithmetic_expression_1(ParseParams p)
 							 : make_matched_rule(std::move(parent), p.i, false);
 }
 
-ParseResult Parser::parse_arithmetic_expression(ParseParams p)
+ParseResult Parser::parse_expression_arithmetic(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
-	auto res_w = parse_arithmetic_expression_1(p);
+	auto res_w = parse_expression_arithmetic_1(p);
 	if (p.calculate_sequence_depth and result_is_matched_rule(res_w)) {
 		auto& res = std::get<MatchedRule>(res_w);
 		calculate_sequence_depths(*res.node.get(), 0);

@@ -122,7 +122,7 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 			"Unexpected end of program after '{'."
 		);
 
-		ParseResult expr_w = parse_arithmetic_expression(p);
+		ParseResult expr_w = parse_expression_arithmetic(p);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			aleprln,
 			expr_w,

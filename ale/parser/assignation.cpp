@@ -229,7 +229,7 @@ ParseResult Parser::parse_assignation(ParseParams p)
 		aleprln, "Try matching a Boolean expression at token {}.", p.i
 	);
 
-	ParseResult value_to_assign_w = parse_boolean_expression(p);
+	ParseResult value_to_assign_w = parse_expression_boolean(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		value_to_assign_w,

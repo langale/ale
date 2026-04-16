@@ -173,7 +173,7 @@ ParseResult Parser::parse_element(ParseParams p)
 	);
 
 	{
-		ParseResult res_w = parse_boolean_expression(p);
+		ParseResult res_w = parse_expression_boolean(p);
 		if (result_is_match_error(res_w)) {
 			return append_error(
 				std::move(res_w),

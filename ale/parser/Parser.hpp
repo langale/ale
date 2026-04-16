@@ -52,8 +52,8 @@ public:
 	[[nodiscard]] ParseResult parse_instruction_block(ParseParams);
 
 	// expressions
-	[[nodiscard]] ParseResult parse_arithmetic_expression(ParseParams);
-	[[nodiscard]] ParseResult parse_boolean_expression(ParseParams);
+	[[nodiscard]] ParseResult parse_expression_arithmetic(ParseParams);
+	[[nodiscard]] ParseResult parse_expression_boolean(ParseParams);
 
 	// non-nested sequences
 	[[nodiscard]] ParseResult parse_sequence_d(ParseParams p, size_t d);
@@ -85,21 +85,21 @@ public:
 private:
 
 	// arithmetic expressions
-	[[nodiscard]] ParseResult parse_arithmetic_expression_7(ParseParams p);
-	[[nodiscard]] ParseResult parse_arithmetic_expression_6(ParseParams p);
-	[[nodiscard]] ParseResult parse_arithmetic_expression_5(ParseParams p);
-	[[nodiscard]] ParseResult parse_arithmetic_expression_4(ParseParams p);
-	[[nodiscard]] ParseResult parse_arithmetic_expression_3(ParseParams p);
-	[[nodiscard]] ParseResult parse_arithmetic_expression_2(ParseParams p);
-	[[nodiscard]] ParseResult parse_arithmetic_expression_1(ParseParams p);
+	[[nodiscard]] ParseResult parse_expression_arithmetic_7(ParseParams p);
+	[[nodiscard]] ParseResult parse_expression_arithmetic_6(ParseParams p);
+	[[nodiscard]] ParseResult parse_expression_arithmetic_5(ParseParams p);
+	[[nodiscard]] ParseResult parse_expression_arithmetic_4(ParseParams p);
+	[[nodiscard]] ParseResult parse_expression_arithmetic_3(ParseParams p);
+	[[nodiscard]] ParseResult parse_expression_arithmetic_2(ParseParams p);
+	[[nodiscard]] ParseResult parse_expression_arithmetic_1(ParseParams p);
 
 	// boolean expressions
-	[[nodiscard]] ParseResult parse_boolean_expression_6(ParseParams p);
-	[[nodiscard]] ParseResult parse_boolean_expression_5(ParseParams p);
-	[[nodiscard]] ParseResult parse_boolean_expression_4(ParseParams p);
-	[[nodiscard]] ParseResult parse_boolean_expression_3(ParseParams p);
-	[[nodiscard]] ParseResult parse_boolean_expression_2(ParseParams p);
-	[[nodiscard]] ParseResult parse_boolean_expression_1(ParseParams p);
+	[[nodiscard]] ParseResult parse_expression_boolean_6(ParseParams p);
+	[[nodiscard]] ParseResult parse_expression_boolean_5(ParseParams p);
+	[[nodiscard]] ParseResult parse_expression_boolean_4(ParseParams p);
+	[[nodiscard]] ParseResult parse_expression_boolean_3(ParseParams p);
+	[[nodiscard]] ParseResult parse_expression_boolean_2(ParseParams p);
+	[[nodiscard]] ParseResult parse_expression_boolean_1(ParseParams p);
 
 private:
 
@@ -128,13 +128,13 @@ using ParsingFunction = ParseResult (Parser::*)(ParseParams);
 make_parsing_function(const rule_e func_name) noexcept
 {
 	if (func_name == rule_e::Parse_Expression_Arithmetic) {
-		return &Parser::parse_arithmetic_expression;
+		return &Parser::parse_expression_arithmetic;
 	}
 	if (func_name == rule_e::Parse_Assignation) {
 		return &Parser::parse_assignation;
 	}
 	if (func_name == rule_e::Parse_Expression_Boolean) {
-		return &Parser::parse_boolean_expression;
+		return &Parser::parse_expression_boolean;
 	}
 	if (func_name == rule_e::Parse_Declaration) {
 		return &Parser::parse_declaration;

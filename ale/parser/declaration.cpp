@@ -258,7 +258,7 @@ ParseResult Parser::parse_declaration(ParseParams p)
 	ALE_PRINT_LOC(aleprln, "Expect a Boolean expression.");
 
 	ParseResult value_to_assign_w =
-		parse_boolean_expression(next_params(p, p.i + 1));
+		parse_expression_boolean(next_params(p, p.i + 1));
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
