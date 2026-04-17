@@ -54,8 +54,9 @@ namespace parser {
 		return "Parse_Sequence_Nested_Simple";
 	case rule_e::Parse_Sequence_Nested_Recursive:
 		return "Parse_Sequence_Nested_Recursive";
-	case rule_e::Parse_Sequence_Nested: return "Parse_Sequence_Nested";
-	case rule_e::Parse_Sequence_Types:	return "Parse_Sequence_Types";
+	case rule_e::Parse_Sequence_Nested:		return "Parse_Sequence_Nested";
+	case rule_e::Parse_Sequence_Types:		return "Parse_Sequence_Types";
+	case rule_e::Parse_Boolean_Expressions: return "Parse_Boolean_Expressions";
 
 	case rule_e::Parse_Variable_List_Element:
 		return "Parse_Variable_List_Element";

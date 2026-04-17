@@ -40,14 +40,16 @@ namespace parser {
 enum class rule_e : std::uint8_t {
 	Parse_Variable_Literal_Subscripted,
 	Parse_Variable_Literal,
-	Parse_Variable_Literal_Types,
 
 	Parse_Sequence,
 	Parse_Sequence_Nested_Simple,
 	Parse_Sequence_Nested_Recursive,
 	Parse_Sequence_Nested,
-	Parse_Sequence_Types,
 
+	// compounds
+	Parse_Variable_Literal_Types,
+	Parse_Sequence_Types,
+	Parse_Boolean_Expressions,
 	Parse_Variable_List_Element,
 
 	Parse_Expression_Arithmetic_7,

@@ -71,6 +71,7 @@ public:
 	[[nodiscard]] ParseResult parse_variable_literal_types(ParseParams);
 	[[nodiscard]] ParseResult parse_sequence_types(ParseParams);
 	[[nodiscard]] ParseResult parse_variable_list_element(ParseParams);
+	[[nodiscard]] ParseResult parse_boolean_expressions(ParseParams);
 
 	// variables
 	[[nodiscard]] ParseResult parse_variable_literal_subscripted(ParseParams);
@@ -153,6 +154,9 @@ make_parsing_function(const rule_e func_name) noexcept
 	}
 	if (func_name == rule_e::Parse_Sequence_Nested) {
 		return &Parser::parse_sequence_nested;
+	}
+	if (func_name == rule_e::Parse_Boolean_Expressions) {
+		return &Parser::parse_boolean_expressions;
 	}
 	if (func_name == rule_e::Parse_Variable_Literal_Subscripted) {
 		return &Parser::parse_variable_literal_subscripted;
