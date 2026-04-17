@@ -86,7 +86,7 @@ using Variable = ast::VariableNode;
 /* -------------------------------------------------------------------------- */
 
 [[nodiscard]] static std::unique_ptr<ast::DeclarationNode>
-make_node(const token_type_e t)
+make_declaration_node(const token_type_e t)
 {
 	if (t == token_type_e::Keyword_Const) {
 		return std::make_unique<DeclarationConst>();
@@ -153,15 +153,15 @@ ParseResult Parser::parse_declaration(ParseParams p)
 	auto var_list_elem = std::move(std::get<MatchedRule>(var_list_elem_w));
 	p.i = var_list_elem.next_token;
 
-	// construct the node now
-	auto decl = make_node(declaration_token);
-
 	ALE_UNEXPECTED_END_OF_INPUT(
 		aleprln,
 		rule_e::Parse_Declaration,
 		"Unexpected end of program after variable sequence, or subscripted "
 		"variable, or variable."
 	);
+
+	// construct the node now
+	auto decl = make_declaration_node(declaration_token);
 
 	if (get_token_type(p.i) == token_type_e::Comma) {
 		auto group = std::make_unique<CommaSeparatedGroup>();
@@ -213,12 +213,6 @@ ParseResult Parser::parse_declaration(ParseParams p)
 		decl->set_left_child(std::move(var_list_elem.node));
 	}
 
-	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
-		rule_e::Parse_Declaration,
-		"Unexpected end of program after variable sequence, or subscripted "
-		"variable, or variable."
-	);
 	ALE_ENFORCE_TOKEN(aleprln, token_type_e::Colon, rule_e::Parse_Declaration);
 
 	++p.i;
@@ -295,14 +289,7 @@ ParseResult Parser::parse_declaration(ParseParams p)
 		group->push_node(std::move(value_declaration.node), false);
 
 		while (get_token_type(p.i) == token_type_e::Comma) {
-			++p.i;
-			ALE_UNEXPECTED_END_OF_INPUT(
-				aleprln,
-				rule_e::Parse_Declaration,
-				"Unexpected end of program after comma delimiter."
-			);
-
-			auto res_w = parse_boolean_expressions(next_params(p, p.i));
+			auto res_w = parse_boolean_expressions(next_params(p, p.i + 1));
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				aleprln,
 				res_w,

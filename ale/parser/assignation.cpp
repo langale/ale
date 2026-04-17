@@ -100,17 +100,17 @@ ParseResult Parser::parse_assignation(ParseParams p)
 
 	ALE_PRINT_LOC(aleprln, "Try matching a variable.");
 
-	ParseResult var_w = parse_variable_list_element(p);
+	ParseResult var_list_elem_w = parse_variable_list_element(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
-		var_w,
+		var_list_elem_w,
 		rule_e::Parse_Assignation,
 		error_e::Expected_Variable_Literal_Type,
 		ERROR_PARSING_VARIABLE_TYPES_MSG
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		aleprln,
-		var_w,
+		var_list_elem_w,
 		rule_e::Parse_Variable_Literal_Types,
 		std::vector{rule_e::Parse_Assignation},
 		std::vector{error_e::Expected_Variable_Literal_Type},
@@ -118,15 +118,9 @@ ParseResult Parser::parse_assignation(ParseParams p)
 		std::vector{p.i}
 	);
 
-	auto var = std::move(std::get<MatchedRule>(var_w));
+	auto var_list_elem = std::move(std::get<MatchedRule>(var_list_elem_w));
+	p.i = var_list_elem.next_token;
 
-	ALE_PRINT_LOC(
-		aleprln,
-		"Successfully parsed a variable '{}'.",
-		var.node->get_node_type()
-	);
-
-	p.i = var.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
 		aleprln,
 		rule_e::Parse_Assignation,
@@ -146,14 +140,12 @@ ParseResult Parser::parse_assignation(ParseParams p)
 		);
 	}
 
-	ALE_PRINT_LOC(aleprln, "Past comma and assignation.");
-
 	// construct the node now
 	auto assign = std::make_unique<Assignation>();
 
 	if (get_token_type(p.i) == token_type_e::Comma) {
 		auto group = std::make_unique<CommaSeparatedGroup>();
-		group->push_node(std::move(var.node), false);
+		group->push_node(std::move(var_list_elem.node), false);
 
 		while (p.i < m_num_tokens and
 			   get_token_type(p.i) == token_type_e::Comma) {
@@ -165,10 +157,10 @@ ParseResult Parser::parse_assignation(ParseParams p)
 				"Unexpected end of program after comma delimiter."
 			);
 
-			var_w = parse_variable_list_element(p);
+			var_list_elem_w = parse_variable_list_element(p);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				aleprln,
-				var_w,
+				var_list_elem_w,
 				rule_e::Parse_Assignation,
 				error_e::Expected_Identifier,
 				msg_expected_x_found_token_t(
@@ -177,7 +169,7 @@ ParseResult Parser::parse_assignation(ParseParams p)
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
 				aleprln,
-				var_w,
+				var_list_elem_w,
 				rule_e::Parse_Variable_Literal_Types,
 				std::vector{rule_e::Parse_Assignation},
 				std::vector{error_e::Expected_Identifier},
@@ -187,10 +179,10 @@ ParseResult Parser::parse_assignation(ParseParams p)
 				std::vector{p.i}
 			);
 
-			var = std::move(std::get<MatchedRule>(var_w));
-			group->push_node(std::move(var.node), false);
+			var_list_elem = std::move(std::get<MatchedRule>(var_list_elem_w));
+			group->push_node(std::move(var_list_elem.node), false);
 
-			p.i = var.next_token;
+			p.i = var_list_elem.next_token;
 			ALE_UNEXPECTED_END_OF_INPUT(
 				aleprln,
 				rule_e::Parse_Assignation,
@@ -204,13 +196,7 @@ ParseResult Parser::parse_assignation(ParseParams p)
 		assign->set_left_child(std::move(group));
 	}
 	else {
-		ALE_PRINT_LOC(aleprln, "Assign only variable to node.");
-
-#if defined DEBUG
-		assert(var.node != nullptr);
-#endif
-
-		assign->set_left_child(std::move(var.node));
+		assign->set_left_child(std::move(var_list_elem.node));
 	}
 
 	ALE_ENFORCE_TOKEN(aleprln, token_type_e::Equal, rule_e::Parse_Assignation);
@@ -256,14 +242,7 @@ ParseResult Parser::parse_assignation(ParseParams p)
 		group->push_node(std::move(value_assignation.node), false);
 
 		while (get_token_type(p.i) == token_type_e::Comma) {
-			++p.i;
-			ALE_UNEXPECTED_END_OF_INPUT(
-				aleprln,
-				rule_e::Parse_Assignation,
-				"Unexpected end of program after comma delimiter."
-			);
-
-			auto res_w = parse_boolean_expressions(next_params(p, p.i));
+			auto res_w = parse_boolean_expressions(next_params(p, p.i + 1));
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				aleprln,
 				res_w,
@@ -307,8 +286,9 @@ ParseResult Parser::parse_assignation(ParseParams p)
 		aleprln, token_type_e::Semicolon, rule_e::Parse_Assignation
 	);
 
-	++p.i;
-	return make_matched_rule(std::move(assign), p.i, false);
+	ALE_PRINT_LOC(aleprln, "Successfully matched an assignation.");
+
+	return make_matched_rule(std::move(assign), p.i + 1, false);
 }
 
 } // namespace parser
