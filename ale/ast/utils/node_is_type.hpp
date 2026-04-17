@@ -52,6 +52,20 @@ namespace ast {
 	}
 }
 
+[[nodiscard]] constexpr bool
+is_node_numerical_literal(const node_type_e t) noexcept
+{
+	switch (t) {
+	case node_type_e::Literal_False:
+	case node_type_e::Literal_True:
+	case node_type_e::Literal_String:
+	case node_type_e::Literal_Decimal:
+	case node_type_e::Literal_Signed_Integer:
+	case node_type_e::Literal_Unsigned_Integer: return true;
+	default:									return false;
+	}
+}
+
 // Unary nodes
 
 [[nodiscard]] constexpr bool is_node_unary(const node_type_e t) noexcept
