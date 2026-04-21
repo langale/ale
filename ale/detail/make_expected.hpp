@@ -32,6 +32,7 @@
 #pragma once
 
 #include <expected>
+#include <cstdint>
 
 namespace ale {
 namespace detail {
