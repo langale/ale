@@ -74,7 +74,7 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] node_type_e get_node_type() const noexcept override
+	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
 		return node_type_e::Logical_And;
 	}

@@ -38,51 +38,30 @@
 namespace ale {
 namespace ast {
 
-/**
- * @brief The (abstract) node class.
- *
- * This class represents a node in the AST of the language. It can be of many
- * different types:
- * - @ref ale::ast::ZeroAryNode
- * - @ref ale::ast::NAryNode
- * - @ref ale::ast::NAryNode
- */
 class Node {
 public:
 
-	/// Default constructor.
 	Node() noexcept = default;
-	/// Deleted copy constructor.
 	Node(const Node&) noexcept = delete;
-	/// Deleted move constructor.
 	Node(Node&&) noexcept = delete;
-	/// Deleted copy assignment operator.
 	Node& operator= (const Node&) noexcept = delete;
-	/// Deleted move assignment operator.
 	Node& operator= (Node&&) noexcept = delete;
-	/// Default destructor.
 	virtual ~Node() noexcept = default;
 
 	/* MODIFIERS */
 
-	/// Clear the memory of this node entirely.
 	virtual void clear() noexcept = 0;
 
 	/* GETTERS */
 
-	/// Returns the type of this node.
-	[[nodiscard]] virtual node_type_e get_node_type() const noexcept = 0;
+	[[nodiscard]] virtual constexpr node_type_e
+	get_node_type() const noexcept = 0;
 
-	/// Is this node an n-ary node?
-	[[nodiscard]] virtual bool is_n_ary_node() const noexcept = 0;
-	/// Is this node a ternary node?
-	[[nodiscard]] virtual bool is_ternary_node() const noexcept = 0;
-	/// Is this node a binary node?
-	[[nodiscard]] virtual bool is_binary_node() const noexcept = 0;
-	/// Is this node a unary node?
-	[[nodiscard]] virtual bool is_unary_node() const noexcept = 0;
-	/// Is this node a terminal node?
-	[[nodiscard]] virtual bool is_zero_ary_node() const noexcept = 0;
+	[[nodiscard]] virtual constexpr bool is_n_ary_node() const noexcept = 0;
+	[[nodiscard]] virtual constexpr bool is_ternary_node() const noexcept = 0;
+	[[nodiscard]] virtual constexpr bool is_binary_node() const noexcept = 0;
+	[[nodiscard]] virtual constexpr bool is_unary_node() const noexcept = 0;
+	[[nodiscard]] virtual constexpr bool is_zero_ary_node() const noexcept = 0;
 
 	[[nodiscard]] virtual std::unique_ptr<Node> clone() const = 0;
 };

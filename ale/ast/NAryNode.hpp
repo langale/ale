@@ -42,34 +42,22 @@
 namespace ale {
 namespace ast {
 
-/// Node with many children.
 class NAryNode : public Node {
 public:
 
-	/// Constructor.
 	NAryNode() noexcept
 		: Node()
 	{ }
-	/// Deleted copy constructor.
 	NAryNode(const NAryNode&) noexcept = delete;
-	/// Deleted move constructor.
 	NAryNode(NAryNode&&) noexcept = delete;
-	/// Deleted copy assignment operator.
 	NAryNode& operator= (const NAryNode&) noexcept = delete;
-	/// Deleted move assignment operator.
 	NAryNode& operator= (NAryNode&&) noexcept = delete;
-	/// Default destructor.
 	~NAryNode() noexcept override = default;
 
 	/* MODIFIERS */
 
 	void clear() noexcept override;
 
-	/**
-	 * @brief Adds a node to the children of this summation.
-	 * @param v Input node.
-	 * @param uproot Move the children of @e v into this node.
-	 */
 	void push_node(std::unique_ptr<Node> v, const bool uproot) noexcept;
 
 	[[nodiscard]] std::unique_ptr<Node> pop_front_node() noexcept;
@@ -78,53 +66,48 @@ public:
 
 	/* GETTERS */
 
-	/// Returns the number of children in this node.
 	[[nodiscard]] size_t get_num_children() const noexcept
 	{
 		return m_children.size();
 	}
 
-	[[nodiscard]] bool is_n_ary_node() const noexcept override
+	[[nodiscard]] constexpr bool is_n_ary_node() const noexcept override
 	{
 		return true;
 	}
-	[[nodiscard]] bool is_ternary_node() const noexcept override
+	[[nodiscard]] constexpr bool is_ternary_node() const noexcept override
 	{
 		return false;
 	}
-	[[nodiscard]] bool is_binary_node() const noexcept override
+	[[nodiscard]] constexpr bool is_binary_node() const noexcept override
 	{
 		return false;
 	}
-	[[nodiscard]] bool is_unary_node() const noexcept override
+	[[nodiscard]] constexpr bool is_unary_node() const noexcept override
 	{
 		return false;
 	}
-	[[nodiscard]] bool is_zero_ary_node() const noexcept override
+	[[nodiscard]] constexpr bool is_zero_ary_node() const noexcept override
 	{
 		return false;
 	}
 
-	/// Moves the vector of children @ref m_children out of this object.
 	[[nodiscard]] std::vector<std::unique_ptr<Node>>
 	retrieve_children() noexcept
 	{
 		return std::move(m_children);
 	}
 
-	/// Returns a constant reference to the children @ref m_children of this object.
 	[[nodiscard]] const std::vector<std::unique_ptr<Node>>&
 	get_children() const noexcept
 	{
 		return m_children;
 	}
-	/// Returns a non-constant reference to the children @ref m_children of this object.
 	[[nodiscard]] std::vector<std::unique_ptr<Node>>& get_children() noexcept
 	{
 		return m_children;
 	}
 
-	/// Returns the i-th child of this node.
 	[[nodiscard]] const std::unique_ptr<Node>&
 	get_child(const size_t i) const noexcept
 	{
@@ -136,7 +119,6 @@ public:
 
 protected:
 
-	/// The children of this node.
 	std::vector<std::unique_ptr<Node>> m_children;
 };
 

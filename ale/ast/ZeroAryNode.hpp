@@ -61,23 +61,23 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] bool is_n_ary_node() const noexcept override
+	[[nodiscard]] constexpr bool is_n_ary_node() const noexcept override
 	{
 		return false;
 	}
-	[[nodiscard]] bool is_ternary_node() const noexcept override
+	[[nodiscard]] constexpr bool is_ternary_node() const noexcept override
 	{
 		return false;
 	}
-	[[nodiscard]] bool is_binary_node() const noexcept override
+	[[nodiscard]] constexpr bool is_binary_node() const noexcept override
 	{
 		return false;
 	}
-	[[nodiscard]] bool is_unary_node() const noexcept override
+	[[nodiscard]] constexpr bool is_unary_node() const noexcept override
 	{
 		return false;
 	}
-	[[nodiscard]] bool is_zero_ary_node() const noexcept override
+	[[nodiscard]] constexpr bool is_zero_ary_node() const noexcept override
 	{
 		return true;
 	}
