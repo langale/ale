@@ -32,7 +32,6 @@
 #include <ale/ast/TernaryNode.hpp>
 
 #include <memory>
-#include <string>
 
 #include <ale/ast/utils/node_type_to_string.hpp>
 

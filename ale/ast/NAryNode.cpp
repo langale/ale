@@ -35,7 +35,6 @@
 #include <cassert>
 #endif
 #include <memory>
-#include <string>
 
 #include <ale/logger/macros.hpp>
 #include <ale/ast/utils/node_is_type.hpp>
