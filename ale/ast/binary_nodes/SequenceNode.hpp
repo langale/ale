@@ -39,16 +39,6 @@
 namespace ale {
 namespace ast {
 
-/**
- * @brief Sequence node.
- *
- * This node represents a series of variables operated via an operator.
- *
- * The children of this node can either be both a subscripted variable, or both
- * a @ref SequenceNode. In either case, the order of the parse should make
- * the left child be the first entity parsed, and the right child be the second
- * entity parsed.
- */
 class SequenceNode : public BinaryNode {
 public:
 
