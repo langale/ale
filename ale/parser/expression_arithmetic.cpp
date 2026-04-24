@@ -355,7 +355,7 @@ ParseResult Parser::parse_expression_arithmetic_7(ParseParams p)
 			"Found an identifier. Try matching a variable list element."
 		);
 
-		ParseResult res_w = parse_variable_list_element(p);
+		ParseResult res_w = parse_compound_multiple_variables(p);
 
 		ALE_PRINT_LOC(
 			aleprln, "After trying to matching a variable list element."

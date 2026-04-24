@@ -132,7 +132,7 @@ ParseResult Parser::parse_declaration(ParseParams p)
 		aleprln, token_type_e::Identifier, rule_e::Parse_Declaration
 	);
 
-	ParseResult var_list_elem_w = parse_variable_list_element(p);
+	ParseResult var_list_elem_w = parse_compound_multiple_variables(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		var_list_elem_w,
@@ -143,7 +143,7 @@ ParseResult Parser::parse_declaration(ParseParams p)
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		aleprln,
 		var_list_elem_w,
-		rule_e::Parse_Variable_Literal_Types,
+		rule_e::Parse_Compound_Single_Variable,
 		std::vector{rule_e::Parse_Declaration},
 		std::vector{error_e::Expected_Variable_Literal_Type},
 		std::vector{EXPECTED_VARIABLE_MSG},
@@ -178,7 +178,7 @@ ParseResult Parser::parse_declaration(ParseParams p)
 				aleprln, token_type_e::Identifier, rule_e::Parse_Declaration
 			);
 
-			var_list_elem_w = parse_variable_list_element(p);
+			var_list_elem_w = parse_compound_multiple_variables(p);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				aleprln,
 				var_list_elem_w,
@@ -252,7 +252,7 @@ ParseResult Parser::parse_declaration(ParseParams p)
 		"Unexpected end of program after = operator."
 	);
 
-	ParseResult value_declaration_w = parse_boolean_expressions(p);
+	ParseResult value_declaration_w = parse_comma_list_boolean_expressions(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		value_declaration_w,
@@ -289,7 +289,7 @@ ParseResult Parser::parse_declaration(ParseParams p)
 		group->push_node(std::move(value_declaration.node), false);
 
 		while (get_token_type(p.i) == token_type_e::Comma) {
-			auto res_w = parse_boolean_expressions(next_params(p, p.i + 1));
+			auto res_w = parse_comma_list_boolean_expressions(next_params(p, p.i + 1));
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 				aleprln,
 				res_w,

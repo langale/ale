@@ -48,16 +48,16 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult Parser::parse_sequence_types(ParseParams p)
+ParseResult Parser::parse_compound_sequence_types(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
 	if (p.i == m_num_tokens) {
-		return make_end_of_program(rule_e::Parse_Sequence_Types);
+		return make_end_of_program(rule_e::Parse_Compound_Sequence_Types);
 	}
 
 	if (get_token_type(p.i) != token_type_e::Identifier) {
-		return make_unmatched_rule(rule_e::Parse_Sequence_Types);
+		return make_unmatched_rule(rule_e::Parse_Compound_Sequence_Types);
 	}
 
 	ALE_PRINT_LOC(aleprln, "Try matching a nested sequence.");
@@ -67,7 +67,7 @@ ParseResult Parser::parse_sequence_types(ParseParams p)
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		res_w,
-		rule_e::Parse_Sequence_Types,
+		rule_e::Parse_Compound_Sequence_Types,
 		error_e::Expected_Sequence,
 		"Error when parsing a nested variable sequence."
 	);
@@ -84,7 +84,7 @@ ParseResult Parser::parse_sequence_types(ParseParams p)
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		res_w,
-		rule_e::Parse_Sequence_Types,
+		rule_e::Parse_Compound_Sequence_Types,
 		error_e::Expected_Sequence,
 		"Error when parsing a nested variable sequence."
 	);
@@ -95,7 +95,7 @@ ParseResult Parser::parse_sequence_types(ParseParams p)
 	}
 
 	ALE_PRINT_LOC(aleprln, "Could not match any type of sequence.");
-	return make_unmatched_rule(rule_e::Parse_Sequence_Types);
+	return make_unmatched_rule(rule_e::Parse_Compound_Sequence_Types);
 }
 
 } // namespace parser

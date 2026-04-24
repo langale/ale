@@ -46,11 +46,12 @@ enum class rule_e : std::uint8_t {
 	Parse_Sequence_Nested_Recursive,
 	Parse_Sequence_Nested,
 
-	// compounds
-	Parse_Variable_Literal_Types,
-	Parse_Sequence_Types,
-	Parse_Boolean_Expressions,
-	Parse_Variable_List_Element,
+	Parse_Compound_Sequence_Types,
+	Parse_Compound_Single_Variable,
+	Parse_Compound_Multiple_Variable,
+
+	Parse_Comma_List_Boolean_Expressions,
+	Parse_Comma_List_Variables,
 
 	Parse_Expression_Arithmetic_7,
 	Parse_Expression_Arithmetic_6,

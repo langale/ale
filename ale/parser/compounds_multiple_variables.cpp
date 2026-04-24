@@ -31,6 +31,9 @@
 
 #include <ale/parser/Parser.hpp>
 
+#include <string>
+using namespace std::string_literals;
+
 #include <ale/logger/macros.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/macros.hpp>
@@ -48,25 +51,77 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult Parser::parse_variable_literal_types(ParseParams p)
+ParseResult Parser::parse_compound_multiple_variables(ParseParams p)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
 	if (p.i == m_num_tokens) {
-		return make_end_of_program(rule_e::Parse_Variable_Literal_Types);
+		return make_end_of_program(rule_e::Parse_Compound_Multiple_Variable);
 	}
 
 	if (get_token_type(p.i) != token_type_e::Identifier) {
-		return make_unmatched_rule(rule_e::Parse_Variable_Literal_Types);
+		return make_unmatched_rule(rule_e::Parse_Compound_Multiple_Variable);
+	}
+
+	ALE_PRINT_LOC(aleprln, "Try matching a sequence.");
+
+	ParseResult res_w = parse_compound_sequence_types(p);
+	if (result_is_match_error(res_w)) {
+		const auto& error = std::get<MatchError>(res_w);
+
+		const auto err = error.errors.front();
+		if (err != error_e::Expected_Sequence_Valid_Operator and
+			err != error_e::Unexpected_End_Of_Program) {
+
+			ALE_PRINT_LOC(
+				aleprln,
+				"Error '{}' occurred during parsing of a variable.",
+				error.errors.front()
+			);
+			return append_error(
+				std::move(res_w),
+				rule_e::Parse_Compound_Multiple_Variable,
+				error_e::Expected_Sequence,
+				"Error when parsing a variable sequence.",
+				p.i
+			);
+		}
+	}
+
+	if (result_is_matched_rule(res_w)) {
+		MatchedRule res = std::move(std::get<MatchedRule>(res_w));
+
+#if defined DEBUG
+		assert(res.node->get_node_type() == node_type_e::Sequence);
+#endif
+
+		const auto& n = *static_cast<ast::SequenceNode *>(res.node.get());
+
+		if (not n.get_operator_type()) {
+			ALE_PRINT_LOC(aleprln, "The operator should exist.");
+			return make_match_error(
+				std::vector{rule_e::Parse_Compound_Multiple_Variable},
+				std::vector{error_e::Expected_Sequence_Comma},
+				std::vector{"Operator node was not created"s},
+				std::vector{p.i, p.i}
+			);
+		}
+
+		ALE_PRINT_LOC(
+			aleprln,
+			"Variable sequence matched with operator type '{}'.",
+			*n.get_operator_type()
+		);
+		return res;
 	}
 
 	ALE_PRINT_LOC(aleprln, "Try matching a subscripted variable.");
 
-	ParseResult res_w = parse_variable_literal_subscripted(p);
+	res_w = parse_compound_single_variable(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
 		res_w,
-		rule_e::Parse_Variable_Literal_Types,
+		rule_e::Parse_Compound_Multiple_Variable,
 		error_e::Expected_Variable_Literal_Subscripted,
 		"Error when parsing a subscripted variable."
 	);
@@ -75,23 +130,8 @@ ParseResult Parser::parse_variable_literal_types(ParseParams p)
 		return res_w;
 	}
 
-	ALE_PRINT_LOC(aleprln, "Try matching a variable.");
-
-	res_w = parse_variable_literal(p);
-	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
-		res_w,
-		rule_e::Parse_Variable_Literal_Types,
-		error_e::Expected_Variable_Literal_Subscripted,
-		"Error when parsing a subscripted variable."
-	);
-	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(aleprln, "Variable matched.");
-		return res_w;
-	}
-
 	ALE_PRINT_LOC(aleprln, "Could not match any type of variable.");
-	return make_unmatched_rule(rule_e::Parse_Variable_Literal_Types);
+	return make_unmatched_rule(rule_e::Parse_Compound_Multiple_Variable);
 }
 
 } // namespace parser

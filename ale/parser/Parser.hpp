@@ -67,11 +67,13 @@ public:
 	[[nodiscard]] ParseResult parse_sequence_nested_d(ParseParams p, size_t d);
 	[[nodiscard]] ParseResult parse_sequence_nested(ParseParams);
 
-	// compounds
-	[[nodiscard]] ParseResult parse_variable_literal_types(ParseParams);
-	[[nodiscard]] ParseResult parse_sequence_types(ParseParams);
-	[[nodiscard]] ParseResult parse_variable_list_element(ParseParams);
-	[[nodiscard]] ParseResult parse_boolean_expressions(ParseParams);
+	// parsing functions that try various other parsing functions
+	[[nodiscard]] ParseResult parse_compound_single_variable(ParseParams);
+	[[nodiscard]] ParseResult parse_compound_sequence_types(ParseParams);
+	[[nodiscard]] ParseResult parse_compound_multiple_variables(ParseParams);
+
+	// comma-separated lists
+	[[nodiscard]] ParseResult parse_comma_list_boolean_expressions(ParseParams);
 
 	// variables
 	[[nodiscard]] ParseResult parse_variable_literal_subscripted(ParseParams);
@@ -155,8 +157,8 @@ make_parsing_function(const rule_e func_name) noexcept
 	if (func_name == rule_e::Parse_Sequence_Nested) {
 		return &Parser::parse_sequence_nested;
 	}
-	if (func_name == rule_e::Parse_Boolean_Expressions) {
-		return &Parser::parse_boolean_expressions;
+	if (func_name == rule_e::Parse_Comma_List_Boolean_Expressions) {
+		return &Parser::parse_comma_list_boolean_expressions;
 	}
 	if (func_name == rule_e::Parse_Variable_Literal_Subscripted) {
 		return &Parser::parse_variable_literal_subscripted;
@@ -164,8 +166,8 @@ make_parsing_function(const rule_e func_name) noexcept
 	if (func_name == rule_e::Parse_Variable_Literal) {
 		return &Parser::parse_variable_literal;
 	}
-	if (func_name == rule_e::Parse_Variable_Literal_Types) {
-		return &Parser::parse_variable_literal_types;
+	if (func_name == rule_e::Parse_Compound_Single_Variable) {
+		return &Parser::parse_compound_single_variable;
 	}
 	if (func_name == rule_e::Parse_While_Statement) {
 		return &Parser::parse_while_loop_statement;
