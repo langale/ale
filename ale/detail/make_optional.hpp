@@ -43,9 +43,7 @@ template <typename type_t, typename... params_t>
 		static_assert(std::is_constructible_v<type_t, params_t...>);
 	}
 
-	return std::optional<type_t>(
-		std::in_place_t{}, std::forward<params_t>(params)...
-	);
+	return std::optional<type_t>(std::in_place_t{});
 }
 
 } // namespace detail
