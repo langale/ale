@@ -36,7 +36,6 @@
 namespace ale {
 namespace parser {
 
-/// All the rules existing in this parser.
 enum class rule_e : std::uint8_t {
 	Parse_Variable_Literal_Subscripted,
 	Parse_Variable_Literal,
@@ -49,8 +48,9 @@ enum class rule_e : std::uint8_t {
 	Parse_Compound_Sequence_Types,
 	Parse_Compound_Single_Variable,
 	Parse_Compound_Multiple_Variable,
+	Parse_Compound_Multiple_Expressions_Boolean,
 
-	Parse_Comma_List_Boolean_Expressions,
+	Parse_Comma_List_Expressions_Boolean,
 	Parse_Comma_List_Variables,
 
 	Parse_Expression_Arithmetic_7,

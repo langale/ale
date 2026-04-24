@@ -71,9 +71,12 @@ public:
 	[[nodiscard]] ParseResult parse_compound_single_variable(ParseParams);
 	[[nodiscard]] ParseResult parse_compound_sequence_types(ParseParams);
 	[[nodiscard]] ParseResult parse_compound_multiple_variables(ParseParams);
+	[[nodiscard]] ParseResult
+		parse_compound_multiple_boolean_expressions(ParseParams);
 
 	// comma-separated lists
-	[[nodiscard]] ParseResult parse_comma_list_boolean_expressions(ParseParams);
+	[[nodiscard]] ParseResult parse_comma_list_variables(ParseParams);
+	[[nodiscard]] ParseResult parse_comma_list_expressions_boolean(ParseParams);
 
 	// variables
 	[[nodiscard]] ParseResult parse_variable_literal_subscripted(ParseParams);
@@ -157,8 +160,8 @@ make_parsing_function(const rule_e func_name) noexcept
 	if (func_name == rule_e::Parse_Sequence_Nested) {
 		return &Parser::parse_sequence_nested;
 	}
-	if (func_name == rule_e::Parse_Comma_List_Boolean_Expressions) {
-		return &Parser::parse_comma_list_boolean_expressions;
+	if (func_name == rule_e::Parse_Comma_List_Expressions_Boolean) {
+		return &Parser::parse_compound_multiple_boolean_expressions;
 	}
 	if (func_name == rule_e::Parse_Variable_Literal_Subscripted) {
 		return &Parser::parse_variable_literal_subscripted;

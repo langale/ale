@@ -60,8 +60,10 @@ namespace parser {
 		return "Parse_Variable_List_Element";
 	case rule_e::Parse_Compound_Single_Variable:
 		return "Parse_Variable_Literal_Types";
+	case rule_e::Parse_Compound_Multiple_Expressions_Boolean:
+		return "Parse_Compound_Multiple_Expressions_Boolean";
 
-	case rule_e::Parse_Comma_List_Boolean_Expressions:
+	case rule_e::Parse_Comma_List_Expressions_Boolean:
 		return "Parse_Comma_List_Boolean_Expressions";
 	case rule_e::Parse_Comma_List_Variables:
 		return "Parse_Comma_List_Variables";

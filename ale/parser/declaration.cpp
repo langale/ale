@@ -132,86 +132,34 @@ ParseResult Parser::parse_declaration(ParseParams p)
 		aleprln, token_type_e::Identifier, rule_e::Parse_Declaration
 	);
 
-	ParseResult var_list_elem_w = parse_compound_multiple_variables(p);
+	ParseResult variables_w = parse_comma_list_variables(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
-		var_list_elem_w,
+		variables_w,
 		rule_e::Parse_Declaration,
-		error_e::Expected_Variable_Literal_Type,
-		ERROR_PARSING_VARIABLE_TYPES_MSG
+		error_e::Expected_Expression_Boolean,
+		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		aleprln,
-		var_list_elem_w,
-		rule_e::Parse_Compound_Single_Variable,
+		variables_w,
+		rule_e::Parse_Expression_Boolean,
 		std::vector{rule_e::Parse_Declaration},
-		std::vector{error_e::Expected_Variable_Literal_Type},
-		std::vector{EXPECTED_VARIABLE_MSG},
+		std::vector{error_e::Expected_Expression_Boolean},
+		std::vector{msg_expected_x_after_token_t(
+			"boolean expression", token_type_e::Equal
+		)},
 		std::vector{p.i}
 	);
 
-	auto var_list_elem = std::move(std::get<MatchedRule>(var_list_elem_w));
-	p.i = var_list_elem.next_token;
+	auto variables = std::move(std::get<MatchedRule>(variables_w));
+	p.i = variables.next_token;
 
 	ALE_UNEXPECTED_END_OF_INPUT(
 		aleprln,
 		rule_e::Parse_Declaration,
-		"Unexpected end of program after variable sequence, or subscripted "
-		"variable, or variable."
+		"Unexpected end of program after list of variables."
 	);
-
-	// construct the node now
-	auto decl = make_declaration_node(declaration_token);
-
-	if (get_token_type(p.i) == token_type_e::Comma) {
-		auto group = std::make_unique<CommaSeparatedGroup>();
-		group->push_node(std::move(var_list_elem.node), false);
-
-		while (get_token_type(p.i) == token_type_e::Comma) {
-			++p.i;
-			ALE_UNEXPECTED_END_OF_INPUT(
-				aleprln,
-				rule_e::Parse_Declaration,
-				"Unexpected end of program after comma delimiter."
-			);
-			ALE_ENFORCE_TOKEN(
-				aleprln, token_type_e::Identifier, rule_e::Parse_Declaration
-			);
-
-			var_list_elem_w = parse_compound_multiple_variables(p);
-			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-				aleprln,
-				var_list_elem_w,
-				rule_e::Parse_Declaration,
-				error_e::Expected_Variable_Literal_Type,
-				ERROR_PARSING_VARIABLE_TYPES_MSG
-			);
-			ALE_RESULT_IS_UNMATCHED_RULE(
-				aleprln,
-				var_list_elem_w,
-				"An error happened during parsing of some variable type.",
-				std::vector{rule_e::Parse_Declaration},
-				std::vector{error_e::Expected_Identifier},
-				std::vector{EXPECTED_VARIABLE_MSG},
-				std::vector{p.i}
-			);
-
-			var_list_elem = std::move(std::get<MatchedRule>(var_list_elem_w));
-			group->push_node(std::move(var_list_elem.node), false);
-
-			p.i = var_list_elem.next_token;
-			ALE_UNEXPECTED_END_OF_INPUT(
-				aleprln,
-				rule_e::Parse_Declaration,
-				"Unexpected end of program after identifier."
-			);
-		}
-
-		decl->set_left_child(std::move(group));
-	}
-	else {
-		decl->set_left_child(std::move(var_list_elem.node));
-	}
 
 	ALE_ENFORCE_TOKEN(aleprln, token_type_e::Colon, rule_e::Parse_Declaration);
 
@@ -226,7 +174,6 @@ ParseResult Parser::parse_declaration(ParseParams p)
 	);
 
 	std::string variable_type = get_token(p.i);
-	decl->set_variable_type(std::move(variable_type));
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
@@ -234,6 +181,11 @@ ParseResult Parser::parse_declaration(ParseParams p)
 		rule_e::Parse_Declaration,
 		"Unexpected end of program after type identifier."
 	);
+
+	// construct the node now
+	auto decl = make_declaration_node(declaration_token);
+	decl->set_variable_type(std::move(variable_type));
+	decl->set_left_child(std::move(variables.node));
 
 	if (declaration_token == token_type_e::Keyword_Declare) {
 		ALE_ENFORCE_TOKEN(
@@ -248,81 +200,33 @@ ParseResult Parser::parse_declaration(ParseParams p)
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
 		aleprln,
-		rule_e::Parse_Declaration,
+		rule_e::Parse_Assignation,
 		"Unexpected end of program after = operator."
 	);
 
-	ParseResult value_declaration_w = parse_comma_list_boolean_expressions(p);
+	ParseResult values_w = parse_comma_list_expressions_boolean(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		aleprln,
-		value_declaration_w,
+		values_w,
 		rule_e::Parse_Declaration,
 		error_e::Expected_Expression_Boolean,
-		"Error when parsing Boolean expression."
+		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		aleprln,
-		value_declaration_w,
+		values_w,
 		rule_e::Parse_Expression_Boolean,
 		std::vector{rule_e::Parse_Declaration},
 		std::vector{error_e::Expected_Expression_Boolean},
-		std::vector{"Expected Boolean expression"s},
+		std::vector{msg_expected_x_after_token_t(
+			"boolean expression", token_type_e::Equal
+		)},
 		std::vector{p.i}
 	);
 
-	auto value_declaration =
-		std::move(std::get<MatchedRule>(value_declaration_w));
-
-#if defined DEBUG
-	assert(value_declaration.node != nullptr);
-#endif
-
-	p.i = value_declaration.next_token;
-
-	if (p.i < m_num_tokens and get_token_type(p.i) == token_type_e::Comma) {
-		ALE_PRINT_LOC(
-			aleprln,
-			"Found a comma, so expect a comma-separated list of values."
-		);
-
-		auto group = std::make_unique<CommaSeparatedGroup>();
-		group->push_node(std::move(value_declaration.node), false);
-
-		while (get_token_type(p.i) == token_type_e::Comma) {
-			auto res_w = parse_comma_list_boolean_expressions(next_params(p, p.i + 1));
-			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-				aleprln,
-				res_w,
-				rule_e::Parse_Declaration,
-				error_e::Expected_Variable_Literal_Type,
-				ERROR_PARSING_VARIABLE_TYPES_MSG
-			);
-			ALE_RESULT_IS_UNMATCHED_RULE(
-				aleprln,
-				res_w,
-				"An error happened during parsing of some variable type.",
-				std::vector{rule_e::Parse_Declaration},
-				std::vector{error_e::Expected_Identifier},
-				std::vector{EXPECTED_VARIABLE_MSG},
-				std::vector{p.i}
-			);
-
-			auto res = std::move(std::get<MatchedRule>(res_w));
-			group->push_node(std::move(res.node), false);
-
-			p.i = res.next_token;
-			ALE_UNEXPECTED_END_OF_INPUT(
-				aleprln,
-				rule_e::Parse_Declaration,
-				"Unexpected end of program after identifier."
-			);
-		}
-
-		decl->set_right_child(std::move(group));
-	}
-	else {
-		decl->set_right_child(std::move(value_declaration.node));
-	}
+	auto values = std::move(std::get<MatchedRule>(values_w));
+	decl->set_right_child(std::move(values.node));
+	p.i = values.next_token;
 
 	ALE_UNEXPECTED_END_OF_INPUT(
 		aleprln,
