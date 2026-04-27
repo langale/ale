@@ -31,7 +31,6 @@
 
 #pragma once
 
-
 #include <ale/ast/NAryNode.hpp>
 
 namespace ale {

@@ -70,8 +70,7 @@ ParseResult Parser::parse_comma_list_expressions_boolean(ParseParams p)
 	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
 
 	if (p.i == m_num_tokens) {
-		return make_end_of_program(
-			rule_e::Parse_Comma_List_Expressions_Boolean
+		return make_end_of_program(rule_e::Parse_Comma_List_Expressions_Boolean
 		);
 	}
 
@@ -105,7 +104,7 @@ ParseResult Parser::parse_comma_list_expressions_boolean(ParseParams p)
 		return make_matched_rule(std::move(value.node), p.i, false);
 	}
 
-	ALE_PRINT_LOC(
+	ALE_PRINT(
 		aleprln, "Found a comma, so expect a comma-separated list of values."
 	);
 

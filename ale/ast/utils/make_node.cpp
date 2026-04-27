@@ -139,8 +139,9 @@ std::unique_ptr<Node> make_node_from_type(const node_type_e t)
 
 		// Zero-ary nodes
 
-	case node_type_e::Literal_True:	 return std::make_unique<LiteralTrueNode>();
-	case node_type_e::Literal_False: return std::make_unique<LiteralFalseNode>();
+	case node_type_e::Literal_True: return std::make_unique<LiteralTrueNode>();
+	case node_type_e::Literal_False:
+		return std::make_unique<LiteralFalseNode>();
 	case node_type_e::Literal_Signed_Integer:
 		return std::make_unique<LiteralSignedIntegerNode>();
 	case node_type_e::Literal_Unsigned_Integer:
@@ -149,11 +150,12 @@ std::unique_ptr<Node> make_node_from_type(const node_type_e t)
 		return std::make_unique<LiteralDecimalNode>();
 	case node_type_e::Literal_String:
 		return std::make_unique<LiteralStringNode>();
-	case node_type_e::Variable: return std::make_unique<VariableNode>();
+	case node_type_e::Variable:
+		return std::make_unique<VariableNode>();
 
 		// Invalid types
 
-	case node_type_e::None:		return nullptr;
+	case node_type_e::None: return nullptr;
 	}
 	return nullptr;
 }

@@ -69,16 +69,14 @@ ParseResult Parser::parse_element(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Element);
 	}
 
-	ALE_PRINT_LOC(
-		aleprln, "Next token to inspect is '{}'.", get_token_type(p.i)
-	);
+	ALE_PRINT(aleprln, "Next token to inspect is '{}'.", get_token_type(p.i));
 
 	// ignore semicolons that separate nothing
 	while (get_token_type(p.i) == token_type_e::Semicolon) {
 		++p.i;
 	}
 
-	ALE_PRINT_LOC(
+	ALE_PRINT(
 		aleprln,
 		"Try matching a subscope modifier at token '{}'...",
 		get_token_type(p.i)
@@ -112,11 +110,11 @@ ParseResult Parser::parse_element(ParseParams p)
 		}
 
 		++p.i;
-		ALE_PRINT_LOC(aleprln, "Matched a subscope modifier.");
+		ALE_PRINT(aleprln, "Matched a subscope modifier.");
 		return make_matched_rule(std::move(prog.node), p.i, false);
 	}
 
-	ALE_PRINT_LOC(
+	ALE_PRINT(
 		aleprln,
 		"Try matching an assignation at token '{}'...",
 		get_token_type(p.i)
@@ -133,7 +131,7 @@ ParseResult Parser::parse_element(ParseParams p)
 			);
 		}
 		if (result_is_matched_rule(res_w)) {
-			ALE_PRINT_LOC(aleprln, "Matched an assignation.");
+			ALE_PRINT(aleprln, "Matched an assignation.");
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			return make_matched_rule(
 				std::move(res.node), res.next_token, false
@@ -141,7 +139,7 @@ ParseResult Parser::parse_element(ParseParams p)
 		}
 	}
 
-	ALE_PRINT_LOC(
+	ALE_PRINT(
 		aleprln,
 		"Try matching a declaration at token '{}'...",
 		get_token_type(p.i)
@@ -158,7 +156,7 @@ ParseResult Parser::parse_element(ParseParams p)
 			);
 		}
 		if (result_is_matched_rule(res_w)) {
-			ALE_PRINT_LOC(aleprln, "Matched a declaration.");
+			ALE_PRINT(aleprln, "Matched a declaration.");
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			return make_matched_rule(
 				std::move(res.node), res.next_token, false
@@ -166,7 +164,7 @@ ParseResult Parser::parse_element(ParseParams p)
 		}
 	}
 
-	ALE_PRINT_LOC(
+	ALE_PRINT(
 		aleprln,
 		"Try matching a raw Boolean expression at token '{}'...",
 		get_token_type(p.i)
@@ -191,12 +189,12 @@ ParseResult Parser::parse_element(ParseParams p)
 				aleprln, token_type_e::Semicolon, rule_e::Parse_Element
 			);
 
-			ALE_PRINT_LOC(aleprln, "Matched a raw Boolean expression.");
+			ALE_PRINT(aleprln, "Matched a raw Boolean expression.");
 			return make_matched_rule(std::move(res.node), p.i + 1, false);
 		}
 	}
 
-	ALE_PRINT_LOC(
+	ALE_PRINT(
 		aleprln,
 		"Try matching an if statement at token '{}'...",
 		get_token_type(p.i)
@@ -213,7 +211,7 @@ ParseResult Parser::parse_element(ParseParams p)
 			);
 		}
 		if (result_is_matched_rule(res_w)) {
-			ALE_PRINT_LOC(aleprln, "Matched an if statement.");
+			ALE_PRINT(aleprln, "Matched an if statement.");
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			return make_matched_rule(
 				std::move(res.node), res.next_token, false
@@ -221,7 +219,7 @@ ParseResult Parser::parse_element(ParseParams p)
 		}
 	}
 
-	ALE_PRINT_LOC(
+	ALE_PRINT(
 		aleprln,
 		"Try matching a while loop at token '{}'...",
 		get_token_type(p.i)
@@ -238,7 +236,7 @@ ParseResult Parser::parse_element(ParseParams p)
 			);
 		}
 		if (result_is_matched_rule(res_w)) {
-			ALE_PRINT_LOC(aleprln, "Matched a while loop statement.");
+			ALE_PRINT(aleprln, "Matched a while loop statement.");
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			return make_matched_rule(
 				std::move(res.node), res.next_token, false
@@ -289,12 +287,10 @@ ParseResult Parser::parse_instruction_block(ParseParams p)
 		n->push_node(std::move(res.node), false);
 		p.i = res.next_token;
 
-		ALE_PRINT_LOC(
-			aleprln, "Continue matching elements at token {}...", p.i
-		);
+		ALE_PRINT(aleprln, "Continue matching elements at token {}...", p.i);
 	}
 
-	ALE_PRINT_LOC(
+	ALE_PRINT(
 		aleprln, "About to reach end of instruction block at token {}.", p.i
 	);
 

@@ -122,7 +122,7 @@ using VariableSequence = ast::SequenceNode;
 [[nodiscard]] static node_type_e get_operator_type(const token_type_e t)
 {
 	ALE_ENTER_PARSER_FUNCTION(aleprln, 0);
-	ALE_PRINT_LOC(aleprln, "Make node for operator {}.", t);
+	ALE_PRINT(aleprln, "Make node for operator {}.", t);
 
 	switch (t) {
 	case token_type_e::Equal2:	  return node_type_e::Comparison_Equal;
@@ -193,7 +193,7 @@ ParseResult Parser::parse_sequence_d(ParseParams p, const size_t d)
 
 	const auto op = get_token_type(p.i);
 
-	ALE_PRINT_LOC(aleprln, "Found operator {} for variable sequence.", op);
+	ALE_PRINT(aleprln, "Found operator {} for variable sequence.", op);
 
 	++p.i;
 	if (p.i == m_num_tokens) {
@@ -209,12 +209,12 @@ ParseResult Parser::parse_sequence_d(ParseParams p, const size_t d)
 		"Unexpected end of program after '...'."
 	);
 
-	ALE_PRINT_LOC(aleprln, "Ensuring that the operator is the same...");
+	ALE_PRINT(aleprln, "Ensuring that the operator is the same...");
 
 	ALE_ENFORCE_TOKEN(aleprln, op, rule_e::Parse_Sequence);
 
 	if (not is_operator_valid(op)) {
-		ALE_PRINT_LOC(aleprln, "Operator '{}' is not valid.", op);
+		ALE_PRINT(aleprln, "Operator '{}' is not valid.", op);
 		return make_match_error(
 			std::vector{rule_e::Parse_Sequence, rule_e::Parse_Sequence},
 			std::vector{
@@ -313,10 +313,10 @@ ParseResult Parser::parse_sequence_nested_simple(
 	// the first inferred operator
 	const auto op = get_token_type(p.i);
 
-	ALE_PRINT_LOC(aleprln, "Found operator '{}'.", op);
+	ALE_PRINT(aleprln, "Found operator '{}'.", op);
 
 	if (not is_operator_valid(op)) {
-		ALE_PRINT_LOC(aleprln, "Operator '{}' is not valid.", op);
+		ALE_PRINT(aleprln, "Operator '{}' is not valid.", op);
 		return make_match_error(
 			std::vector{rule_e::Parse_Sequence, rule_e::Parse_Sequence},
 			std::vector{
@@ -468,7 +468,7 @@ Parser::parse_sequence_nested_recursive(ParseParams p, const size_t d)
 	const auto op = get_token_type(p.i);
 
 	if (not is_operator_valid(op)) {
-		ALE_PRINT_LOC(aleprln, "Operator '{}' is not valid.", op);
+		ALE_PRINT(aleprln, "Operator '{}' is not valid.", op);
 		return make_match_error(
 			std::vector{rule_e::Parse_Sequence, rule_e::Parse_Sequence},
 			std::vector{
@@ -575,7 +575,7 @@ ParseResult Parser::parse_sequence_nested_d(ParseParams p, const size_t d)
 	}
 	if (get_token_type(p.i) != token_type_e::Square_Bracket_Left) {
 		// this is not a nested variable sequence
-		ALE_PRINT_LOC(
+		ALE_PRINT(
 			aleprln,
 			"The sequence does not start with {}. It starts with {}.",
 			token_type_e::Square_Bracket_Left,
@@ -599,7 +599,7 @@ ParseResult Parser::parse_sequence_nested_d(ParseParams p, const size_t d)
 	);
 
 	if (result_is_unmatched_rule(res1_w)) {
-		ALE_PRINT_LOC(
+		ALE_PRINT(
 			aleprln,
 			"Could not match a variable sequence -> going to match a "
 			"recursive-nested variable sequence."
@@ -611,7 +611,7 @@ ParseResult Parser::parse_sequence_nested_d(ParseParams p, const size_t d)
 		return parse_sequence_nested_recursive(p, d);
 	}
 
-	ALE_PRINT_LOC(
+	ALE_PRINT(
 		aleprln,
 		"Matched a variable sequence -> going to match a simple-nested "
 		"variable sequence."

@@ -66,7 +66,7 @@
 
 #define ALE_FUNC_LOCATION_NAME(func) func##loc
 
-#define ALE_PRINT_LOC(func, fmt, ...)                                          \
+#define ALE_PRINT(func, fmt, ...)                                              \
 	ALE_FUNC_LOCATION_NAME(func)(                                              \
 		ale::logger::SourceLocation(                                           \
 			std::source_location::current(), ALE_PROJECT_DIRECTORY             \
@@ -80,6 +80,6 @@
 
 #define ALE_ENTER_FUNCTION(func)
 
-#define ALE_PRINT_LOC(func, fmt, ...)
+#define ALE_PRINT(func, fmt, ...)
 
 #endif

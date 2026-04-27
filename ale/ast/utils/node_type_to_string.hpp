@@ -41,8 +41,8 @@ namespace ale {
 namespace ast {
 
 /// Converts a node type to a string.
-[[nodiscard]] constexpr std::string_view
-node_type_to_string(const node_type_e t) noexcept
+[[nodiscard]] constexpr std::string_view node_type_to_string(const node_type_e t
+) noexcept
 {
 	switch (t) {
 		// n-ary nodes

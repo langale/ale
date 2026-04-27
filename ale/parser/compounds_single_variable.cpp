@@ -60,7 +60,7 @@ ParseResult Parser::parse_compound_single_variable(ParseParams p)
 		return make_unmatched_rule(rule_e::Parse_Compound_Single_Variable);
 	}
 
-	ALE_PRINT_LOC(aleprln, "Try matching a subscripted variable.");
+	ALE_PRINT(aleprln, "Try matching a subscripted variable.");
 
 	ParseResult res_w = parse_variable_literal_subscripted(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -71,11 +71,11 @@ ParseResult Parser::parse_compound_single_variable(ParseParams p)
 		"Error when parsing a subscripted variable."
 	);
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(aleprln, "Subscripted variable matched.");
+		ALE_PRINT(aleprln, "Subscripted variable matched.");
 		return res_w;
 	}
 
-	ALE_PRINT_LOC(aleprln, "Try matching a variable.");
+	ALE_PRINT(aleprln, "Try matching a variable.");
 
 	res_w = parse_variable_literal(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -86,11 +86,11 @@ ParseResult Parser::parse_compound_single_variable(ParseParams p)
 		"Error when parsing a subscripted variable."
 	);
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(aleprln, "Variable matched.");
+		ALE_PRINT(aleprln, "Variable matched.");
 		return res_w;
 	}
 
-	ALE_PRINT_LOC(aleprln, "Could not match any type of variable.");
+	ALE_PRINT(aleprln, "Could not match any type of variable.");
 	return make_unmatched_rule(rule_e::Parse_Compound_Single_Variable);
 }
 

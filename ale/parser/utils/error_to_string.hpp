@@ -40,8 +40,8 @@
 namespace ale {
 namespace parser {
 
-[[nodiscard]] constexpr std::string_view
-error_to_string(const error_e e) noexcept
+[[nodiscard]] constexpr std::string_view error_to_string(const error_e e
+) noexcept
 {
 	switch (e) {
 

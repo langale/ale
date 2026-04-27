@@ -97,7 +97,9 @@ ParseResult Parser::parse_assignation(ParseParams p)
 		return make_unmatched_rule(rule_e::Parse_Assignation);
 	}
 
-	ALE_ENFORCE_TOKEN(aleprln, token_type_e::Identifier, rule_e::Parse_Assignation);
+	ALE_ENFORCE_TOKEN(
+		aleprln, token_type_e::Identifier, rule_e::Parse_Assignation
+	);
 
 	ParseResult variables_w = parse_comma_list_variables(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -168,7 +170,7 @@ ParseResult Parser::parse_assignation(ParseParams p)
 		aleprln, token_type_e::Semicolon, rule_e::Parse_Assignation
 	);
 
-	ALE_PRINT_LOC(aleprln, "Successfully matched an assignation.");
+	ALE_PRINT(aleprln, "Successfully matched an assignation.");
 
 	return make_matched_rule(std::move(assign), p.i + 1, false);
 }

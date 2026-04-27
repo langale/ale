@@ -63,7 +63,7 @@ ParseResult Parser::parse_compound_multiple_variables(ParseParams p)
 		return make_unmatched_rule(rule_e::Parse_Compound_Multiple_Variable);
 	}
 
-	ALE_PRINT_LOC(aleprln, "Try matching a sequence.");
+	ALE_PRINT(aleprln, "Try matching a sequence.");
 
 	ParseResult res_w = parse_compound_sequence_types(p);
 	if (result_is_match_error(res_w)) {
@@ -73,7 +73,7 @@ ParseResult Parser::parse_compound_multiple_variables(ParseParams p)
 		if (err != error_e::Expected_Sequence_Valid_Operator and
 			err != error_e::Unexpected_End_Of_Program) {
 
-			ALE_PRINT_LOC(
+			ALE_PRINT(
 				aleprln,
 				"Error '{}' occurred during parsing of a variable.",
 				error.errors.front()
@@ -98,7 +98,7 @@ ParseResult Parser::parse_compound_multiple_variables(ParseParams p)
 		const auto& n = *static_cast<ast::SequenceNode *>(res.node.get());
 
 		if (not n.get_operator_type()) {
-			ALE_PRINT_LOC(aleprln, "The operator should exist.");
+			ALE_PRINT(aleprln, "The operator should exist.");
 			return make_match_error(
 				std::vector{rule_e::Parse_Compound_Multiple_Variable},
 				std::vector{error_e::Expected_Sequence_Comma},
@@ -107,7 +107,7 @@ ParseResult Parser::parse_compound_multiple_variables(ParseParams p)
 			);
 		}
 
-		ALE_PRINT_LOC(
+		ALE_PRINT(
 			aleprln,
 			"Variable sequence matched with operator type '{}'.",
 			*n.get_operator_type()
@@ -115,7 +115,7 @@ ParseResult Parser::parse_compound_multiple_variables(ParseParams p)
 		return res;
 	}
 
-	ALE_PRINT_LOC(aleprln, "Try matching a subscripted variable.");
+	ALE_PRINT(aleprln, "Try matching a subscripted variable.");
 
 	res_w = parse_compound_single_variable(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
@@ -126,11 +126,11 @@ ParseResult Parser::parse_compound_multiple_variables(ParseParams p)
 		"Error when parsing a subscripted variable."
 	);
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT_LOC(aleprln, "Subscripted variable matched.");
+		ALE_PRINT(aleprln, "Subscripted variable matched.");
 		return res_w;
 	}
 
-	ALE_PRINT_LOC(aleprln, "Could not match any type of variable.");
+	ALE_PRINT(aleprln, "Could not match any type of variable.");
 	return make_unmatched_rule(rule_e::Parse_Compound_Multiple_Variable);
 }
 

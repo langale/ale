@@ -37,40 +37,37 @@
 namespace ale {
 namespace parser {
 
-[[nodiscard]] constexpr error_e
-expected_token_error(const lexer::token_type_e t) noexcept
+[[nodiscard]] constexpr error_e expected_token_error(const lexer::token_type_e t
+) noexcept
 {
 	switch (t) {
-	case lexer::token_type_e::Number:
-		return error_e::Expected_Literal_Number;
-	case lexer::token_type_e::String:
-		return error_e::Expected_Literal_String;
-	case lexer::token_type_e::True:
-		return error_e::Expected_Literal_True;
-	case lexer::token_type_e::False:
-		return error_e::Expected_Literal_False;
-	case lexer::token_type_e::Identifier:  return error_e::Expected_Identifier;
-	case lexer::token_type_e::Plus:		   return error_e::Expected_Plus;
-	case lexer::token_type_e::Dash:		   return error_e::Expected_Dash;
-	case lexer::token_type_e::Asterisk:	   return error_e::Expected_Asterisk;
-	case lexer::token_type_e::Slash:	   return error_e::Expected_Slash;
-	case lexer::token_type_e::Caret:	   return error_e::Expected_Caret;
-	case lexer::token_type_e::Percentage:  return error_e::Expected_Percentage;
-	case lexer::token_type_e::Exclamation_Mark:		   return error_e::Expected_Not;
-	case lexer::token_type_e::Pipe2:  return error_e::Expected_Logical_Or;
-	case lexer::token_type_e::Ampersand2: return error_e::Expected_Logical_And;
-	case lexer::token_type_e::Pipe:  return error_e::Expected_Bitwise_Or;
-	case lexer::token_type_e::Ampersand: return error_e::Expected_Bitwise_And;
-	case lexer::token_type_e::Equal2:	   return error_e::Expected_Equal;
-	case lexer::token_type_e::Not_Equal:   return error_e::Expected_Not_Equal;
-	case lexer::token_type_e::Less_Than_Equal:  return error_e::Expected_Less_Equal;
-	case lexer::token_type_e::Less_Than:   return error_e::Expected_Less_Than;
+	case lexer::token_type_e::Number:			return error_e::Expected_Literal_Number;
+	case lexer::token_type_e::String:			return error_e::Expected_Literal_String;
+	case lexer::token_type_e::True:				return error_e::Expected_Literal_True;
+	case lexer::token_type_e::False:			return error_e::Expected_Literal_False;
+	case lexer::token_type_e::Identifier:		return error_e::Expected_Identifier;
+	case lexer::token_type_e::Plus:				return error_e::Expected_Plus;
+	case lexer::token_type_e::Dash:				return error_e::Expected_Dash;
+	case lexer::token_type_e::Asterisk:			return error_e::Expected_Asterisk;
+	case lexer::token_type_e::Slash:			return error_e::Expected_Slash;
+	case lexer::token_type_e::Caret:			return error_e::Expected_Caret;
+	case lexer::token_type_e::Percentage:		return error_e::Expected_Percentage;
+	case lexer::token_type_e::Exclamation_Mark: return error_e::Expected_Not;
+	case lexer::token_type_e::Pipe2:			return error_e::Expected_Logical_Or;
+	case lexer::token_type_e::Ampersand2:		return error_e::Expected_Logical_And;
+	case lexer::token_type_e::Pipe:				return error_e::Expected_Bitwise_Or;
+	case lexer::token_type_e::Ampersand:		return error_e::Expected_Bitwise_And;
+	case lexer::token_type_e::Equal2:			return error_e::Expected_Equal;
+	case lexer::token_type_e::Not_Equal:		return error_e::Expected_Not_Equal;
+	case lexer::token_type_e::Less_Than_Equal:
+		return error_e::Expected_Less_Equal;
+	case lexer::token_type_e::Less_Than: return error_e::Expected_Less_Than;
 	case lexer::token_type_e::Greater_Than_Equal:
 		return error_e::Expected_Greater_Equal;
 	case lexer::token_type_e::Greater_Than:
 		return error_e::Expected_Greater_Than;
-	case lexer::token_type_e::Equal: return error_e::Expected_Assignation;
-	case lexer::token_type_e::Underscore:  return error_e::Expected_Underscore;
+	case lexer::token_type_e::Equal:	  return error_e::Expected_Assignation;
+	case lexer::token_type_e::Underscore: return error_e::Expected_Underscore;
 	case lexer::token_type_e::Parenthesis_Left:
 		return error_e::Expected_Parenthesis_Left;
 	case lexer::token_type_e::Parenthesis_Right:
@@ -96,7 +93,7 @@ expected_token_error(const lexer::token_type_e t) noexcept
 	case lexer::token_type_e::Colon:	 return error_e::Expected_Colon;
 	case lexer::token_type_e::Semicolon: return error_e::Expected_Semicolon;
 	case lexer::token_type_e::Comma:	 return error_e::Expected_Comma;
-	case lexer::token_type_e::Dot3: return error_e::Expected_Dotdotdot;
+	case lexer::token_type_e::Dot3:		 return error_e::Expected_Dotdotdot;
 	default:							 return error_e::Unknown_Error_Unexpected;
 	}
 }

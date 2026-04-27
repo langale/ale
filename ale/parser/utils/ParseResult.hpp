@@ -122,20 +122,20 @@ template <typename type_t>
 	return std::holds_alternative<type_t>(res);
 }
 
-[[nodiscard]] inline bool
-result_is_matched_rule(const ParseResult& res) noexcept
+[[nodiscard]] inline bool result_is_matched_rule(const ParseResult& res
+) noexcept
 {
 	return std::holds_alternative<MatchedRule>(res);
 }
 
-[[nodiscard]] inline bool
-result_is_end_of_program(const ParseResult& res) noexcept
+[[nodiscard]] inline bool result_is_end_of_program(const ParseResult& res
+) noexcept
 {
 	return std::holds_alternative<EndOfProgram>(res);
 }
 
-[[nodiscard]] inline bool
-result_is_unmatched_rule(const ParseResult& res) noexcept
+[[nodiscard]] inline bool result_is_unmatched_rule(const ParseResult& res
+) noexcept
 {
 	return std::holds_alternative<UnmatchedRule>(res);
 }

@@ -108,8 +108,8 @@ public:
 		return m_children;
 	}
 
-	[[nodiscard]] const std::unique_ptr<Node>&
-	get_child(const size_t i) const noexcept
+	[[nodiscard]] const std::unique_ptr<Node>& get_child(const size_t i
+	) const noexcept
 	{
 #if defined DEBUG
 		assert(i < m_children.size());

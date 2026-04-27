@@ -191,7 +191,7 @@ ParseResult Parser::parse_declaration(ParseParams p)
 		ALE_ENFORCE_TOKEN(
 			aleprln, token_type_e::Semicolon, rule_e::Parse_Declaration
 		);
-		ALE_PRINT_LOC(aleprln, "Successfully matched a 'declare' declaration.");
+		ALE_PRINT(aleprln, "Successfully matched a 'declare' declaration.");
 		return make_matched_rule(std::move(decl), p.i + 1, false);
 	}
 
@@ -237,7 +237,7 @@ ParseResult Parser::parse_declaration(ParseParams p)
 		aleprln, token_type_e::Semicolon, rule_e::Parse_Declaration
 	);
 
-	ALE_PRINT_LOC(aleprln, "Successfully matched a 'let/const' declaration.");
+	ALE_PRINT(aleprln, "Successfully matched a 'let/const' declaration.");
 
 	return make_matched_rule(std::move(decl), p.i + 1, false);
 }

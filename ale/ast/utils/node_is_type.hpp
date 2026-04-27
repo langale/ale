@@ -52,8 +52,8 @@ namespace ast {
 	}
 }
 
-[[nodiscard]] constexpr bool
-is_node_numerical_literal(const node_type_e t) noexcept
+[[nodiscard]] constexpr bool is_node_numerical_literal(const node_type_e t
+) noexcept
 {
 	switch (t) {
 	case node_type_e::Literal_False:

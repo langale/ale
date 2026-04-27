@@ -433,7 +433,7 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 			}
 		}
 		else {
-			ALE_PRINT_LOC(
+			ALE_PRINT(
 				logger::println,
 				"Could not match string '{}' starting at character {} (# {}).",
 				stream.substr(i, i + 20),

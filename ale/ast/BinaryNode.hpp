@@ -58,7 +58,7 @@ public:
 	{
 		m_left = std::move(v);
 	}
-	
+
 	void set_right_child(std::unique_ptr<Node> v) noexcept
 	{
 		m_right = std::move(v);

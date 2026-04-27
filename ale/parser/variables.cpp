@@ -76,7 +76,7 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 	}
 
 	const auto var_id_idx = p.i;
-	ALE_PRINT_LOC(
+	ALE_PRINT(
 		aleprln,
 		"Found identifier '{}' at index {}.",
 		get_token(var_id_idx),
@@ -93,7 +93,7 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 		return make_unmatched_rule(rule_e::Parse_Variable_Literal_Subscripted);
 	}
 
-	ALE_PRINT_LOC(aleprln, "Past underscore");
+	ALE_PRINT(aleprln, "Past underscore");
 
 	auto var = std::make_unique<SubscriptedVariable>();
 
@@ -113,7 +113,7 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 			rule_e::Parse_Variable_Literal_Subscripted
 		);
 
-		ALE_PRINT_LOC(aleprln, "Found start of subscript at token {}.", p.i);
+		ALE_PRINT(aleprln, "Found start of subscript at token {}.", p.i);
 
 		++p.i;
 		ALE_UNEXPECTED_END_OF_INPUT(
@@ -151,12 +151,12 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 			rule_e::Parse_Variable_Literal_Subscripted
 		);
 
-		ALE_PRINT_LOC(aleprln, "Found end of subscript at token {}.", p.i);
+		ALE_PRINT(aleprln, "Found end of subscript at token {}.", p.i);
 
 		++p.i;
 	}
 
-	ALE_PRINT_LOC(aleprln, "Sucessfully created a variable sequence node.");
+	ALE_PRINT(aleprln, "Sucessfully created a variable sequence node.");
 
 	var->set_variable_name(get_token(var_id_idx));
 	var->set_default_indices_order();
@@ -175,7 +175,7 @@ ParseResult Parser::parse_variable_literal(ParseParams p)
 		return make_unmatched_rule(rule_e::Parse_Variable_Literal);
 	}
 
-	ALE_PRINT_LOC(aleprln, "Found identifier '{}'.", get_token(p.i));
+	ALE_PRINT(aleprln, "Found identifier '{}'.", get_token(p.i));
 
 	auto var = ast::make_variable_node(get_token(p.i));
 	return make_matched_rule(std::move(var), p.i + 1, false);

@@ -31,7 +31,6 @@
 
 #pragma once
 
-
 #include <ale/ast/n_ary_nodes/LogicalNode.hpp>
 
 namespace ale {

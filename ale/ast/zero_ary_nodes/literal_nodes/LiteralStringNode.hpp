@@ -63,7 +63,6 @@ public:
 		literal->set_value(m_value);
 		return literal;
 	}
-
 };
 
 } // namespace ast

@@ -31,7 +31,6 @@
 
 #pragma once
 
-
 #include <ale/ast/utils/node_type_enum.hpp>
 #include <ale/ast/NAryNode.hpp>
 
