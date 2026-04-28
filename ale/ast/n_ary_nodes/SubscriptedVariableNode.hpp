@@ -98,10 +98,11 @@ public:
 		return node_type_e::Subscripted_Variable;
 	}
 
-	[[nodiscard]] const std::string& get_variable_name() const noexcept
+	[[nodiscard]] std::string_view get_variable_name() const noexcept
 	{
 		return m_variable_name;
 	}
+
 	[[nodiscard]] const std::vector<size_t>& get_indices_order() const noexcept
 	{
 		return m_indices_order;
