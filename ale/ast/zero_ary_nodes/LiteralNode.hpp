@@ -67,7 +67,7 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] type_t get_value() const noexcept
+	[[nodiscard]] const type_t& get_value() const noexcept
 	{
 		return m_value;
 	}
