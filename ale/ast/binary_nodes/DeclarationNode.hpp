@@ -73,7 +73,7 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] const std::string& get_variable_type() const noexcept
+	[[nodiscard]] std::string_view get_variable_type() const noexcept
 	{
 		return m_variable_type;
 	}
