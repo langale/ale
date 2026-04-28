@@ -98,7 +98,7 @@ public:
 		return node_type_e::Subscripted_Variable;
 	}
 
-	[[nodiscard]] std::string_view get_variable_name() const noexcept
+	[[nodiscard]] const std::string& get_variable_name() const noexcept
 	{
 		return m_variable_name;
 	}
