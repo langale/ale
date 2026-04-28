@@ -78,11 +78,7 @@ public:
 
 	/* GETTERS */
 
-	[[nodiscard]] const std::string& get_variable_name() const noexcept
-	{
-		return m_name;
-	}
-	[[nodiscard]] std::string& get_variable_name() noexcept
+	[[nodiscard]] std::string_view get_variable_name() const noexcept
 	{
 		return m_name;
 	}
