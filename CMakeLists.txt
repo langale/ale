@@ -17,6 +17,7 @@ message(STATUS "ALE_DIR: ${ALE_DIR}")
 include(CheckCXXCompilerFlag)
 include(GNUInstallDirs)
 
+
 function(add_compile_flag thing flag)
 	check_cxx_compiler_flag(${flag} CXX_HAS_FLAG_${flag})
 	if (CXX_HAS_FLAG_${flag})
@@ -113,7 +114,23 @@ function(configure_object thing)
 
 	target_include_directories(${thing} PRIVATE ${ALE_DIR})
 
+
+
+
+
+
 endfunction(configure_object)
+
+
+
+
+
+
+
+
+
+
+
 
 # ******************************************************************************
 # Set default build type
@@ -142,11 +159,32 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # ******************************************************************************
 # Set libraries names
 
 message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
-get_filename_component(ALE_BUILD_DIR "${CMAKE_BINARY_DIR}" NAME)
+get_filename_component(BUILD_TYPE_DIR "${CMAKE_BINARY_DIR}" NAME)
 
 if ("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
 	set(ALE_LIB_NAME ale)
@@ -160,13 +198,31 @@ else()
 	set(ALE_LIB_NAME aleoptimized)
 endif()
 
-message(STATUS "Compile ALE:")
-set(ALE_LIB_DIR ${ALE_DIR}/${ALE_BUILD_DIR}/ale)
-message(STATUS "    ALE_BUILD_DIR: ${ALE_BUILD_DIR}")
-message(STATUS "    ALE_LIB_DIR:   ${ALE_LIB_DIR}")
-message(STATUS "    ALE_LIB_NAME:  ${ALE_LIB_NAME}")
 
-# *******************************************************************************
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ******************************************************************************
 # Build-dependent options
 
 message(STATUS "Build-depdendent options:")
@@ -191,7 +247,7 @@ endif()
 
 message(STATUS "    Enable ASAN (-DENABLE_ASAN=ON/OFF)? ${ENABLE_ASAN}")
 
-# *******************************************************************************
+# ******************************************************************************
 # Add subdirectories
 
 add_subdirectory(ale)
