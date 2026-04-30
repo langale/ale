@@ -431,7 +431,7 @@ private:
 	const bool m_include_attributes;
 };
 
-void print_xml_tree(const std::unique_ptr<Node>& n, PrintXMLTreeParams p)
+void print_xml_tree(const std::unique_ptr<Node>& n, const PrintXMLTreeParams& p)
 {
 	XMLTreePrinter printer(
 		p.os, p.start, p.sep, p.use_tab, p.include_attributes

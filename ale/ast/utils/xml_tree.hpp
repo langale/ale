@@ -48,7 +48,9 @@ struct PrintXMLTreeParams {
 	bool include_attributes = true;
 };
 
-void print_xml_tree(const std::unique_ptr<Node>& n, PrintXMLTreeParams p);
+void print_xml_tree(
+	const std::unique_ptr<Node>& n, const PrintXMLTreeParams& p
+);
 
 } // namespace ast
 } // namespace ale
