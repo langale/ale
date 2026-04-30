@@ -43,7 +43,7 @@ namespace ale {
 namespace ast {
 
 std::unique_ptr<LiteralUnsignedIntegerNode>
-unsigned_integer_node_from_string(const std::string& s, bits_e b)
+unsigned_integer_node_from_string(const std::string& s, const bits_e b)
 {
 #if defined DEBUG
 	assert(s.find('.') == std::string::npos);
@@ -59,7 +59,7 @@ unsigned_integer_node_from_string(const std::string& s, bits_e b)
 }
 
 std::unique_ptr<LiteralSignedIntegerNode>
-signed_integer_node_from_string(const std::string& s, bits_e b)
+signed_integer_node_from_string(const std::string& s, const bits_e b)
 {
 #if defined DEBUG
 	assert(s.find('.') == std::string::npos);
@@ -75,12 +75,12 @@ signed_integer_node_from_string(const std::string& s, bits_e b)
 }
 
 std::unique_ptr<LiteralDecimalNode>
-decimal_node_from_string(const std::string& s, bits_e b)
+decimal_node_from_string(const std::string& s, const bits_e b)
 {
 #if defined DEBUG
 	assert(s.find('.') != std::string::npos);
 #endif
-	if (const auto r = utils::parse_value<double>(s); r.has_value()) {
+	if (const auto r = utils::parse_value<std::float64_t>(s); r.has_value()) {
 		auto n = std::make_unique<LiteralDecimalNode>();
 		n->set_value(*r);
 		n->set_num_bits(b);

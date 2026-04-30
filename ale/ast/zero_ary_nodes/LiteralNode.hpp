@@ -37,11 +37,11 @@ namespace ale {
 namespace ast {
 
 template <typename type_t>
-concept is_literal_c =
+concept Literal_c =
 	std::is_integral_v<type_t> or std::is_floating_point_v<type_t> or
 	std::is_same_v<type_t, std::string>;
 
-template <is_literal_c type_t>
+template <Literal_c type_t>
 class LiteralNode : public ZeroAryNode {
 public:
 

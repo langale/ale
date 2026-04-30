@@ -31,16 +31,18 @@
 
 #pragma once
 
+#include <stdfloat>
+
 #include <ale/ast/zero_ary_nodes/literal_nodes/LiteralNumericNode.hpp>
 
 namespace ale {
 namespace ast {
 
-class LiteralDecimalNode : public LiteralNumericNode<double> {
+class LiteralDecimalNode : public LiteralNumericNode<std::float64_t> {
 public:
 
 	LiteralDecimalNode() noexcept
-		: LiteralNumericNode<double>()
+		: LiteralNumericNode<std::float64_t>()
 	{ }
 	LiteralDecimalNode(const LiteralDecimalNode&) noexcept = delete;
 	LiteralDecimalNode(LiteralDecimalNode&&) noexcept = delete;
