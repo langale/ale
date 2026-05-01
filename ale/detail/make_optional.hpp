@@ -41,6 +41,7 @@ template <typename type_t, typename... params_t>
 {
 	if constexpr (sizeof...(params) > 0) {
 		static_assert(std::is_constructible_v<type_t, params_t...>);
+		return std::optional<type_t>(std::in_place_t{}, params...);
 	}
 
 	return std::optional<type_t>(std::in_place_t{});
