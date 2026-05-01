@@ -57,9 +57,12 @@ token_type_to_string(const token_type_e& t) noexcept
 	case token_type_e::Percentage:			 return "Percentage";
 	case token_type_e::Exclamation_Mark:	 return "Exclamation_Mark";
 	case token_type_e::Ampersand2:			 return "Ampersand2";
-	case token_type_e::Pipe2:				 return "Pipe2";
 	case token_type_e::Ampersand:			 return "Ampersand";
+	case token_type_e::Pipe2:				 return "Pipe2";
 	case token_type_e::Pipe:				 return "Pipe";
+	case token_type_e::Not:					 return "Not";
+	case token_type_e::And:					 return "And";
+	case token_type_e::Or:					 return "Or";
 	case token_type_e::Equal2:				 return "Equal2";
 	case token_type_e::Not_Equal:			 return "Not_Equal";
 	case token_type_e::Less_Than_Equal:		 return "Less_Than_Equal";

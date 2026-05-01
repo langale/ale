@@ -69,16 +69,23 @@ enum class token_type_e : std::uint8_t {
 	/// @verbatim % @endverbatim
 	Percentage,
 
-	/// @verbatim !, not @endverbatim
+	/// @verbatim ! @endverbatim
 	Exclamation_Mark,
-	/// @verbatim || , or @endverbatim
+	/// @verbatim || @endverbatim
 	Pipe2,
-	/// @verbatim && , and @endverbatim
-	Ampersand2,
 	/// @verbatim | @endverbatim
 	Pipe,
+	/// @verbatim && @endverbatim
+	Ampersand2,
 	/// @verbatim & @endverbatim
 	Ampersand,
+
+	/// @verbatim not @endverbatim
+	Not,
+	/// @verbatim and @endverbatim
+	And,
+	/// @verbatim or @endverbatim
+	Or,
 
 	/// @verbatim == @endverbatim
 	Equal2,
