@@ -264,7 +264,9 @@ ParseResult Parser::parse_expression_arithmetic_7(ParseParams p)
 		);
 	}
 
-	if (get_token_type(p.i) == token_type_e::Exclamation_Mark) {
+	if (get_token_type(p.i) == token_type_e::Exclamation_Mark or
+		get_token_type(p.i) == token_type_e::Not) {
+
 		ALE_PRINT("Found unary not token.");
 
 		ParseResult res_w =

@@ -696,7 +696,7 @@ ParseResult Parser::parse_expression_boolean_2(ParseParams p)
 
 	static constexpr auto is_op = [](const token_type_e t)
 	{
-		return t == token_type_e::Ampersand2;
+		return t == token_type_e::Ampersand2 or t == token_type_e::And;
 	};
 
 	std::unique_ptr<Logical> parent;
@@ -781,7 +781,7 @@ ParseResult Parser::parse_expression_boolean_1(ParseParams p)
 
 	static constexpr auto is_op = [](const token_type_e t)
 	{
-		return t == token_type_e::Pipe2;
+		return t == token_type_e::Pipe2 or t == token_type_e::Or;
 	};
 
 	std::unique_ptr<Logical> parent;
