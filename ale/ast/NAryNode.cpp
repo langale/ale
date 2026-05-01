@@ -83,12 +83,12 @@ void NAryNode::push_node(std::unique_ptr<Node> v, const bool uproot) noexcept
 
 #if defined DEBUG
 	assert(v != nullptr);
-	ALE_PRINT(logger::println, "In n-ary node of type '{}'.", this_type);
-	ALE_PRINT(logger::println, "Push new node of type '{}'.", v_type);
+	ALE_PRINT("In n-ary node of type '{}'.", this_type);
+	ALE_PRINT("Push new node of type '{}'.", v_type);
 #endif
 
 	if (v_type != this_type) {
-		ALE_PRINT(logger::println, "New node is now a child of this.");
+		ALE_PRINT("New node is now a child of this.");
 		m_children.push_back(std::move(v));
 		return;
 	}
@@ -104,7 +104,7 @@ void NAryNode::push_node(std::unique_ptr<Node> v, const bool uproot) noexcept
 		this_type == node_type_e::Logical_And;
 
 	if (uproot or is_ok_pair) {
-		ALE_PRINT(logger::println, "Uproot new node into this.");
+		ALE_PRINT("Uproot new node into this.");
 		auto *vv = static_cast<NAryNode *>(v.get());
 		for (std::unique_ptr<Node>& n : vv->m_children) {
 			m_children.push_back(std::move(n));
