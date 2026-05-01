@@ -42,26 +42,23 @@
 
 #include <ale/logger/macros.hpp>
 
-#define PRINT_TOKENS(func)                                                     \
+#define PRINT_TOKENS                                                           \
 	for (size_t j_ = 0; j_ < m_num_tokens; ++j_) {                             \
-		ALE_PRINT(func, "    Token at {}: {}.", j_, get_token_type(j_));       \
+		ALE_PRINT("    Token at {}: {}.", j_, get_token_type(j_));             \
 	}
 
-#define ALE_UNEXPECTED_END_OF_INPUT(func, rule, message)                       \
+#define ALE_UNEXPECTED_END_OF_INPUT(rule, message)                             \
 	if (p.i == m_num_tokens) {                                                 \
-		ALE_PRINT(                                                             \
-			func, "Unexpected end of token stream at token number {}.", p.i    \
-		);                                                                     \
-		PRINT_TOKENS(func);                                                    \
+		ALE_PRINT("Unexpected end of token stream at token number {}.", p.i);  \
+		PRINT_TOKENS;                                                          \
 		return unexpected_end_of_program_error(                                \
 			rule, message, get_token_type(p.i - 1), get_line_num(p.i - 1), p.i \
 		);                                                                     \
 	}
 
-#define ALE_EXPECT_TOKEN(func, expected, rule_)                                \
+#define ALE_EXPECT_TOKEN(expected, rule_)                                      \
 	if (get_token_type(p.i) != expected) {                                     \
 		ALE_PRINT(                                                             \
-			func,                                                              \
 			"Expected token '{}'. Found '{}'. At token number {}.",            \
 			expected,                                                          \
 			get_token_type(p.i),                                               \
@@ -71,23 +68,19 @@
 	}                                                                          \
 	else {                                                                     \
 		ALE_PRINT(                                                             \
-			func,                                                              \
-			"Found expected token '{}'. At token number {}.",                  \
-			expected,                                                          \
-			p.i                                                                \
+			"Found expected token '{}'. At token number {}.", expected, p.i    \
 		);                                                                     \
 	}
 
-#define ALE_ENFORCE_TOKEN(func, expected, rule)                                \
+#define ALE_ENFORCE_TOKEN(expected, rule)                                      \
 	if (get_token_type(p.i) != expected) {                                     \
 		ALE_PRINT(                                                             \
-			func,                                                              \
 			"Expected token '{}'. Found '{}'. At token number {}.",            \
 			expected,                                                          \
 			get_token_type(p.i),                                               \
 			p.i                                                                \
 		);                                                                     \
-		PRINT_TOKENS(func);                                                    \
+		PRINT_TOKENS;                                                          \
 		return make_match_error(                                               \
 			std::vector{rule, rule},                                           \
 			std::vector{                                                       \
@@ -105,17 +98,13 @@
 	}                                                                          \
 	else {                                                                     \
 		ALE_PRINT(                                                             \
-			func,                                                              \
-			"Found expected token '{}'. At token number {}.",                  \
-			expected,                                                          \
-			p.i                                                                \
+			"Found expected token '{}'. At token number {}.", expected, p.i    \
 		);                                                                     \
 	}
 
-#define ALE_FORBID_TOKEN(func, forbidden, rule)                                \
+#define ALE_FORBID_TOKEN(forbidden, rule)                                      \
 	if (get_token_type(p.i) == forbidden) {                                    \
 		ALE_PRINT(                                                             \
-			func,                                                              \
 			"Unexpected token '{}'. Found '{}'. At token number {}.",          \
 			forbidden,                                                         \
 			get_token_type(p.i),                                               \
@@ -130,48 +119,41 @@
 	}                                                                          \
 	else {                                                                     \
 		ALE_PRINT(                                                             \
-			func,                                                              \
 			"Found other token '{}'. At token number {}.",                     \
 			get_token_type(p.i),                                               \
 			p.i                                                                \
 		);                                                                     \
 	}
 
-#define ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(                           \
-	func, result, rule, error, msg                                             \
-)                                                                              \
+#define ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(result, rule, error, msg)  \
 	if (result_is_match_error(result) or result_is_end_of_program(result)) {   \
 		if (result_is_match_error(result)) {                                   \
-			ALE_PRINT(func, "Match error at token number {}.", p.i);           \
+			ALE_PRINT("Match error at token number {}.", p.i);                 \
 		}                                                                      \
 		if (result_is_end_of_program(result)) {                                \
-			ALE_PRINT(                                                         \
-				func, "Unexpected end of program at token number {}.", p.i     \
-			);                                                                 \
+			ALE_PRINT("Unexpected end of program at token number {}.", p.i);   \
 		}                                                                      \
-		ALE_PRINT(func, "{}", msg);                                            \
+		ALE_PRINT("{}", msg);                                                  \
 		return append_error(std::move(result), rule, error, msg, p.i);         \
 	}
 
-#define ALE_RESULT_IS_END_OF_PROGRAM(func, result, rule, error, msg)           \
+#define ALE_RESULT_IS_END_OF_PROGRAM(result, rule, error, msg)                 \
 	if (result_is_end_of_program(result)) {                                    \
-		ALE_PRINT(func, "Unexpected end of program at token number {}.", p.i); \
-		ALE_PRINT(func, "{}", msg);                                            \
+		ALE_PRINT("Unexpected end of program at token number {}.", p.i);       \
+		ALE_PRINT("{}", msg);                                                  \
 		return append_error(std::move(result), rule, error, msg, p.i);         \
 	}
 
-#define ALE_RESULT_IS_MATCH_ERROR(func, result, rule, error, msg)              \
+#define ALE_RESULT_IS_MATCH_ERROR(result, rule, error, msg)                    \
 	if (result_is_match_error(result)) {                                       \
-		ALE_PRINT(func, "Match error at token number {}.", p.i);               \
-		ALE_PRINT(func, "{}", msg);                                            \
+		ALE_PRINT("Match error at token number {}.", p.i);                     \
+		ALE_PRINT("{}", msg);                                                  \
 		return append_error(std::move(result), rule, error, msg, p.i);         \
 	}
 
-#define ALE_RESULT_IS_UNMATCHED_RULE(func, result, try_rule, ...)              \
+#define ALE_RESULT_IS_UNMATCHED_RULE(result, try_rule, ...)                    \
 	if (result_is_unmatched_rule(result)) {                                    \
-		ALE_PRINT(                                                             \
-			func, "Unmatched rule '{}' at token number {}.", try_rule, p.i     \
-		);                                                                     \
-		ALE_PRINT(func, "Could not match rule '{}'.", try_rule);               \
+		ALE_PRINT("Unmatched rule '{}' at token number {}.", try_rule, p.i);   \
+		ALE_PRINT("Could not match rule '{}'.", try_rule);                     \
 		return make_match_error(__VA_ARGS__);                                  \
 	}

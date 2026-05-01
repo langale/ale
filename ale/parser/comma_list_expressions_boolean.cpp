@@ -47,7 +47,6 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-#define aleprln logger::println
 #define token_type_e lexer::token_type_e
 #define node_type_e ast::node_type_e
 
@@ -67,7 +66,7 @@ using CommaSeparatedGroup = ast::CommaSeparatedGroupNode;
 
 ParseResult Parser::parse_comma_list_expressions_boolean(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Comma_List_Expressions_Boolean
@@ -76,14 +75,12 @@ ParseResult Parser::parse_comma_list_expressions_boolean(ParseParams p)
 
 	ParseResult value_w = parse_compound_multiple_boolean_expressions(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		value_w,
 		rule_e::Parse_Comma_List_Expressions_Boolean,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		value_w,
 		rule_e::Parse_Expression_Boolean,
 		std::vector{rule_e::Parse_Comma_List_Expressions_Boolean},
@@ -104,9 +101,7 @@ ParseResult Parser::parse_comma_list_expressions_boolean(ParseParams p)
 		return make_matched_rule(std::move(value.node), p.i, false);
 	}
 
-	ALE_PRINT(
-		aleprln, "Found a comma, so expect a comma-separated list of values."
-	);
+	ALE_PRINT("Found a comma, so expect a comma-separated list of values.");
 
 	auto group = std::make_unique<CommaSeparatedGroup>();
 	group->push_node(std::move(value.node), false);
@@ -115,7 +110,6 @@ ParseResult Parser::parse_comma_list_expressions_boolean(ParseParams p)
 
 		++p.i;
 		ALE_UNEXPECTED_END_OF_INPUT(
-			aleprln,
 			rule_e::Parse_Comma_List_Variables,
 			std::format(
 				"Unexpected end of program after comma {}.", token_type_e::Comma
@@ -124,14 +118,12 @@ ParseResult Parser::parse_comma_list_expressions_boolean(ParseParams p)
 
 		value_w = parse_compound_multiple_boolean_expressions(p);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			aleprln,
 			value_w,
 			rule_e::Parse_Comma_List_Expressions_Boolean,
 			error_e::Expected_Variable_Literal_Type,
 			ERROR_PARSING_VARIABLE_TYPES_MSG
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
-			aleprln,
 			value_w,
 			"An error happened during parsing of some variable type.",
 			std::vector{rule_e::Parse_Comma_List_Expressions_Boolean},

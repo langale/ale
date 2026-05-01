@@ -50,7 +50,6 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-#define aleprln logger::println
 #define token_type_e lexer::token_type_e
 
 /* -------------------------------------------------------------------------- */
@@ -65,7 +64,7 @@ using Variable = ast::VariableNode;
 
 ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Variable_Literal_Subscripted);
@@ -77,10 +76,7 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 
 	const auto var_id_idx = p.i;
 	ALE_PRINT(
-		aleprln,
-		"Found identifier '{}' at index {}.",
-		get_token(var_id_idx),
-		var_id_idx
+		"Found identifier '{}' at index {}.", get_token(var_id_idx), var_id_idx
 	);
 
 	++p.i;
@@ -93,7 +89,7 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 		return make_unmatched_rule(rule_e::Parse_Variable_Literal_Subscripted);
 	}
 
-	ALE_PRINT(aleprln, "Past underscore");
+	ALE_PRINT("Past underscore");
 
 	auto var = std::make_unique<SubscriptedVariable>();
 
@@ -102,29 +98,25 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 
 		++p.i;
 		ALE_UNEXPECTED_END_OF_INPUT(
-			aleprln,
 			rule_e::Parse_Variable_Literal_Subscripted,
 			"Unexpected end of program after underscore '_'."
 		);
 
 		ALE_ENFORCE_TOKEN(
-			aleprln,
 			token_type_e::Curly_Bracket_Left,
 			rule_e::Parse_Variable_Literal_Subscripted
 		);
 
-		ALE_PRINT(aleprln, "Found start of subscript at token {}.", p.i);
+		ALE_PRINT("Found start of subscript at token {}.", p.i);
 
 		++p.i;
 		ALE_UNEXPECTED_END_OF_INPUT(
-			aleprln,
 			rule_e::Parse_Variable_Literal_Subscripted,
 			"Unexpected end of program after '{'."
 		);
 
 		ParseResult expr_w = parse_expression_arithmetic(p);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			aleprln,
 			expr_w,
 			rule_e::Parse_Variable_Literal_Subscripted,
 			error_e::Expected_Expression_Arithmetic,
@@ -138,7 +130,6 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 		MatchedRule expr = std::move(std::get<MatchedRule>(expr_w));
 		p.i = expr.next_token;
 		ALE_UNEXPECTED_END_OF_INPUT(
-			aleprln,
 			rule_e::Parse_Variable_Literal_Subscripted,
 			"Unexpected end of program after arithmetic expression."
 		);
@@ -146,17 +137,16 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 		var->push_node(std::move(expr.node), false);
 
 		ALE_ENFORCE_TOKEN(
-			aleprln,
 			token_type_e::Curly_Bracket_Right,
 			rule_e::Parse_Variable_Literal_Subscripted
 		);
 
-		ALE_PRINT(aleprln, "Found end of subscript at token {}.", p.i);
+		ALE_PRINT("Found end of subscript at token {}.", p.i);
 
 		++p.i;
 	}
 
-	ALE_PRINT(aleprln, "Sucessfully created a variable sequence node.");
+	ALE_PRINT("Sucessfully created a variable sequence node.");
 
 	var->set_variable_name(get_token(var_id_idx));
 	var->set_default_indices_order();
@@ -165,7 +155,7 @@ ParseResult Parser::parse_variable_literal_subscripted(ParseParams p)
 
 ParseResult Parser::parse_variable_literal(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Variable_Literal);
@@ -175,7 +165,7 @@ ParseResult Parser::parse_variable_literal(ParseParams p)
 		return make_unmatched_rule(rule_e::Parse_Variable_Literal);
 	}
 
-	ALE_PRINT(aleprln, "Found identifier '{}'.", get_token(p.i));
+	ALE_PRINT("Found identifier '{}'.", get_token(p.i));
 
 	auto var = ast::make_variable_node(get_token(p.i));
 	return make_matched_rule(std::move(var), p.i + 1, false);

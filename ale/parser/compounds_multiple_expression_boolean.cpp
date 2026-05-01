@@ -46,7 +46,6 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-#define aleprln logger::println
 #define token_type_e lexer::token_type_e
 #define node_type_e ast::node_type_e
 
@@ -54,7 +53,7 @@ namespace parser {
 
 ParseResult Parser::parse_compound_multiple_boolean_expressions(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(
@@ -65,14 +64,12 @@ ParseResult Parser::parse_compound_multiple_boolean_expressions(ParseParams p)
 	ParseResult res_left_w = parse_expression_boolean(p);
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		res_left_w,
 		rule_e::Parse_Compound_Multiple_Expressions_Boolean,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a boolean expression"
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		res_left_w,
 		rule_e::Parse_Expression_Boolean,
 		std::vector{rule_e::Parse_Compound_Multiple_Expressions_Boolean},
@@ -88,14 +85,12 @@ ParseResult Parser::parse_compound_multiple_boolean_expressions(ParseParams p)
 		return make_matched_rule(std::move(res_left.node), p.i, false);
 	}
 	ALE_ENFORCE_TOKEN(
-		aleprln,
 		token_type_e::Comma,
 		rule_e::Parse_Compound_Multiple_Expressions_Boolean
 	);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Compound_Multiple_Expressions_Boolean,
 		"Unexpected end of program after comma."
 	);
@@ -103,26 +98,22 @@ ParseResult Parser::parse_compound_multiple_boolean_expressions(ParseParams p)
 		return make_matched_rule(std::move(res_left.node), p.i - 1, false);
 	}
 	ALE_ENFORCE_TOKEN(
-		aleprln,
 		token_type_e::Dot3,
 		rule_e::Parse_Compound_Multiple_Expressions_Boolean
 	);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Compound_Multiple_Expressions_Boolean,
 		"Unexpected end of program after (...)."
 	);
 	ALE_ENFORCE_TOKEN(
-		aleprln,
 		token_type_e::Comma,
 		rule_e::Parse_Compound_Multiple_Expressions_Boolean
 	);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Compound_Multiple_Expressions_Boolean,
 		"Unexpected end of program after (...)."
 	);
@@ -130,14 +121,12 @@ ParseResult Parser::parse_compound_multiple_boolean_expressions(ParseParams p)
 	ParseResult res_right_w = parse_expression_boolean(p);
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		res_right_w,
 		rule_e::Parse_Compound_Multiple_Expressions_Boolean,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		res_right_w,
 		rule_e::Parse_Expression_Boolean,
 		std::vector{rule_e::Parse_Compound_Multiple_Expressions_Boolean},

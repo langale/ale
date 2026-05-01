@@ -46,7 +46,6 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-#define aleprln logger::println
 #define token_type_e lexer::token_type_e
 
 /* -------------------------------------------------------------------------- */
@@ -68,32 +67,26 @@ ParseResult Parser::parse_if_else_statement(ParseParams p)
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
-		rule_e::Parse_If_Statement,
-		"Unexpected end of program at 'if' keyword."
+		rule_e::Parse_If_Statement, "Unexpected end of program at 'if' keyword."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Parenthesis_Left, rule_e::Parse_If_Statement
+		token_type_e::Parenthesis_Left, rule_e::Parse_If_Statement
 	);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
-		rule_e::Parse_If_Statement,
-		"Unexpected end of program after 'if ('."
+		rule_e::Parse_If_Statement, "Unexpected end of program after 'if ('."
 	);
 
 	ParseResult condition_w = parse_expression_boolean(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		condition_w,
 		rule_e::Parse_If_Statement,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		condition_w,
 		"",
 		std::vector{rule_e::Parse_If_Statement},
@@ -105,36 +98,32 @@ ParseResult Parser::parse_if_else_statement(ParseParams p)
 	auto condition = std::move(std::get<MatchedRule>(condition_w));
 	p.i = condition.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_If_Statement,
 		"Unexpected end of program when trying to match a ')' after 'if (...'."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Parenthesis_Right, rule_e::Parse_If_Statement
+		token_type_e::Parenthesis_Right, rule_e::Parse_If_Statement
 	);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_If_Statement,
 		"Unexpected end of program after 'if (...)'."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Curly_Bracket_Left, rule_e::Parse_If_Statement
+		token_type_e::Curly_Bracket_Left, rule_e::Parse_If_Statement
 	);
 
 	ParseResult first_body_w = parse_instruction_block(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		first_body_w,
 		rule_e::Parse_If_Statement,
 		error_e::Expected_Program,
 		"Error when parsing a block of instructions after '{'."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		first_body_w,
 		rule_e::Parse_Instruction_Block,
 		std::vector{rule_e::Parse_If_Statement},
@@ -148,7 +137,6 @@ ParseResult Parser::parse_if_else_statement(ParseParams p)
 	auto first_body = std::move(std::get<MatchedRule>(first_body_w));
 	p.i = first_body.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_If_Statement,
 		"Unexpected end of program when trying to match a '}' after 'if (...) "
 		"{...'."
@@ -167,7 +155,6 @@ ParseResult Parser::parse_if_else_statement(ParseParams p)
 
 		++p.i;
 		ALE_UNEXPECTED_END_OF_INPUT(
-			aleprln,
 			rule_e::Parse_If_Statement,
 			"Unexpected end of program at 'else' keyword."
 		);
@@ -176,14 +163,12 @@ ParseResult Parser::parse_if_else_statement(ParseParams p)
 
 			ParseResult second_body_w = parse_instruction_block(p);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-				aleprln,
 				second_body_w,
 				rule_e::Parse_If_Statement,
 				error_e::Expected_Program,
 				"Error when parsing a program after else '{'."
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
-				aleprln,
 				second_body_w,
 				rule_e::Parse_Instruction_Block,
 				std::vector{rule_e::Parse_If_Statement},
@@ -199,7 +184,6 @@ ParseResult Parser::parse_if_else_statement(ParseParams p)
 
 			p.i = second_body.next_token;
 			ALE_UNEXPECTED_END_OF_INPUT(
-				aleprln,
 				rule_e::Parse_If_Statement,
 				"Unexpected end of program when trying to "
 				"match left curly bracket '{'."
@@ -209,14 +193,12 @@ ParseResult Parser::parse_if_else_statement(ParseParams p)
 
 			ParseResult second_body_w = parse_if_else_statement(p);
 			ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-				aleprln,
 				second_body_w,
 				rule_e::Parse_If_Statement,
 				error_e::Expected_Program,
 				"Error when parsing an if statement."
 			);
 			ALE_RESULT_IS_UNMATCHED_RULE(
-				aleprln,
 				second_body_w,
 				rule_e::Parse_If_Statement,
 				std::vector{rule_e::Parse_If_Statement},

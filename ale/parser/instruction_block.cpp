@@ -46,7 +46,6 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-#define aleprln logger::println
 #define token_type_e lexer::token_type_e
 
 /* -------------------------------------------------------------------------- */
@@ -63,13 +62,13 @@ using SubscopeModifier = ast::SubscopeModifierNode;
 
 ParseResult Parser::parse_element(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Element);
 	}
 
-	ALE_PRINT(aleprln, "Next token to inspect is '{}'.", get_token_type(p.i));
+	ALE_PRINT("Next token to inspect is '{}'.", get_token_type(p.i));
 
 	// ignore semicolons that separate nothing
 	while (get_token_type(p.i) == token_type_e::Semicolon) {
@@ -77,9 +76,7 @@ ParseResult Parser::parse_element(ParseParams p)
 	}
 
 	ALE_PRINT(
-		aleprln,
-		"Try matching a subscope modifier at token '{}'...",
-		get_token_type(p.i)
+		"Try matching a subscope modifier at token '{}'...", get_token_type(p.i)
 	);
 	if (get_token_type(p.i) == token_type_e::Curly_Bracket_Left) {
 		++p.i;
@@ -110,14 +107,12 @@ ParseResult Parser::parse_element(ParseParams p)
 		}
 
 		++p.i;
-		ALE_PRINT(aleprln, "Matched a subscope modifier.");
+		ALE_PRINT("Matched a subscope modifier.");
 		return make_matched_rule(std::move(prog.node), p.i, false);
 	}
 
 	ALE_PRINT(
-		aleprln,
-		"Try matching an assignation at token '{}'...",
-		get_token_type(p.i)
+		"Try matching an assignation at token '{}'...", get_token_type(p.i)
 	);
 	{
 		ParseResult res_w = parse_assignation(p);
@@ -131,7 +126,7 @@ ParseResult Parser::parse_element(ParseParams p)
 			);
 		}
 		if (result_is_matched_rule(res_w)) {
-			ALE_PRINT(aleprln, "Matched an assignation.");
+			ALE_PRINT("Matched an assignation.");
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			return make_matched_rule(
 				std::move(res.node), res.next_token, false
@@ -140,9 +135,7 @@ ParseResult Parser::parse_element(ParseParams p)
 	}
 
 	ALE_PRINT(
-		aleprln,
-		"Try matching a declaration at token '{}'...",
-		get_token_type(p.i)
+		"Try matching a declaration at token '{}'...", get_token_type(p.i)
 	);
 	{
 		ParseResult res_w = parse_declaration(p);
@@ -156,7 +149,7 @@ ParseResult Parser::parse_element(ParseParams p)
 			);
 		}
 		if (result_is_matched_rule(res_w)) {
-			ALE_PRINT(aleprln, "Matched a declaration.");
+			ALE_PRINT("Matched a declaration.");
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			return make_matched_rule(
 				std::move(res.node), res.next_token, false
@@ -165,7 +158,6 @@ ParseResult Parser::parse_element(ParseParams p)
 	}
 
 	ALE_PRINT(
-		aleprln,
 		"Try matching a raw Boolean expression at token '{}'...",
 		get_token_type(p.i)
 	);
@@ -185,19 +177,15 @@ ParseResult Parser::parse_element(ParseParams p)
 			auto res = std::move(std::get<MatchedRule>(res_w));
 
 			p.i = res.next_token;
-			ALE_ENFORCE_TOKEN(
-				aleprln, token_type_e::Semicolon, rule_e::Parse_Element
-			);
+			ALE_ENFORCE_TOKEN(token_type_e::Semicolon, rule_e::Parse_Element);
 
-			ALE_PRINT(aleprln, "Matched a raw Boolean expression.");
+			ALE_PRINT("Matched a raw Boolean expression.");
 			return make_matched_rule(std::move(res.node), p.i + 1, false);
 		}
 	}
 
 	ALE_PRINT(
-		aleprln,
-		"Try matching an if statement at token '{}'...",
-		get_token_type(p.i)
+		"Try matching an if statement at token '{}'...", get_token_type(p.i)
 	);
 	{
 		ParseResult res_w = parse_if_else_statement(p);
@@ -211,7 +199,7 @@ ParseResult Parser::parse_element(ParseParams p)
 			);
 		}
 		if (result_is_matched_rule(res_w)) {
-			ALE_PRINT(aleprln, "Matched an if statement.");
+			ALE_PRINT("Matched an if statement.");
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			return make_matched_rule(
 				std::move(res.node), res.next_token, false
@@ -220,9 +208,7 @@ ParseResult Parser::parse_element(ParseParams p)
 	}
 
 	ALE_PRINT(
-		aleprln,
-		"Try matching a while loop at token '{}'...",
-		get_token_type(p.i)
+		"Try matching a while loop at token '{}'...", get_token_type(p.i)
 	);
 	{
 		ParseResult res_w = parse_while_loop_statement(p);
@@ -236,7 +222,7 @@ ParseResult Parser::parse_element(ParseParams p)
 			);
 		}
 		if (result_is_matched_rule(res_w)) {
-			ALE_PRINT(aleprln, "Matched a while loop statement.");
+			ALE_PRINT("Matched a while loop statement.");
 			auto res = std::move(std::get<MatchedRule>(res_w));
 			return make_matched_rule(
 				std::move(res.node), res.next_token, false
@@ -249,16 +235,14 @@ ParseResult Parser::parse_element(ParseParams p)
 
 ParseResult Parser::parse_instruction_block(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Instruction_Block);
 	}
 
 	ALE_ENFORCE_TOKEN(
-		aleprln,
-		token_type_e::Curly_Bracket_Left,
-		rule_e::Parse_Instruction_Block
+		token_type_e::Curly_Bracket_Left, rule_e::Parse_Instruction_Block
 	);
 
 	++p.i;
@@ -267,14 +251,12 @@ ParseResult Parser::parse_instruction_block(ParseParams p)
 
 		ParseResult res_w = parse_element(p);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			aleprln,
 			res_w,
 			rule_e::Parse_Instruction_Block,
 			error_e::Expected_Instruction_Block,
 			"Error when parsing a block of instructions after '{'."
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
-			aleprln,
 			res_w,
 			rule_e::Parse_Instruction_Block,
 			std::vector{rule_e::Parse_Instruction_Block},
@@ -287,25 +269,20 @@ ParseResult Parser::parse_instruction_block(ParseParams p)
 		n->push_node(std::move(res.node), false);
 		p.i = res.next_token;
 
-		ALE_PRINT(aleprln, "Continue matching elements at token {}...", p.i);
+		ALE_PRINT("Continue matching elements at token {}...", p.i);
 	}
 
-	ALE_PRINT(
-		aleprln, "About to reach end of instruction block at token {}.", p.i
-	);
+	ALE_PRINT("About to reach end of instruction block at token {}.", p.i);
 
 	if (p.i == m_num_tokens and not TOKEN_IS_CURLY_BRACKET_RIGHT(p.i - 1)) {
 		ALE_UNEXPECTED_END_OF_INPUT(
-			aleprln,
 			rule_e::Parse_Instruction_Block,
 			"Expected more instructions before end of input."
 		);
 	}
 
 	ALE_ENFORCE_TOKEN(
-		aleprln,
-		token_type_e::Curly_Bracket_Right,
-		rule_e::Parse_Instruction_Block
+		token_type_e::Curly_Bracket_Right, rule_e::Parse_Instruction_Block
 	);
 
 	return make_matched_rule(std::move(n), p.i + 1, false);

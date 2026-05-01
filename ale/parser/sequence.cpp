@@ -62,7 +62,6 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-#define aleprln logger::println
 #define token_type_e lexer::token_type_e
 #define node_type_e ast::node_type_e
 
@@ -121,8 +120,8 @@ using VariableSequence = ast::SequenceNode;
 
 [[nodiscard]] static node_type_e get_operator_type(const token_type_e t)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, 0);
-	ALE_PRINT(aleprln, "Make node for operator {}.", t);
+	ALE_ENTER_PARSER_FUNCTION(0);
+	ALE_PRINT("Make node for operator {}.", t);
 
 	switch (t) {
 	case token_type_e::Equal2:	  return node_type_e::Comparison_Equal;
@@ -153,7 +152,7 @@ using VariableSequence = ast::SequenceNode;
 
 ParseResult Parser::parse_sequence_d(ParseParams p, const size_t d)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Sequence);
@@ -168,7 +167,6 @@ ParseResult Parser::parse_sequence_d(ParseParams p, const size_t d)
 
 	ParseResult first_var_w = parse_variable_literal_subscripted(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		first_var_w,
 		rule_e::Parse_Sequence,
 		error_e::Expected_Variable_Literal_Subscripted,
@@ -193,28 +191,26 @@ ParseResult Parser::parse_sequence_d(ParseParams p, const size_t d)
 
 	const auto op = get_token_type(p.i);
 
-	ALE_PRINT(aleprln, "Found operator {} for variable sequence.", op);
+	ALE_PRINT("Found operator {} for variable sequence.", op);
 
 	++p.i;
 	if (p.i == m_num_tokens) {
 		return make_unmatched_rule(rule_e::Parse_Sequence);
 	}
 
-	ALE_EXPECT_TOKEN(aleprln, token_type_e::Dot3, rule_e::Parse_Sequence);
+	ALE_EXPECT_TOKEN(token_type_e::Dot3, rule_e::Parse_Sequence);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
-		rule_e::Parse_Sequence,
-		"Unexpected end of program after '...'."
+		rule_e::Parse_Sequence, "Unexpected end of program after '...'."
 	);
 
-	ALE_PRINT(aleprln, "Ensuring that the operator is the same...");
+	ALE_PRINT("Ensuring that the operator is the same...");
 
-	ALE_ENFORCE_TOKEN(aleprln, op, rule_e::Parse_Sequence);
+	ALE_ENFORCE_TOKEN(op, rule_e::Parse_Sequence);
 
 	if (not is_operator_valid(op)) {
-		ALE_PRINT(aleprln, "Operator '{}' is not valid.", op);
+		ALE_PRINT("Operator '{}' is not valid.", op);
 		return make_match_error(
 			std::vector{rule_e::Parse_Sequence, rule_e::Parse_Sequence},
 			std::vector{
@@ -231,7 +227,6 @@ ParseResult Parser::parse_sequence_d(ParseParams p, const size_t d)
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence,
 		std::format("Unexpected end of program after '{}'.", op)
 	);
@@ -240,14 +235,12 @@ ParseResult Parser::parse_sequence_d(ParseParams p, const size_t d)
 
 	ParseResult second_var_w = parse_variable_literal_subscripted(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		second_var_w,
 		rule_e::Parse_Sequence,
 		error_e::Expected_Variable_Literal_Subscripted,
 		"Error when parsing a subscripted variable."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		second_var_w,
 		rule_e::Parse_Variable_Literal_Subscripted,
 		std::vector{rule_e::Parse_Sequence},
@@ -281,7 +274,7 @@ ParseResult Parser::parse_sequence_nested_simple(
 	ParseParams p, const size_t d, ParseResult&& res1_w
 )
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	// The format to be parsed from here onwards is
 	// ']' op ... op '[' VARIABLE_SEQUENCE ']'
@@ -291,18 +284,16 @@ ParseResult Parser::parse_sequence_nested_simple(
 
 	p.i = m1.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		"Unexpected end of program after matching a variable sequence."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Square_Bracket_Right, rule_e::Parse_Sequence
+		token_type_e::Square_Bracket_Right, rule_e::Parse_Sequence
 	);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		std::format(
 			"Unexpected end of program after '{}'",
@@ -313,10 +304,10 @@ ParseResult Parser::parse_sequence_nested_simple(
 	// the first inferred operator
 	const auto op = get_token_type(p.i);
 
-	ALE_PRINT(aleprln, "Found operator '{}'.", op);
+	ALE_PRINT("Found operator '{}'.", op);
 
 	if (not is_operator_valid(op)) {
-		ALE_PRINT(aleprln, "Operator '{}' is not valid.", op);
+		ALE_PRINT("Operator '{}' is not valid.", op);
 		return make_match_error(
 			std::vector{rule_e::Parse_Sequence, rule_e::Parse_Sequence},
 			std::vector{
@@ -333,36 +324,32 @@ ParseResult Parser::parse_sequence_nested_simple(
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		std::format("Unexpected end of program after token '{}'.", op)
 	);
 
-	ALE_ENFORCE_TOKEN(aleprln, token_type_e::Dot3, rule_e::Parse_Sequence);
+	ALE_ENFORCE_TOKEN(token_type_e::Dot3, rule_e::Parse_Sequence);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		std::format("Unexpected end of program after '{}'.", token_type_e::Dot3)
 	);
 
-	ALE_ENFORCE_TOKEN(aleprln, op, rule_e::Parse_Sequence);
+	ALE_ENFORCE_TOKEN(op, rule_e::Parse_Sequence);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		std::format("Unexpected end of program after '{}'.", op)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Square_Bracket_Left, rule_e::Parse_Sequence
+		token_type_e::Square_Bracket_Left, rule_e::Parse_Sequence
 	);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		std::format(
 			"Unexpected end of program after '{}'.",
@@ -372,14 +359,12 @@ ParseResult Parser::parse_sequence_nested_simple(
 
 	ParseResult res2_w = parse_sequence_d(p, d + 1);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		res2_w,
 		rule_e::Parse_Sequence_Nested,
 		error_e::Expected_Sequence,
 		"Error when parsing a variable sequence"
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		res2_w,
 		rule_e::Parse_Sequence,
 		std::vector{rule_e::Parse_Sequence_Nested},
@@ -392,13 +377,12 @@ ParseResult Parser::parse_sequence_nested_simple(
 
 	p.i = m2.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		"Unexpected end of program after matching a variable sequence."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Square_Bracket_Right, rule_e::Parse_Sequence
+		token_type_e::Square_Bracket_Right, rule_e::Parse_Sequence
 	);
 
 	auto seq = std::make_unique<ast::SequenceNode>();
@@ -418,7 +402,7 @@ ParseResult Parser::parse_sequence_nested_simple(
 ParseResult
 Parser::parse_sequence_nested_recursive(ParseParams p, const size_t d)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	// The format to be parsed from here onwards is
 	// NESTED_VARIABLE_SEQUENCE(op) ')' op ... op '(' NESTED_VARIABLE_SEQUENCE(op) ')'
@@ -426,14 +410,12 @@ Parser::parse_sequence_nested_recursive(ParseParams p, const size_t d)
 
 	ParseResult res1_w = parse_sequence_nested_d(p, d + 1);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		res1_w,
 		rule_e::Parse_Sequence_Nested,
 		error_e::Expected_Sequence_Nested,
 		"Error when parsing a nested variable sequence"
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		res1_w,
 		rule_e::Parse_Sequence_Nested,
 		std::vector{rule_e::Parse_Variable_Literal_Subscripted},
@@ -446,18 +428,16 @@ Parser::parse_sequence_nested_recursive(ParseParams p, const size_t d)
 
 	p.i = m1.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		"Unexpected end of program after matching a nested variable sequence."
 	);
 
 	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Square_Bracket_Right, rule_e::Parse_Sequence
+		token_type_e::Square_Bracket_Right, rule_e::Parse_Sequence
 	);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		std::format(
 			"Unexpected end of program after '{}'.",
@@ -468,7 +448,7 @@ Parser::parse_sequence_nested_recursive(ParseParams p, const size_t d)
 	const auto op = get_token_type(p.i);
 
 	if (not is_operator_valid(op)) {
-		ALE_PRINT(aleprln, "Operator '{}' is not valid.", op);
+		ALE_PRINT("Operator '{}' is not valid.", op);
 		return make_match_error(
 			std::vector{rule_e::Parse_Sequence, rule_e::Parse_Sequence},
 			std::vector{
@@ -485,36 +465,32 @@ Parser::parse_sequence_nested_recursive(ParseParams p, const size_t d)
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		std::format("Unexpected end of program after '{}'.", op)
 	);
 
-	ALE_ENFORCE_TOKEN(aleprln, token_type_e::Dot3, rule_e::Parse_Sequence);
+	ALE_ENFORCE_TOKEN(token_type_e::Dot3, rule_e::Parse_Sequence);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		std::format("Unexpected end of program after '{}'.", token_type_e::Dot3)
 	);
 
-	ALE_ENFORCE_TOKEN(aleprln, op, rule_e::Parse_Sequence);
+	ALE_ENFORCE_TOKEN(op, rule_e::Parse_Sequence);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		std::format("Unexpected end of program after '{}'.", token_type_e::Dot3)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Square_Bracket_Left, rule_e::Parse_Sequence
+		token_type_e::Square_Bracket_Left, rule_e::Parse_Sequence
 	);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		std::format(
 			"Unexpected end of program after '{}'.",
@@ -524,14 +500,12 @@ Parser::parse_sequence_nested_recursive(ParseParams p, const size_t d)
 
 	ParseResult res2_w = parse_sequence_nested_d(p, d + 1);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		res2_w,
 		rule_e::Parse_Sequence_Nested,
 		error_e::Expected_Sequence_Nested,
 		"Error when parsing a nested variable sequence"
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		res2_w,
 		rule_e::Parse_Sequence,
 		std::vector{rule_e::Parse_Sequence_Nested},
@@ -544,13 +518,12 @@ Parser::parse_sequence_nested_recursive(ParseParams p, const size_t d)
 
 	p.i = m2.next_token;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Sequence_Nested,
 		std::format("Unexpected end of program after '{}'.", op)
 	);
 
 	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Square_Bracket_Right, rule_e::Parse_Sequence
+		token_type_e::Square_Bracket_Right, rule_e::Parse_Sequence
 	);
 
 	auto seq = std::make_unique<ast::SequenceNode>();
@@ -568,7 +541,7 @@ Parser::parse_sequence_nested_recursive(ParseParams p, const size_t d)
 
 ParseResult Parser::parse_sequence_nested_d(ParseParams p, const size_t d)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Sequence_Nested);
@@ -576,7 +549,6 @@ ParseResult Parser::parse_sequence_nested_d(ParseParams p, const size_t d)
 	if (get_token_type(p.i) != token_type_e::Square_Bracket_Left) {
 		// this is not a nested variable sequence
 		ALE_PRINT(
-			aleprln,
 			"The sequence does not start with {}. It starts with {}.",
 			token_type_e::Square_Bracket_Left,
 			get_token_type(p.i)
@@ -591,7 +563,6 @@ ParseResult Parser::parse_sequence_nested_d(ParseParams p, const size_t d)
 
 	ParseResult res1_w = parse_sequence_d(p, d + 1);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		res1_w,
 		rule_e::Parse_Sequence_Nested,
 		error_e::Expected_Sequence_Nested,
@@ -599,11 +570,8 @@ ParseResult Parser::parse_sequence_nested_d(ParseParams p, const size_t d)
 	);
 
 	if (result_is_unmatched_rule(res1_w)) {
-		ALE_PRINT(
-			aleprln,
-			"Could not match a variable sequence -> going to match a "
-			"recursive-nested variable sequence."
-		);
+		ALE_PRINT("Could not match a variable sequence -> going to match a "
+				  "recursive-nested variable sequence.");
 
 		// A variable sequence could not be matched. The format is
 		// '[' NESTED_VARIABLE_SEQUENCE(op) ']' op ... op '[' NESTED_VARIABLE_SEQUENCE(op) ']'
@@ -611,11 +579,8 @@ ParseResult Parser::parse_sequence_nested_d(ParseParams p, const size_t d)
 		return parse_sequence_nested_recursive(p, d);
 	}
 
-	ALE_PRINT(
-		aleprln,
-		"Matched a variable sequence -> going to match a simple-nested "
-		"variable sequence."
-	);
+	ALE_PRINT("Matched a variable sequence -> going to match a simple-nested "
+			  "variable sequence.");
 	// A variable sequence has been matched. The format is
 	// '[' VARIABLE_SEQUENCE(op) ']' op ... op '[' VARIABLE_SEQUENCE(op) ']'
 	// where the first '[' has already been parsed.

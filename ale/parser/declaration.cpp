@@ -58,7 +58,6 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-#define aleprln logger::println
 #define token_type_e lexer::token_type_e
 #define node_type_e ast::node_type_e
 
@@ -104,7 +103,7 @@ make_declaration_node(const token_type_e t)
 
 ParseResult Parser::parse_declaration(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Declaration);
@@ -123,25 +122,20 @@ ParseResult Parser::parse_declaration(ParseParams p)
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Declaration,
 		"Unexpected end of program at 'const/let/declare' keyword."
 	);
 
-	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Identifier, rule_e::Parse_Declaration
-	);
+	ALE_ENFORCE_TOKEN(token_type_e::Identifier, rule_e::Parse_Declaration);
 
 	ParseResult variables_w = parse_comma_list_variables(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		variables_w,
 		rule_e::Parse_Declaration,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		variables_w,
 		rule_e::Parse_Expression_Boolean,
 		std::vector{rule_e::Parse_Declaration},
@@ -156,28 +150,23 @@ ParseResult Parser::parse_declaration(ParseParams p)
 	p.i = variables.next_token;
 
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Declaration,
 		"Unexpected end of program after list of variables."
 	);
 
-	ALE_ENFORCE_TOKEN(aleprln, token_type_e::Colon, rule_e::Parse_Declaration);
+	ALE_ENFORCE_TOKEN(token_type_e::Colon, rule_e::Parse_Declaration);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Declaration,
 		"Unexpected end of program. Expected type identifier."
 	);
-	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Identifier, rule_e::Parse_Declaration
-	);
+	ALE_ENFORCE_TOKEN(token_type_e::Identifier, rule_e::Parse_Declaration);
 
 	std::string variable_type = get_token(p.i);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Declaration,
 		"Unexpected end of program after type identifier."
 	);
@@ -188,32 +177,26 @@ ParseResult Parser::parse_declaration(ParseParams p)
 	decl->set_left_child(std::move(variables.node));
 
 	if (declaration_token == token_type_e::Keyword_Declare) {
-		ALE_ENFORCE_TOKEN(
-			aleprln, token_type_e::Semicolon, rule_e::Parse_Declaration
-		);
-		ALE_PRINT(aleprln, "Successfully matched a 'declare' declaration.");
+		ALE_ENFORCE_TOKEN(token_type_e::Semicolon, rule_e::Parse_Declaration);
+		ALE_PRINT("Successfully matched a 'declare' declaration.");
 		return make_matched_rule(std::move(decl), p.i + 1, false);
 	}
 
-	ALE_ENFORCE_TOKEN(aleprln, token_type_e::Equal, rule_e::Parse_Declaration);
+	ALE_ENFORCE_TOKEN(token_type_e::Equal, rule_e::Parse_Declaration);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
-		rule_e::Parse_Assignation,
-		"Unexpected end of program after = operator."
+		rule_e::Parse_Assignation, "Unexpected end of program after = operator."
 	);
 
 	ParseResult values_w = parse_comma_list_expressions_boolean(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		values_w,
 		rule_e::Parse_Declaration,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		values_w,
 		rule_e::Parse_Expression_Boolean,
 		std::vector{rule_e::Parse_Declaration},
@@ -229,15 +212,12 @@ ParseResult Parser::parse_declaration(ParseParams p)
 	p.i = values.next_token;
 
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Declaration,
 		"Unexpected end of program after value initializer."
 	);
-	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Semicolon, rule_e::Parse_Declaration
-	);
+	ALE_ENFORCE_TOKEN(token_type_e::Semicolon, rule_e::Parse_Declaration);
 
-	ALE_PRINT(aleprln, "Successfully matched a 'let/const' declaration.");
+	ALE_PRINT("Successfully matched a 'let/const' declaration.");
 
 	return make_matched_rule(std::move(decl), p.i + 1, false);
 }

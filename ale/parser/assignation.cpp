@@ -57,7 +57,6 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-#define aleprln logger::println
 #define token_type_e lexer::token_type_e
 #define node_type_e ast::node_type_e
 
@@ -86,7 +85,7 @@ using Variable = ast::VariableNode;
 
 ParseResult Parser::parse_assignation(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Assignation);
@@ -97,20 +96,16 @@ ParseResult Parser::parse_assignation(ParseParams p)
 		return make_unmatched_rule(rule_e::Parse_Assignation);
 	}
 
-	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Identifier, rule_e::Parse_Assignation
-	);
+	ALE_ENFORCE_TOKEN(token_type_e::Identifier, rule_e::Parse_Assignation);
 
 	ParseResult variables_w = parse_comma_list_variables(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		variables_w,
 		rule_e::Parse_Assignation,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		variables_w,
 		rule_e::Parse_Expression_Boolean,
 		std::vector{rule_e::Parse_Assignation},
@@ -124,25 +119,21 @@ ParseResult Parser::parse_assignation(ParseParams p)
 	auto variables = std::move(std::get<MatchedRule>(variables_w));
 	p.i = variables.next_token;
 
-	ALE_ENFORCE_TOKEN(aleprln, token_type_e::Equal, rule_e::Parse_Assignation);
+	ALE_ENFORCE_TOKEN(token_type_e::Equal, rule_e::Parse_Assignation);
 
 	++p.i;
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
-		rule_e::Parse_Assignation,
-		"Unexpected end of program after = operator."
+		rule_e::Parse_Assignation, "Unexpected end of program after = operator."
 	);
 
 	ParseResult values_w = parse_comma_list_expressions_boolean(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		values_w,
 		rule_e::Parse_Assignation,
 		error_e::Expected_Expression_Boolean,
 		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		values_w,
 		rule_e::Parse_Expression_Boolean,
 		std::vector{rule_e::Parse_Assignation},
@@ -157,7 +148,6 @@ ParseResult Parser::parse_assignation(ParseParams p)
 	p.i = values.next_token;
 
 	ALE_UNEXPECTED_END_OF_INPUT(
-		aleprln,
 		rule_e::Parse_Assignation,
 		"Unexpected end of program after list of variables."
 	);
@@ -166,11 +156,9 @@ ParseResult Parser::parse_assignation(ParseParams p)
 	assign->set_left_child(std::move(variables.node));
 	assign->set_right_child(std::move(values.node));
 
-	ALE_ENFORCE_TOKEN(
-		aleprln, token_type_e::Semicolon, rule_e::Parse_Assignation
-	);
+	ALE_ENFORCE_TOKEN(token_type_e::Semicolon, rule_e::Parse_Assignation);
 
-	ALE_PRINT(aleprln, "Successfully matched an assignation.");
+	ALE_PRINT("Successfully matched an assignation.");
 
 	return make_matched_rule(std::move(assign), p.i + 1, false);
 }

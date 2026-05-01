@@ -47,7 +47,6 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-#define aleprln logger::println
 #define token_type_e lexer::token_type_e
 #define node_type_e ast::node_type_e
 
@@ -68,7 +67,7 @@ using CommaSeparatedGroup = ast::CommaSeparatedGroupNode;
 
 ParseResult Parser::parse_comma_list_variables(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Comma_List_Variables);
@@ -76,14 +75,12 @@ ParseResult Parser::parse_comma_list_variables(ParseParams p)
 
 	ParseResult variable_w = parse_compound_multiple_variables(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		variable_w,
 		rule_e::Parse_Comma_List_Variables,
 		error_e::Expected_Variable_Literal_Type,
 		ERROR_PARSING_VARIABLE_TYPES_MSG
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
-		aleprln,
 		variable_w,
 		rule_e::Parse_Compound_Multiple_Variable,
 		std::vector{rule_e::Parse_Comma_List_Variables},
@@ -109,7 +106,6 @@ ParseResult Parser::parse_comma_list_variables(ParseParams p)
 
 		++p.i;
 		ALE_UNEXPECTED_END_OF_INPUT(
-			aleprln,
 			rule_e::Parse_Comma_List_Variables,
 			std::format(
 				"Unexpected end of program after comma {}.", token_type_e::Comma
@@ -118,7 +114,6 @@ ParseResult Parser::parse_comma_list_variables(ParseParams p)
 
 		variable_w = parse_compound_multiple_variables(p);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-			aleprln,
 			variable_w,
 			rule_e::Parse_Comma_List_Variables,
 			error_e::Expected_Identifier,
@@ -127,7 +122,6 @@ ParseResult Parser::parse_comma_list_variables(ParseParams p)
 			)
 		);
 		ALE_RESULT_IS_UNMATCHED_RULE(
-			aleprln,
 			variable_w,
 			rule_e::Parse_Compound_Multiple_Variable,
 			std::vector{rule_e::Parse_Comma_List_Variables},

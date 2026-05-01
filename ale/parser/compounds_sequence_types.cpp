@@ -42,7 +42,6 @@ namespace parser {
 
 /* -------------------------------------------------------------------------- */
 
-#define aleprln logger::println
 #define token_type_e lexer::token_type_e
 #define node_type_e ast::node_type_e
 
@@ -50,7 +49,7 @@ namespace parser {
 
 ParseResult Parser::parse_compound_sequence_types(ParseParams p)
 {
-	ALE_ENTER_PARSER_FUNCTION(aleprln, p.i);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
 
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Compound_Sequence_Types);
@@ -60,12 +59,11 @@ ParseResult Parser::parse_compound_sequence_types(ParseParams p)
 		return make_unmatched_rule(rule_e::Parse_Compound_Sequence_Types);
 	}
 
-	ALE_PRINT(aleprln, "Try matching a nested sequence.");
+	ALE_PRINT("Try matching a nested sequence.");
 	ParseResult res_w = parse_sequence_nested(p);
-	ALE_PRINT(aleprln, "After trying to match a nested sequence.");
+	ALE_PRINT("After trying to match a nested sequence.");
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		res_w,
 		rule_e::Parse_Compound_Sequence_Types,
 		error_e::Expected_Sequence,
@@ -73,16 +71,15 @@ ParseResult Parser::parse_compound_sequence_types(ParseParams p)
 	);
 
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT(aleprln, "Nested sequence matched.");
+		ALE_PRINT("Nested sequence matched.");
 		return res_w;
 	}
 
-	ALE_PRINT(aleprln, "Try matching a simple sequence.");
+	ALE_PRINT("Try matching a simple sequence.");
 	res_w = parse_sequence(p);
-	ALE_PRINT(aleprln, "After trying to match a simple sequence.");
+	ALE_PRINT("After trying to match a simple sequence.");
 
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
-		aleprln,
 		res_w,
 		rule_e::Parse_Compound_Sequence_Types,
 		error_e::Expected_Sequence,
@@ -90,11 +87,11 @@ ParseResult Parser::parse_compound_sequence_types(ParseParams p)
 	);
 
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT(aleprln, "Sequence matched.");
+		ALE_PRINT("Sequence matched.");
 		return res_w;
 	}
 
-	ALE_PRINT(aleprln, "Could not match any type of sequence.");
+	ALE_PRINT("Could not match any type of sequence.");
 	return make_unmatched_rule(rule_e::Parse_Compound_Sequence_Types);
 }
 
