@@ -196,7 +196,7 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 		// or, ||, and, &&, not, !
 
 		else if (match_simple(stream.begin() + ii, 'o', 2, l_or, ln_keyword)) {
-			tokens.add_token(token_type_e::Pipe2, line_num);
+			tokens.add_token(token_type_e::Or, line_num);
 			i += 2;
 		}
 		else if (match_simple(stream.begin() + ii, '|', 2, l_or_old, b_or)) {
@@ -205,7 +205,7 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 		}
 
 		else if (match_simple(stream.begin() + ii, 'a', 3, l_and, ln_keyword)) {
-			tokens.add_token(token_type_e::Ampersand2, line_num);
+			tokens.add_token(token_type_e::And, line_num);
 			i += 3;
 		}
 		else if (match_simple(stream.begin() + ii, '&', 2, l_and_old)) {
@@ -214,7 +214,7 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 		}
 
 		else if (match_simple(stream.begin() + ii, 'n', 3, l_not, ln_keyword)) {
-			tokens.add_token(token_type_e::Exclamation_Mark, line_num);
+			tokens.add_token(token_type_e::Not, line_num);
 			i += 3;
 		}
 		else if (match_simple(stream.begin() + ii, '!', 1, l_not_old)) {
