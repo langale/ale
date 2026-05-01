@@ -64,7 +64,7 @@
 		}                                                                      \
 	)
 
-#define ALE_PRINT(fmt, ...)                                              \
+#define ALE_PRINT(fmt, ...)                                                    \
 	ale::logger::printlnloc(                                                   \
 		ale::logger::SourceLocation(                                           \
 			std::source_location::current(), ALE_PROJECT_DIRECTORY             \
