@@ -36,7 +36,7 @@
 #include <ale/logger/Logger.hpp>
 #include <ale/logger/AutomaticTab.hpp>
 
-#define ALE_ENTER_PARSER_FUNCTION(func, i)                                     \
+#define ALE_ENTER_PARSER_FUNCTION(i)                                           \
 	ale::logger::CyanTab parser_tabulator_variable_do_not_use(                 \
 		ale::logger::SourceLocation(                                           \
 			std::source_location::current(), ALE_PROJECT_DIRECTORY             \
@@ -46,11 +46,11 @@
 			std::format_string<args_t...> fmt, args_t&&...args                 \
 		)                                                                      \
 		{                                                                      \
-			func(fmt, std::forward<args_t>(args)...);                          \
+			ale::logger::println(fmt, std::forward<args_t>(args)...);          \
 		}                                                                      \
 	)
 
-#define ALE_ENTER_FUNCTION(func)                                               \
+#define ALE_ENTER_FUNCTION                                                     \
 	ale::logger::GrayTab ale_tabulator_variable_do_not_use(                    \
 		ale::logger::SourceLocation(                                           \
 			std::source_location::current(), ALE_PROJECT_DIRECTORY             \
@@ -60,14 +60,12 @@
 			std::format_string<args_t...> fmt, args_t&&...args                 \
 		)                                                                      \
 		{                                                                      \
-			func(fmt, std::forward<args_t>(args)...);                          \
+			ale::logger::println(fmt, std::forward<args_t>(args)...);          \
 		}                                                                      \
 	)
 
-#define ALE_FUNC_LOCATION_NAME(func) func##loc
-
-#define ALE_PRINT(func, fmt, ...)                                              \
-	ALE_FUNC_LOCATION_NAME(func)(                                              \
+#define ALE_PRINT(fmt, ...)                                              \
+	ale::logger::printlnloc(                                                   \
 		ale::logger::SourceLocation(                                           \
 			std::source_location::current(), ALE_PROJECT_DIRECTORY             \
 		),                                                                     \
@@ -76,10 +74,10 @@
 
 #else
 
-#define ALE_ENTER_PARSER_FUNCTION(func, i)
+#define ALE_ENTER_PARSER_FUNCTION(i)
 
-#define ALE_ENTER_FUNCTION(func)
+#define ALE_ENTER_FUNCTION()
 
-#define ALE_PRINT(func, fmt, ...)
+#define ALE_PRINT(fmt, ...)
 
 #endif
