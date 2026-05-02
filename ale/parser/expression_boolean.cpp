@@ -139,8 +139,10 @@ get_node_type(const token_type_e t) noexcept
 	case token_type_e::Less_Than_Equal:
 		return node_type_e::Comparison_Less_Equal;
 	case token_type_e::Less_Than:  return node_type_e::Comparison_Less_Than;
-	case token_type_e::Ampersand2: return node_type_e::Logical_And;
-	case token_type_e::Pipe2:	   return node_type_e::Logical_Or;
+	case token_type_e::Ampersand2:
+	case token_type_e::And:		   return node_type_e::Logical_And;
+	case token_type_e::Pipe2:
+	case token_type_e::Or:		   return node_type_e::Logical_Or;
 	default:					   return {};
 	}
 }
