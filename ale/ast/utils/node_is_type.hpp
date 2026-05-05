@@ -58,7 +58,6 @@ namespace ast {
 	switch (t) {
 	case node_type_e::Literal_False:
 	case node_type_e::Literal_True:
-	case node_type_e::Literal_String:
 	case node_type_e::Literal_Decimal:
 	case node_type_e::Literal_Signed_Integer:
 	case node_type_e::Literal_Unsigned_Integer: return true;
