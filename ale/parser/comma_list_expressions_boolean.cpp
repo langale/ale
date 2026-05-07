@@ -82,7 +82,7 @@ ParseResult Parser::parse_comma_list_expressions_boolean(ParseParams p)
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		value_w,
-		rule_e::Parse_Expression_Boolean,
+		rule_e::Parse_Compound_Multiple_Expressions_Boolean,
 		std::vector{rule_e::Parse_Comma_List_Expressions_Boolean},
 		std::vector{error_e::Expected_Expression_Boolean},
 		std::vector{msg_expected_x_after_token_t(
@@ -110,7 +110,7 @@ ParseResult Parser::parse_comma_list_expressions_boolean(ParseParams p)
 
 		++p.i;
 		ALE_UNEXPECTED_END_OF_INPUT(
-			rule_e::Parse_Comma_List_Variables,
+			rule_e::Parse_Comma_List_Expressions_Boolean,
 			std::format(
 				"Unexpected end of program after comma {}.", token_type_e::Comma
 			)

@@ -96,14 +96,12 @@ ParseResult Parser::parse_assignation(ParseParams p)
 		return make_unmatched_rule(rule_e::Parse_Assignation);
 	}
 
-	ALE_ENFORCE_TOKEN(token_type_e::Identifier, rule_e::Parse_Assignation);
-
 	ParseResult variables_w = parse_comma_list_variables(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		variables_w,
 		rule_e::Parse_Assignation,
 		error_e::Expected_Expression_Boolean,
-		"Error when parsing a Boolean expression."
+		"Error when parsing a Boolean expression"
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		variables_w,

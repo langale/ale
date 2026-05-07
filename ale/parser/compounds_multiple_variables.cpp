@@ -58,10 +58,6 @@ ParseResult Parser::parse_compound_multiple_variables(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Compound_Multiple_Variable);
 	}
 
-	if (get_token_type(p.i) != token_type_e::Identifier) {
-		return make_unmatched_rule(rule_e::Parse_Compound_Multiple_Variable);
-	}
-
 	ALE_PRINT("Try matching a sequence.");
 
 	ParseResult res_w = parse_compound_sequence_types(p);
@@ -101,7 +97,7 @@ ParseResult Parser::parse_compound_multiple_variables(ParseParams p)
 				std::vector{rule_e::Parse_Compound_Multiple_Variable},
 				std::vector{error_e::Expected_Sequence_Comma},
 				std::vector{"Operator node was not created"s},
-				std::vector{p.i, p.i}
+				std::vector{p.i}
 			);
 		}
 
@@ -112,17 +108,17 @@ ParseResult Parser::parse_compound_multiple_variables(ParseParams p)
 		return res;
 	}
 
-	ALE_PRINT("Try matching a subscripted variable.");
+	ALE_PRINT("Try matching a type of variable.");
 
 	res_w = parse_compound_single_variable(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		res_w,
 		rule_e::Parse_Compound_Multiple_Variable,
 		error_e::Expected_Variable_Literal_Subscripted,
-		"Error when parsing a subscripted variable."
+		"Error when parsing a variable."
 	);
 	if (result_is_matched_rule(res_w)) {
-		ALE_PRINT("Subscripted variable matched.");
+		ALE_PRINT("Some type of variable matched.");
 		return res_w;
 	}
 

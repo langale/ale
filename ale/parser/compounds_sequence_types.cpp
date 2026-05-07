@@ -55,10 +55,6 @@ ParseResult Parser::parse_compound_sequence_types(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Compound_Sequence_Types);
 	}
 
-	if (get_token_type(p.i) != token_type_e::Identifier) {
-		return make_unmatched_rule(rule_e::Parse_Compound_Sequence_Types);
-	}
-
 	ALE_PRINT("Try matching a nested sequence.");
 	ParseResult res_w = parse_sequence_nested(p);
 	ALE_PRINT("After trying to match a nested sequence.");

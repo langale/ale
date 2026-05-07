@@ -126,14 +126,12 @@ ParseResult Parser::parse_declaration(ParseParams p)
 		"Unexpected end of program at 'const/let/declare' keyword."
 	);
 
-	ALE_ENFORCE_TOKEN(token_type_e::Identifier, rule_e::Parse_Declaration);
-
 	ParseResult variables_w = parse_comma_list_variables(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		variables_w,
 		rule_e::Parse_Declaration,
 		error_e::Expected_Expression_Boolean,
-		"Error when parsing a Boolean expression."
+		"Error when parsing a Boolean expression"
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		variables_w,
