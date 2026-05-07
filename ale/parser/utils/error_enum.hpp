@@ -135,6 +135,8 @@ enum class error_e : std::uint8_t {
 	Expected_Variable_Literal,
 	Expected_Variable_Literal_Subscripted,
 	Expected_Variable_Literal_Type,
+	Expected_Comma_List_Variables,
+	Expected_Comma_List_Expressions_Boolean,
 
 	Expected_Sequence,
 	Expected_Sequence_Comma,

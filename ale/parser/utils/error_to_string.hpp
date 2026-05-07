@@ -157,6 +157,10 @@ namespace parser {
 		return "Expected_Variable_Subscripted";
 	case error_e::Expected_Variable_Literal_Type:
 		return "Expected_Variable_Type";
+	case error_e::Expected_Comma_List_Variables:
+		return "Expected_Comma_List_Variables";
+	case error_e::Expected_Comma_List_Expressions_Boolean:
+		return "Expected_Comma_List_Expressions_Boolean";
 
 	case error_e::Expected_Sequence:	   return "Expected_Variable_Sequence";
 	case error_e::Expected_Sequence_Comma: return "Expected_Sequence_Comma";
