@@ -157,10 +157,7 @@ ParseResult Parser::parse_sequence_d(ParseParams p, const size_t d)
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Sequence);
 	}
-	if (get_token_type(p.i) != token_type_e::Identifier) {
-		// this is not a variable sequence
-		return make_unmatched_rule(rule_e::Parse_Sequence);
-	}
+	ALE_ENFORCE_TOKEN(token_type_e::Identifier, rule_e::Parse_Sequence);
 
 	/* ---------------------------------------------------------------------- */
 	// parse subscripted variable
@@ -546,15 +543,10 @@ ParseResult Parser::parse_sequence_nested_d(ParseParams p, const size_t d)
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Sequence_Nested);
 	}
-	if (get_token_type(p.i) != token_type_e::Square_Bracket_Left) {
-		// this is not a nested variable sequence
-		ALE_PRINT(
-			"The sequence does not start with {}. It starts with {}.",
-			token_type_e::Square_Bracket_Left,
-			get_token_type(p.i)
-		);
-		return make_unmatched_rule(rule_e::Parse_Sequence_Nested);
-	}
+
+	ALE_ENFORCE_TOKEN(
+		token_type_e::Square_Bracket_Left, rule_e::Parse_Sequence_Nested
+	);
 
 	++p.i;
 	if (p.i == m_num_tokens) {
