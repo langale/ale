@@ -91,27 +91,16 @@ ParseResult Parser::parse_assignation(ParseParams p)
 		return make_end_of_program(rule_e::Parse_Assignation);
 	}
 
-	// first, ensure we found an identifier.
-	if (get_token_type(p.i) != token_type_e::Identifier) {
+	ParseResult variables_w = parse_comma_list_variables(p);
+	if (result_is_unmatched_rule(variables_w)) {
 		return make_unmatched_rule(rule_e::Parse_Assignation);
 	}
 
-	ParseResult variables_w = parse_comma_list_variables(p);
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		variables_w,
 		rule_e::Parse_Assignation,
-		error_e::Expected_Expression_Boolean,
-		"Error when parsing a Boolean expression"
-	);
-	ALE_RESULT_IS_UNMATCHED_RULE(
-		variables_w,
-		rule_e::Parse_Expression_Boolean,
-		std::vector{rule_e::Parse_Assignation},
-		std::vector{error_e::Expected_Expression_Boolean},
-		std::vector{msg_expected_x_after_token_t(
-			"boolean expression", token_type_e::Equal
-		)},
-		std::vector{p.i}
+		error_e::Expected_Comma_List_Variables,
+		"Error when parsing a list of comma-separated variables"
 	);
 
 	auto variables = std::move(std::get<MatchedRule>(variables_w));
@@ -128,16 +117,16 @@ ParseResult Parser::parse_assignation(ParseParams p)
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		values_w,
 		rule_e::Parse_Assignation,
-		error_e::Expected_Expression_Boolean,
+		error_e::Expected_Comma_List_Expressions_Boolean,
 		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		values_w,
-		rule_e::Parse_Expression_Boolean,
+		rule_e::Parse_Comma_List_Expressions_Boolean,
 		std::vector{rule_e::Parse_Assignation},
-		std::vector{error_e::Expected_Expression_Boolean},
+		std::vector{error_e::Expected_Comma_List_Expressions_Boolean},
 		std::vector{msg_expected_x_after_token_t(
-			"boolean expression", token_type_e::Equal
+			"comma-separated list of boolean expressions", token_type_e::Equal
 		)},
 		std::vector{p.i}
 	);

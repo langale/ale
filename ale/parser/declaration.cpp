@@ -31,15 +31,11 @@
 
 #include <ale/parser/Parser.hpp>
 
-#if defined DEBUG
-#include <cassert>
-#endif
 #include <string>
 using namespace std::string_literals;
 
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/utils/token_type_enum.hpp>
-#include <ale/lexer/TokenVector.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/binary_nodes/declaration_nodes/DeclarationLetNode.hpp>
@@ -130,17 +126,15 @@ ParseResult Parser::parse_declaration(ParseParams p)
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		variables_w,
 		rule_e::Parse_Declaration,
-		error_e::Expected_Expression_Boolean,
-		"Error when parsing a Boolean expression"
+		error_e::Expected_Comma_List_Variables,
+		"Error when parsing a list of comma-separated variables"
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		variables_w,
-		rule_e::Parse_Expression_Boolean,
+		rule_e::Parse_Comma_List_Variables,
 		std::vector{rule_e::Parse_Declaration},
-		std::vector{error_e::Expected_Expression_Boolean},
-		std::vector{msg_expected_x_after_token_t(
-			"boolean expression", token_type_e::Equal
-		)},
+		std::vector{error_e::Expected_Comma_List_Variables},
+		std::vector{"Error when parsing a list of comma-separated variables"s},
 		std::vector{p.i}
 	);
 
@@ -191,16 +185,16 @@ ParseResult Parser::parse_declaration(ParseParams p)
 	ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 		values_w,
 		rule_e::Parse_Declaration,
-		error_e::Expected_Expression_Boolean,
+		error_e::Expected_Comma_List_Expressions_Boolean,
 		"Error when parsing a Boolean expression."
 	);
 	ALE_RESULT_IS_UNMATCHED_RULE(
 		values_w,
 		rule_e::Parse_Expression_Boolean,
 		std::vector{rule_e::Parse_Declaration},
-		std::vector{error_e::Expected_Expression_Boolean},
+		std::vector{error_e::Expected_Comma_List_Expressions_Boolean},
 		std::vector{msg_expected_x_after_token_t(
-			"boolean expression", token_type_e::Equal
+			"comma-separated list of boolean expressions", token_type_e::Equal
 		)},
 		std::vector{p.i}
 	);

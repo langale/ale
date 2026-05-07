@@ -80,14 +80,9 @@ ParseResult Parser::parse_comma_list_variables(ParseParams p)
 		error_e::Expected_Variable_Literal_Type,
 		ERROR_PARSING_VARIABLE_TYPES_MSG
 	);
-	ALE_RESULT_IS_UNMATCHED_RULE(
-		variable_w,
-		rule_e::Parse_Compound_Multiple_Variable,
-		std::vector{rule_e::Parse_Comma_List_Variables},
-		std::vector{error_e::Expected_Variable_Literal_Type},
-		std::vector{EXPECTED_VARIABLE_MSG},
-		std::vector{p.i}
-	);
+	if (result_is_unmatched_rule(variable_w)) {
+		return make_unmatched_rule(rule_e::Parse_Comma_List_Variables);
+	}
 
 	auto variable = std::move(std::get<MatchedRule>(variable_w));
 	p.i = variable.next_token;
@@ -116,7 +111,7 @@ ParseResult Parser::parse_comma_list_variables(ParseParams p)
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			variable_w,
 			rule_e::Parse_Comma_List_Variables,
-			error_e::Expected_Identifier,
+			error_e::Expected_Variable_Literal_Type,
 			msg_expected_x_found_token_t(
 				"variable of some type", get_token_type(p.i)
 			)
@@ -125,7 +120,7 @@ ParseResult Parser::parse_comma_list_variables(ParseParams p)
 			variable_w,
 			rule_e::Parse_Compound_Multiple_Variable,
 			std::vector{rule_e::Parse_Comma_List_Variables},
-			std::vector{error_e::Expected_Identifier},
+			std::vector{error_e::Expected_Variable_Literal_Type},
 			std::vector{
 				msg_expected_x_found_token_t("identifier", get_token_type(p.i))
 			},

@@ -157,7 +157,9 @@ ParseResult Parser::parse_sequence_d(ParseParams p, const size_t d)
 	if (p.i == m_num_tokens) {
 		return make_end_of_program(rule_e::Parse_Sequence);
 	}
-	ALE_ENFORCE_TOKEN(token_type_e::Identifier, rule_e::Parse_Sequence);
+	if (get_token_type(p.i) != token_type_e::Identifier) {
+		return make_unmatched_rule(rule_e::Parse_Sequence);
+	}
 
 	/* ---------------------------------------------------------------------- */
 	// parse subscripted variable
