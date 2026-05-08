@@ -42,7 +42,7 @@ namespace ast {
 class LiteralFalseNode : public ZeroAryNode {
 public:
 
-	LiteralFalseNode() noexcept
+	constexpr LiteralFalseNode() noexcept
 		: ZeroAryNode()
 	{ }
 	LiteralFalseNode(const LiteralFalseNode&) noexcept = delete;

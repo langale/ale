@@ -59,7 +59,7 @@ class ArithmeticDivisionNode : public ArithmeticNode {
 public:
 
 	/// Constructor.
-	ArithmeticDivisionNode() noexcept
+	constexpr ArithmeticDivisionNode() noexcept
 		: ArithmeticNode()
 	{ }
 	/// Deleted copy constructor.

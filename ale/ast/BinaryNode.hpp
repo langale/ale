@@ -41,7 +41,7 @@ namespace ast {
 class BinaryNode : public Node {
 public:
 
-	BinaryNode() noexcept
+	constexpr BinaryNode() noexcept
 		: Node()
 	{ }
 	BinaryNode(const BinaryNode&) noexcept = delete;

@@ -57,7 +57,7 @@ class ArithmeticModulusNode : public ArithmeticNode {
 public:
 
 	/// Constructor.
-	ArithmeticModulusNode() noexcept
+	constexpr ArithmeticModulusNode() noexcept
 		: ArithmeticNode()
 	{ }
 	/// Deleted copy constructor.

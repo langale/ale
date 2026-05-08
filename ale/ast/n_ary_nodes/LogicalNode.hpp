@@ -43,7 +43,7 @@ class LogicalNode : public NAryNode {
 public:
 
 	/// Constructor.
-	LogicalNode() noexcept
+	constexpr LogicalNode() noexcept
 		: NAryNode()
 	{ }
 	/// Deleted copy constructor.

@@ -41,7 +41,7 @@ class ArithmeticNode : public NAryNode {
 public:
 
 	/// Constructor.
-	ArithmeticNode() noexcept
+	constexpr ArithmeticNode() noexcept
 		: NAryNode()
 	{ }
 	/// Deleted copy constructor.

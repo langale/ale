@@ -31,6 +31,9 @@
 
 #pragma once
 
+#include <type_traits>
+#include <concepts>
+
 #include <ale/ast/ZeroAryNode.hpp>
 
 namespace ale {
@@ -38,14 +41,14 @@ namespace ast {
 
 template <typename type_t>
 concept Literal_c =
-	std::is_integral_v<type_t> or std::is_floating_point_v<type_t> or
+	std::integral<type_t> or std::floating_point<type_t> or
 	std::is_same_v<type_t, std::string>;
 
 template <Literal_c type_t>
 class LiteralNode : public ZeroAryNode {
 public:
 
-	LiteralNode() noexcept
+	constexpr LiteralNode() noexcept
 		: ZeroAryNode()
 	{ }
 	LiteralNode(const LiteralNode&) noexcept = delete;

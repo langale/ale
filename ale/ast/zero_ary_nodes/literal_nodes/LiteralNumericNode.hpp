@@ -31,6 +31,9 @@
 
 #pragma once
 
+#include <type_traits>
+#include <concepts>
+
 #include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/utils/bits_enum.hpp>
 
@@ -39,13 +42,13 @@ namespace ast {
 
 template <typename type_t>
 concept IsNumericLiteral_c =
-	std::is_integral_v<type_t> or std::is_floating_point_v<type_t>;
+	std::integral<type_t> or std::floating_point<type_t>;
 
 template <IsNumericLiteral_c type_t>
 class LiteralNumericNode : public LiteralNode<type_t> {
 public:
 
-	LiteralNumericNode() noexcept
+	constexpr LiteralNumericNode() noexcept
 		: LiteralNode<type_t>()
 	{ }
 	LiteralNumericNode(const LiteralNumericNode&) noexcept = delete;

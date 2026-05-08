@@ -57,7 +57,7 @@ class LogicalOrNode : public LogicalNode {
 public:
 
 	/// Constructor.
-	LogicalOrNode() noexcept
+	constexpr LogicalOrNode() noexcept
 		: LogicalNode()
 	{ }
 	/// Deleted copy constructor.

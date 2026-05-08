@@ -45,7 +45,7 @@ class IfElseNode : public TernaryNode {
 public:
 
 	/// Constructor.
-	IfElseNode() noexcept
+	constexpr IfElseNode() noexcept
 		: TernaryNode()
 	{ }
 	/// Deleted copy constructor.

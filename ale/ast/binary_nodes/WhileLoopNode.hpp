@@ -45,7 +45,7 @@ class WhileLoopNode : public BinaryNode {
 public:
 
 	/// Constructor.
-	WhileLoopNode() noexcept
+	constexpr WhileLoopNode() noexcept
 		: BinaryNode()
 	{ }
 	/// Deleted copy constructor.

@@ -53,7 +53,7 @@ class ComparisonNotEqualNode : public ComparisonNode {
 public:
 
 	/// Constructor.
-	ComparisonNotEqualNode() noexcept
+	constexpr ComparisonNotEqualNode() noexcept
 		: ComparisonNode()
 	{ }
 	/// Deleted copy constructor.

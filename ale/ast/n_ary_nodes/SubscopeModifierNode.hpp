@@ -47,7 +47,7 @@ class SubscopeModifierNode : public NAryNode {
 public:
 
 	/// Constructor.
-	SubscopeModifierNode() noexcept
+	constexpr SubscopeModifierNode() noexcept
 		: NAryNode()
 	{ }
 	/// Deleted copy constructor.

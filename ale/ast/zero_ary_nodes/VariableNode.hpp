@@ -46,7 +46,7 @@ namespace ast {
 class VariableNode : public ZeroAryNode {
 public:
 
-	VariableNode() noexcept
+	constexpr VariableNode() noexcept
 		: ZeroAryNode()
 	{ }
 	VariableNode(const VariableNode&) noexcept = delete;

@@ -45,7 +45,7 @@ class SubscriptedVariableNode : public NAryNode {
 public:
 
 	/// Constructor.
-	SubscriptedVariableNode() noexcept
+	constexpr SubscriptedVariableNode() noexcept
 		: NAryNode()
 	{ }
 	/// Deleted copy constructor.

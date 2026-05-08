@@ -47,7 +47,7 @@ class TernaryNode : public Node {
 public:
 
 	/// Constructor.
-	TernaryNode() noexcept
+	constexpr TernaryNode() noexcept
 		: Node()
 	{ }
 	/// Deleted copy constructor.

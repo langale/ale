@@ -47,7 +47,7 @@ class UnaryNode : public Node {
 public:
 
 	/// Constructor.
-	UnaryNode() noexcept
+	constexpr UnaryNode() noexcept
 		: Node(),
 		  m_child(nullptr)
 	{ }

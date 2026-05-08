@@ -41,7 +41,7 @@ class ComparisonNode : public NAryNode {
 public:
 
 	/// Constructor.
-	ComparisonNode() noexcept
+	constexpr ComparisonNode() noexcept
 		: NAryNode()
 	{ }
 	/// Deleted copy constructor.

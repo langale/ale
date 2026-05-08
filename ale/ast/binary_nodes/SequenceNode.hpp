@@ -43,7 +43,7 @@ class SequenceNode : public BinaryNode {
 public:
 
 	/// Constructor.
-	SequenceNode() noexcept
+	constexpr SequenceNode() noexcept
 		: BinaryNode()
 	{ }
 	/// Deleted copy constructor.

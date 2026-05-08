@@ -48,7 +48,7 @@ class CommaSeparatedGroupNode : public NAryNode {
 public:
 
 	/// Constructor.
-	CommaSeparatedGroupNode() noexcept
+	constexpr CommaSeparatedGroupNode() noexcept
 		: NAryNode()
 	{ }
 	/// Deleted copy constructor.

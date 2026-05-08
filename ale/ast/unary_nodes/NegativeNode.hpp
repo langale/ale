@@ -41,7 +41,7 @@ class NegativeNode : public UnaryNode {
 public:
 
 	/// Constructor.
-	NegativeNode() noexcept
+	constexpr NegativeNode() noexcept
 		: UnaryNode()
 	{ }
 	/// Deleted copy constructor.

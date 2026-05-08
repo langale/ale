@@ -48,7 +48,7 @@ class DeclarationDeclareNode : public DeclarationNode {
 public:
 
 	/// Constructor.
-	DeclarationDeclareNode() noexcept
+	constexpr DeclarationDeclareNode() noexcept
 		: DeclarationNode()
 	{ }
 	/// Deleted copy constructor.

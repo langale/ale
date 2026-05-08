@@ -45,7 +45,7 @@ class ZeroAryNode : public Node {
 public:
 
 	/// Constructor.
-	ZeroAryNode() noexcept
+	constexpr ZeroAryNode() noexcept
 		: Node()
 	{ }
 	/// Deleted copy constructor.

@@ -62,7 +62,7 @@ class ComparisonGreaterThanNode : public ComparisonNode {
 public:
 
 	/// Constructor.
-	ComparisonGreaterThanNode() noexcept
+	constexpr ComparisonGreaterThanNode() noexcept
 		: ComparisonNode()
 	{ }
 	/// Deleted copy constructor.

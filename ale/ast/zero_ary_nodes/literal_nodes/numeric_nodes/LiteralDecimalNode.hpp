@@ -41,7 +41,7 @@ namespace ast {
 class LiteralDecimalNode : public LiteralNumericNode<std::float64_t> {
 public:
 
-	LiteralDecimalNode() noexcept
+	constexpr LiteralDecimalNode() noexcept
 		: LiteralNumericNode<std::float64_t>()
 	{ }
 	LiteralDecimalNode(const LiteralDecimalNode&) noexcept = delete;

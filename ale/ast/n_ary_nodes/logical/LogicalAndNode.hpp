@@ -57,7 +57,7 @@ class LogicalAndNode : public LogicalNode {
 public:
 
 	/// Constructor.
-	LogicalAndNode() noexcept
+	constexpr LogicalAndNode() noexcept
 		: LogicalNode()
 	{ }
 	/// Deleted copy constructor.

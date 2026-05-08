@@ -47,7 +47,7 @@ class AssignationNode : public BinaryNode {
 public:
 
 	/// Constructor.
-	AssignationNode() noexcept
+	constexpr AssignationNode() noexcept
 		: BinaryNode()
 	{ }
 	/// Deleted copy constructor.

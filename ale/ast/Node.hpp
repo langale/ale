@@ -41,7 +41,7 @@ namespace ast {
 class Node {
 public:
 
-	Node() noexcept = default;
+	constexpr Node() noexcept = default;
 	Node(const Node&) noexcept = delete;
 	Node(Node&&) noexcept = delete;
 	Node& operator= (const Node&) noexcept = delete;

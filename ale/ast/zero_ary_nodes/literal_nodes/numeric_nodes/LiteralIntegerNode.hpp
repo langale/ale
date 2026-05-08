@@ -42,7 +42,7 @@ template <std::integral type_t>
 class LiteralIntegerNode : public LiteralNumericNode<type_t> {
 public:
 
-	LiteralIntegerNode() noexcept
+	constexpr LiteralIntegerNode() noexcept
 		: LiteralNumericNode<type_t>()
 	{ }
 	LiteralIntegerNode(const LiteralIntegerNode&) noexcept = delete;

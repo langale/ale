@@ -47,7 +47,7 @@ class ProgramNode : public NAryNode {
 public:
 
 	/// Constructor.
-	ProgramNode() noexcept
+	constexpr ProgramNode() noexcept
 		: NAryNode()
 	{ }
 	/// Deleted copy constructor.

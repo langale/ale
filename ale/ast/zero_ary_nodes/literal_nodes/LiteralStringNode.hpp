@@ -41,7 +41,7 @@ namespace ast {
 class LiteralStringNode : public LiteralNode<std::string> {
 public:
 
-	LiteralStringNode() noexcept
+	constexpr LiteralStringNode() noexcept
 		: LiteralNode<std::string>()
 	{ }
 	LiteralStringNode(const LiteralStringNode&) noexcept = delete;

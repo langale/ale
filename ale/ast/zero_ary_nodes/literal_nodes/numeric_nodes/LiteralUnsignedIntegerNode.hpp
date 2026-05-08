@@ -41,7 +41,7 @@ namespace ast {
 class LiteralUnsignedIntegerNode : public LiteralIntegerNode<uint64_t> {
 public:
 
-	LiteralUnsignedIntegerNode() noexcept
+	constexpr LiteralUnsignedIntegerNode() noexcept
 		: LiteralIntegerNode<uint64_t>()
 	{ }
 	LiteralUnsignedIntegerNode(const LiteralUnsignedIntegerNode&) noexcept =

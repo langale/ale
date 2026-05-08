@@ -45,7 +45,7 @@ namespace ast {
 class NAryNode : public Node {
 public:
 
-	NAryNode() noexcept
+	constexpr NAryNode() noexcept
 		: Node()
 	{ }
 	NAryNode(const NAryNode&) noexcept = delete;
