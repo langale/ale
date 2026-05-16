@@ -62,6 +62,7 @@
 #include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/binary_nodes/WhileLoopNode.hpp>
 
+#include <ale/ast/unary_nodes/FunctionNode.hpp>
 #include <ale/ast/unary_nodes/NegationNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
@@ -168,6 +169,15 @@ public:
 	}
 	void print_attributes(const WhileLoopNode&) const { }
 
+	void print_attributes(const FunctionNode& n) const
+	{
+		std::print(
+			m_os,
+			"name=\"{}\" return_type=\"{}\"",
+			n.get_name(),
+			n.get_return_type()
+		);
+	}
 	void print_attributes(const NegationNode&) const { }
 	void print_attributes(const NegativeNode&) const { }
 	void print_attributes(const PositiveNode&) const { }
