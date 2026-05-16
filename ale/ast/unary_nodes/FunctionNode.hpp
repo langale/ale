@@ -66,12 +66,7 @@ public:
 		return node_type_e::Function;
 	}
 
-	[[nodiscard]] std::unique_ptr<Node> clone() const override
-	{
-		auto fn = std::make_unique<FunctionNode>();
-		fn->set_child(get_child()->clone());
-		return fn;
-	}
+	[[nodiscard]] std::unique_ptr<Node> clone() const override;
 
 private:
 
