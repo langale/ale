@@ -105,6 +105,7 @@ namespace parser {
 	case rule_e::Parse_Assignation:		   return "Parse_Assignation";
 	case rule_e::Parse_Instruction_Block:  return "Parse_Instruction_Block";
 	case rule_e::Parse_Element:			   return "Parse_Element";
+	case rule_e::Parse_Function:		   return "Parse_Function";
 	case rule_e::Parse_Program:			   return "Parse_Program";
 	case rule_e::None:					   return "None";
 	}

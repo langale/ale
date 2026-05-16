@@ -79,6 +79,7 @@ enum class rule_e : std::uint8_t {
 
 	Parse_Instruction_Block,
 	Parse_Element,
+	Parse_Function,
 	Parse_Program,
 
 	None

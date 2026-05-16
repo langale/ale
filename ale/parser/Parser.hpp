@@ -50,6 +50,7 @@ public:
 	[[nodiscard]] ParseResult parse_program(ParseParams);
 	[[nodiscard]] ParseResult parse_element(ParseParams p);
 	[[nodiscard]] ParseResult parse_instruction_block(ParseParams);
+	[[nodiscard]] ParseResult parse_function(ParseParams);
 
 	// expressions
 	[[nodiscard]] ParseResult parse_expression_arithmetic(ParseParams);
@@ -150,6 +151,9 @@ make_parsing_function(const rule_e func_name) noexcept
 	}
 	if (func_name == rule_e::Parse_Instruction_Block) {
 		return &Parser::parse_instruction_block;
+	}
+	if (func_name == rule_e::Parse_Function) {
+		return &Parser::parse_function;
 	}
 	if (func_name == rule_e::Parse_Program) {
 		return &Parser::parse_program;
