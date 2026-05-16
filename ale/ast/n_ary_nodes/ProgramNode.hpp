@@ -37,28 +37,16 @@
 namespace ale {
 namespace ast {
 
-/**
- * @brief Subscope modifier.
- *
- * This node implements the pushing and popping of subscopes into the current
- * scope, and the execution of all the nodes between the push and pop operations.
- */
 class ProgramNode : public NAryNode {
 public:
 
-	/// Constructor.
 	constexpr ProgramNode() noexcept
 		: NAryNode()
 	{ }
-	/// Deleted copy constructor.
 	ProgramNode(const ProgramNode&) noexcept = delete;
-	/// Deleted move constructor.
 	ProgramNode(ProgramNode&&) noexcept = delete;
-	/// Deleted copy assignment operator.
 	ProgramNode& operator= (const ProgramNode&) noexcept = delete;
-	/// Deleted move assignment operator.
 	ProgramNode& operator= (ProgramNode&&) noexcept = delete;
-	/// Default destructor.
 	~ProgramNode() noexcept override = default;
 
 	/* GETTERS */
