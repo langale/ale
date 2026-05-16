@@ -57,6 +57,7 @@
 #include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/binary_nodes/WhileLoopNode.hpp>
 
+#include <ale/ast/unary_nodes/FunctionNode.hpp>
 #include <ale/ast/unary_nodes/NegationNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
@@ -132,6 +133,7 @@ std::unique_ptr<Node> make_node_from_type(const node_type_e t)
 
 		// Unary nodes
 
+	case node_type_e::Function: return std::make_unique<FunctionNode>();
 	case node_type_e::Negation: return std::make_unique<NegationNode>();
 	case node_type_e::Negative: return std::make_unique<NegativeNode>();
 	case node_type_e::Positive:

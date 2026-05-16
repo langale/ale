@@ -300,6 +300,9 @@ public:
 
 			// unary nodes
 
+		case node_type_e::Function:
+			print_attributes(*cast<FunctionNode>(n));
+			break;
 		case node_type_e::Negation:
 			print_attributes(*cast<NegationNode>(n));
 			break;
