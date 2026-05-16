@@ -103,6 +103,8 @@ enum class node_type_e : std::uint8_t {
 
 	/* unary nodes */
 
+	/// Function (fn) node @ref ale::ast::FunctionNode.
+	Function,
 	/// Negation (unary not) node @ref ale::ast::NegationNode.
 	Negation,
 	/// Negative (unary -) node @ref ale::ast::NegativeNode.

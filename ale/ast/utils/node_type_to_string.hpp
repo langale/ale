@@ -91,6 +91,7 @@ namespace ast {
 
 		// unary nodes
 
+	case node_type_e::Function: return "Function";
 	case node_type_e::Negation: return "Negation";
 	case node_type_e::Negative: return "Negative";
 	case node_type_e::Positive:
