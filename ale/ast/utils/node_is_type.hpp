@@ -70,6 +70,7 @@ namespace ast {
 [[nodiscard]] constexpr bool is_node_unary(const node_type_e t) noexcept
 {
 	switch (t) {
+	case node_type_e::Function:
 	case node_type_e::Negation:
 	case node_type_e::Negative:
 	case node_type_e::Positive: return true;
