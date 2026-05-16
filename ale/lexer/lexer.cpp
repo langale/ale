@@ -106,7 +106,8 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 	static const std::regex keyword_if(R"(if)");
 	static const std::regex keyword_else(R"(else)");
 	static const std::regex keyword_while(R"(while)");
-	
+	static const std::regex keyword_function(R"(fn)");
+
 	static const std::regex ln_keyword(R"([_a-zA-Z0-9])");
 
 	static const std::regex identifier(R"([_a-zA-Z]+[_a-zA-Z0-9]*)");
@@ -372,6 +373,12 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 				 )) {
 			tokens.add_token(token_type_e::Keyword_While, line_num);
 			i += 5;
+		}
+		else if (match_simple(
+					 stream.begin() + ii, 'f', 2, keyword_function, ln_keyword
+				 )) {
+			tokens.add_token(token_type_e::Keyword_Function, line_num);
+			i += 2;
 		}
 
 		// identifier, number

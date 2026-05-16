@@ -130,6 +130,8 @@ enum class token_type_e : std::uint8_t {
 	Keyword_Else,
 	/// @verbatim while @endverbatim
 	Keyword_While,
+	/// @verbatim fn @endverbatim
+	Keyword_Function,
 
 	/// @verbatim : @endverbatim
 	Colon,

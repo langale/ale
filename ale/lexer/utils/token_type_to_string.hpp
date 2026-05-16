@@ -82,6 +82,7 @@ token_type_to_string(const token_type_e& t) noexcept
 	case token_type_e::Keyword_If:			 return "Keyword_If";
 	case token_type_e::Keyword_Else:		 return "Keyword_Else";
 	case token_type_e::Keyword_While:		 return "Keyword_While";
+	case token_type_e::Keyword_Function:	 return "Keyword_Function";
 	case token_type_e::Colon:				 return "Colon";
 	case token_type_e::Semicolon:			 return "Semicolon";
 	case token_type_e::Comma:				 return "Comma";
