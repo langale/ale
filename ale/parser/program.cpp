@@ -66,7 +66,7 @@ ParseResult Parser::parse_program(ParseParams p)
 
 	auto program = std::make_unique<ast::ProgramNode>();
 
-	while (get_token_type(p.i) == token_type_e::Keyword_Function) {
+	while (p.i < m_num_tokens and get_token_type(p.i) == token_type_e::Keyword_Function) {
 		ParseResult function_w = parse_function(p);
 		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
 			function_w,
