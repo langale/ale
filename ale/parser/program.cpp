@@ -34,7 +34,7 @@
 #include <string>
 using namespace std::string_literals;
 
-#include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
+#include <ale/ast/n_ary_nodes/ProgramNode.hpp>
 #include <ale/parser/ParseParams.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/macros.hpp>
@@ -52,18 +52,43 @@ using LineNum = lexer::LineNum;
 /* -------------------------------------------------------------------------- */
 
 using NAry = ast::NAryNode;
-using SubscopeModifier = ast::SubscopeModifierNode;
+using SubscopeModifier = ast::ProgramNode;
 
 /* -------------------------------------------------------------------------- */
 
-ParseResult Parser::parse_program(ParseParams)
+ParseResult Parser::parse_program(ParseParams p)
 {
-	return make_match_error(
-		std::vector{rule_e::Parse_Program},
-		std::vector{error_e::Expected_Program},
-		std::vector{"Expected ALE program"s},
-		std::vector{size_t{0}}
-	);
+	ALE_ENTER_PARSER_FUNCTION(p.i);
+
+	if (p.i == m_num_tokens) {
+		return make_end_of_program(rule_e::Parse_Program);
+	}
+
+	auto program = std::make_unique<ast::ProgramNode>();
+
+	while (get_token_type(p.i) == token_type_e::Keyword_Function) {
+		ParseResult function_w = parse_function(p);
+		ALE_RESULT_IS_MATCH_ERROR_OR_END_OF_PROGRAM(
+			function_w,
+			rule_e::Parse_Program,
+			error_e::Expected_Program,
+			"Error when parsing a program."
+		);
+		ALE_RESULT_IS_UNMATCHED_RULE(
+			function_w,
+			"",
+			std::vector{rule_e::Parse_Program},
+			std::vector{error_e::Expected_Program},
+			std::vector{"Error when parsing a program"s},
+			std::vector{p.i}
+		);
+
+		MatchedRule function = std::move(std::get<MatchedRule>(function_w));
+		program->push_node(std::move(function.node), false);
+		p.i = function.next_token;
+	}
+
+	return make_matched_rule(std::move(program), p.i, false);
 }
 
 } // namespace parser
