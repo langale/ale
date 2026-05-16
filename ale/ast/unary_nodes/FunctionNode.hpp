@@ -61,6 +61,15 @@ public:
 
 	/* GETTERS */
 
+	[[nodiscard]] const std::string& get_name() const noexcept
+	{
+		return m_name;
+	}
+	[[nodiscard]] const std::string& get_return_type() const noexcept
+	{
+		return m_return_type;
+	}
+
 	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
 		return node_type_e::Function;
