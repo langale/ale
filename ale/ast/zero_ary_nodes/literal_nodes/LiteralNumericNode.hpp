@@ -59,14 +59,14 @@ public:
 
 	/* SETTERS */
 
-	void set_num_bits(const bits_e b) noexcept
+	constexpr void set_num_bits(const bits_e b) noexcept
 	{
 		m_num_bits = b;
 	}
 
 	/* GETTERS */
 
-	[[nodiscard]] bits_e get_num_bits() const noexcept
+	[[nodiscard]] constexpr bits_e get_num_bits() const noexcept
 	{
 		return m_num_bits;
 	}
