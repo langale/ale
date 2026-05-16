@@ -100,14 +100,13 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 	static const std::regex lit_string(R"("[^"]*")");
 	static const std::regex s_lit_string(R"(")");
 
-	static const std::regex let_keyword(R"(let)");
-	static const std::regex const_keyword(R"(const)");
-	static const std::regex declare_keyword(R"(declare)");
-
-	static const std::regex if_keyword(R"(if)");
-	static const std::regex else_keyword(R"(else)");
-	static const std::regex while_keyword(R"(while)");
-
+	static const std::regex keyword_let(R"(let)");
+	static const std::regex keyword_const(R"(const)");
+	static const std::regex keyword_declare(R"(declare)");
+	static const std::regex keyword_if(R"(if)");
+	static const std::regex keyword_else(R"(else)");
+	static const std::regex keyword_while(R"(while)");
+	
 	static const std::regex ln_keyword(R"([_a-zA-Z0-9])");
 
 	static const std::regex identifier(R"([_a-zA-Z]+[_a-zA-Z0-9]*)");
@@ -332,19 +331,19 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 		// assignation
 
 		else if (match_simple(
-					 stream.begin() + ii, 'l', 3, let_keyword, ln_keyword
+					 stream.begin() + ii, 'l', 3, keyword_let, ln_keyword
 				 )) {
 			tokens.add_token(token_type_e::Keyword_Let, line_num);
 			i += 3;
 		}
 		else if (match_simple(
-					 stream.begin() + ii, 'c', 5, const_keyword, ln_keyword
+					 stream.begin() + ii, 'c', 5, keyword_const, ln_keyword
 				 )) {
 			tokens.add_token(token_type_e::Keyword_Const, line_num);
 			i += 5;
 		}
 		else if (match_simple(
-					 stream.begin() + ii, 'd', 7, declare_keyword, ln_keyword
+					 stream.begin() + ii, 'd', 7, keyword_declare, ln_keyword
 				 )) {
 			tokens.add_token(token_type_e::Keyword_Declare, line_num);
 			i += 7;
@@ -357,19 +356,19 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 		// if, else, while
 
 		else if (match_simple(
-					 stream.begin() + ii, 'i', 2, if_keyword, ln_keyword
+					 stream.begin() + ii, 'i', 2, keyword_if, ln_keyword
 				 )) {
 			tokens.add_token(token_type_e::Keyword_If, line_num);
 			i += 2;
 		}
 		else if (match_simple(
-					 stream.begin() + ii, 'e', 4, else_keyword, ln_keyword
+					 stream.begin() + ii, 'e', 4, keyword_else, ln_keyword
 				 )) {
 			tokens.add_token(token_type_e::Keyword_Else, line_num);
 			i += 4;
 		}
 		else if (match_simple(
-					 stream.begin() + ii, 'w', 5, while_keyword, ln_keyword
+					 stream.begin() + ii, 'w', 5, keyword_while, ln_keyword
 				 )) {
 			tokens.add_token(token_type_e::Keyword_While, line_num);
 			i += 5;
