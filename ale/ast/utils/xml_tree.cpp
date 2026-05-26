@@ -62,7 +62,7 @@
 #include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/binary_nodes/WhileLoopNode.hpp>
 
-#include <ale/ast/unary_nodes/FunctionNode.hpp>
+#include <ale/ast/hybrid_nodes/FunctionNode.hpp>
 #include <ale/ast/unary_nodes/NegationNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
@@ -300,9 +300,6 @@ public:
 
 			// unary nodes
 
-		case node_type_e::Function:
-			print_attributes(*cast<FunctionNode>(n));
-			break;
 		case node_type_e::Negation:
 			print_attributes(*cast<NegationNode>(n));
 			break;
@@ -337,24 +334,36 @@ public:
 			print_attributes(*cast<VariableNode>(n));
 			break;
 
+			// hybrid
+
+		case node_type_e::Function:
+			print_attributes(*cast<FunctionNode>(n));
+			break;
+
 			// others
 
 		case node_type_e::None: break;
 		}
 	}
 
+	// hybrid nodes
+
+	void print_xml_tree(const FunctionNode& n, const size_t depth)
+	{
+		/// TODO: output children
+		/*
+		for (const auto& c : n.get_children()) {
+			print_xml_tree(c, depth);
+		}
+		*/
+		print_xml_tree(n.get_body(), depth);
+	}
+
+	// general function
+
 	void print_xml_tree(const std::unique_ptr<Node>& n, const size_t depth)
 	{
-		const size_t current_tab_length =
-			m_initial_tab_size + depth * m_sep.size();
-
-		if (m_use_tab and current_tab_length >= m_tabs.size()) {
-			m_tabs += std::string{m_sep};
-		}
-
-		const std::string_view current_tab =
-			m_use_tab ? std::string_view{m_tabs.data(), current_tab_length}
-					  : "";
+		const std::string_view current_tab = get_current_tab(depth);
 
 		const auto t = n->get_node_type();
 
@@ -431,6 +440,37 @@ public:
 			std::println(m_os, "></node>");
 			return;
 		}
+
+		// special cases
+		if (is_node_hybrid(t)) {
+			std::print(m_os, "{}<node type=\"{}\"", current_tab, t);
+			if (m_include_attributes) {
+				print_attributes(n, t);
+			}
+			std::println(m_os, ">");
+
+			if (t == node_type_e::Function) {
+				print_xml_tree(
+					*static_cast<FunctionNode *>(n.get()), depth + 1
+				);
+			}
+
+			std::println(m_os, "{}</node>", current_tab);
+			return;
+		}
+	}
+
+	[[nodiscard]] std::string_view get_current_tab(const size_t depth)
+	{
+		const size_t current_tab_length =
+			m_initial_tab_size + depth * m_sep.size();
+
+		if (m_use_tab and current_tab_length >= m_tabs.size()) {
+			m_tabs += std::string{m_sep};
+		}
+
+		return m_use_tab ? std::string_view{m_tabs.data(), current_tab_length}
+						 : "";
 	}
 
 private:

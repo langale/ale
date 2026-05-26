@@ -36,73 +36,6 @@
 namespace ale {
 namespace ast {
 
-// Zero-ary nodes
-
-[[nodiscard]] constexpr bool is_node_zeroary(const node_type_e t) noexcept
-{
-	switch (t) {
-	case node_type_e::Literal_False:
-	case node_type_e::Literal_True:
-	case node_type_e::Literal_String:
-	case node_type_e::Literal_Decimal:
-	case node_type_e::Literal_Signed_Integer:
-	case node_type_e::Literal_Unsigned_Integer:
-	case node_type_e::Variable:					return true;
-	default:									return false;
-	}
-}
-
-[[nodiscard]] constexpr bool is_node_numerical_literal(const node_type_e t
-) noexcept
-{
-	switch (t) {
-	case node_type_e::Literal_False:
-	case node_type_e::Literal_True:
-	case node_type_e::Literal_Decimal:
-	case node_type_e::Literal_Signed_Integer:
-	case node_type_e::Literal_Unsigned_Integer: return true;
-	default:									return false;
-	}
-}
-
-// Unary nodes
-
-[[nodiscard]] constexpr bool is_node_unary(const node_type_e t) noexcept
-{
-	switch (t) {
-	case node_type_e::Function:
-	case node_type_e::Negation:
-	case node_type_e::Negative:
-	case node_type_e::Positive: return true;
-	default:					return false;
-	}
-}
-
-// Binary nodes
-
-[[nodiscard]] constexpr bool is_node_binary(const node_type_e t) noexcept
-{
-	switch (t) {
-	case node_type_e::Assignation:
-	case node_type_e::Declaration_Const:
-	case node_type_e::Declaration_Declare:
-	case node_type_e::Declaration_Let:
-	case node_type_e::Sequence:
-	case node_type_e::While_Loop:		   return true;
-	default:							   return false;
-	}
-}
-
-// Ternary nodes
-
-[[nodiscard]] constexpr bool is_node_ternary(const node_type_e t) noexcept
-{
-	switch (t) {
-	case node_type_e::If_Else_Statement: return true;
-	default:							 return false;
-	}
-}
-
 // N-ary nodes
 
 [[nodiscard]] constexpr bool is_node_n_ary(const node_type_e t) noexcept
@@ -162,6 +95,82 @@ namespace ast {
 	case node_type_e::Logical_And:
 	case node_type_e::Logical_Or:  return true;
 	default:					   return false;
+	}
+}
+
+// Ternary nodes
+
+[[nodiscard]] constexpr bool is_node_ternary(const node_type_e t) noexcept
+{
+	switch (t) {
+	case node_type_e::If_Else_Statement: return true;
+	default:							 return false;
+	}
+}
+
+// Binary nodes
+
+[[nodiscard]] constexpr bool is_node_binary(const node_type_e t) noexcept
+{
+	switch (t) {
+	case node_type_e::Assignation:
+	case node_type_e::Declaration_Const:
+	case node_type_e::Declaration_Declare:
+	case node_type_e::Declaration_Let:
+	case node_type_e::Sequence:
+	case node_type_e::While_Loop:		   return true;
+	default:							   return false;
+	}
+}
+
+// Unary nodes
+
+[[nodiscard]] constexpr bool is_node_unary(const node_type_e t) noexcept
+{
+	switch (t) {
+	case node_type_e::Negation:
+	case node_type_e::Negative:
+	case node_type_e::Positive: return true;
+	default:					return false;
+	}
+}
+
+// Zero-ary nodes
+
+[[nodiscard]] constexpr bool is_node_zeroary(const node_type_e t) noexcept
+{
+	switch (t) {
+	case node_type_e::Literal_False:
+	case node_type_e::Literal_True:
+	case node_type_e::Literal_String:
+	case node_type_e::Literal_Decimal:
+	case node_type_e::Literal_Signed_Integer:
+	case node_type_e::Literal_Unsigned_Integer:
+	case node_type_e::Variable:					return true;
+	default:									return false;
+	}
+}
+
+[[nodiscard]] constexpr bool is_node_numerical_literal(const node_type_e t
+) noexcept
+{
+	switch (t) {
+	case node_type_e::Literal_False:
+	case node_type_e::Literal_True:
+	case node_type_e::Literal_Decimal:
+	case node_type_e::Literal_Signed_Integer:
+	case node_type_e::Literal_Unsigned_Integer: return true;
+	default:									return false;
+	}
+}
+
+// Hybrid nodes
+
+[[nodiscard]] constexpr bool is_node_hybrid(const node_type_e t) noexcept
+{
+	switch (t) {
+	case node_type_e::Function: return true;
+	default:					return false;
 	}
 }
 
