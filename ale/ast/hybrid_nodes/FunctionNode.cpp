@@ -40,6 +40,11 @@ namespace ast {
 
 /* OTHERS */
 
+void FunctionNode::clear() noexcept {
+	/// TODO: clear the parameter nodes
+	m_body->clear();
+}
+
 std::unique_ptr<Node> FunctionNode::clone() const
 {
 	auto seq = std::make_unique<FunctionNode>();
