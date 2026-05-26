@@ -29,7 +29,7 @@
  *
  ********************************************************************/
 
-#include <ale/ast/unary_nodes/FunctionNode.hpp>
+#include <ale/ast/hybrid_nodes/FunctionNode.hpp>
 
 #include <memory>
 
@@ -43,9 +43,10 @@ namespace ast {
 std::unique_ptr<Node> FunctionNode::clone() const
 {
 	auto seq = std::make_unique<FunctionNode>();
-	seq->set_child(get_child()->clone());
 	seq->m_name = m_name;
 	seq->m_return_type = m_return_type;
+	/// TODO: set parameters of the function
+	seq->set_body(get_body()->clone());
 	return seq;
 }
 

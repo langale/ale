@@ -31,22 +31,26 @@
 
 #pragma once
 
-#include <ale/ast/UnaryNode.hpp>
+#include <vector>
+
+#include <ale/ast/HybridNode.hpp>
 
 namespace ale {
 namespace ast {
 
-class FunctionNode : public UnaryNode {
+class FunctionNode : public HybridNode {
 public:
 
 	constexpr FunctionNode() noexcept
-		: UnaryNode()
+		: HybridNode()
 	{ }
 	FunctionNode(const FunctionNode&) noexcept = delete;
 	FunctionNode(FunctionNode&&) noexcept = delete;
 	FunctionNode& operator= (const FunctionNode&) noexcept = delete;
 	FunctionNode& operator= (FunctionNode&&) noexcept = delete;
 	~FunctionNode() noexcept override = default;
+
+	void clear() noexcept;
 
 	/* SETTERS */
 
@@ -59,7 +63,17 @@ public:
 		m_return_type = std::move(type);
 	}
 
+	void set_body(std::unique_ptr<Node> b) noexcept
+	{
+		m_body = std::move(b);
+	}
+
 	/* GETTERS */
+
+	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
+	{
+		return node_type_e::Function;
+	}
 
 	[[nodiscard]] const std::string& get_name() const noexcept
 	{
@@ -70,9 +84,9 @@ public:
 		return m_return_type;
 	}
 
-	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
+	[[nodiscard]] const std::unique_ptr<Node>& get_body() const noexcept
 	{
-		return node_type_e::Function;
+		return m_body;
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override;
@@ -83,6 +97,13 @@ private:
 	std::string m_name;
 	/// The function's return type
 	std::string m_return_type;
+
+	/// The function's parameters.
+	/// TODO: replace 'char' with actual type
+	std::vector<char> m_parameters;
+
+	/// The body of the function
+	std::unique_ptr<Node> m_body;
 };
 
 } // namespace ast
