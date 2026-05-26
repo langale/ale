@@ -62,6 +62,7 @@ public:
 	[[nodiscard]] virtual constexpr bool is_binary_node() const noexcept = 0;
 	[[nodiscard]] virtual constexpr bool is_unary_node() const noexcept = 0;
 	[[nodiscard]] virtual constexpr bool is_zero_ary_node() const noexcept = 0;
+	[[nodiscard]] virtual constexpr bool is_hybrid_node() const noexcept = 0;
 
 	[[nodiscard]] virtual std::unique_ptr<Node> clone() const = 0;
 };

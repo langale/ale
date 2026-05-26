@@ -103,6 +103,10 @@ public:
 	{
 		return false;
 	}
+	[[nodiscard]] constexpr bool is_hybrid_node() const noexcept override
+	{
+		return false;
+	}
 
 	[[nodiscard]] const std::unique_ptr<Node>& get_first_child() const noexcept
 	{

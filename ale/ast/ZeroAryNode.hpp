@@ -81,6 +81,10 @@ public:
 	{
 		return true;
 	}
+	[[nodiscard]] constexpr bool is_hybrid_node() const noexcept override
+	{
+		return false;
+	}
 };
 
 } // namespace ast
