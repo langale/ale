@@ -34,7 +34,7 @@
 #include <string>
 using namespace std::string_literals;
 
-#include <ale/ast/unary_nodes/FunctionNode.hpp>
+#include <ale/ast/hybrid_nodes/FunctionNode.hpp>
 #include <ale/parser/ParseParams.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/messages.hpp>
@@ -132,7 +132,7 @@ ParseResult Parser::parse_function(ParseParams p)
 
 	auto function_body = std::move(std::get<MatchedRule>(function_body_w));
 	p.i = function_body.next_token;
-	function->set_child(std::move(function_body.node));
+	function->set_body(std::move(function_body.node));
 
 	return make_matched_rule(std::move(function), p.i, false);
 }
