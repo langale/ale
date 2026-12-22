@@ -29,46 +29,46 @@
  *
  ********************************************************************/
 
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticMultiplicationNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticDivisionNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonLessThanNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonLessEqualNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterThanNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterEqualNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonEqualNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
-#include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
-#include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
-#include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
-#include <ale/ast/n_ary_nodes/ProgramNode.hpp>
-#include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
-#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
+#include <ale/ast/expression-nodes/ArithmeticAdditionNode.hpp>
+#include <ale/ast/expression-nodes/ArithmeticSubtractionNode.hpp>
+#include <ale/ast/expression-nodes/ArithmeticMultiplicationNode.hpp>
+#include <ale/ast/expression-nodes/ArithmeticDivisionNode.hpp>
+#include <ale/ast/expression-nodes/ArithmeticExponentiationNode.hpp>
+#include <ale/ast/expression-nodes/ArithmeticModulusNode.hpp>
+#include <ale/ast/expression-nodes/ComparisonLessThanNode.hpp>
+#include <ale/ast/expression-nodes/ComparisonLessEqualNode.hpp>
+#include <ale/ast/expression-nodes/ComparisonGreaterThanNode.hpp>
+#include <ale/ast/expression-nodes/ComparisonGreaterEqualNode.hpp>
+#include <ale/ast/expression-nodes/ComparisonEqualNode.hpp>
+#include <ale/ast/expression-nodes/ComparisonNotEqualNode.hpp>
+#include <ale/ast/expression-nodes/LogicalAndNode.hpp>
+#include <ale/ast/expression-nodes/LogicalOrNode.hpp>
+#include <ale/ast/structure-nodes/CommaSeparatedGroupNode.hpp>
+#include <ale/ast/structure-nodes/ProgramNode.hpp>
+#include <ale/ast/structure-nodes/SubscopeModifierNode.hpp>
+#include <ale/ast/constant-nodes/SubscriptedVariableNode.hpp>
 
-#include <ale/ast/ternary_nodes/IfElseNode.hpp>
+#include <ale/ast/control-flow-nodes/IfElseNode.hpp>
 
-#include <ale/ast/binary_nodes/declaration_nodes/DeclarationConstNode.hpp>
-#include <ale/ast/binary_nodes/declaration_nodes/DeclarationDeclareNode.hpp>
-#include <ale/ast/binary_nodes/declaration_nodes/DeclarationLetNode.hpp>
-#include <ale/ast/binary_nodes/AssignationNode.hpp>
-#include <ale/ast/binary_nodes/SequenceNode.hpp>
-#include <ale/ast/binary_nodes/WhileLoopNode.hpp>
+#include <ale/ast/structure-nodes/DeclarationConstNode.hpp>
+#include <ale/ast/structure-nodes/DeclarationDeclareNode.hpp>
+#include <ale/ast/structure-nodes/DeclarationLetNode.hpp>
+#include <ale/ast/structure-nodes/AssignationNode.hpp>
+#include <ale/ast/structure-nodes/SequenceNode.hpp>
+#include <ale/ast/control-flow-nodes/WhileLoopNode.hpp>
 
-#include <ale/ast/hybrid_nodes/FunctionNode.hpp>
-#include <ale/ast/unary_nodes/NegationNode.hpp>
-#include <ale/ast/unary_nodes/NegativeNode.hpp>
-#include <ale/ast/unary_nodes/PositiveNode.hpp>
+#include <ale/ast/structure-nodes/FunctionNode.hpp>
+#include <ale/ast/expression-nodes/NegationNode.hpp>
+#include <ale/ast/expression-nodes/NegativeNode.hpp>
+#include <ale/ast/expression-nodes/PositiveNode.hpp>
 
-#include <ale/ast/zero_ary_nodes/literal_nodes/LiteralStringNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralFalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralTrueNode.hpp>
-#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
+#include <ale/ast/constant-nodes/LiteralStringNode.hpp>
+#include <ale/ast/constant-nodes/LiteralDecimalNode.hpp>
+#include <ale/ast/constant-nodes/LiteralUnsignedIntegerNode.hpp>
+#include <ale/ast/constant-nodes/LiteralSignedIntegerNode.hpp>
+#include <ale/ast/constant-nodes/LiteralFalseNode.hpp>
+#include <ale/ast/constant-nodes/LiteralTrueNode.hpp>
+#include <ale/ast/constant-nodes/VariableNode.hpp>
 
 namespace ale {
 namespace ast {

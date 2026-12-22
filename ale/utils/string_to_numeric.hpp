@@ -34,9 +34,9 @@
 #include <charconv>
 #include <string>
 
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
+#include <ale/ast/constant-nodes/LiteralUnsignedIntegerNode.hpp>
+#include <ale/ast/constant-nodes/LiteralSignedIntegerNode.hpp>
+#include <ale/ast/constant-nodes/LiteralDecimalNode.hpp>
 
 namespace ale {
 namespace utils {

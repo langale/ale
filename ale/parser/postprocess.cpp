@@ -33,7 +33,7 @@
 #include <ale/ast/NAryNode.hpp>
 #include <ale/ast/TernaryNode.hpp>
 #include <ale/ast/BinaryNode.hpp>
-#include <ale/ast/binary_nodes/SequenceNode.hpp>
+#include <ale/ast/structure-nodes/SequenceNode.hpp>
 #include <ale/ast/UnaryNode.hpp>
 #include <ale/ast/utils/node_is_type.hpp>
 

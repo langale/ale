@@ -34,9 +34,9 @@
 #endif
 #include <string>
 
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
+#include <ale/ast/constant-nodes/LiteralUnsignedIntegerNode.hpp>
+#include <ale/ast/constant-nodes/LiteralSignedIntegerNode.hpp>
+#include <ale/ast/constant-nodes/LiteralDecimalNode.hpp>
 #include <ale/utils/string_to_numeric.hpp>
 
 namespace ale {

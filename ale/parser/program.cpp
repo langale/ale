@@ -34,7 +34,7 @@
 #include <string>
 using namespace std::string_literals;
 
-#include <ale/ast/n_ary_nodes/ProgramNode.hpp>
+#include <ale/ast/structure-nodes/ProgramNode.hpp>
 #include <ale/parser/ParseParams.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/macros.hpp>

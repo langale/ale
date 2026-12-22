@@ -36,7 +36,7 @@ using namespace std::string_literals;
 
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/utils/token_type_enum.hpp>
-#include <ale/ast/ternary_nodes/IfElseNode.hpp>
+#include <ale/ast/control-flow-nodes/IfElseNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/macros.hpp>

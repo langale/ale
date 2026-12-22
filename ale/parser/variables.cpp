@@ -39,8 +39,8 @@
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
-#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
+#include <ale/ast/constant-nodes/SubscriptedVariableNode.hpp>
+#include <ale/ast/constant-nodes/VariableNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/macros.hpp>

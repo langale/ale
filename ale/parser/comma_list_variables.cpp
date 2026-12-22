@@ -35,8 +35,8 @@
 using namespace std::string_literals;
 
 #include <ale/logger/macros.hpp>
-#include <ale/ast/binary_nodes/SequenceNode.hpp>
-#include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
+#include <ale/ast/structure-nodes/SequenceNode.hpp>
+#include <ale/ast/structure-nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>

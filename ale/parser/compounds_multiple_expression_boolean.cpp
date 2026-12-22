@@ -39,7 +39,7 @@ using namespace std::string_literals;
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/unexpected_token.hpp>
 #include <ale/parser/utils/messages.hpp>
-#include <ale/ast/binary_nodes/SequenceNode.hpp>
+#include <ale/ast/structure-nodes/SequenceNode.hpp>
 
 namespace ale {
 namespace parser {

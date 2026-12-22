@@ -35,7 +35,7 @@
 using namespace std::string_literals;
 
 #include <ale/logger/macros.hpp>
-#include <ale/ast/binary_nodes/WhileLoopNode.hpp>
+#include <ale/ast/control-flow-nodes/WhileLoopNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/macros.hpp>
