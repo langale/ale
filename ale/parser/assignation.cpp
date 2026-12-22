@@ -29,7 +29,7 @@
  *
  ********************************************************************/
 
-#include <ale/parser/Parser.hpp>
+#include <ale/parser/parser.hpp>
 
 #if defined DEBUG
 #include <cassert>
@@ -38,19 +38,19 @@
 using namespace std::string_literals;
 
 #include <ale/logger/macros.hpp>
-#include <ale/lexer/utils/token_type_enum.hpp>
-#include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
-#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
-#include <ale/ast/binary_nodes/declaration_nodes/DeclarationLetNode.hpp>
-#include <ale/ast/binary_nodes/declaration_nodes/DeclarationConstNode.hpp>
-#include <ale/ast/binary_nodes/declaration_nodes/DeclarationDeclareNode.hpp>
-#include <ale/ast/binary_nodes/AssignationNode.hpp>
-#include <ale/ast/binary_nodes/SequenceNode.hpp>
-#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
-#include <ale/parser/utils/ParseResult.hpp>
+#include <ale/lexer/utils/token-type-enum.hpp>
+#include <ale/ast/structure-nodes/comma-separated-group-node.hpp>
+#include <ale/ast/constant-nodes/subscripted-variable-node.hpp>
+#include <ale/ast/structure-nodes/declaration-let-node.hpp>
+#include <ale/ast/structure-nodes/declaration-const-node.hpp>
+#include <ale/ast/structure-nodes/declaration-declare-node.hpp>
+#include <ale/ast/structure-nodes/assignation-node.hpp>
+#include <ale/ast/structure-nodes/sequence-node.hpp>
+#include <ale/ast/constant-nodes/variable-node.hpp>
+#include <ale/parser/utils/parse-result.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/macros.hpp>
-#include <ale/parser/utils/unexpected_token.hpp>
+#include <ale/parser/utils/unexpected-token.hpp>
 
 namespace ale {
 namespace parser {

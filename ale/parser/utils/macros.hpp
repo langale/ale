@@ -31,14 +31,14 @@
 
 #pragma once
 
-#include <ale/parser/utils/unexpected_token.hpp>
-#include <ale/parser/utils/expected_token.hpp>
-#include <ale/parser/utils/ParseResult.hpp>
+#include <ale/parser/utils/unexpected-token.hpp>
+#include <ale/parser/utils/expected-token.hpp>
+#include <ale/parser/utils/parse-result.hpp>
 
-#include <ale/lexer/utils/token_type_to_string.hpp>
-#include <ale/ast/utils/node_type_to_string.hpp>
-#include <ale/parser/utils/rule_to_string.hpp>
-#include <ale/parser/utils/error_to_string.hpp>
+#include <ale/lexer/utils/token-type-to-string.hpp>
+#include <ale/ast/utils/node-type-to-string.hpp>
+#include <ale/parser/utils/rule-to-string.hpp>
+#include <ale/parser/utils/error-to-string.hpp>
 
 #include <ale/logger/macros.hpp>
 

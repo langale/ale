@@ -29,7 +29,7 @@
  *
  ********************************************************************/
 
-#include <ale/parser/Parser.hpp>
+#include <ale/parser/parser.hpp>
 
 #if defined DEBUG
 #include <cassert>
@@ -37,11 +37,11 @@
 #include <string>
 
 #include <ale/logger/macros.hpp>
-#include <ale/lexer/utils/token_type_enum.hpp>
-#include <ale/lexer/TokenVector.hpp>
-#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
-#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
-#include <ale/parser/utils/ParseResult.hpp>
+#include <ale/lexer/utils/token-type-enum.hpp>
+#include <ale/lexer/token-vector.hpp>
+#include <ale/ast/constant-nodes/subscripted-variable-node.hpp>
+#include <ale/ast/constant-nodes/variable-node.hpp>
+#include <ale/parser/utils/parse-result.hpp>
 #include <ale/parser/utils/messages.hpp>
 #include <ale/parser/utils/macros.hpp>
 

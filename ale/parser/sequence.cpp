@@ -29,32 +29,32 @@
  *
  ********************************************************************/
 
-#include <ale/parser/Parser.hpp>
+#include <ale/parser/parser.hpp>
 
 #include <string>
 using namespace std::string_literals;
 
 #include <ale/logger/macros.hpp>
-#include <ale/ast/binary_nodes/SequenceNode.hpp>
-#include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
-#include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonEqualNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterEqualNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterThanNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonLessEqualNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonLessThanNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticMultiplicationNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticDivisionNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
-#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
-#include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/utils/expected_token.hpp>
+#include <ale/ast/structure-nodes/sequence-node.hpp>
+#include <ale/ast/expression-nodes/logical-or-node.hpp>
+#include <ale/ast/expression-nodes/logical-and-node.hpp>
+#include <ale/ast/expression-nodes/comparison-equal-node.hpp>
+#include <ale/ast/expression-nodes/comparison-not-equal-node.hpp>
+#include <ale/ast/expression-nodes/comparison-greater-equal-node.hpp>
+#include <ale/ast/expression-nodes/comparison-greater-than-node.hpp>
+#include <ale/ast/expression-nodes/comparison-less-equal-node.hpp>
+#include <ale/ast/expression-nodes/comparison-less-than-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic-addition-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic-subtraction-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic-multiplication-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic-division-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic-exponentiation-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic-modulus-node.hpp>
+#include <ale/ast/constant-nodes/subscripted-variable-node.hpp>
+#include <ale/parser/utils/parse-result.hpp>
+#include <ale/parser/utils/expected-token.hpp>
 #include <ale/parser/utils/messages.hpp>
-#include <ale/parser/utils/unexpected_token.hpp>
+#include <ale/parser/utils/unexpected-token.hpp>
 #include <ale/parser/utils/macros.hpp>
 
 namespace ale {

@@ -29,13 +29,13 @@
  *
  ********************************************************************/
 
-#include <ale/parser/Parser.hpp>
+#include <ale/parser/parser.hpp>
 
 #include <string>
 using namespace std::string_literals;
 
-#include <ale/ast/hybrid_nodes/FunctionNode.hpp>
-#include <ale/parser/ParseParams.hpp>
+#include <ale/ast/structure-nodes/function-node.hpp>
+#include <ale/parser/parse-params.hpp>
 #include <ale/parser/utils/macros.hpp>
 #include <ale/parser/utils/messages.hpp>
 
