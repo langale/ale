@@ -29,14 +29,14 @@
  *
  ********************************************************************/
 
-#include <ale/parser/Parser.hpp>
+#include <ale/parser/parser.hpp>
 
 #include <string>
 using namespace std::string_literals;
 
-#include <ale/ast/structure-nodes/ProgramNode.hpp>
-#include <ale/parser/ParseParams.hpp>
-#include <ale/parser/utils/ParseResult.hpp>
+#include <ale/ast/structure-nodes/program-node.hpp>
+#include <ale/parser/parse-params.hpp>
+#include <ale/parser/utils/parse-result.hpp>
 #include <ale/parser/utils/macros.hpp>
 
 namespace ale {

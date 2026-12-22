@@ -31,7 +31,7 @@
 
 #pragma once
 
-#include <ale/ast/Node.hpp>
+#include <ale/ast/node.hpp>
 
 namespace ale {
 namespace parser {

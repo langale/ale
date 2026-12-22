@@ -32,7 +32,7 @@
 #include <regex>
 
 #include <ale/logger/macros.hpp>
-#include <ale/lexer/utils/TokenizeResult.hpp>
+#include <ale/lexer/utils/tokenize-result.hpp>
 #include <ale/lexer/lexer.hpp>
 
 namespace ale {

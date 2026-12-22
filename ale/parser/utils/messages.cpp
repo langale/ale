@@ -29,10 +29,10 @@
  *
  ********************************************************************/
 
-#include <ale/lexer/utils/token_type_enum.hpp>
+#include <ale/lexer/utils/token-type-enum.hpp>
 
-#include <ale/lexer/utils/token_type_to_string.hpp>
-#include <ale/ast/utils/node_type_to_string.hpp>
+#include <ale/lexer/utils/token-type-to-string.hpp>
+#include <ale/ast/utils/node-type-to-string.hpp>
 
 namespace ale {
 namespace parser {

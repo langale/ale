@@ -31,7 +31,7 @@
 
 #pragma once
 
-#include <ale/lexer/utils/token_type_enum.hpp>
+#include <ale/lexer/utils/token-type-enum.hpp>
 
 namespace ale {
 namespace parser {
