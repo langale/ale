@@ -64,7 +64,7 @@ public:
 		return node_type_e::Sequence;
 	}
 
-	[[nodiscard]] std::optional<node_type_e> get_operator_type() const noexcept
+	[[nodiscard]] const std::optional<node_type_e>& get_operator_type() const noexcept
 	{
 		return m_operator;
 	}
