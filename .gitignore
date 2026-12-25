@@ -4,5 +4,6 @@ build-*
 docshtml/
 
 .idea
+.vscode
 
 __pycache__
