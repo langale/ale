@@ -51,7 +51,7 @@ private:
 		std::optional<token_type_e> token;
 	};
 
-	static consteval std::size_t max_nodes()
+	[[nodiscard]] static consteval std::size_t max_nodes()
 	{
 		std::size_t count = 1;
 		for (const auto& [_, spelling] : tokens) {
@@ -60,7 +60,7 @@ private:
 		return count;
 	}
 
-	static consteval std::size_t first_invalid_token()
+	[[nodiscard]] static consteval std::size_t first_invalid_token()
 	{
 		for (std::size_t i = 0; i < tokens.size(); ++i) {
 			if (tokens[i].second.empty()) {
