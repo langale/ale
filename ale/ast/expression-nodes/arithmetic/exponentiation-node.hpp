@@ -31,74 +31,70 @@
 
 #pragma once
 
-#include <ale/ast/expression-nodes/comparison-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/node.hpp>
 
 namespace ale {
 namespace ast {
 
 /**
- * @brief Greater than or equal to comparison node.
+ * @brief Arithmetic exponentiation node.
  *
- * This is the usual equal comparison '>='. Every comparison returns a Boolean
- * value (true/false).
+ * This is the usual addition operation '^'.
  *
- * This node implements the comparison of multiple elements at once. The expression
+ * This is a specialized class for binary nodes \f$a^b = exp(a,b)\f$ the
+ * application of which can be simplified from a (nested) binary tree of arbitrary
+ * depth to an n-ary tree of height 2. That is, the expression
  *
- * \f$n_1 \ge n_2 \ge n_3 \ge \dots \ge n_k\f$,
+ * \f$((( {n_1}^{n_2})^{n_3})^{\dots})^{n_k} = {n_1}^{{n_2}^{\dots}}\f$
  *
- * where each \f$n_i\f$ is a node, is a comparison that is evaluated in consecutive
- * elements \f$n_i \ge n_{i+1}\f$ for all \f$1 \le i \le k-1\f$.
+ * can be reduced to
  *
- * Notice, however, that
+ * \f$exp(n_1, n_2, n_3, \dots, n_k)\f$
  *
- * \f$n_1 \ge n_2 \ge n_3 \ge \dots \ge n_k \neq (n_1 \ge n_2) \ge n_3 \ge \dots \ge n_k\f$,
- *
- * where \f$(n_1 \ge n_2)\f$ in the RHS is evaluated as a true/false value which
- * will make the comparison in the RHS be evaluated as
- *
- * \f$ Boolean \ge n_3 \ge \dots \ge n_k\f$.
+ * where each \f$n_i\f$ is a node.
  */
-class ComparisonGreaterEqualNode : public ComparisonNode {
+class ArithmeticExponentiationNode : public ArithmeticNode {
 public:
 
 	/// Constructor.
-	constexpr ComparisonGreaterEqualNode() noexcept
-		: ComparisonNode()
+	constexpr ArithmeticExponentiationNode() noexcept
+		: ArithmeticNode()
 	{ }
 	/// Deleted copy constructor.
-	ComparisonGreaterEqualNode(const ComparisonGreaterEqualNode&) noexcept =
+	ArithmeticExponentiationNode(const ArithmeticExponentiationNode&) noexcept =
 		delete;
 	/// Deleted move constructor.
-	ComparisonGreaterEqualNode(ComparisonGreaterEqualNode&&) noexcept = delete;
+	ArithmeticExponentiationNode(ArithmeticExponentiationNode&&) noexcept =
+		delete;
 	/// Deleted copy assignment operator.
-	ComparisonGreaterEqualNode&
-	operator= (const ComparisonGreaterEqualNode&) noexcept = delete;
+	ArithmeticExponentiationNode&
+	operator= (const ArithmeticExponentiationNode&) noexcept = delete;
 	/// Deleted move assignment operator.
-	ComparisonGreaterEqualNode&
-	operator= (ComparisonGreaterEqualNode&&) noexcept = delete;
+	ArithmeticExponentiationNode&
+	operator= (ArithmeticExponentiationNode&&) noexcept = delete;
 	/// Default destructor.
-	~ComparisonGreaterEqualNode() noexcept override = default;
+	~ArithmeticExponentiationNode() noexcept override = default;
 
 	/* GETTERS */
 
 	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
-		return node_type_e::Comparison_Greater_Equal;
+		return node_type_e::Arithmetic_Exponentiation;
 	}
 
 	[[nodiscard]] std::string_view
 	get_operation_string() const noexcept override
 	{
-		return ">=";
+		return "^";
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
 	{
-		auto comparison = std::make_unique<ComparisonGreaterEqualNode>();
+		auto arithmetic = std::make_unique<ArithmeticExponentiationNode>();
 		for (const auto& child : m_children) {
-			comparison->push_node(child->clone(), false);
+			arithmetic->push_node(child->clone(), false);
 		}
-		return comparison;
+		return arithmetic;
 	}
 };
 

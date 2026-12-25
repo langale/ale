@@ -31,60 +31,70 @@
 
 #pragma once
 
-#include <ale/ast/expression-nodes/comparison-node.hpp>
+#include <ale/ast/expression-nodes/comparison/node.hpp>
 
 namespace ale {
 namespace ast {
 
 /**
- * @brief Not-equal comparison node.
+ * @brief Greater than comparison node.
  *
- * This is the usual equal comparison '!='. Every comparison returns a Boolean
+ * This is the usual equal comparison '>'. Every comparison returns a Boolean
  * value (true/false).
  *
- * This node implements the comparison of only two elements at once. The expression
+ * This node implements the comparison of multiple elements at once. The equality
  *
- * \f$n_1 \neq n_2\f$,
+ * \f$n_1 > n_2 > n_3 > \dots > n_k\f$,
  *
- * where each \f$n_i\f$ is a node, is a comparison that is evaluated as per the
- * usual definition of "not equal".
+ * where each \f$n_i\f$ is a node, is a comparison that is evaluated in consecutive
+ * elements \f$n_i > n_{i+1}\f$ for all \f$1 \le i \le k-1\f$.
+ *
+ * Notice, however, that
+ *
+ * \f$n_1 > n_2 > n_3 > \dots > n_k \neq (n_1 > n_2) > n_3 > \dots > n_k\f$,
+ *
+ * where \f$(n_1 > n_2)\f$ in the RHS is evaluated as a true/false value which
+ * will make the comparison in the RHS be evaluated as
+ *
+ * \f$ Boolean > n_3 > \dots > n_k\f$.
  */
-class ComparisonNotEqualNode : public ComparisonNode {
+class ComparisonGreaterThanNode : public ComparisonNode {
 public:
 
 	/// Constructor.
-	constexpr ComparisonNotEqualNode() noexcept
+	constexpr ComparisonGreaterThanNode() noexcept
 		: ComparisonNode()
 	{ }
 	/// Deleted copy constructor.
-	ComparisonNotEqualNode(const ComparisonNotEqualNode&) noexcept = delete;
+	ComparisonGreaterThanNode(const ComparisonGreaterThanNode&) noexcept =
+		delete;
 	/// Deleted move constructor.
-	ComparisonNotEqualNode(ComparisonNotEqualNode&&) noexcept = delete;
+	ComparisonGreaterThanNode(ComparisonGreaterThanNode&&) noexcept = delete;
 	/// Deleted copy assignment operator.
-	ComparisonNotEqualNode&
-	operator= (const ComparisonNotEqualNode&) noexcept = delete;
+	ComparisonGreaterThanNode&
+	operator= (const ComparisonGreaterThanNode&) noexcept = delete;
 	/// Deleted move assignment operator.
-	ComparisonNotEqualNode&
-	operator= (ComparisonNotEqualNode&&) noexcept = delete;
+	ComparisonGreaterThanNode&
+	operator= (ComparisonGreaterThanNode&&) noexcept = delete;
 	/// Default destructor.
-	~ComparisonNotEqualNode() noexcept override = default;
+	~ComparisonGreaterThanNode() noexcept override = default;
 
 	/* GETTERS */
 
 	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
-		return node_type_e::Comparison_Not_Equal;
+		return node_type_e::Comparison_Greater_Than;
 	}
 
 	[[nodiscard]] std::string_view
 	get_operation_string() const noexcept override
 	{
-		return "!=";
+		return ">";
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
 	{
-		auto comparison = std::make_unique<ComparisonNotEqualNode>();
+		auto comparison = std::make_unique<ComparisonGreaterThanNode>();
 		for (const auto& child : m_children) {
 			comparison->push_node(child->clone(), false);
 		}

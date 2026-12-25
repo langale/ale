@@ -33,9 +33,9 @@
 
 #include <string>
 
-#include <ale/ast/constant-nodes/literal-unsigned-integer-node.hpp>
-#include <ale/ast/constant-nodes/literal-signed-integer-node.hpp>
-#include <ale/ast/constant-nodes/literal-decimal-node.hpp>
+#include <ale/ast/constant-nodes/literals/unsigned-integer-node.hpp>
+#include <ale/ast/constant-nodes/literals/signed-integer-node.hpp>
+#include <ale/ast/constant-nodes/literals/decimal-node.hpp>
 
 namespace ale {
 namespace ast {

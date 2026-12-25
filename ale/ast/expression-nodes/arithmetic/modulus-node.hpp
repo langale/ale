@@ -31,66 +31,64 @@
 
 #pragma once
 
-#include <ale/ast/expression-nodes/arithmetic-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/node.hpp>
 
 namespace ale {
 namespace ast {
 
 /**
- * @brief Arithmetic exponentiation node.
+ * @brief Arithmetic modulus node.
  *
- * This is the usual addition operation '^'.
+ * This is the usual addition operation '%'.
  *
- * This is a specialized class for binary nodes \f$a^b = exp(a,b)\f$ the
- * application of which can be simplified from a (nested) binary tree of arbitrary
- * depth to an n-ary tree of height 2. That is, the expression
+ * This is a specialized class for binary nodes \f$\mod\f$ the application of which
+ * can be simplified from a (nested) binary tree of arbitrary depth to an n-ary
+ * tree of height 2. That is, the expression
  *
- * \f$((( {n_1}^{n_2})^{n_3})^{\dots})^{n_k} = {n_1}^{{n_2}^{\dots}}\f$
+ * \f$(((n_1 \mod n_2) \mod n_3) \mod \dots) \mod n_k = n_1 \mod n_2 \mod n_3 \mod \dots \mod n_k\f$
  *
  * can be reduced to
  *
- * \f$exp(n_1, n_2, n_3, \dots, n_k)\f$
+ * \f$\mod(n_1, n_2, n_3, \dots, n_k)\f$
  *
  * where each \f$n_i\f$ is a node.
  */
-class ArithmeticExponentiationNode : public ArithmeticNode {
+class ArithmeticModulusNode : public ArithmeticNode {
 public:
 
 	/// Constructor.
-	constexpr ArithmeticExponentiationNode() noexcept
+	constexpr ArithmeticModulusNode() noexcept
 		: ArithmeticNode()
 	{ }
 	/// Deleted copy constructor.
-	ArithmeticExponentiationNode(const ArithmeticExponentiationNode&) noexcept =
-		delete;
+	ArithmeticModulusNode(const ArithmeticModulusNode&) noexcept = delete;
 	/// Deleted move constructor.
-	ArithmeticExponentiationNode(ArithmeticExponentiationNode&&) noexcept =
-		delete;
+	ArithmeticModulusNode(ArithmeticModulusNode&&) noexcept = delete;
 	/// Deleted copy assignment operator.
-	ArithmeticExponentiationNode&
-	operator= (const ArithmeticExponentiationNode&) noexcept = delete;
+	ArithmeticModulusNode&
+	operator= (const ArithmeticModulusNode&) noexcept = delete;
 	/// Deleted move assignment operator.
-	ArithmeticExponentiationNode&
-	operator= (ArithmeticExponentiationNode&&) noexcept = delete;
+	ArithmeticModulusNode&
+	operator= (ArithmeticModulusNode&&) noexcept = delete;
 	/// Default destructor.
-	~ArithmeticExponentiationNode() noexcept override = default;
+	~ArithmeticModulusNode() noexcept override = default;
 
 	/* GETTERS */
 
 	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
-		return node_type_e::Arithmetic_Exponentiation;
+		return node_type_e::Arithmetic_Modulus;
 	}
 
 	[[nodiscard]] std::string_view
 	get_operation_string() const noexcept override
 	{
-		return "^";
+		return "%";
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
 	{
-		auto arithmetic = std::make_unique<ArithmeticExponentiationNode>();
+		auto arithmetic = std::make_unique<ArithmeticModulusNode>();
 		for (const auto& child : m_children) {
 			arithmetic->push_node(child->clone(), false);
 		}

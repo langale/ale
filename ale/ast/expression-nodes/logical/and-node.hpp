@@ -31,68 +31,66 @@
 
 #pragma once
 
-#include <ale/ast/expression-nodes/arithmetic-node.hpp>
+#include <ale/ast/expression-nodes/logical/node.hpp>
 
 namespace ale {
 namespace ast {
 
 /**
- * @brief Arithmetic addition node.
+ * @brief Logical and node.
  *
- * This is the usual addition operation '+'.
+ * This is the usual logical conjunction operation 'and'.
  *
  * This is a specialized class for binary nodes \f$+\f$ the application of which
  * can be simplified from a (nested) binary tree of arbitrary depth to an n-ary
  * tree of height 2. That is, the expression
  *
- * \f$(((n_1 + n_2) + n_3) + \dots) + n_k = n_1 + n_2 + n_3 + \dots + n_k\f$
+ * \f$(((n_1 and n_2) and n_3) + \dots) and n_k = n_1 and n_2 and n_3 and \dots and n_k\f$
  *
  * can be reduced to
  *
- * \f$+(n_1, n_2, n_3, \dots, n_k)\f$
+ * \f$and (n_1, n_2, n_3, \dots, n_k)\f$
  *
  * where each \f$n_i\f$ is a node.
  */
-class ArithmeticAdditionNode : public ArithmeticNode {
+class LogicalAndNode : public LogicalNode {
 public:
 
 	/// Constructor.
-	constexpr ArithmeticAdditionNode() noexcept
-		: ArithmeticNode()
+	constexpr LogicalAndNode() noexcept
+		: LogicalNode()
 	{ }
 	/// Deleted copy constructor.
-	ArithmeticAdditionNode(const ArithmeticAdditionNode&) noexcept = delete;
+	LogicalAndNode(const LogicalAndNode&) noexcept = delete;
 	/// Deleted move constructor.
-	ArithmeticAdditionNode(ArithmeticAdditionNode&&) noexcept = delete;
+	LogicalAndNode(LogicalAndNode&&) noexcept = delete;
 	/// Deleted copy assignment operator.
-	ArithmeticAdditionNode&
-	operator= (const ArithmeticAdditionNode&) noexcept = delete;
+	LogicalAndNode& operator= (const LogicalAndNode&) noexcept = delete;
 	/// Deleted move assignment operator.
-	ArithmeticAdditionNode&
-	operator= (ArithmeticAdditionNode&&) noexcept = delete;
+	LogicalAndNode& operator= (LogicalAndNode&&) noexcept = delete;
 	/// Default destructor.
-	~ArithmeticAdditionNode() noexcept override = default;
+	~LogicalAndNode() noexcept override = default;
 
 	/* GETTERS */
 
 	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
-		return node_type_e::Arithmetic_Addition;
+		return node_type_e::Logical_And;
 	}
 
 	[[nodiscard]] std::string_view
 	get_operation_string() const noexcept override
 	{
-		return "+";
+		return "and";
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
 	{
-		auto arithmetic = std::make_unique<ArithmeticAdditionNode>();
+		auto comparison = std::make_unique<LogicalAndNode>();
 		for (const auto& child : m_children) {
-			arithmetic->push_node(child->clone(), false);
+			comparison->push_node(child->clone(), false);
 		}
-		return arithmetic;
+		return comparison;
 	}
 };
 

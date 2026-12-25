@@ -31,66 +31,39 @@
 
 #pragma once
 
-#include <ale/ast/expression-nodes/logical-node.hpp>
+#include <cstdint>
+
+#include <ale/ast/constant-nodes/literals/integer-node.hpp>
 
 namespace ale {
 namespace ast {
 
-/**
- * @brief Logical or node.
- *
- * This is the usual logical conjunction operation 'or'.
- *
- * This is a specialized class for binary nodes \f$+\f$ the application of which
- * can be simplified from a (nested) binary tree of arbitrary depth to an n-ary
- * tree of height 2. That is, the expression
- *
- * \f$(((n_1 or n_2) or n_3) + \dots) or n_k = n_1 or n_2 or n_3 or \dots or n_k\f$
- *
- * can be reduced to
- *
- * \f$or (n_1, n_2, n_3, \dots, n_k)\f$
- *
- * where each \f$n_i\f$ is a node.
- */
-class LogicalOrNode : public LogicalNode {
+class LiteralSignedIntegerNode : public LiteralIntegerNode<int64_t> {
 public:
 
-	/// Constructor.
-	constexpr LogicalOrNode() noexcept
-		: LogicalNode()
+	constexpr LiteralSignedIntegerNode() noexcept
+		: LiteralIntegerNode<int64_t>()
 	{ }
-	/// Deleted copy constructor.
-	LogicalOrNode(const LogicalOrNode&) noexcept = delete;
-	/// Deleted move constructor.
-	LogicalOrNode(LogicalOrNode&&) noexcept = delete;
-	/// Deleted copy assignment operator.
-	LogicalOrNode& operator= (const LogicalOrNode&) noexcept = delete;
-	/// Deleted move assignment operator.
-	LogicalOrNode& operator= (LogicalOrNode&&) noexcept = delete;
-	/// Default destructor.
-	~LogicalOrNode() noexcept override = default;
+	LiteralSignedIntegerNode(const LiteralSignedIntegerNode&) noexcept = delete;
+	LiteralSignedIntegerNode(LiteralSignedIntegerNode&&) noexcept = delete;
+	LiteralSignedIntegerNode&
+	operator= (const LiteralSignedIntegerNode&) noexcept = delete;
+	LiteralSignedIntegerNode&
+	operator= (LiteralSignedIntegerNode&&) noexcept = delete;
+	~LiteralSignedIntegerNode() noexcept override = default;
 
 	/* GETTERS */
 
 	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
-		return node_type_e::Logical_Or;
-	}
-
-	[[nodiscard]] std::string_view
-	get_operation_string() const noexcept override
-	{
-		return "or";
+		return node_type_e::Literal_Signed_Integer;
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
 	{
-		auto comparison = std::make_unique<LogicalOrNode>();
-		for (const auto& child : m_children) {
-			comparison->push_node(child->clone(), false);
-		}
-		return comparison;
+		auto literal = std::make_unique<LiteralSignedIntegerNode>();
+		literal->set_value(m_value);
+		return literal;
 	}
 };
 

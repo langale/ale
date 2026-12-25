@@ -31,49 +31,41 @@
 
 #pragma once
 
-#include <type_traits>
-#include <concepts>
+#include <cstdint>
 
-#include <ale/ast/constant-nodes/literal-node.hpp>
-#include <ale/ast/utils/bits-enum.hpp>
+#include <ale/ast/constant-nodes/literals/integer-node.hpp>
 
 namespace ale {
 namespace ast {
 
-template <typename type_t>
-concept IsNumericLiteral_c =
-	std::integral<type_t> or std::floating_point<type_t>;
-
-template <IsNumericLiteral_c type_t>
-class LiteralNumericNode : public LiteralNode<type_t> {
+class LiteralUnsignedIntegerNode : public LiteralIntegerNode<uint64_t> {
 public:
 
-	constexpr LiteralNumericNode() noexcept
-		: LiteralNode<type_t>()
+	constexpr LiteralUnsignedIntegerNode() noexcept
+		: LiteralIntegerNode<uint64_t>()
 	{ }
-	LiteralNumericNode(const LiteralNumericNode&) noexcept = delete;
-	LiteralNumericNode(LiteralNumericNode&&) noexcept = delete;
-	LiteralNumericNode& operator= (const LiteralNumericNode&) noexcept = delete;
-	LiteralNumericNode& operator= (LiteralNumericNode&&) noexcept = delete;
-	~LiteralNumericNode() noexcept override = default;
-
-	/* SETTERS */
-
-	constexpr void set_num_bits(const bits_e b) noexcept
-	{
-		m_num_bits = b;
-	}
+	LiteralUnsignedIntegerNode(const LiteralUnsignedIntegerNode&) noexcept =
+		delete;
+	LiteralUnsignedIntegerNode(LiteralUnsignedIntegerNode&&) noexcept = delete;
+	LiteralUnsignedIntegerNode&
+	operator= (const LiteralUnsignedIntegerNode&) noexcept = delete;
+	LiteralUnsignedIntegerNode&
+	operator= (LiteralUnsignedIntegerNode&&) noexcept = delete;
+	~LiteralUnsignedIntegerNode() noexcept override = default;
 
 	/* GETTERS */
 
-	[[nodiscard]] constexpr bits_e get_num_bits() const noexcept
+	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
-		return m_num_bits;
+		return node_type_e::Literal_Unsigned_Integer;
 	}
 
-protected:
-
-	bits_e m_num_bits = bits_e::B0;
+	[[nodiscard]] std::unique_ptr<Node> clone() const override
+	{
+		auto literal = std::make_unique<LiteralUnsignedIntegerNode>();
+		literal->set_value(m_value);
+		return literal;
+	}
 };
 
 } // namespace ast

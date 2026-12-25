@@ -31,41 +31,25 @@
 
 #pragma once
 
-#include <cstdint>
+#include <concepts>
 
-#include <ale/ast/constant-nodes/literal-integer-node.hpp>
+#include <ale/ast/constant-nodes/literals/numeric-node.hpp>
 
 namespace ale {
 namespace ast {
 
-class LiteralUnsignedIntegerNode : public LiteralIntegerNode<uint64_t> {
+template <std::integral type_t>
+class LiteralIntegerNode : public LiteralNumericNode<type_t> {
 public:
 
-	constexpr LiteralUnsignedIntegerNode() noexcept
-		: LiteralIntegerNode<uint64_t>()
+	constexpr LiteralIntegerNode() noexcept
+		: LiteralNumericNode<type_t>()
 	{ }
-	LiteralUnsignedIntegerNode(const LiteralUnsignedIntegerNode&) noexcept =
-		delete;
-	LiteralUnsignedIntegerNode(LiteralUnsignedIntegerNode&&) noexcept = delete;
-	LiteralUnsignedIntegerNode&
-	operator= (const LiteralUnsignedIntegerNode&) noexcept = delete;
-	LiteralUnsignedIntegerNode&
-	operator= (LiteralUnsignedIntegerNode&&) noexcept = delete;
-	~LiteralUnsignedIntegerNode() noexcept override = default;
-
-	/* GETTERS */
-
-	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
-	{
-		return node_type_e::Literal_Unsigned_Integer;
-	}
-
-	[[nodiscard]] std::unique_ptr<Node> clone() const override
-	{
-		auto literal = std::make_unique<LiteralUnsignedIntegerNode>();
-		literal->set_value(m_value);
-		return literal;
-	}
+	LiteralIntegerNode(const LiteralIntegerNode&) noexcept = delete;
+	LiteralIntegerNode(LiteralIntegerNode&&) noexcept = delete;
+	LiteralIntegerNode& operator= (const LiteralIntegerNode&) noexcept = delete;
+	LiteralIntegerNode& operator= (LiteralIntegerNode&&) noexcept = delete;
+	~LiteralIntegerNode() noexcept override = default;
 };
 
 } // namespace ast

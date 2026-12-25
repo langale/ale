@@ -31,66 +31,71 @@
 
 #pragma once
 
-#include <ale/ast/expression-nodes/logical-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/node.hpp>
 
 namespace ale {
 namespace ast {
 
 /**
- * @brief Logical and node.
+ * @brief Arithmetic subtraction node.
  *
- * This is the usual logical conjunction operation 'and'.
+ * This is the usual subtraction operation '-'.
  *
- * This is a specialized class for binary nodes \f$+\f$ the application of which
+ * This is a specialized class for binary nodes \f$-\f$ the application of which
  * can be simplified from a (nested) binary tree of arbitrary depth to an n-ary
  * tree of height 2. That is, the expression
  *
- * \f$(((n_1 and n_2) and n_3) + \dots) and n_k = n_1 and n_2 and n_3 and \dots and n_k\f$
+ * \f$(((n_1 - n_2) - n_3) - \dots) - n_k = n_1 - n_2 - n_3 - \dots - n_k\f$
  *
  * can be reduced to
  *
- * \f$and (n_1, n_2, n_3, \dots, n_k)\f$
+ * \f$-(n_1, n_2, n_3, \dots, n_k)\f$
  *
  * where each \f$n_i\f$ is a node.
+ *
+ * Notice that \f$a - b - c - (d - e - f) \neq a - b - c - d - e - f\f$.
  */
-class LogicalAndNode : public LogicalNode {
+class ArithmeticSubtractionNode : public ArithmeticNode {
 public:
 
 	/// Constructor.
-	constexpr LogicalAndNode() noexcept
-		: LogicalNode()
+	constexpr ArithmeticSubtractionNode() noexcept
+		: ArithmeticNode()
 	{ }
 	/// Deleted copy constructor.
-	LogicalAndNode(const LogicalAndNode&) noexcept = delete;
+	ArithmeticSubtractionNode(const ArithmeticSubtractionNode&) noexcept =
+		delete;
 	/// Deleted move constructor.
-	LogicalAndNode(LogicalAndNode&&) noexcept = delete;
+	ArithmeticSubtractionNode(ArithmeticSubtractionNode&&) noexcept = delete;
 	/// Deleted copy assignment operator.
-	LogicalAndNode& operator= (const LogicalAndNode&) noexcept = delete;
+	ArithmeticSubtractionNode&
+	operator= (const ArithmeticSubtractionNode&) noexcept = delete;
 	/// Deleted move assignment operator.
-	LogicalAndNode& operator= (LogicalAndNode&&) noexcept = delete;
+	ArithmeticSubtractionNode&
+	operator= (ArithmeticSubtractionNode&&) noexcept = delete;
 	/// Default destructor.
-	~LogicalAndNode() noexcept override = default;
+	~ArithmeticSubtractionNode() noexcept override = default;
 
 	/* GETTERS */
 
 	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
-		return node_type_e::Logical_And;
+		return node_type_e::Arithmetic_Subtraction;
 	}
 
 	[[nodiscard]] std::string_view
 	get_operation_string() const noexcept override
 	{
-		return "and";
+		return "-";
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
 	{
-		auto comparison = std::make_unique<LogicalAndNode>();
+		auto arithmetic = std::make_unique<ArithmeticSubtractionNode>();
 		for (const auto& child : m_children) {
-			comparison->push_node(child->clone(), false);
+			arithmetic->push_node(child->clone(), false);
 		}
-		return comparison;
+		return arithmetic;
 	}
 };
 

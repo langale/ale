@@ -31,35 +31,35 @@
 
 #pragma once
 
-#include <stdfloat>
+#include <string>
 
-#include <ale/ast/constant-nodes/literal-numeric-node.hpp>
+#include <ale/ast/constant-nodes/literals/node.hpp>
 
 namespace ale {
 namespace ast {
 
-class LiteralDecimalNode : public LiteralNumericNode<std::float64_t> {
+class LiteralStringNode : public LiteralNode<std::string> {
 public:
 
-	constexpr LiteralDecimalNode() noexcept
-		: LiteralNumericNode<std::float64_t>()
+	constexpr LiteralStringNode() noexcept
+		: LiteralNode<std::string>()
 	{ }
-	LiteralDecimalNode(const LiteralDecimalNode&) noexcept = delete;
-	LiteralDecimalNode(LiteralDecimalNode&&) noexcept = delete;
-	LiteralDecimalNode& operator= (const LiteralDecimalNode&) noexcept = delete;
-	LiteralDecimalNode& operator= (LiteralDecimalNode&&) noexcept = delete;
-	~LiteralDecimalNode() noexcept override = default;
+	LiteralStringNode(const LiteralStringNode&) noexcept = delete;
+	LiteralStringNode(LiteralStringNode&&) noexcept = delete;
+	LiteralStringNode& operator= (const LiteralStringNode&) noexcept = delete;
+	LiteralStringNode& operator= (LiteralStringNode&&) noexcept = delete;
+	~LiteralStringNode() noexcept override = default;
 
 	/* GETTERS */
 
 	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
-		return node_type_e::Literal_Decimal;
+		return node_type_e::Literal_String;
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
 	{
-		auto literal = std::make_unique<LiteralDecimalNode>();
+		auto literal = std::make_unique<LiteralStringNode>();
 		literal->set_value(m_value);
 		return literal;
 	}

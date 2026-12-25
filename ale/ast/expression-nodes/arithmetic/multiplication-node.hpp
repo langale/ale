@@ -31,73 +31,70 @@
 
 #pragma once
 
-#include <ale/ast/expression-nodes/comparison-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/node.hpp>
 
 namespace ale {
 namespace ast {
 
 /**
- * @brief less than comparison node.
+ * @brief Arithmetic multiplication node.
  *
- * This is the usual equal comparison '<'. Every comparison returns a Boolean
- * value (true/false).
+ * This is the usual multiplication operation '*'.
  *
- * This node implements the comparison of multiple elements at once. The equality
+ * This is a specialized class for binary nodes \f$*\f$ the application of which
+ * can be simplified from a (nested) binary tree of arbitrary depth to an n-ary
+ * tree of height 2. That is, the expression
  *
- * \f$n_1 < n_2 < n_3 < \dots < n_k\f$,
+ * \f$(((n_1 * n_2) * n_3) * \dots) * n_k = n_1 * n_2 * n_3 * \dots * n_k\f$
  *
- * where each \f$n_i\f$ is a node, is a comparison that is evaluated in consecutive
- * elements \f$n_i < n_{i+1}\f$ for all \f$1 \le i \le k-1\f$.
+ * can be reduced to
  *
- * Notice, however, that
+ * \f$*(n_1, n_2, n_3, \dots, n_k)\f$
  *
- * \f$n_1 < n_2 < n_3 < \dots < n_k \neq (n_1 < n_2) < n_3 < \dots < n_k\f$,
- *
- * where \f$(n_1 < n_2)\f$ in the RHS is evaluated as a true/false value which
- * will make the comparison in the RHS be evaluated as
- *
- * \f$ Boolean < n_3 < \dots < n_k\f$.
+ * where each \f$n_i\f$ is a node.
  */
-class ComparisonLessThanNode : public ComparisonNode {
+class ArithmeticMultiplicationNode : public ArithmeticNode {
 public:
 
 	/// Constructor.
-	constexpr ComparisonLessThanNode() noexcept
-		: ComparisonNode()
+	constexpr ArithmeticMultiplicationNode() noexcept
+		: ArithmeticNode()
 	{ }
 	/// Deleted copy constructor.
-	ComparisonLessThanNode(const ComparisonLessThanNode&) noexcept = delete;
+	ArithmeticMultiplicationNode(const ArithmeticMultiplicationNode&) noexcept =
+		delete;
 	/// Deleted move constructor.
-	ComparisonLessThanNode(ComparisonLessThanNode&&) noexcept = delete;
+	ArithmeticMultiplicationNode(ArithmeticMultiplicationNode&&) noexcept =
+		delete;
 	/// Deleted copy assignment operator.
-	ComparisonLessThanNode&
-	operator= (const ComparisonLessThanNode&) noexcept = delete;
+	ArithmeticMultiplicationNode&
+	operator= (const ArithmeticMultiplicationNode&) noexcept = delete;
 	/// Deleted move assignment operator.
-	ComparisonLessThanNode&
-	operator= (ComparisonLessThanNode&&) noexcept = delete;
+	ArithmeticMultiplicationNode&
+	operator= (ArithmeticMultiplicationNode&&) noexcept = delete;
 	/// Default destructor.
-	~ComparisonLessThanNode() noexcept override = default;
+	~ArithmeticMultiplicationNode() noexcept override = default;
 
 	/* GETTERS */
 
 	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
-		return node_type_e::Comparison_Less_Than;
+		return node_type_e::Arithmetic_Multiplication;
 	}
 
 	[[nodiscard]] std::string_view
 	get_operation_string() const noexcept override
 	{
-		return "<";
+		return "*";
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
 	{
-		auto comparison = std::make_unique<ComparisonLessThanNode>();
+		auto arithmetic = std::make_unique<ArithmeticMultiplicationNode>();
 		for (const auto& child : m_children) {
-			comparison->push_node(child->clone(), false);
+			arithmetic->push_node(child->clone(), false);
 		}
-		return comparison;
+		return arithmetic;
 	}
 };
 

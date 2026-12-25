@@ -31,70 +31,73 @@
 
 #pragma once
 
-#include <ale/ast/expression-nodes/arithmetic-node.hpp>
+#include <ale/ast/expression-nodes/comparison/node.hpp>
 
 namespace ale {
 namespace ast {
 
 /**
- * @brief Arithmetic division node.
+ * @brief Less than or equal to comparison node.
  *
- * This is the usual division operation '/'.
+ * This is the usual equal comparison '<='. Every comparison returns a Boolean
+ * value (true/false).
  *
- * This is a specialized class for binary nodes \f$/\f$ the application of which
- * can be simplified from a (nested) binary tree of arbitrary depth to an n-ary
- * tree of height 2. That is, the expression
+ * This node implements the comparison of multiple elements at once. The expression
  *
- * \f$(((n_1 / n_2) / n_3) / \dots) / n_k = n_1 / n_2 / n_3 / \dots / n_k\f$
+ * \f$n_1 \le n_2 \le n_3 \le \dots \le n_k\f$,
  *
- * can be reduced to
+ * where each \f$n_i\f$ is a node, is a comparison that is evaluated in consecutive
+ * elements \f$n_i \le n_{i+1}\f$ for all \f$1 \le i \le k-1\f$.
  *
- * \f$/(n_1, n_2, n_3, \dots, n_k)\f$
+ * Notice, however, that
  *
- * where each \f$n_i\f$ is a node.
+ * \f$n_1 \le n_2 \le n_3 \le \dots \le n_k \neq (n_1 \le n_2) \le n_3 \le \dots \le n_k\f$,
  *
- * Notice that \f$a/b/c/(d/e/f) \neq a/b/c/d/e/f\f$.
+ * where \f$(n_1 \le n_2)\f$ in the RHS is evaluated as a true/false value which
+ * will make the comparison in the RHS be evaluated as
+ *
+ * \f$ Boolean \le n_3 \le \dots \le n_k\f$.
  */
-class ArithmeticDivisionNode : public ArithmeticNode {
+class ComparisonLessEqualNode : public ComparisonNode {
 public:
 
 	/// Constructor.
-	constexpr ArithmeticDivisionNode() noexcept
-		: ArithmeticNode()
+	constexpr ComparisonLessEqualNode() noexcept
+		: ComparisonNode()
 	{ }
 	/// Deleted copy constructor.
-	ArithmeticDivisionNode(const ArithmeticDivisionNode&) noexcept = delete;
+	ComparisonLessEqualNode(const ComparisonLessEqualNode&) noexcept = delete;
 	/// Deleted move constructor.
-	ArithmeticDivisionNode(ArithmeticDivisionNode&&) noexcept = delete;
+	ComparisonLessEqualNode(ComparisonLessEqualNode&&) noexcept = delete;
 	/// Deleted copy assignment operator.
-	ArithmeticDivisionNode&
-	operator= (const ArithmeticDivisionNode&) noexcept = delete;
+	ComparisonLessEqualNode&
+	operator= (const ComparisonLessEqualNode&) noexcept = delete;
 	/// Deleted move assignment operator.
-	ArithmeticDivisionNode&
-	operator= (ArithmeticDivisionNode&&) noexcept = delete;
+	ComparisonLessEqualNode&
+	operator= (ComparisonLessEqualNode&&) noexcept = delete;
 	/// Default destructor.
-	~ArithmeticDivisionNode() noexcept override = default;
+	~ComparisonLessEqualNode() noexcept override = default;
 
 	/* GETTERS */
 
 	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
-		return node_type_e::Arithmetic_Division;
+		return node_type_e::Comparison_Less_Equal;
 	}
 
 	[[nodiscard]] std::string_view
 	get_operation_string() const noexcept override
 	{
-		return "/";
+		return "<=";
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
 	{
-		auto arithmetic = std::make_unique<ArithmeticDivisionNode>();
+		auto comparison = std::make_unique<ComparisonLessEqualNode>();
 		for (const auto& child : m_children) {
-			arithmetic->push_node(child->clone(), false);
+			comparison->push_node(child->clone(), false);
 		}
-		return arithmetic;
+		return comparison;
 	}
 };
 

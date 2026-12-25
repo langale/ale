@@ -31,70 +31,68 @@
 
 #pragma once
 
-#include <ale/ast/expression-nodes/comparison-node.hpp>
+#include <ale/ast/expression-nodes/comparison/node.hpp>
 
 namespace ale {
 namespace ast {
 
 /**
- * @brief Greater than comparison node.
+ * @brief Equal comparison node.
  *
- * This is the usual equal comparison '>'. Every comparison returns a Boolean
+ * This is the usual equal comparison '=='. Every comparison returns a Boolean
  * value (true/false).
  *
- * This node implements the comparison of multiple elements at once. The equality
+ * This node implements the comparison of multiple elements at once. The expression
  *
- * \f$n_1 > n_2 > n_3 > \dots > n_k\f$,
+ * \f$n_1 == n_2 == n_3 == \dots == n_k\f$,
  *
  * where each \f$n_i\f$ is a node, is a comparison that is evaluated in consecutive
- * elements \f$n_i > n_{i+1}\f$ for all \f$1 \le i \le k-1\f$.
+ * elements \f$n_i == n_{i+1}\f$ for all \f$1 \le i \le k-1\f$.
  *
  * Notice, however, that
  *
- * \f$n_1 > n_2 > n_3 > \dots > n_k \neq (n_1 > n_2) > n_3 > \dots > n_k\f$,
+ * \f$n_1 == n_2 == n_3 == \dots == n_k \neq (n_1 == n_2) == n_3 == \dots == n_k\f$,
  *
- * where \f$(n_1 > n_2)\f$ in the RHS is evaluated as a true/false value which
+ * where \f$(n_1 == n_2)\f$ in the RHS is evaluated as a true/false value which
  * will make the comparison in the RHS be evaluated as
  *
- * \f$ Boolean > n_3 > \dots > n_k\f$.
+ * \f$ Boolean == n_3 == \dots == n_k\f$.
  */
-class ComparisonGreaterThanNode : public ComparisonNode {
+class ComparisonEqualNode : public ComparisonNode {
 public:
 
 	/// Constructor.
-	constexpr ComparisonGreaterThanNode() noexcept
+	constexpr ComparisonEqualNode() noexcept
 		: ComparisonNode()
 	{ }
 	/// Deleted copy constructor.
-	ComparisonGreaterThanNode(const ComparisonGreaterThanNode&) noexcept =
-		delete;
+	ComparisonEqualNode(const ComparisonEqualNode&) noexcept = delete;
 	/// Deleted move constructor.
-	ComparisonGreaterThanNode(ComparisonGreaterThanNode&&) noexcept = delete;
+	ComparisonEqualNode(ComparisonEqualNode&&) noexcept = delete;
 	/// Deleted copy assignment operator.
-	ComparisonGreaterThanNode&
-	operator= (const ComparisonGreaterThanNode&) noexcept = delete;
+	ComparisonEqualNode&
+	operator= (const ComparisonEqualNode&) noexcept = delete;
 	/// Deleted move assignment operator.
-	ComparisonGreaterThanNode&
-	operator= (ComparisonGreaterThanNode&&) noexcept = delete;
+	ComparisonEqualNode& operator= (ComparisonEqualNode&&) noexcept = delete;
 	/// Default destructor.
-	~ComparisonGreaterThanNode() noexcept override = default;
+	~ComparisonEqualNode() noexcept override = default;
 
 	/* GETTERS */
 
 	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
-		return node_type_e::Comparison_Greater_Than;
+		return node_type_e::Comparison_Equal;
 	}
 
 	[[nodiscard]] std::string_view
 	get_operation_string() const noexcept override
 	{
-		return ">";
+		return "==";
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
 	{
-		auto comparison = std::make_unique<ComparisonGreaterThanNode>();
+		auto comparison = std::make_unique<ComparisonEqualNode>();
 		for (const auto& child : m_children) {
 			comparison->push_node(child->clone(), false);
 		}

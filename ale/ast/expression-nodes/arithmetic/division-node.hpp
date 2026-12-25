@@ -31,67 +31,66 @@
 
 #pragma once
 
-#include <ale/ast/expression-nodes/arithmetic-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/node.hpp>
 
 namespace ale {
 namespace ast {
 
 /**
- * @brief Arithmetic subtraction node.
+ * @brief Arithmetic division node.
  *
- * This is the usual subtraction operation '-'.
+ * This is the usual division operation '/'.
  *
- * This is a specialized class for binary nodes \f$-\f$ the application of which
+ * This is a specialized class for binary nodes \f$/\f$ the application of which
  * can be simplified from a (nested) binary tree of arbitrary depth to an n-ary
  * tree of height 2. That is, the expression
  *
- * \f$(((n_1 - n_2) - n_3) - \dots) - n_k = n_1 - n_2 - n_3 - \dots - n_k\f$
+ * \f$(((n_1 / n_2) / n_3) / \dots) / n_k = n_1 / n_2 / n_3 / \dots / n_k\f$
  *
  * can be reduced to
  *
- * \f$-(n_1, n_2, n_3, \dots, n_k)\f$
+ * \f$/(n_1, n_2, n_3, \dots, n_k)\f$
  *
  * where each \f$n_i\f$ is a node.
  *
- * Notice that \f$a - b - c - (d - e - f) \neq a - b - c - d - e - f\f$.
+ * Notice that \f$a/b/c/(d/e/f) \neq a/b/c/d/e/f\f$.
  */
-class ArithmeticSubtractionNode : public ArithmeticNode {
+class ArithmeticDivisionNode : public ArithmeticNode {
 public:
 
 	/// Constructor.
-	constexpr ArithmeticSubtractionNode() noexcept
+	constexpr ArithmeticDivisionNode() noexcept
 		: ArithmeticNode()
 	{ }
 	/// Deleted copy constructor.
-	ArithmeticSubtractionNode(const ArithmeticSubtractionNode&) noexcept =
-		delete;
+	ArithmeticDivisionNode(const ArithmeticDivisionNode&) noexcept = delete;
 	/// Deleted move constructor.
-	ArithmeticSubtractionNode(ArithmeticSubtractionNode&&) noexcept = delete;
+	ArithmeticDivisionNode(ArithmeticDivisionNode&&) noexcept = delete;
 	/// Deleted copy assignment operator.
-	ArithmeticSubtractionNode&
-	operator= (const ArithmeticSubtractionNode&) noexcept = delete;
+	ArithmeticDivisionNode&
+	operator= (const ArithmeticDivisionNode&) noexcept = delete;
 	/// Deleted move assignment operator.
-	ArithmeticSubtractionNode&
-	operator= (ArithmeticSubtractionNode&&) noexcept = delete;
+	ArithmeticDivisionNode&
+	operator= (ArithmeticDivisionNode&&) noexcept = delete;
 	/// Default destructor.
-	~ArithmeticSubtractionNode() noexcept override = default;
+	~ArithmeticDivisionNode() noexcept override = default;
 
 	/* GETTERS */
 
 	[[nodiscard]] constexpr node_type_e get_node_type() const noexcept override
 	{
-		return node_type_e::Arithmetic_Subtraction;
+		return node_type_e::Arithmetic_Division;
 	}
 
 	[[nodiscard]] std::string_view
 	get_operation_string() const noexcept override
 	{
-		return "-";
+		return "/";
 	}
 
 	[[nodiscard]] std::unique_ptr<Node> clone() const override
 	{
-		auto arithmetic = std::make_unique<ArithmeticSubtractionNode>();
+		auto arithmetic = std::make_unique<ArithmeticDivisionNode>();
 		for (const auto& child : m_children) {
 			arithmetic->push_node(child->clone(), false);
 		}

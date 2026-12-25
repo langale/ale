@@ -29,20 +29,20 @@
  *
  ********************************************************************/
 
-#include <ale/ast/expression-nodes/arithmetic-addition-node.hpp>
-#include <ale/ast/expression-nodes/arithmetic-subtraction-node.hpp>
-#include <ale/ast/expression-nodes/arithmetic-multiplication-node.hpp>
-#include <ale/ast/expression-nodes/arithmetic-division-node.hpp>
-#include <ale/ast/expression-nodes/arithmetic-exponentiation-node.hpp>
-#include <ale/ast/expression-nodes/arithmetic-modulus-node.hpp>
-#include <ale/ast/expression-nodes/comparison-less-than-node.hpp>
-#include <ale/ast/expression-nodes/comparison-less-equal-node.hpp>
-#include <ale/ast/expression-nodes/comparison-greater-than-node.hpp>
-#include <ale/ast/expression-nodes/comparison-greater-equal-node.hpp>
-#include <ale/ast/expression-nodes/comparison-equal-node.hpp>
-#include <ale/ast/expression-nodes/comparison-not-equal-node.hpp>
-#include <ale/ast/expression-nodes/logical-and-node.hpp>
-#include <ale/ast/expression-nodes/logical-or-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/addition-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/subtraction-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/multiplication-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/division-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/exponentiation-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/modulus-node.hpp>
+#include <ale/ast/expression-nodes/comparison/less-than-node.hpp>
+#include <ale/ast/expression-nodes/comparison/less-equal-node.hpp>
+#include <ale/ast/expression-nodes/comparison/greater-than-node.hpp>
+#include <ale/ast/expression-nodes/comparison/greater-equal-node.hpp>
+#include <ale/ast/expression-nodes/comparison/equal-node.hpp>
+#include <ale/ast/expression-nodes/comparison/not-equal-node.hpp>
+#include <ale/ast/expression-nodes/logical/and-node.hpp>
+#include <ale/ast/expression-nodes/logical/or-node.hpp>
 #include <ale/ast/structure-nodes/comma-separated-group-node.hpp>
 #include <ale/ast/structure-nodes/program-node.hpp>
 #include <ale/ast/structure-nodes/subscope-modifier-node.hpp>
@@ -58,16 +58,16 @@
 #include <ale/ast/control-flow-nodes/while-loop-node.hpp>
 
 #include <ale/ast/structure-nodes/function-node.hpp>
-#include <ale/ast/expression-nodes/negation-node.hpp>
-#include <ale/ast/expression-nodes/negative-node.hpp>
-#include <ale/ast/expression-nodes/positive-node.hpp>
+#include <ale/ast/expression-nodes/logical/negation-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/negative-node.hpp>
+#include <ale/ast/expression-nodes/arithmetic/positive-node.hpp>
 
-#include <ale/ast/constant-nodes/literal-string-node.hpp>
-#include <ale/ast/constant-nodes/literal-decimal-node.hpp>
-#include <ale/ast/constant-nodes/literal-unsigned-integer-node.hpp>
-#include <ale/ast/constant-nodes/literal-signed-integer-node.hpp>
-#include <ale/ast/constant-nodes/literal-false-node.hpp>
-#include <ale/ast/constant-nodes/literal-true-node.hpp>
+#include <ale/ast/constant-nodes/literals/string-node.hpp>
+#include <ale/ast/constant-nodes/literals/decimal-node.hpp>
+#include <ale/ast/constant-nodes/literals/unsigned-integer-node.hpp>
+#include <ale/ast/constant-nodes/literals/signed-integer-node.hpp>
+#include <ale/ast/constant-nodes/literals/false-node.hpp>
+#include <ale/ast/constant-nodes/literals/true-node.hpp>
 #include <ale/ast/constant-nodes/variable-node.hpp>
 
 namespace ale {

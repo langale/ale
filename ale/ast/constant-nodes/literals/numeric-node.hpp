@@ -31,25 +31,49 @@
 
 #pragma once
 
+#include <type_traits>
 #include <concepts>
 
-#include <ale/ast/constant-nodes/literal-numeric-node.hpp>
+#include <ale/ast/constant-nodes/literals/node.hpp>
+#include <ale/ast/utils/bits-enum.hpp>
 
 namespace ale {
 namespace ast {
 
-template <std::integral type_t>
-class LiteralIntegerNode : public LiteralNumericNode<type_t> {
+template <typename type_t>
+concept IsNumericLiteral_c =
+	std::integral<type_t> or std::floating_point<type_t>;
+
+template <IsNumericLiteral_c type_t>
+class LiteralNumericNode : public LiteralNode<type_t> {
 public:
 
-	constexpr LiteralIntegerNode() noexcept
-		: LiteralNumericNode<type_t>()
+	constexpr LiteralNumericNode() noexcept
+		: LiteralNode<type_t>()
 	{ }
-	LiteralIntegerNode(const LiteralIntegerNode&) noexcept = delete;
-	LiteralIntegerNode(LiteralIntegerNode&&) noexcept = delete;
-	LiteralIntegerNode& operator= (const LiteralIntegerNode&) noexcept = delete;
-	LiteralIntegerNode& operator= (LiteralIntegerNode&&) noexcept = delete;
-	~LiteralIntegerNode() noexcept override = default;
+	LiteralNumericNode(const LiteralNumericNode&) noexcept = delete;
+	LiteralNumericNode(LiteralNumericNode&&) noexcept = delete;
+	LiteralNumericNode& operator= (const LiteralNumericNode&) noexcept = delete;
+	LiteralNumericNode& operator= (LiteralNumericNode&&) noexcept = delete;
+	~LiteralNumericNode() noexcept override = default;
+
+	/* SETTERS */
+
+	constexpr void set_num_bits(const bits_e b) noexcept
+	{
+		m_num_bits = b;
+	}
+
+	/* GETTERS */
+
+	[[nodiscard]] constexpr bits_e get_num_bits() const noexcept
+	{
+		return m_num_bits;
+	}
+
+protected:
+
+	bits_e m_num_bits = bits_e::B0;
 };
 
 } // namespace ast
