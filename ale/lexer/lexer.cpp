@@ -30,10 +30,14 @@
  ********************************************************************/
 
 #include <regex>
+#include <array>
+#include <string_view>
+#include <utility>
 
 #include <ale/logger/macros.hpp>
 #include <ale/lexer/utils/tokenize-result.hpp>
 #include <ale/lexer/lexer.hpp>
+#include <ale/lexer/trie.hpp>
 
 namespace ale {
 namespace lexer {
@@ -59,34 +63,86 @@ static void skip_blank_spaces(const std::string& s, size_t& i) noexcept
 			   : false;
 }
 
-[[nodiscard]] static bool match_simple(
-	const std::string::const_iterator begin,
-	const char start,
-	const size_t size,
-	const std::regex& full_exp
-)
+static constexpr std::array<std::pair<token_type_e, std::string_view>, 41>
+	fixed_tokens{
+		{{token_type_e::True, "true"},
+		 {token_type_e::False, "false"},
+		 {token_type_e::Underscore, "_"},
+		 {token_type_e::Plus, "+"},
+		 {token_type_e::Dash, "-"},
+		 {token_type_e::Asterisk, "*"},
+		 {token_type_e::Slash, "/"},
+		 {token_type_e::Caret, "^"},
+		 {token_type_e::Percentage, "%"},
+		 {token_type_e::Exclamation_Mark, "!"},
+		 {token_type_e::Pipe2, "||"},
+		 {token_type_e::Pipe, "|"},
+		 {token_type_e::Ampersand2, "&&"},
+		 {token_type_e::Ampersand, "&"},
+		 {token_type_e::Not, "not"},
+		 {token_type_e::And, "and"},
+		 {token_type_e::Or, "or"},
+		 {token_type_e::Equal2, "=="},
+		 {token_type_e::Not_Equal, "!="},
+		 {token_type_e::Less_Than_Equal, "<="},
+		 {token_type_e::Less_Than, "<"},
+		 {token_type_e::Greater_Than_Equal, ">="},
+		 {token_type_e::Greater_Than, ">"},
+		 {token_type_e::Equal, "="},
+		 {token_type_e::Parenthesis_Left, "("},
+		 {token_type_e::Parenthesis_Right, ")"},
+		 {token_type_e::Curly_Bracket_Left, "{"},
+		 {token_type_e::Curly_Bracket_Right, "}"},
+		 {token_type_e::Square_Bracket_Left, "["},
+		 {token_type_e::Square_Bracket_Right, "]"},
+		 {token_type_e::Keyword_Let, "let"},
+		 {token_type_e::Keyword_Const, "const"},
+		 {token_type_e::Keyword_Declare, "declare"},
+		 {token_type_e::Keyword_If, "if"},
+		 {token_type_e::Keyword_Else, "else"},
+		 {token_type_e::Keyword_While, "while"},
+		 {token_type_e::Keyword_Function, "fn"},
+		 {token_type_e::Colon, ":"},
+		 {token_type_e::Semicolon, ";"},
+		 {token_type_e::Comma, ","},
+		 {token_type_e::Dot3, "..."}}
+	};
+
+static constexpr std::size_t fixed_token_length(const token_type_e token
+) noexcept
 {
-	const auto dsize = static_cast<std::string::difference_type>(size);
-	return *begin == start ? std::regex_search(begin, begin + dsize, full_exp)
-						   : false;
+	for (const auto& [candidate, spelling] : fixed_tokens) {
+		if (candidate == token) {
+			return spelling.size();
+		}
+	}
+	return 0;
 }
 
-[[nodiscard]] static bool match_simple(
-	const std::string::const_iterator begin,
-	const char start,
-	const size_t size,
-	const std::regex& full_exp,
-	const std::regex& forbidden_next_char
-)
+static constexpr bool is_keyword(const token_type_e token) noexcept
 {
-	const auto dsize = static_cast<std::string::difference_type>(size);
-	if (*begin != start) {
-		return false;
+	switch (token) {
+	case token_type_e::True:
+	case token_type_e::False:
+	case token_type_e::Not:
+	case token_type_e::And:
+	case token_type_e::Or:
+	case token_type_e::Keyword_Let:
+	case token_type_e::Keyword_Const:
+	case token_type_e::Keyword_Declare:
+	case token_type_e::Keyword_If:
+	case token_type_e::Keyword_Else:
+	case token_type_e::Keyword_While:
+	case token_type_e::Keyword_Function: return true;
+	default:							 return false;
 	}
-	return std::regex_search(begin, begin + dsize, full_exp) and
-		   not std::regex_search(
-			   begin + dsize, begin + dsize + 1, forbidden_next_char
-		   );
+}
+
+static constexpr bool is_keyword_character(const char character) noexcept
+{
+	return character == '_' or (character >= 'a' and character <= 'z') or
+		   (character >= 'A' and character <= 'Z') or
+		   (character >= '0' and character <= '9');
 }
 
 TokenizeResult tokenize(const SuccessfulRead& chars)
@@ -100,59 +156,10 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 	static const std::regex lit_string(R"("[^"]*")");
 	static const std::regex s_lit_string(R"(")");
 
-	static const std::regex keyword_let(R"(let)");
-	static const std::regex keyword_const(R"(const)");
-	static const std::regex keyword_declare(R"(declare)");
-	static const std::regex keyword_if(R"(if)");
-	static const std::regex keyword_else(R"(else)");
-	static const std::regex keyword_while(R"(while)");
-	static const std::regex keyword_function(R"(fn)");
-
-	static const std::regex ln_keyword(R"([_a-zA-Z0-9])");
-
 	static const std::regex identifier(R"([_a-zA-Z]+[_a-zA-Z0-9]*)");
 	static const std::regex s_identifier(R"([_a-zA-Z])");
 
-	static const std::regex a_prod(R"(\*)");
-	static const std::regex a_sum(R"(\+)");
-	static const std::regex a_sub(R"(\-)");
-	static const std::regex a_div(R"(\/)");
-	static const std::regex a_pow(R"(\^)");
-	static const std::regex a_mod(R"(\%)");
-
-	static const std::regex l_or(R"(or)");
-	static const std::regex l_or_old(R"(\|\|)");
-	static const std::regex l_and(R"(and)");
-	static const std::regex l_and_old(R"(\&\&)");
-	static const std::regex l_not(R"(not)");
-	static const std::regex l_not_old(R"(\!)");
-
-	static const std::regex b_or(R"(\|)");
-	static const std::regex b_and(R"(\&)");
-
-	static const std::regex l_true(R"(true)");
-	static const std::regex l_false(R"(false)");
-
-	static const std::regex paren_left(R"(\()");
-	static const std::regex paren_right(R"(\))");
-	static const std::regex curly_bracket_left(R"(\{)");
-	static const std::regex curly_bracket_right(R"(\})");
-	static const std::regex square_bracket_left(R"(\[)");
-	static const std::regex square_bracket_right(R"(\])");
-
-	static const std::regex compare_eq(R"(==)");
-	static const std::regex compare_ne(R"(!=)");
-	static const std::regex compare_le(R"(<=)");
-	static const std::regex compare_lt(R"(<)");
-	static const std::regex compare_ge(R"(>=)");
-	static const std::regex compare_gt(R"(>)");
-
-	static const std::regex assignation(R"(=)");
-
-	static const std::regex colon(R"(:)");
-	static const std::regex semicolon(R"(;)");
-	static const std::regex comma(R"(,)");
-	static const std::regex dotdotdot(R"(...)");
+	static const Trie<fixed_tokens> fixed_tokens_trie;
 
 	size_t i = 0;
 	while (i < stream.length()) {
@@ -166,219 +173,17 @@ TokenizeResult tokenize(const SuccessfulRead& chars)
 		const auto ii = static_cast<std::string::difference_type>(i);
 		const auto line_num = lines[i];
 
-		// ==, !=, <=, <, >=, >
+		const std::string_view remaining(stream.data() + i, stream.size() - i);
+		const auto fixed_token = fixed_tokens_trie.accepts(remaining);
+		const bool fixed_keyword_boundary =
+			fixed_token and is_keyword(*fixed_token) and
+			i + fixed_token_length(*fixed_token) < stream.size() and
+			is_keyword_character(stream[i + fixed_token_length(*fixed_token)]);
 
-		if (match_simple(stream.begin() + ii, '=', 2, compare_eq)) {
-			tokens.add_token(token_type_e::Equal2, line_num);
-			i += 2;
-		}
-		else if (match_simple(stream.begin() + ii, '!', 2, compare_ne)) {
-			tokens.add_token(token_type_e::Not_Equal, line_num);
-			i += 2;
-		}
-		else if (match_simple(stream.begin() + ii, '<', 2, compare_le)) {
-			tokens.add_token(token_type_e::Less_Than_Equal, line_num);
-			i += 2;
-		}
-		else if (match_simple(stream.begin() + ii, '<', 1, compare_lt)) {
-			tokens.add_token(token_type_e::Less_Than, line_num);
-			i += 1;
-		}
-		else if (match_simple(stream.begin() + ii, '>', 2, compare_ge)) {
-			tokens.add_token(token_type_e::Greater_Than_Equal, line_num);
-			i += 2;
-		}
-		else if (match_simple(stream.begin() + ii, '>', 1, compare_gt)) {
-			tokens.add_token(token_type_e::Greater_Than, line_num);
-			i += 1;
-		}
-
-		// or, ||, and, &&, not, !
-
-		else if (match_simple(stream.begin() + ii, 'o', 2, l_or, ln_keyword)) {
-			tokens.add_token(token_type_e::Or, line_num);
-			i += 2;
-		}
-		else if (match_simple(stream.begin() + ii, '|', 2, l_or_old, b_or)) {
-			tokens.add_token(token_type_e::Pipe2, line_num);
-			i += 2;
-		}
-
-		else if (match_simple(stream.begin() + ii, 'a', 3, l_and, ln_keyword)) {
-			tokens.add_token(token_type_e::And, line_num);
-			i += 3;
-		}
-		else if (match_simple(stream.begin() + ii, '&', 2, l_and_old)) {
-			tokens.add_token(token_type_e::Ampersand2, line_num);
-			i += 2;
-		}
-
-		else if (match_simple(stream.begin() + ii, 'n', 3, l_not, ln_keyword)) {
-			tokens.add_token(token_type_e::Not, line_num);
-			i += 3;
-		}
-		else if (match_simple(stream.begin() + ii, '!', 1, l_not_old)) {
-			tokens.add_token(token_type_e::Exclamation_Mark, line_num);
-			i += 1;
-		}
-
-		// +, -, *, /, ^, %
-
-		else if (match_simple(stream.begin() + ii, '+', 1, a_sum)) {
-			tokens.add_token(token_type_e::Plus, line_num);
-			i += 1;
-		}
-		else if (match_simple(stream.begin() + ii, '-', 1, a_sub)) {
-			tokens.add_token(token_type_e::Dash, line_num);
-			i += 1;
-		}
-		else if (match_simple(stream.begin() + ii, '*', 1, a_prod)) {
-			tokens.add_token(token_type_e::Asterisk, line_num);
-			i += 1;
-		}
-		else if (match_simple(stream.begin() + ii, '/', 1, a_div)) {
-			tokens.add_token(token_type_e::Slash, line_num);
-			i += 1;
-		}
-		else if (match_simple(stream.begin() + ii, '^', 1, a_pow)) {
-			tokens.add_token(token_type_e::Caret, line_num);
-			i += 1;
-		}
-		else if (match_simple(stream.begin() + ii, '%', 1, a_mod)) {
-			tokens.add_token(token_type_e::Percentage, line_num);
-			i += 1;
-		}
-
-		// (, ), {, }, [, ]
-
-		else if (match_simple(stream.begin() + ii, '(', 1, paren_left)) {
-			tokens.add_token(token_type_e::Parenthesis_Left, line_num);
-			i += 1;
-		}
-		else if (match_simple(stream.begin() + ii, ')', 1, paren_right)) {
-			tokens.add_token(token_type_e::Parenthesis_Right, line_num);
-			i += 1;
-		}
-		else if (match_simple(
-					 stream.begin() + ii, '{', 1, curly_bracket_left
-				 )) {
-			tokens.add_token(token_type_e::Curly_Bracket_Left, line_num);
-			i += 1;
-		}
-		else if (match_simple(
-					 stream.begin() + ii, '}', 1, curly_bracket_right
-				 )) {
-			tokens.add_token(token_type_e::Curly_Bracket_Right, line_num);
-			i += 1;
-		}
-		else if (match_simple(
-					 stream.begin() + ii, '[', 1, square_bracket_left
-				 )) {
-			tokens.add_token(token_type_e::Square_Bracket_Left, line_num);
-			i += 1;
-		}
-		else if (match_simple(
-					 stream.begin() + ii, ']', 1, square_bracket_right
-				 )) {
-			tokens.add_token(token_type_e::Square_Bracket_Right, line_num);
-			i += 1;
-		}
-
-		// |, &
-
-		else if (match_simple(stream.begin() + ii, '|', 1, b_or, b_or)) {
-			tokens.add_token(token_type_e::Pipe, line_num);
-			i += 1;
-		}
-		else if (match_simple(stream.begin() + ii, '&', 1, b_and, b_and)) {
-			tokens.add_token(token_type_e::Ampersand, line_num);
-			i += 1;
-		}
-
-		// ; , ...
-
-		else if (match_simple(stream.begin() + ii, ':', 1, colon)) {
-			tokens.add_token(token_type_e::Colon, line_num);
-			i += 1;
-		}
-		else if (match_simple(stream.begin() + ii, ';', 1, semicolon)) {
-			tokens.add_token(token_type_e::Semicolon, line_num);
-			i += 1;
-		}
-		else if (match_simple(stream.begin() + ii, ',', 1, comma)) {
-			tokens.add_token(token_type_e::Comma, line_num);
-			i += 1;
-		}
-		else if (match_simple(stream.begin() + ii, '.', 3, dotdotdot)) {
-			tokens.add_token(token_type_e::Dot3, line_num);
-			i += 3;
-		}
-
-		// true, false
-
-		else if (match_simple(
-					 stream.begin() + ii, 't', 4, l_true, ln_keyword
-				 )) {
-			tokens.add_token(token_type_e::True, line_num);
-			i += 4;
-		}
-		else if (match_simple(
-					 stream.begin() + ii, 'f', 5, l_false, ln_keyword
-				 )) {
-			tokens.add_token(token_type_e::False, line_num);
-			i += 5;
-		}
-
-		// assignation
-
-		else if (match_simple(
-					 stream.begin() + ii, 'l', 3, keyword_let, ln_keyword
-				 )) {
-			tokens.add_token(token_type_e::Keyword_Let, line_num);
-			i += 3;
-		}
-		else if (match_simple(
-					 stream.begin() + ii, 'c', 5, keyword_const, ln_keyword
-				 )) {
-			tokens.add_token(token_type_e::Keyword_Const, line_num);
-			i += 5;
-		}
-		else if (match_simple(
-					 stream.begin() + ii, 'd', 7, keyword_declare, ln_keyword
-				 )) {
-			tokens.add_token(token_type_e::Keyword_Declare, line_num);
-			i += 7;
-		}
-		else if (match_simple(stream.begin() + ii, '=', 1, assignation)) {
-			tokens.add_token(token_type_e::Equal, line_num);
-			i += 1;
-		}
-
-		// if, else, while
-
-		else if (match_simple(
-					 stream.begin() + ii, 'i', 2, keyword_if, ln_keyword
-				 )) {
-			tokens.add_token(token_type_e::Keyword_If, line_num);
-			i += 2;
-		}
-		else if (match_simple(
-					 stream.begin() + ii, 'e', 4, keyword_else, ln_keyword
-				 )) {
-			tokens.add_token(token_type_e::Keyword_Else, line_num);
-			i += 4;
-		}
-		else if (match_simple(
-					 stream.begin() + ii, 'w', 5, keyword_while, ln_keyword
-				 )) {
-			tokens.add_token(token_type_e::Keyword_While, line_num);
-			i += 5;
-		}
-		else if (match_simple(
-					 stream.begin() + ii, 'f', 2, keyword_function, ln_keyword
-				 )) {
-			tokens.add_token(token_type_e::Keyword_Function, line_num);
-			i += 2;
+		if (fixed_token and not fixed_keyword_boundary) {
+			const auto length = fixed_token_length(*fixed_token);
+			tokens.add_token(*fixed_token, line_num);
+			i += length;
 		}
 
 		// identifier, number
