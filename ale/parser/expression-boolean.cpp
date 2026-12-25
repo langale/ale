@@ -389,14 +389,11 @@ static void join_root_and_node(
 		return;
 	}
 
-	auto seq = cast_to_sequence_node(last_w, last_type);
-	auto seq_op_w = seq->get_operator_type();
+	const auto seq = cast_to_sequence_node(last_w, last_type);
 #if defined DEBUG
+	const auto& seq_op_w = seq->get_operator_type();
 	assert(seq_op_w.has_value());
-#endif
-
-	auto seq_op = *seq_op_w;
-#if defined DEBUG
+	const auto& seq_op = *seq_op_w;
 	assert(ast::is_node_comparison(seq_op));
 #endif
 
