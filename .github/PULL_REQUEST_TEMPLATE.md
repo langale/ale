@@ -36,7 +36,7 @@ _Leave all items and use '--' for those items that do not apply and 'x' for thos
 _The langale project does not use a monorepo structure. List all PRs related to this one. For example, if a PR opened in `ale` adds a new feature that requires new tests, there should two PRs opened: one in `ale` and another in `ale-tests`._
 
 The PRs siblings to this one, opened in the other repositories are:
-- [ale-dev](link-to-PR-in-ale-dev)
+- [ale-env](link-to-PR-in-ale-env)
 - [ale](link-to-PR-in-ale)
 - [ale-tests](link-to-PR-in-ale-tests)
 - [ale-profiling](link-to-PR-in-ale-profiling)
