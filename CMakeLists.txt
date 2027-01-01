@@ -8,7 +8,7 @@ set(ALE_MINOR 99)
 set(ALE_PATCH 99)
 set(ALE_VERSION "${ALE_MAJOR}.${ALE_MINOR}.${ALE_PATCH}")
 
-set(ALE_DIR ${CMAKE_SOURCE_DIR})
+set(ALE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 message(STATUS "ALE_DIR: ${ALE_DIR}")
 
 # ******************************************************************************

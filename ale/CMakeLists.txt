@@ -7,7 +7,7 @@ message(STATUS "=========================")
 project(ALE VERSION "${ALE_VERSION}")
 project(ALE DESCRIPTION "ALE programming language")
 
-set(ALE_LIB_DIR ${ALE_DIR}/${BUILD_TYPE_DIR}/ale)
+set(ALE_LIB_DIR ${CMAKE_CURRENT_BINARY_DIR})
 message(STATUS "    BUILD_DIR:     ${BUILD_TYPE_DIR}")
 message(STATUS "    ALE_LIB_DIR:   ${ALE_LIB_DIR}")
 message(STATUS "    ALE_LIB_NAME:  ${ALE_LIB_NAME}")
@@ -22,7 +22,7 @@ set_target_properties(${TargetStringLibrary} PROPERTIES VERSION "${ALE_MAJOR}.${
 set_target_properties(${TargetStringLibrary} PROPERTIES SOVERSION 1)
 set_target_properties(${TargetStringLibrary} PROPERTIES LINKER_LANGUAGE CXX)
 
-file(GLOB_RECURSE ALE_SOURCES ${ALE_DIR}/ale/*)
+file(GLOB_RECURSE ALE_SOURCES CONFIGURE_DEPENDS ${ALE_DIR}/ale/*)
 target_sources(${TargetStringLibrary} PRIVATE ${ALE_SOURCES})
 
 # ******************************************************************************
